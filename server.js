@@ -38,7 +38,7 @@ const fail = (status,message) => Object.assign(new Error(message),{status});
 const cookieOptions = { httpOnly:true, secure:isProduction, sameSite:"lax", path:"/", maxAge:12*60*60*1000 };
 
 async function initDatabase() {
-  await pool.query(\`
+  await pool.query(`
     CREATE TABLE IF NOT EXISTS users (
       id BIGSERIAL PRIMARY KEY, username TEXT UNIQUE NOT NULL, name TEXT NOT NULL,
       phone TEXT NOT NULL DEFAULT '', role TEXT NOT NULL DEFAULT 'employee',
@@ -91,7 +91,7 @@ async function initDatabase() {
       created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
     );
     CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value JSONB NOT NULL);
-  \`);
+  `);
   await pool.query("ALTER TABLE products ADD COLUMN IF NOT EXISTS cost_price NUMERIC(12,2) NOT NULL DEFAULT 0");
   await pool.query("ALTER TABLE orders ADD COLUMN IF NOT EXISTS delivery_person TEXT NOT NULL DEFAULT ''");
   await pool.query("ALTER TABLE orders ADD COLUMN IF NOT EXISTS delivery_cost NUMERIC(12,2) NOT NULL DEFAULT 0");
