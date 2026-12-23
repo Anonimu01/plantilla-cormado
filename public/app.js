@@ -16,7 +16,7 @@ const CATEGORY_ICONS = {
 const state = {
   products:[],
   settings:{businessName:"Mi Colmado",deliveryFee:0,itbisEnabled:false,itbisRate:18},
-  category:"Todos",search:"",cart:[]
+  category:"Todos",search:"",cart:[],selectedProduct:null
 };
 const fmt = (value) => new Intl.NumberFormat("es-DO",{style:"currency",currency:"DOP",minimumFractionDigits:2}).format(Number(value)||0);
 const num = (value) => Number.isFinite(Number(value)) ? Number(value) : 0;
@@ -103,7 +103,7 @@ function renderCatalog() {
           <input aria-label="Cantidad" class="catalog-qty" type="number" min="0.01" max="${Math.max(.01,stock)}" step="0.01" value="1">
           <button type="button" data-add-product="${product.id}" aria-label="Agregar ${esc(product.name)}">+</button>
         </div>`:`<div class="preview-only">${preview?"Producto visible para revisión. Configura precio y existencia para habilitar pedidos.":!priceReady?"Agrega el precio para habilitar pedidos.":"Sin existencia disponible por ahora."}</div>`;
-    return `<article class="product-card ${preview?"preview":""}" data-product-id="${product.id}">
+    return `<article class="product-card ${preview?"preview":""}" data-product-id="${product.id}" data-product-open="${product.id}" tabindex="0" role="button" aria-label="Ver ${esc(product.name)}">
       <div class="product-photo">${image}${preview?'<span class="product-badge preview-badge">VISTA PREVIA</span>':offer?'<span class="product-badge">OFERTA</span>':""}</div>
       <div class="product-content">
         <span class="product-category">${esc(product.category)}</span><h3>${esc(product.name)}</h3>
@@ -113,6 +113,14 @@ function renderCatalog() {
         ${controls}
       </div></article>`;
   }).join("");
+}
+function openProduct(productId) {
+  const product=state.products.find(p=>Number(p.id)===Number(productId)); if(!product)return;
+  state.selectedProduct=product;
+  const modes=(product.modes||["unit"]).map(mode=>'<option value="'+esc(mode)+'">'+esc(modeLabel(product,mode))+(productPrice(product,mode)>0?' · '+fmt(productPrice(product,mode)):' · Precio por configurar')+'</option>').join("");
+  const photo=product.image_url?'<img src="'+esc(product.image_url)+'" alt="'+esc(product.name)+'">':'<span class="product-placeholder">'+(CATEGORY_ICONS[product.category]||"🛍️")+'</span>';
+  $("#product-detail-content").innerHTML='<div class="detail-photo">'+photo+'</div><div class="detail-info"><span class="product-category">'+esc(product.category)+'</span><h2>'+esc(product.name)+'</h2><p>'+esc(product.description||"Producto del colmado.")+'</p><label>Presentación / forma de venta<select id="detail-mode">'+modes+'</select></label><label>Cantidad<input id="detail-qty" type="number" min="0.01" step="0.01" value="1"></label><strong id="detail-price">'+fmt(productPrice(product,(product.modes||["unit"])[0]))+'</strong><button class="button button-primary button-wide" type="button" id="detail-add">Agregar al carrito</button></div>';
+  $("#product-detail-modal").hidden=false; document.body.style.overflow="hidden";
 }
 function cartItemKey(item) {return `${item.productId}:${item.mode}`;}
 function addToCart(productId,mode,qty) {
@@ -125,7 +133,7 @@ function addToCart(productId,mode,qty) {
   const nextQty=(existing?.qty||0)+amount;
   if(nextQty>num(product.stock)) return toast("No hay suficiente existencia para esa cantidad.",true);
   if(existing) existing.qty=nextQty;
-  else state.cart.push({productId:product.id,name:product.name,mode,label:mode==="lb"?"lb":mode==="detail"?product.detail_label:product.unit_label,qty:amount,unitPrice:productPrice(product,mode)});
+  else state.cart.push({productId:product.id,name:product.name,image_url:product.image_url||"",mode,label:mode==="lb"?"lb":mode==="detail"?product.detail_label:product.unit_label,qty:amount,unitPrice:productPrice(product,mode)});
   renderCartCount();toast("Producto agregado al carrito.");
 }
 function cartTotals() {
@@ -138,7 +146,7 @@ function renderCartCount() {$("#cart-count").textContent=state.cart.reduce((sum,
 function openModal(id) {$("#"+id).hidden=false;document.body.style.overflow="hidden";}
 function closeModal(id) {$("#"+id).hidden=true;document.body.style.overflow="";}
 function renderCart() {
-  $("#cart-items").innerHTML=state.cart.length?state.cart.map((item,index)=>`<div class="cart-item"><div><strong>${esc(item.name)}</strong><small>${item.qty} ${esc(item.label)} · ${fmt(item.unitPrice)} c/u</small></div><div><strong>${fmt(item.qty*item.unitPrice)}</strong><br><button type="button" data-remove-cart="${index}">Quitar</button></div></div>`).join(""):'<div class="empty-state"><strong>Tu carrito está vacío</strong>Agrega productos del catálogo para continuar.</div>';
+  $("#cart-items").innerHTML=state.cart.length?state.cart.map((item,index)=>`<div class="cart-item"><div class="cart-item-main">${item.image_url?`<img src="${esc(item.image_url)}" alt="${esc(item.name)}">`:`<span class="cart-item-placeholder">🛍️</span>`}<span><strong>${esc(item.name)}</strong><small>${item.qty} ${esc(item.label)} · ${fmt(item.unitPrice)} c/u</small></span></div><div><strong>${fmt(item.qty*item.unitPrice)}</strong><br><button type="button" data-remove-cart="${index}">Quitar</button></div></div>`).join(""):'<div class="empty-state"><strong>Tu carrito está vacío</strong>Agrega productos del catálogo para continuar.</div>';
   const containsAlcohol=state.cart.some(item=>state.products.find(product=>Number(product.id)===Number(item.productId))?.category==="Cervezas");
   const ageWrap=$("#age-verification-wrap"),ageCheck=$("#age-confirmed");
   ageWrap.hidden=!containsAlcohol;ageCheck.required=containsAlcohol;
@@ -178,6 +186,8 @@ document.addEventListener("click",event=>{
   if(!target)return;
   if(target.id==="cart-open")return startCheckout();
   if(target.dataset.category){state.category=target.dataset.category;renderCategories();renderCatalog();return;}
+  if(target.dataset.productOpen){openProduct(target.dataset.productOpen);return;}
+  if(target.id==="detail-add"){const p=state.selectedProduct;if(p)addToCart(p.id,$("#detail-mode").value,$("#detail-qty").value);closeModal("product-detail-modal");return;}
   if(target.dataset.addProduct){
     const card=target.closest(".product-card");
     addToCart(target.dataset.addProduct,$(".catalog-mode",card).value,$(".catalog-qty",card).value);return;
@@ -186,6 +196,7 @@ document.addEventListener("click",event=>{
   if(target.dataset.closeModal){closeModal(target.dataset.closeModal);return;}
 });
 document.addEventListener("change",event=>{
+  if(event.target.id==="detail-mode"&&state.selectedProduct){$("#detail-price").textContent=fmt(productPrice(state.selectedProduct,event.target.value));return;}
   if(event.target.matches(".catalog-mode")){
     const card=event.target.closest(".product-card");
     const product=state.products.find(p=>Number(p.id)===Number(card.dataset.productId));
