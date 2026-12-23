@@ -74,7 +74,8 @@ async function initDatabase() {
       created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
     );
     CREATE TABLE IF NOT EXISTS products (
-      id BIGSERIAL PRIMARY KEY, catalog_key TEXT, name TEXT NOT NULL, category TEXT NOT NULL,
+      id BIGSERIAL PRIMARY KEY, catalog_key TEXT, family_key TEXT, family_name TEXT NOT NULL DEFAULT '', variant_label TEXT NOT NULL DEFAULT '',
+      image_source TEXT NOT NULL DEFAULT '', image_license TEXT NOT NULL DEFAULT '', name TEXT NOT NULL, category TEXT NOT NULL,
       sku TEXT NOT NULL DEFAULT '', description TEXT NOT NULL DEFAULT '', image_url TEXT NOT NULL DEFAULT '',
       modes JSONB NOT NULL DEFAULT '["unit"]'::jsonb,
       price_lb NUMERIC(12,2) NOT NULL DEFAULT 0, price_detail NUMERIC(12,2) NOT NULL DEFAULT 0,
@@ -120,6 +121,11 @@ async function initDatabase() {
     CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value JSONB NOT NULL);
   `);
   await pool.query("ALTER TABLE products ADD COLUMN IF NOT EXISTS catalog_key TEXT");
+  await pool.query("ALTER TABLE products ADD COLUMN IF NOT EXISTS family_key TEXT");
+  await pool.query("ALTER TABLE products ADD COLUMN IF NOT EXISTS family_name TEXT NOT NULL DEFAULT ''");
+  await pool.query("ALTER TABLE products ADD COLUMN IF NOT EXISTS variant_label TEXT NOT NULL DEFAULT ''");
+  await pool.query("ALTER TABLE products ADD COLUMN IF NOT EXISTS image_source TEXT NOT NULL DEFAULT ''");
+  await pool.query("ALTER TABLE products ADD COLUMN IF NOT EXISTS image_license TEXT NOT NULL DEFAULT ''");
   await pool.query("CREATE UNIQUE INDEX IF NOT EXISTS products_catalog_key_idx ON products(catalog_key) WHERE catalog_key IS NOT NULL");
   await pool.query("ALTER TABLE products ADD COLUMN IF NOT EXISTS cost_price NUMERIC(12,2) NOT NULL DEFAULT 0");
   await pool.query("ALTER TABLE products ADD COLUMN IF NOT EXISTS cost_lb NUMERIC(12,2) NOT NULL DEFAULT 0");
@@ -148,11 +154,11 @@ async function seedCatalogTemplates() {
   const file = path.join(__dirname,"catalog","colmado-products.json");
   const templates = JSON.parse(fs.readFileSync(file,"utf8"));
   if (!Array.isArray(templates) || !templates.length) throw new Error("El catálogo base está vacío.");
-  const columns = ["catalog_key","sku","name","category","description","modes","detail_label","unit_label","low_stock"];
+  const columns = ["catalog_key","sku","name","category","description","image_url","family_key","family_name","variant_label","image_source","image_license","modes","detail_label","unit_label","low_stock"];
   const values = [];
   const tuples = templates.map((item,index)=>{
     const offset=index*columns.length;
-    values.push(item.catalog_key,item.sku,item.name,item.category,item.description,JSON.stringify(item.modes),item.detail_label,item.unit_label,item.low_stock);
+    values.push(item.catalog_key,item.sku,item.name,item.category,item.description,item.image_url||"",item.family_key||item.catalog_key,item.family_name||item.name,item.variant_label||item.unit_label||"Unidad",item.image_source||"",item.image_license||"",JSON.stringify(item.modes),item.detail_label,item.unit_label,item.low_stock);
     return "("+columns.map((column,i)=>"$"+(offset+i+1)+(column==="modes"?"::jsonb":"")).join(",")+")";
   });
   const sql = "INSERT INTO products("+columns.join(",")+",active,stock) SELECT "+
@@ -161,6 +167,22 @@ async function seedCatalogTemplates() {
     "existing.catalog_key=seeded.catalog_key OR (LOWER(existing.name)=LOWER(seeded.name) AND existing.category=seeded.category)) "+
     "ON CONFLICT DO NOTHING";
   await pool.query(sql,values);
+  const metadataColumns=["catalog_key","family_key","family_name","variant_label","image_url","image_source","image_license"];
+  const metadataValues=[];
+  const metadataTuples=templates.map((item,index)=>{
+    const offset=index*metadataColumns.length;
+    metadataValues.push(item.catalog_key,item.family_key||item.catalog_key,item.family_name||item.name,item.variant_label||item.unit_label||"Unidad",item.image_url||"",item.image_source||"",item.image_license||"");
+    return "("+metadataColumns.map((column,i)=>"$"+(offset+i+1)).join(",")+")";
+  });
+  await pool.query(
+    "UPDATE products AS product SET family_key=seeded.family_key,family_name=seeded.family_name,variant_label=seeded.variant_label,"+
+    "image_url=COALESCE(NULLIF(seeded.image_url,''),product.image_url),"+
+    "image_source=COALESCE(NULLIF(seeded.image_source,''),product.image_source),"+
+    "image_license=COALESCE(NULLIF(seeded.image_license,''),product.image_license) "+
+    "FROM (VALUES "+metadataTuples.join(",")+") AS seeded("+metadataColumns.join(",")+") "+
+    "WHERE product.catalog_key=seeded.catalog_key",
+    metadataValues
+  );
   // Valores temporales de demostración: solo se aplican a plantillas aún no activadas.
   // Los productos configurados manualmente por el colmadero no se sobrescriben.
   await pool.query(`
@@ -281,7 +303,7 @@ async function quoteItems(db,rawItems,lock=false) {
     const offer=p.offer_price!=null&&(!p.offer_start||new Date(p.offer_start).getTime()<=now)&&(!p.offer_end||new Date(p.offer_end).getTime()>=now);
     const unitPrice=money(offer?p.offer_price:base);
     if(n(p.stock)<qty) throw fail(409,"Existencia insuficiente de "+p.name+". Disponible: "+p.stock+".");
-    result.push({productId:p.id,name:p.name,category:p.category,mode,label:mode==="lb"?"lb":mode==="detail"?p.detail_label:p.unit_label,qty:money(qty),unitPrice,unitCost:n(p[costField]||p.cost_price),lineTotal:money(unitPrice*qty)});
+    result.push({productId:p.id,name:p.name,familyName:p.family_name||p.name,variantLabel:p.variant_label||p.unit_label,imageUrl:p.image_url||"",category:p.category,mode,label:mode==="lb"?"lb":mode==="detail"?p.detail_label:p.unit_label,qty:money(qty),unitPrice,unitCost:n(p[costField]||p.cost_price),lineTotal:money(unitPrice*qty)});
   }
   return result;
 }
@@ -299,7 +321,7 @@ app.get("/api/public/catalog",asyncRoute(async(req,res)=>{
   const includePreview=req.query.preview==="true";
   const productFilter=includePreview?"":"WHERE active=TRUE ";
   const [{rows},settings]=await Promise.all([
-    pool.query("SELECT id,name,category,sku,description,image_url,modes,price_lb,price_detail,price_unit,detail_label,unit_label,stock,low_stock,offer_price,offer_start,offer_end,active FROM products "+productFilter+"ORDER BY category,name"),
+    pool.query("SELECT id,name,category,sku,description,image_url,image_source,image_license,family_key,family_name,variant_label,modes,price_lb,price_detail,price_unit,detail_label,unit_label,stock,low_stock,offer_price,offer_start,offer_end,active FROM products "+productFilter+"ORDER BY category,family_name,variant_label,name"),
     getSettings()
   ]);
   res.json({products:rows,settings:{businessName:settings.businessName,whatsapp:settings.whatsapp,phone:settings.phone,address:settings.address,deliveryFee:settings.deliveryFee,itbisEnabled:settings.itbisEnabled,itbisRate:settings.itbisRate,whatsappMessage:settings.whatsappMessage}});
