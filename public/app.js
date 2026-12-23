@@ -54,7 +54,7 @@ async function loadCatalog() {
     Number(card.dataset.productId),
     {mode:$(".catalog-mode",card)?.value,qty:$(".catalog-qty",card)?.value}
   ]));
-  const data=await api("/api/public/catalog");
+  const data=await api("/api/public/catalog?preview=true");
   state.products=data.products||[];state.settings={...state.settings,...data.settings};
   $("#alcohol-legal-note").hidden=!state.products.some(product=>product.category==="Cervezas");
   $("#brand-name").textContent=state.settings.businessName||"Mi Colmado";
@@ -78,7 +78,11 @@ async function loadCatalog() {
 }
 function renderCategories() {
   const cats=["Todos",...CATEGORIES];
-  $("#category-list").innerHTML=cats.map(cat=>`<button class="category-chip ${state.category===cat?"active":""}" type="button" data-category="${esc(cat)}">${cat==="Todos"?"Todos":(CATEGORY_ICONS[cat]||"•")+" "+esc(cat)}</button>`).join("");
+  $("#category-list").innerHTML=cats.map(cat=>{
+    const count=cat==="Todos"?state.products.length:state.products.filter(product=>product.category===cat).length;
+    const label=cat==="Todos"?"Todos":(CATEGORY_ICONS[cat]||"•")+" "+esc(cat);
+    return `<button class="category-chip ${state.category===cat?"active":""}" type="button" data-category="${esc(cat)}"><span>${label}</span><span class="category-count">${count}</span></button>`;
+  }).join("");
 }
 function renderCatalog() {
   const filtered=state.products.filter(p=>{
@@ -86,31 +90,35 @@ function renderCatalog() {
     const term=state.search.toLowerCase();
     return matchesCat&&(!term||(p.name+" "+p.category+" "+p.description).toLowerCase().includes(term));
   });
-  $("#catalog-status").textContent=filtered.length?`${filtered.length} producto(s) en el catálogo`:"No encontramos productos con esa búsqueda.";
+  $("#catalog-status").textContent=filtered.length?`${filtered.length} producto(s) · vista previa del catálogo completo`:"No encontramos productos con esa búsqueda.";
   $("#product-grid").innerHTML=filtered.map(product=>{
     const mode=(product.modes||["unit"])[0],price=productPrice(product,mode),offer=activeOffer(product);
-    const stock=num(product.stock),out=stock<=0,low=!out&&stock<=num(product.low_stock);
+    const stock=num(product.stock),preview=product.active!==true,priceReady=price>0;
+    const out=stock<=0,low=!out&&stock<=num(product.low_stock),canBuy=!preview&&priceReady&&stock>0;
     const image=product.image_url?`<img src="${esc(product.image_url)}" alt="${esc(product.name)}" loading="lazy">`:`<span class="product-placeholder">${CATEGORY_ICONS[product.category]||"🛍️"}</span>`;
-    const stockLabel=out?"Agotado / No disponible":low?`Pocas existencias · ${stock} ${mode==="lb"?"lb":esc(product.unit_label||"unidades")}`:"Disponible";
-    return `<article class="product-card" data-product-id="${product.id}">
-      <div class="product-photo">${image}${offer?'<span class="product-badge">OFERTA</span>':""}</div>
+    const stockLabel=preview?"Vista previa · pendiente de configurar":!priceReady?"Precio pendiente de configurar":out?"Agotado / No disponible":low?`Pocas existencias · ${stock} ${mode==="lb"?"lb":esc(product.unit_label||"unidades")}`:"Disponible";
+    const priceMarkup=preview||!priceReady?'<span class="price-pending">Precio por configurar</span>':`<strong class="price-current">${fmt(price)}</strong>`;
+    const controls=canBuy?`<div class="product-controls">
+          <select aria-label="Modalidad de venta" class="catalog-mode">${publicModes(product)}</select>
+          <input aria-label="Cantidad" class="catalog-qty" type="number" min="0.01" max="${Math.max(.01,stock)}" step="0.01" value="1">
+          <button type="button" data-add-product="${product.id}" aria-label="Agregar ${esc(product.name)}">+</button>
+        </div>`:`<div class="preview-only">${preview?"Producto visible para revisión. Configura precio y existencia para habilitar pedidos.":!priceReady?"Agrega el precio para habilitar pedidos.":"Sin existencia disponible por ahora."}</div>`;
+    return `<article class="product-card ${preview?"preview":""}" data-product-id="${product.id}">
+      <div class="product-photo">${image}${preview?'<span class="product-badge preview-badge">VISTA PREVIA</span>':offer?'<span class="product-badge">OFERTA</span>':""}</div>
       <div class="product-content">
         <span class="product-category">${esc(product.category)}</span><h3>${esc(product.name)}</h3>
-        <div class="product-description">${esc(product.description||"Producto disponible en nuestro colmado.")}</div>
-        <div class="price-line"><strong class="price-current">${fmt(price)}</strong>${offer?`<span class="price-old">${fmt(product[(mode==="lb"?"price_lb":mode==="detail"?"price_detail":"price_unit")])}</span>`:""}</div>
-        <div class="stock-line ${out?"out":low?"low":""}">${stockLabel}</div>
-        <div class="product-controls">
-          <select aria-label="Modalidad de venta" class="catalog-mode">${publicModes(product)}</select>
-          <input aria-label="Cantidad" class="catalog-qty" type="number" min="0.01" max="${Math.max(.01,num(product.stock))}" step="0.01" value="1" ${out?"disabled":""}>
-        <button type="button" data-add-product="${product.id}" aria-label="Agregar ${esc(product.name)}" ${out?"disabled":""}>+</button>
-        </div>
+        <div class="product-description">${esc(product.description||"Producto del catálogo del colmado.")}</div>
+        <div class="price-line">${priceMarkup}${offer&&!preview?`<span class="price-old">${fmt(product[(mode==="lb"?"price_lb":mode==="detail"?"price_detail":"price_unit")])}</span>`:""}</div>
+        <div class="stock-line ${preview||!priceReady?"preview-status":out?"out":low?"low":""}">${stockLabel}</div>
+        ${controls}
       </div></article>`;
   }).join("");
 }
 function cartItemKey(item) {return `${item.productId}:${item.mode}`;}
 function addToCart(productId,mode,qty) {
   const product=state.products.find(p=>Number(p.id)===Number(productId));
-  if(!product||num(product.stock)<=0) return toast("Este producto está agotado.",true);
+  if(!product||product.active!==true||productPrice(product,mode)<=0) return toast("Este producto todavía está en vista previa.",true);
+  if(num(product.stock)<=0) return toast("Este producto está agotado.",true);
   const amount=num(qty);
   if(amount<=0||amount>num(product.stock)) return toast("Revisa la cantidad disponible.",true);
   const existing=state.cart.find(item=>cartItemKey(item)===`${product.id}:${mode}`);
