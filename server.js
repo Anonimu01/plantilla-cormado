@@ -301,7 +301,7 @@ app.get("/api/admin/dashboard",authenticate,requireArea("dashboard"),asyncRoute(
     pool.query("SELECT id,customer_name,total,status,created_at FROM orders ORDER BY created_at DESC LIMIT 6"),
     pool.query("SELECT COALESCE((SELECT SUM(COALESCE((item->>'lineTotal')::numeric,0)-COALESCE((item->>'unitCost')::numeric,0)*COALESCE((item->>'qty')::numeric,0)) FROM invoices i CROSS JOIN LATERAL jsonb_array_elements(i.items) item WHERE i.created_at::date=CURRENT_DATE),0)+COALESCE((SELECT SUM(COALESCE((item->>'lineTotal')::numeric,0)-COALESCE((item->>'unitCost')::numeric,0)*COALESCE((item->>'qty')::numeric,0)) FROM orders o CROSS JOIN LATERAL jsonb_array_elements(o.items) item WHERE o.status='Entregado' AND o.created_at::date=CURRENT_DATE),0) AS estimated_profit_today"),
     pool.query("SELECT COUNT(*)::int AS total,COUNT(*) FILTER(WHERE (modes ? 'lb' AND COALESCE(cost_lb,0)<=0) OR (modes ? 'detail' AND COALESCE(cost_detail,0)<=0) OR (modes ? 'unit' AND COALESCE(cost_unit,0)<=0))::int AS missing FROM products WHERE active=TRUE"),
-    pool.query("SELECT id,name,category,stock,low_stock,unit_label,modes FROM products WHERE active=TRUE AND stock<=low_stock ORDER BY stock ASC, name LIMIT 30")
+    pool.query("SELECT id,name,category,stock,low_stock,unit_label,modes FROM products WHERE active=TRUE AND stock<=low_stock ORDER BY stock ASC, name")
   ]);
   res.json({salesToday:n(sales.rows[0].sales_today),invoicesToday:sales.rows[0].invoices_today,openOrders:sales.rows[0].open_orders,pendingOrders:pending.rows[0].count,lowStock:low.rows[0].count,lowStockProducts:lowStockProducts.rows,estimatedProfitToday:n(profit.rows[0].estimated_profit_today),costsConfigured:costs.rows[0].total>0&&costs.rows[0].missing===0,recentOrders:recent.rows});
 }));
