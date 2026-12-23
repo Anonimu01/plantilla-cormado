@@ -1,13 +1,17 @@
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 const CATEGORIES = [
-  "Provisiones / Granos","Carnes y Embutidos","Lácteos y Huevos","Bebidas y Refrescos",
-  "Picadera / Dulces","Limpieza y Hogar","Cuidado Personal","Fiado / Combos"
+  "Abarrotes y Granos","Enlatados y Conservas","Carnes y Embutidos",
+  "Frutas, Víveres y Vegetales","Lácteos y Huevos","Panadería y Desayuno",
+  "Bebidas y Refrescos","Cervezas","Snacks y Dulces","Congelados y Helados",
+  "Limpieza y Hogar","Cuidado Personal y Bebé","Ofertas y Combos"
 ];
 const CATEGORY_ICONS = {
-  "Provisiones / Granos":"🌾","Carnes y Embutidos":"🥩","Lácteos y Huevos":"🥛",
-  "Bebidas y Refrescos":"🥤","Picadera / Dulces":"🍪","Limpieza y Hogar":"🧼",
-  "Cuidado Personal":"🧴","Fiado / Combos":"🧺"
+  "Abarrotes y Granos":"🌾","Enlatados y Conservas":"🥫","Carnes y Embutidos":"🥩",
+  "Frutas, Víveres y Vegetales":"🥑","Lácteos y Huevos":"🥛","Panadería y Desayuno":"🥖",
+  "Bebidas y Refrescos":"🥤","Cervezas":"🍺","Snacks y Dulces":"🍪",
+  "Congelados y Helados":"🧊","Limpieza y Hogar":"🧼","Cuidado Personal y Bebé":"🧴",
+  "Ofertas y Combos":"🧺"
 };
 const state = {
   products:[],
@@ -71,15 +75,16 @@ function renderCatalog() {
   $("#catalog-status").textContent=filtered.length?`${filtered.length} producto(s) en el catálogo`:"No encontramos productos con esa búsqueda.";
   $("#product-grid").innerHTML=filtered.map(product=>{
     const mode=(product.modes||["unit"])[0],price=productPrice(product,mode),offer=activeOffer(product);
-    const out=num(product.stock)<=0;
+    const stock=num(product.stock),out=stock<=0,low=!out&&stock<=num(product.low_stock);
     const image=product.image_url?`<img src="${esc(product.image_url)}" alt="${esc(product.name)}" loading="lazy">`:`<span class="product-placeholder">${CATEGORY_ICONS[product.category]||"🛍️"}</span>`;
+    const stockLabel=out?"Agotado / No disponible":low?`Pocas existencias · ${stock} ${mode==="lb"?"lb":esc(product.unit_label||"unidades")}`:"Disponible";
     return `<article class="product-card" data-product-id="${product.id}">
       <div class="product-photo">${image}${offer?'<span class="product-badge">OFERTA</span>':""}</div>
       <div class="product-content">
         <span class="product-category">${esc(product.category)}</span><h3>${esc(product.name)}</h3>
         <div class="product-description">${esc(product.description||"Producto disponible en nuestro colmado.")}</div>
         <div class="price-line"><strong class="price-current">${fmt(price)}</strong>${offer?`<span class="price-old">${fmt(product[(mode==="lb"?"price_lb":mode==="detail"?"price_detail":"price_unit")])}</span>`:""}</div>
-        <div class="stock-line ${out?"out":""}">${out?"Agotado / No disponible":"Disponible"}</div>
+        <div class="stock-line ${out?"out":low?"low":""}">${stockLabel}</div>
         <div class="product-controls">
           <select aria-label="Modalidad de venta" class="catalog-mode">${publicModes(product)}</select>
           <input aria-label="Cantidad" class="catalog-qty" type="number" min="0.01" max="${Math.max(.01,num(product.stock))}" step="0.01" value="1" ${out?"disabled":""}>
