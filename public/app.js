@@ -184,3 +184,6 @@ loadCatalog().catch(error=>{
   const status=$("#catalog-status");
   if(status)status.textContent="No se pudo cargar el catálogo. Intenta de nuevo más tarde.";
 });
+setInterval(()=>{
+  if(document.visibilityState==="visible") loadCatalog().catch(()=>{});
+},15000);
