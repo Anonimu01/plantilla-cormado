@@ -183,6 +183,8 @@ async function sendOrder(event) {
 
 document.addEventListener("click",event=>{
   const target=event.target.closest("button");
+  const productCard=event.target.closest(".product-card");
+  if(!target&&productCard){openProduct(productCard.dataset.productId);return;}
   if(!target)return;
   if(target.id==="cart-open")return startCheckout();
   if(target.dataset.category){state.category=target.dataset.category;renderCategories();renderCatalog();return;}
