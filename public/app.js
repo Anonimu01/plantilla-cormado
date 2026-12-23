@@ -50,7 +50,7 @@ function publicModes(product) {
   return (product.modes||["unit"]).map(mode=>`<option value="${esc(mode)}">${esc(modeLabel(product,mode))} · ${fmt(productPrice(product,mode))}</option>`).join("");
 }
 async function loadCatalog() {
-  const previousControls=new Map($(".product-card").map(card=>[
+  const previousControls=new Map($$(".product-card").map(card=>[
     Number(card.dataset.productId),
     {mode:$(".catalog-mode",card)?.value,qty:$(".catalog-qty",card)?.value}
   ]));
