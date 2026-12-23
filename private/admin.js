@@ -598,7 +598,7 @@ document.addEventListener("input",event=>{
   if(event.target.id==="product-search"){state.search=event.target.value;renderCatalog();}
   if(event.target.id==="catalog-template-search"){
     const term=event.target.value.trim().toLowerCase();
-    $("[data-catalog-setup-row]").forEach(row=>{row.hidden=!row.dataset.catalogSearch.includes(term);});
+    document.querySelectorAll("[data-catalog-setup-row]").forEach(row=>{row.hidden=!row.dataset.catalogSearch.includes(term);});
   }
   if(event.target.id==="pos-discount"||event.target.id==="pos-cash")renderPOSLines();
 });
