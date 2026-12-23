@@ -253,8 +253,10 @@ function calculateTotals(items,settings,deliveryFee=0,discount=0) {
 
 app.get("/api/health",asyncRoute(async(req,res)=>{await pool.query("SELECT 1");res.json({ok:true,database:"connected"});}));
 app.get("/api/public/catalog",asyncRoute(async(req,res)=>{
+  const includePreview=req.query.preview==="true";
+  const productFilter=includePreview?"":"WHERE active=TRUE ";
   const [{rows},settings]=await Promise.all([
-    pool.query("SELECT id,name,category,sku,description,image_url,modes,price_lb,price_detail,price_unit,detail_label,unit_label,stock,low_stock,offer_price,offer_start,offer_end FROM products WHERE active=TRUE ORDER BY category,name"),
+    pool.query("SELECT id,name,category,sku,description,image_url,modes,price_lb,price_detail,price_unit,detail_label,unit_label,stock,low_stock,offer_price,offer_start,offer_end,active FROM products "+productFilter+"ORDER BY category,name"),
     getSettings()
   ]);
   res.json({products:rows,settings:{businessName:settings.businessName,whatsapp:settings.whatsapp,phone:settings.phone,address:settings.address,deliveryFee:settings.deliveryFee,itbisEnabled:settings.itbisEnabled,itbisRate:settings.itbisRate,whatsappMessage:settings.whatsappMessage}});
