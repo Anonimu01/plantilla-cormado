@@ -203,7 +203,7 @@ document.addEventListener("click",event=>{
 });
 loadCatalog().catch(error=>{
   const status=$("#catalog-status");
-  if(status)status.textContent="No se pudo cargar el catálogo. Intenta de nuevo más tarde.";
+  if(status)status.textContent="No se pudo cargar el catálogo: "+(error?.message||"error desconocido")+". Revisa que el servidor esté iniciado y vuelve a cargar la página.";
 });
 setInterval(()=>{
   if(document.visibilityState==="visible") loadCatalog().catch(()=>{});
