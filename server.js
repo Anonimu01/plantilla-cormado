@@ -1,0 +1,365 @@
+require("dotenv").config();
+const crypto = require("crypto");
+const path = require("path");
+const express = require("express");
+const cookieParser = require("cookie-parser");
+const bcrypt = require("bcryptjs");
+const { Pool } = require("pg");
+
+const app = express();
+const PORT = Number(process.env.PORT || 3000);
+const SESSION_SECRET = process.env.SESSION_SECRET || crypto.randomBytes(32).toString("hex");
+const isProduction = process.env.NODE_ENV === "production";
+if (isProduction && !process.env.SESSION_SECRET) throw new Error("Configura SESSION_SECRET en producción.");
+if (!process.env.DATABASE_URL) throw new Error("Falta DATABASE_URL. Configura PostgreSQL.");
+
+const pool = new Pool({
+  connectionString: process.env.DATABASE_URL,
+  ssl: process.env.PGSSL === "true" ? { rejectUnauthorized: false } : undefined,
+  max: 10, idleTimeoutMillis: 30000, connectionTimeoutMillis: 10000
+});
+
+app.disable("x-powered-by");
+app.use(express.json({ limit: "2mb" }));
+app.use(cookieParser());
+app.use(express.static("public"));
+
+const AREAS = ["dashboard","productos","caja","pedidos","inventario","empleados","configuracion","cuadre"];
+const DEFAULT_SETTINGS = {
+  businessName: "Mi Colmado", rnc: "", phone: "", whatsapp: "", address: "",
+  deliveryFee: 0, itbisEnabled: false, itbisRate: 18,
+  whatsappMessage: "Hola, quiero realizar este pedido:", currency: "DOP"
+};
+const n = (v) => Number.isFinite(Number(v)) ? Number(v) : 0;
+const money = (v) => Math.round((n(v) + Number.EPSILON) * 100) / 100;
+const clean = (v, max = 300) => String(v ?? "").trim().slice(0, max);
+const asyncRoute = (fn) => (req,res,next) => Promise.resolve(fn(req,res,next)).catch(next);
+const fail = (status,message) => Object.assign(new Error(message),{status});
+const cookieOptions = { httpOnly:true, secure:isProduction, sameSite:"lax", path:"/", maxAge:12*60*60*1000 };
+
+async function initDatabase() {
+  await pool.query(\`
+    CREATE TABLE IF NOT EXISTS users (
+      id BIGSERIAL PRIMARY KEY, username TEXT UNIQUE NOT NULL, name TEXT NOT NULL,
+      phone TEXT NOT NULL DEFAULT '', role TEXT NOT NULL DEFAULT 'employee',
+      password_hash TEXT NOT NULL, pin_hash TEXT, areas JSONB NOT NULL DEFAULT '[]'::jsonb,
+      shift TEXT NOT NULL DEFAULT '', active BOOLEAN NOT NULL DEFAULT TRUE,
+      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
+    CREATE TABLE IF NOT EXISTS products (
+      id BIGSERIAL PRIMARY KEY, name TEXT NOT NULL, category TEXT NOT NULL,
+      sku TEXT NOT NULL DEFAULT '', description TEXT NOT NULL DEFAULT '', image_url TEXT NOT NULL DEFAULT '',
+      modes JSONB NOT NULL DEFAULT '["unit"]'::jsonb,
+      price_lb NUMERIC(12,2) NOT NULL DEFAULT 0, price_detail NUMERIC(12,2) NOT NULL DEFAULT 0,
+      price_unit NUMERIC(12,2) NOT NULL DEFAULT 0, detail_label TEXT NOT NULL DEFAULT 'Porción',
+      unit_label TEXT NOT NULL DEFAULT 'Unidad', stock NUMERIC(12,3) NOT NULL DEFAULT 0,
+      low_stock NUMERIC(12,3) NOT NULL DEFAULT 5, offer_price NUMERIC(12,2),
+      offer_start TIMESTAMPTZ, offer_end TIMESTAMPTZ, active BOOLEAN NOT NULL DEFAULT TRUE,
+      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(), updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
+    CREATE INDEX IF NOT EXISTS products_category_idx ON products(category);
+    CREATE INDEX IF NOT EXISTS products_active_idx ON products(active);
+    CREATE TABLE IF NOT EXISTS orders (
+      id BIGSERIAL PRIMARY KEY, customer_name TEXT NOT NULL, customer_phone TEXT NOT NULL,
+      address TEXT NOT NULL, sector TEXT NOT NULL DEFAULT '', note TEXT NOT NULL DEFAULT '',
+      delivery_fee NUMERIC(12,2) NOT NULL DEFAULT 0, subtotal NUMERIC(12,2) NOT NULL,
+      itbis NUMERIC(12,2) NOT NULL DEFAULT 0, total NUMERIC(12,2) NOT NULL,
+      payment_method TEXT NOT NULL DEFAULT 'Efectivo', status TEXT NOT NULL DEFAULT 'Pendiente',
+      items JSONB NOT NULL, employee_id BIGINT REFERENCES users(id),
+      stock_deducted BOOLEAN NOT NULL DEFAULT FALSE, created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+      updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
+    CREATE INDEX IF NOT EXISTS orders_created_idx ON orders(created_at DESC);
+    CREATE INDEX IF NOT EXISTS orders_status_idx ON orders(status);
+    CREATE TABLE IF NOT EXISTS invoices (
+      id BIGSERIAL PRIMARY KEY, customer_name TEXT NOT NULL DEFAULT 'Venta de mostrador',
+      subtotal NUMERIC(12,2) NOT NULL, discount NUMERIC(12,2) NOT NULL DEFAULT 0,
+      itbis NUMERIC(12,2) NOT NULL DEFAULT 0, total NUMERIC(12,2) NOT NULL,
+      payment_method TEXT NOT NULL, cash_received NUMERIC(12,2) NOT NULL DEFAULT 0,
+      change_due NUMERIC(12,2) NOT NULL DEFAULT 0, items JSONB NOT NULL,
+      employee_id BIGINT REFERENCES users(id), created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
+    CREATE INDEX IF NOT EXISTS invoices_created_idx ON invoices(created_at DESC);
+    CREATE TABLE IF NOT EXISTS inventory_counts (
+      id BIGSERIAL PRIMARY KEY, notes TEXT NOT NULL DEFAULT '', items JSONB NOT NULL,
+      employee_id BIGINT REFERENCES users(id), created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
+    CREATE TABLE IF NOT EXISTS cash_closings (
+      id BIGSERIAL PRIMARY KEY, closing_date DATE NOT NULL, totals JSONB NOT NULL,
+      cash_declared NUMERIC(12,2) NOT NULL, cash_expected NUMERIC(12,2) NOT NULL,
+      difference NUMERIC(12,2) NOT NULL, employee_id BIGINT REFERENCES users(id),
+      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
+    CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value JSONB NOT NULL);
+  \`);
+  for (const [key,value] of Object.entries(DEFAULT_SETTINGS)) {
+    await pool.query("INSERT INTO settings(key,value) VALUES($1,$2::jsonb) ON CONFLICT(key) DO NOTHING",[key,JSON.stringify(value)]);
+  }
+}
+async function getSettings(db=pool) {
+  const {rows} = await db.query("SELECT key,value FROM settings");
+  return {...DEFAULT_SETTINGS,...Object.fromEntries(rows.map(r=>[r.key,r.value]))};
+}
+function signSession(userId,expiresAt) {
+  const payload = String(userId)+"."+String(expiresAt);
+  const signature = crypto.createHmac("sha256",SESSION_SECRET).update(payload).digest("hex");
+  return payload+"."+signature;
+}
+function readSession(token) {
+  if (!token) return null;
+  const parts = String(token).split(".");
+  if (parts.length!==3) return null;
+  const [userId,expiry,signature] = parts;
+  const payload = userId+"."+expiry;
+  const expected = crypto.createHmac("sha256",SESSION_SECRET).update(payload).digest("hex");
+  if (!/^\d+$/.test(userId) || !/^\d+$/.test(expiry) || Number(expiry)<Date.now()) return null;
+  const a=Buffer.from(signature), b=Buffer.from(expected);
+  if (a.length!==b.length || !crypto.timingSafeEqual(a,b)) return null;
+  return Number(userId);
+}
+const authenticate = asyncRoute(async(req,res,next)=>{
+  const userId=readSession(req.cookies.colmado_session);
+  if (!userId) throw fail(401,"Inicia sesión para continuar.");
+  const {rows}=await pool.query("SELECT id,username,name,phone,role,areas,shift,active FROM users WHERE id=$1",[userId]);
+  if (!rows[0] || !rows[0].active) throw fail(401,"La sesión no está activa.");
+  req.user=rows[0]; next();
+});
+function requireArea(area) {
+  return (req,res,next)=>{
+    if (req.user.role==="admin" || (Array.isArray(req.user.areas)&&req.user.areas.includes(area))) return next();
+    next(fail(403,"No tienes permiso para acceder a esta área."));
+  };
+}
+async function quoteItems(db,rawItems,lock=false) {
+  if (!Array.isArray(rawItems)||rawItems.length===0||rawItems.length>100) throw fail(400,"Agrega productos al pedido.");
+  const result=[];
+  for (const raw of rawItems) {
+    const id=Number(raw.productId), mode=clean(raw.mode,20), qty=n(raw.qty);
+    if (!Number.isInteger(id)||qty<=0||qty>10000) throw fail(400,"Cantidad o producto inválido.");
+    const sql="SELECT * FROM products WHERE id=$1"+(lock?" FOR UPDATE":"");
+    const {rows}=await db.query(sql,[id]); const p=rows[0];
+    if (!p||!p.active) throw fail(409,"Uno de los productos ya no está disponible.");
+    if (!Array.isArray(p.modes)||!p.modes.includes(mode)) throw fail(400,"Modalidad no válida para "+p.name+".");
+    const field=mode==="lb"?"price_lb":mode==="detail"?"price_detail":"price_unit";
+    const base=n(p[field]); if(base<=0) throw fail(400,"Falta configurar el precio de "+p.name+".");
+    const now=Date.now();
+    const offer=p.offer_price!=null&&(!p.offer_start||new Date(p.offer_start).getTime()<=now)&&(!p.offer_end||new Date(p.offer_end).getTime()>=now);
+    const unitPrice=money(offer?p.offer_price:base);
+    if(n(p.stock)<qty) throw fail(409,"Existencia insuficiente de "+p.name+". Disponible: "+p.stock+".");
+    result.push({productId:p.id,name:p.name,mode,label:mode==="lb"?"lb":mode==="detail"?p.detail_label:p.unit_label,qty:money(qty),unitPrice,lineTotal:money(unitPrice*qty)});
+  }
+  return result;
+}
+function calculateTotals(items,settings,deliveryFee=0,discount=0) {
+  const subtotal=money(items.reduce((sum,item)=>sum+item.lineTotal,0));
+  const safeDiscount=Math.min(subtotal,Math.max(0,money(discount)));
+  const taxable=Math.max(0,subtotal-safeDiscount);
+  const itbis=settings.itbisEnabled?money(taxable*n(settings.itbisRate)/100):0;
+  const delivery=Math.max(0,money(deliveryFee));
+  return {subtotal,discount:safeDiscount,itbis,delivery,total:money(taxable+itbis+delivery)};
+}
+
+app.get("/api/health",asyncRoute(async(req,res)=>{await pool.query("SELECT 1");res.json({ok:true,database:"connected"});}));
+app.get("/api/public/catalog",asyncRoute(async(req,res)=>{
+  const [{rows},settings]=await Promise.all([
+    pool.query("SELECT id,name,category,sku,description,image_url,modes,price_lb,price_detail,price_unit,detail_label,unit_label,stock,low_stock,offer_price,offer_start,offer_end FROM products WHERE active=TRUE ORDER BY category,name"),
+    getSettings()
+  ]);
+  res.json({products:rows,settings:{businessName:settings.businessName,whatsapp:settings.whatsapp,phone:settings.phone,address:settings.address,deliveryFee:settings.deliveryFee,itbisEnabled:settings.itbisEnabled,itbisRate:settings.itbisRate,whatsappMessage:settings.whatsappMessage}});
+}));
+app.get("/api/setup/status",asyncRoute(async(req,res)=>{
+  const {rows}=await pool.query("SELECT COUNT(*)::int AS count FROM users");res.json({needsSetup:rows[0].count===0});
+}));
+app.post("/api/setup",asyncRoute(async(req,res)=>{
+  const {rows}=await pool.query("SELECT COUNT(*)::int AS count FROM users");
+  if(rows[0].count!==0) throw fail(403,"La configuración inicial ya fue completada.");
+  const username=clean(req.body.username,40).toLowerCase(), name=clean(req.body.name,100), password=String(req.body.password||"");
+  if(!/^[a-z0-9_.-]{3,40}$/.test(username)||name.length<2||password.length<10) throw fail(400,"Usa un nombre, usuario válido y contraseña de al menos 10 caracteres.");
+  const hash=await bcrypt.hash(password,12);
+  const created=await pool.query("INSERT INTO users(username,name,role,password_hash,areas) VALUES($1,$2,'admin',$3,$4::jsonb) RETURNING id",[username,name,hash,JSON.stringify(AREAS)]);
+  const expiry=Date.now()+cookieOptions.maxAge;res.cookie("colmado_session",signSession(created.rows[0].id,expiry),cookieOptions);res.status(201).json({ok:true});
+}));
+app.post("/api/login",asyncRoute(async(req,res)=>{
+  const username=clean(req.body.username,40).toLowerCase(), password=String(req.body.password||""), pin=String(req.body.pin||"");
+  const {rows}=await pool.query("SELECT * FROM users WHERE username=$1 AND active=TRUE",[username]);const user=rows[0];
+  const validPassword=!!(user&&password&&await bcrypt.compare(password,user.password_hash));
+  const validPin=!!(user&&pin&&user.pin_hash&&await bcrypt.compare(pin,user.pin_hash));
+  if(!user||(!validPassword&&!validPin)) throw fail(401,"Usuario o contraseña incorrectos.");
+  res.cookie("colmado_session",signSession(user.id,Date.now()+cookieOptions.maxAge),cookieOptions);res.json({ok:true});
+}));
+app.post("/api/logout",(req,res)=>{res.clearCookie("colmado_session",{httpOnly:true,secure:isProduction,sameSite:"lax",path:"/"});res.json({ok:true});});
+app.get("/api/admin/me",authenticate,(req,res)=>res.json({user:req.user,areas:AREAS}));
+
+app.get("/api/admin/dashboard",authenticate,requireArea("dashboard"),asyncRoute(async(req,res)=>{
+  const [sales,pending,low,recent]=await Promise.all([
+    pool.query("SELECT COALESCE((SELECT SUM(total) FROM invoices WHERE created_at::date=CURRENT_DATE),0)+COALESCE((SELECT SUM(total) FROM orders WHERE status='Entregado' AND created_at::date=CURRENT_DATE),0) AS sales_today,(SELECT COUNT(*) FROM invoices WHERE created_at::date=CURRENT_DATE)::int AS invoices_today,(SELECT COUNT(*) FROM orders WHERE status NOT IN ('Entregado','Cancelado'))::int AS open_orders"),
+    pool.query("SELECT COUNT(*)::int AS count FROM orders WHERE status='Pendiente'"),
+    pool.query("SELECT COUNT(*)::int AS count FROM products WHERE active=TRUE AND stock<=low_stock"),
+    pool.query("SELECT id,customer_name,total,status,created_at FROM orders ORDER BY created_at DESC LIMIT 6")
+  ]);
+  res.json({salesToday:n(sales.rows[0].sales_today),invoicesToday:sales.rows[0].invoices_today,openOrders:sales.rows[0].open_orders,pendingOrders:pending.rows[0].count,lowStock:low.rows[0].count,recentOrders:recent.rows});
+}));
+
+app.get("/api/admin/products",authenticate,requireArea("productos"),asyncRoute(async(req,res)=>{const {rows}=await pool.query("SELECT * FROM products ORDER BY category,name");res.json({products:rows});}));
+function productInput(body) {
+  const p={
+    name:clean(body.name,140),category:clean(body.category,80),sku:clean(body.sku,50),description:clean(body.description,500),
+    image_url:clean(body.image_url,1000),modes:Array.isArray(body.modes)?[...new Set(body.modes.filter(m=>["lb","detail","unit"].includes(m)))]:[],
+    price_lb:Math.max(0,money(body.price_lb)),price_detail:Math.max(0,money(body.price_detail)),price_unit:Math.max(0,money(body.price_unit)),
+    detail_label:clean(body.detail_label||"Porción",40),unit_label:clean(body.unit_label||"Unidad",40),
+    stock:Math.max(0,n(body.stock)),low_stock:Math.max(0,n(body.low_stock)),
+    offer_price:body.offer_price===""||body.offer_price==null?null:Math.max(0,money(body.offer_price)),
+    offer_start:body.offer_start||null,offer_end:body.offer_end||null,active:body.active!==false
+  };
+  if(!p.name||!p.category||!p.modes.length) throw fail(400,"Nombre, categoría y modalidad son obligatorios.");
+  return p;
+}
+const productColumns=["name","category","sku","description","image_url","modes","price_lb","price_detail","price_unit","detail_label","unit_label","stock","low_stock","offer_price","offer_start","offer_end","active"];
+app.post("/api/admin/products",authenticate,requireArea("productos"),asyncRoute(async(req,res)=>{
+  const p=productInput(req.body),values=productColumns.map(k=>k==="modes"?JSON.stringify(p[k]):p[k]);
+  const marks=productColumns.map((k,i)=>"$"+(i+1)+(k==="modes"?"::jsonb":""));
+  const sql="INSERT INTO products("+productColumns.join(",")+") VALUES("+marks.join(",")+") RETURNING *";
+  const {rows}=await pool.query(sql,values);res.status(201).json({product:rows[0]});
+}));
+app.put("/api/admin/products/:id",authenticate,requireArea("productos"),asyncRoute(async(req,res)=>{
+  const p=productInput(req.body),values=productColumns.map(k=>k==="modes"?JSON.stringify(p[k]):p[k]);
+  const sets=productColumns.map((k,i)=>k+"=$"+(i+1)+(k==="modes"?"::jsonb":""));
+  const sql="UPDATE products SET "+sets.join(",")+",updated_at=NOW() WHERE id=$"+(values.length+1)+" RETURNING *";
+  const {rows}=await pool.query(sql,[...values,Number(req.params.id)]);if(!rows[0]) throw fail(404,"Producto no encontrado.");res.json({product:rows[0]});
+}));
+app.delete("/api/admin/products/:id",authenticate,requireArea("productos"),asyncRoute(async(req,res)=>{
+  const {rowCount}=await pool.query("UPDATE products SET active=FALSE,updated_at=NOW() WHERE id=$1",[Number(req.params.id)]);
+  if(!rowCount) throw fail(404,"Producto no encontrado.");res.json({ok:true});
+}));
+
+app.get("/api/admin/orders",authenticate,requireArea("pedidos"),asyncRoute(async(req,res)=>{const {rows}=await pool.query("SELECT * FROM orders ORDER BY created_at DESC LIMIT 500");res.json({orders:rows});}));
+app.patch("/api/admin/orders/:id",authenticate,requireArea("pedidos"),asyncRoute(async(req,res)=>{
+  const status=clean(req.body.status,30),allowed=["Pendiente","Preparando","En camino","Entregado","Cancelado"];
+  if(!allowed.includes(status)) throw fail(400,"Estado no válido.");
+  const client=await pool.connect();
+  try {
+    await client.query("BEGIN");
+    const {rows}=await client.query("SELECT * FROM orders WHERE id=$1 FOR UPDATE",[Number(req.params.id)]),order=rows[0];
+    if(!order) throw fail(404,"Pedido no encontrado.");
+    if(order.status==="Cancelado"&&status!=="Cancelado") throw fail(409,"No se puede reabrir un pedido cancelado desde aquí.");
+    if(status==="Entregado"&&!order.stock_deducted) {
+      for(const item of order.items) {
+        const updated=await client.query("UPDATE products SET stock=stock-$1,updated_at=NOW() WHERE id=$2 AND stock >= $1",[n(item.qty),item.productId]);
+        if(!updated.rowCount) throw fail(409,"No hay existencia suficiente para completar "+item.name+".");
+      }
+    }
+    const saved=await client.query("UPDATE orders SET status=$1,employee_id=$2,stock_deducted=CASE WHEN $1='Entregado' THEN TRUE ELSE stock_deducted END,updated_at=NOW() WHERE id=$3 RETURNING *",[status,req.user.id,order.id]);
+    await client.query("COMMIT");res.json({order:saved.rows[0]});
+  } catch(error) {await client.query("ROLLBACK");throw error;} finally {client.release();}
+}));
+
+app.post("/api/public/orders",asyncRoute(async(req,res)=>{
+  const name=clean(req.body.customerName,100),phone=clean(req.body.customerPhone,40),address=clean(req.body.address,250);
+  const sector=clean(req.body.sector,100),note=clean(req.body.note,500),payment=clean(req.body.paymentMethod||"Efectivo",30);
+  if(name.length<2||phone.length<7||address.length<5) throw fail(400,"Completa nombre, teléfono y dirección.");
+  if(!["Efectivo","Transferencia","Tarjeta","Fiado"].includes(payment)) throw fail(400,"Método de pago no válido.");
+  const settings=await getSettings(),items=await quoteItems(pool,req.body.items),totals=calculateTotals(items,settings,settings.deliveryFee);
+  const {rows}=await pool.query("INSERT INTO orders(customer_name,customer_phone,address,sector,note,delivery_fee,subtotal,itbis,total,payment_method,items) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11::jsonb) RETURNING id,total,status,created_at",[name,phone,address,sector,note,totals.delivery,totals.subtotal,totals.itbis,totals.total,payment,JSON.stringify(items)]);
+  const digits=String(settings.whatsapp||"").replace(/\D/g,"");
+  const lines=items.map(i=>"• "+i.name+" — "+i.qty+" "+i.label+" x RD$"+i.unitPrice.toFixed(2)+" = RD$"+i.lineTotal.toFixed(2));
+  const message=[settings.whatsappMessage||"Hola, quiero realizar este pedido:","Pedido #"+rows[0].id,...lines,
+    "Subtotal: RD$"+totals.subtotal.toFixed(2),"ITBIS: RD$"+totals.itbis.toFixed(2),
+    "Delivery: RD$"+totals.delivery.toFixed(2),"TOTAL: RD$"+totals.total.toFixed(2),
+    "Cliente: "+name,"Teléfono: "+phone,"Dirección: "+address,sector?"Sector: "+sector:"",note?"Nota: "+note:"","Pago: "+payment].filter(Boolean).join("\n");
+  res.status(201).json({order:rows[0],whatsappUrl:digits?"https://wa.me/"+digits+"?text="+encodeURIComponent(message):null});
+}));
+
+app.post("/api/admin/invoices",authenticate,requireArea("caja"),asyncRoute(async(req,res)=>{
+  const client=await pool.connect();
+  try {
+    await client.query("BEGIN");
+    const items=await quoteItems(client,req.body.items,true);
+    for(const item of items) {
+      const updated=await client.query("UPDATE products SET stock=stock-$1,updated_at=NOW() WHERE id=$2 AND stock >= $1",[item.qty,item.productId]);
+      if(!updated.rowCount) throw fail(409,"Existencia insuficiente de "+item.name+".");
+    }
+    const settings=await getSettings(client),totals=calculateTotals(items,settings,0,req.body.discount);
+    const payment=clean(req.body.paymentMethod||"Efectivo",30);
+    if(!["Efectivo","Transferencia","Tarjeta","Fiado"].includes(payment)) throw fail(400,"Método de pago no válido.");
+    const received=payment==="Efectivo"?Math.max(0,money(req.body.cashReceived)):0;
+    if(payment==="Efectivo"&&received<totals.total) throw fail(400,"El efectivo recibido no cubre el total.");
+    const {rows}=await client.query("INSERT INTO invoices(customer_name,subtotal,discount,itbis,total,payment_method,cash_received,change_due,items,employee_id) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9::jsonb,$10) RETURNING *",
+      [clean(req.body.customerName||"Venta de mostrador",100),totals.subtotal,totals.discount,totals.itbis,totals.total,payment,received,money(received-totals.total),JSON.stringify(items),req.user.id]);
+    await client.query("COMMIT");res.status(201).json({invoice:rows[0]});
+  } catch(error) {await client.query("ROLLBACK");throw error;} finally {client.release();}
+}));
+app.get("/api/admin/invoices",authenticate,requireArea("caja"),asyncRoute(async(req,res)=>{const {rows}=await pool.query("SELECT * FROM invoices ORDER BY created_at DESC LIMIT 500");res.json({invoices:rows});}));
+
+app.post("/api/admin/inventory/counts",authenticate,requireArea("inventario"),asyncRoute(async(req,res)=>{
+  if(!Array.isArray(req.body.items)||!req.body.items.length) throw fail(400,"No hay conteos para guardar.");
+  const client=await pool.connect();
+  try {
+    await client.query("BEGIN");const savedItems=[];
+    for(const raw of req.body.items) {
+      const id=Number(raw.productId),counted=Math.max(0,n(raw.countedStock)),reason=clean(raw.reason||"Conteo físico",120);
+      const {rows}=await client.query("SELECT id,name,stock FROM products WHERE id=$1 FOR UPDATE",[id]);
+      if(!rows[0]) throw fail(404,"Producto del conteo no encontrado.");
+      const system=n(rows[0].stock),difference=money(counted-system);
+      await client.query("UPDATE products SET stock=$1,updated_at=NOW() WHERE id=$2",[counted,id]);
+      savedItems.push({productId:id,name:rows[0].name,systemStock:system,countedStock:counted,difference,reason});
+    }
+    const {rows}=await client.query("INSERT INTO inventory_counts(notes,items,employee_id) VALUES($1,$2::jsonb,$3) RETURNING *",[clean(req.body.notes,500),JSON.stringify(savedItems),req.user.id]);
+    await client.query("COMMIT");res.status(201).json({count:rows[0]});
+  } catch(error) {await client.query("ROLLBACK");throw error;} finally {client.release();}
+}));
+app.get("/api/admin/inventory/counts",authenticate,requireArea("inventario"),asyncRoute(async(req,res)=>{const {rows}=await pool.query("SELECT * FROM inventory_counts ORDER BY created_at DESC LIMIT 100");res.json({counts:rows});}));
+
+app.get("/api/admin/employees",authenticate,requireArea("empleados"),asyncRoute(async(req,res)=>{
+  const {rows}=await pool.query("SELECT id,username,name,phone,role,areas,shift,active,created_at FROM users ORDER BY name");res.json({employees:rows});
+}));
+app.post("/api/admin/employees",authenticate,requireArea("empleados"),asyncRoute(async(req,res)=>{
+  const username=clean(req.body.username,40).toLowerCase(),name=clean(req.body.name,100),password=String(req.body.password||""),pin=String(req.body.pin||"");
+  const areas=Array.isArray(req.body.areas)?req.body.areas.filter(a=>AREAS.includes(a)):[];
+  if(!/^[a-z0-9_.-]{3,40}$/.test(username)||name.length<2||password.length<8) throw fail(400,"Usuario inválido, nombre requerido y contraseña de al menos 8 caracteres.");
+  const hash=await bcrypt.hash(password,12),pinHash=pin?await bcrypt.hash(pin,10):null;
+  const {rows}=await pool.query("INSERT INTO users(username,name,phone,role,password_hash,pin_hash,areas,shift) VALUES($1,$2,$3,'employee',$4,$5,$6::jsonb,$7) RETURNING id,username,name,phone,role,areas,shift,active",
+    [username,name,clean(req.body.phone,40),hash,pinHash,JSON.stringify(areas),clean(req.body.shift,60)]);
+  res.status(201).json({employee:rows[0]});
+}));
+app.put("/api/admin/employees/:id",authenticate,requireArea("empleados"),asyncRoute(async(req,res)=>{
+  const id=Number(req.params.id);if(id===Number(req.user.id)&&req.body.active===false) throw fail(400,"No puedes desactivar tu propio usuario.");
+  const areas=Array.isArray(req.body.areas)?req.body.areas.filter(a=>AREAS.includes(a)):[];
+  const {rows}=await pool.query("UPDATE users SET name=$1,phone=$2,areas=$3::jsonb,shift=$4,active=$5 WHERE id=$6 AND role<>'admin' RETURNING id,username,name,phone,role,areas,shift,active",
+    [clean(req.body.name,100),clean(req.body.phone,40),JSON.stringify(areas),clean(req.body.shift,60),req.body.active!==false,id]);
+  if(!rows[0]) throw fail(404,"Empleado no encontrado o no editable.");res.json({employee:rows[0]});
+}));
+
+app.get("/api/admin/settings",authenticate,requireArea("configuracion"),asyncRoute(async(req,res)=>res.json({settings:await getSettings()})));
+app.put("/api/admin/settings",authenticate,requireArea("configuracion"),asyncRoute(async(req,res)=>{
+  const allowed=["businessName","rnc","phone","whatsapp","address","deliveryFee","itbisEnabled","itbisRate","whatsappMessage"],values={};
+  for(const key of allowed) if(Object.prototype.hasOwnProperty.call(req.body,key)) values[key]=req.body[key];
+  if(values.deliveryFee!==undefined) values.deliveryFee=Math.max(0,money(values.deliveryFee));
+  if(values.itbisRate!==undefined) values.itbisRate=Math.min(100,Math.max(0,n(values.itbisRate)));
+  if(values.businessName!==undefined) values.businessName=clean(values.businessName,120);
+  if(values.whatsapp!==undefined) values.whatsapp=clean(values.whatsapp,30);
+  for(const [key,value] of Object.entries(values)) await pool.query("INSERT INTO settings(key,value) VALUES($1,$2::jsonb) ON CONFLICT(key) DO UPDATE SET value=EXCLUDED.value",[key,JSON.stringify(value)]);
+  res.json({settings:await getSettings()});
+}));
+
+app.get("/api/admin/closings",authenticate,requireArea("cuadre"),asyncRoute(async(req,res)=>{const {rows}=await pool.query("SELECT * FROM cash_closings ORDER BY created_at DESC LIMIT 100");res.json({closings:rows});}));
+app.post("/api/admin/closings",authenticate,requireArea("cuadre"),asyncRoute(async(req,res)=>{
+  const date=/^\d{4}-\d{2}-\d{2}$/.test(req.body.date||"")?req.body.date:new Date().toISOString().slice(0,10);
+  const declared=Math.max(0,money(req.body.cashDeclared));
+  const [invoices,orders]=await Promise.all([
+    pool.query("SELECT payment_method,COALESCE(SUM(total),0) AS amount,COUNT(*)::int AS count FROM invoices WHERE created_at::date=$1 GROUP BY payment_method",[date]),
+    pool.query("SELECT payment_method,COALESCE(SUM(total),0) AS amount,COUNT(*)::int AS count FROM orders WHERE status='Entregado' AND created_at::date=$1 GROUP BY payment_method",[date])
+  ]);
+  const payments={};for(const row of [...invoices.rows,...orders.rows]) payments[row.payment_method]=money((payments[row.payment_method]||0)+n(row.amount));
+  const expected=money(payments.Efectivo||0),grand=money(Object.values(payments).reduce((sum,v)=>sum+v,0));
+  const totals={date,payments,grandTotal:grand,invoiceCount:invoices.rows.reduce((s,r)=>s+r.count,0),deliveredOrders:orders.rows.reduce((s,r)=>s+r.count,0)};
+  const {rows}=await pool.query("INSERT INTO cash_closings(closing_date,totals,cash_declared,cash_expected,difference,employee_id) VALUES($1,$2::jsonb,$3,$4,$5,$6) RETURNING *",[date,JSON.stringify(totals),declared,expected,money(declared-expected),req.user.id]);
+  res.status(201).json({closing:rows[0]});
+}));
+
+app.get("*",(req,res)=>res.sendFile(path.join(process.cwd(),"public","index.html")));
+app.use((error,req,res,next)=>{
+  const status=error.status||500;if(status>=500) console.error(error);
+  res.status(status).json({error:status>=500?"Error interno del servidor. Revisa los registros.":error.message});
+});
+initDatabase().then(()=>app.listen(PORT,"0.0.0.0",()=>console.log("Sistema de colmado activo en puerto "+PORT)))
+  .catch(error=>{console.error("No se pudo iniciar:",error);process.exit(1);});
