@@ -7007,32 +7007,6 @@
     "low_stock": 5
   },
   {
-    "catalog_key": "colmado-0540",
-    "sku": "COL-0540",
-    "name": "Leche de coco lata",
-    "category": "Enlatados y Conservas",
-    "description": "Enlatados y conservas en diferentes presentaciones.",
-    "modes": [
-      "unit"
-    ],
-    "detail_label": "Porción",
-    "unit_label": "Lata / frasco / paquete",
-    "low_stock": 5
-  },
-  {
-    "catalog_key": "colmado-0541",
-    "sku": "COL-0541",
-    "name": "Crema de coco lata",
-    "category": "Enlatados y Conservas",
-    "description": "Enlatados y conservas en diferentes presentaciones.",
-    "modes": [
-      "unit"
-    ],
-    "detail_label": "Porción",
-    "unit_label": "Lata / frasco / paquete",
-    "low_stock": 5
-  },
-  {
     "catalog_key": "colmado-0542",
     "sku": "COL-0542",
     "name": "Duraznos en almíbar lata",
