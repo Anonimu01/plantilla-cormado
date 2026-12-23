@@ -1,5 +1,6 @@
 require("dotenv").config();
 const crypto = require("crypto");
+const fs = require("fs");
 const path = require("path");
 const express = require("express");
 const cookieParser = require("cookie-parser");
@@ -10,14 +11,40 @@ const app = express();
 const PORT = Number(process.env.PORT || 3000);
 const SESSION_SECRET = process.env.SESSION_SECRET || crypto.randomBytes(32).toString("hex");
 const isProduction = process.env.NODE_ENV === "production";
+const useRemoteDatabase = process.env.USE_REMOTE_DATABASE === "true" ||
+  (isProduction && process.env.USE_REMOTE_DATABASE !== "false");
 if (isProduction && !process.env.SESSION_SECRET) throw new Error("Configura SESSION_SECRET en producción.");
-if (!process.env.DATABASE_URL) throw new Error("Falta DATABASE_URL. Configura PostgreSQL.");
 
-const pool = new Pool({
-  connectionString: process.env.DATABASE_URL,
-  ssl: process.env.PGSSL === "true" ? { rejectUnauthorized: false } : undefined,
-  max: 10, idleTimeoutMillis: 30000, connectionTimeoutMillis: 10000
-});
+let pool;
+let localDatabase;
+
+async function configureDatabase() {
+  if (useRemoteDatabase) {
+    if (!process.env.DATABASE_URL) {
+      throw new Error("Falta DATABASE_URL. Configura PostgreSQL remoto o desactiva USE_REMOTE_DATABASE.");
+    }
+    pool = new Pool({
+      connectionString: process.env.DATABASE_URL,
+      ssl: process.env.PGSSL === "true" ? { rejectUnauthorized: false } : undefined,
+      max: 10, idleTimeoutMillis: 30000, connectionTimeoutMillis: 10000
+    });
+    console.log("Conexión PostgreSQL remota seleccionada.");
+    return;
+  }
+
+  const { PGlite } = await import("@electric-sql/pglite");
+  const { createPgConfig } = await import("@electric-sql/pglite/node-postgres");
+  const dataDirectory = path.join(__dirname, "data");
+  fs.mkdirSync(dataDirectory, { recursive: true });
+  localDatabase = await PGlite.create(path.join(dataDirectory, "colmado"));
+  pool = new Pool({
+    ...createPgConfig(localDatabase),
+    max: 1,
+    idleTimeoutMillis: 30000,
+    connectionTimeoutMillis: 10000
+  });
+  console.log("Base PostgreSQL local activada. Los datos se guardan en data/colmado.");
+}
 
 app.disable("x-powered-by");
 app.use(express.json({ limit: "2mb" }));
@@ -393,5 +420,15 @@ app.use((error,req,res,next)=>{
   const status=error.status||500;if(status>=500) console.error(error);
   res.status(status).json({error:status>=500?"Error interno del servidor. Revisa los registros.":error.message});
 });
-initDatabase().then(()=>app.listen(PORT,"0.0.0.0",()=>console.log("Sistema de colmado activo en puerto "+PORT)))
-  .catch(error=>{console.error("No se pudo iniciar:",error);process.exit(1);});
+async function startServer() {
+  await configureDatabase();
+  await initDatabase();
+  app.listen(PORT,"0.0.0.0",()=>console.log("Sistema de colmado activo en puerto "+PORT));
+}
+
+startServer().catch(async error=>{
+  console.error("No se pudo iniciar:",error);
+  if (pool) await pool.end().catch(()=>{});
+  if (localDatabase) await localDatabase.close().catch(()=>{});
+  process.exit(1);
+});
