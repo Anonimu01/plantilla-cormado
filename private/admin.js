@@ -175,7 +175,7 @@ async function submitAuth(event) {
 async function loadAdminSession() {
   const data=await api("/api/admin/me");
   state.user=data.user;state.areas=data.user.role==="admin"?data.areas:(data.user.areas||[]);
-  const config=await api("/api/admin/settings");
+  const config=await api("/api/public/catalog");
   state.settings={...state.settings,...config.settings};
   $("#user-name").textContent=state.user.name;$("#user-role").textContent=state.user.role==="admin"?"Administrador":"Empleado";
   $("#user-avatar").textContent=(state.user.name||"A").trim().charAt(0).toUpperCase();
