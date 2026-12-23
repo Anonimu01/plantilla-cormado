@@ -496,7 +496,7 @@ document.addEventListener("click",async event=>{
     catch(error){toast(error.message,true);}return;
   }
 });
-document.addEventListener("change",event=>{
+document.addEventListener("change",async event=>{
   if(event.target.matches(".catalog-mode")) {
     const card=event.target.closest(".product-card"),product=state.products.find(p=>Number(p.id)===Number(card.dataset.productId));
     const price=productPrice(product,event.target.value),line=$(".price-current",card);
