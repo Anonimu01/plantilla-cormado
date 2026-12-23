@@ -55,7 +55,8 @@
       <form id="auth-form" class="form-stack">
         <label id="auth-name-wrap" hidden>Nombre completo<input name="name" autocomplete="name"></label>
         <label>Usuario<input name="username" required autocomplete="username"></label>
-        <label>Contraseña<input name="password" type="password" required minlength="8" autocomplete="current-password"></label>
+        <label>Contraseña<input name="password" type="password" minlength="8" autocomplete="current-password" placeholder="Contraseña (o deja vacío si usarás PIN)"></label>
+        <label>PIN de acceso (opcional)<input name="pin" type="password" inputmode="numeric" minlength="4" maxlength="8" autocomplete="one-time-code" placeholder="PIN de empleado"></label>
         <small id="setup-hint" class="form-hint" hidden>La primera cuenta será el administrador principal. Usa una contraseña de al menos 10 caracteres.</small>
         <button class="button button-primary button-wide" type="submit" id="auth-submit">Entrar al panel</button>
       </form>
