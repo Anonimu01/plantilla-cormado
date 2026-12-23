@@ -153,7 +153,7 @@ async function seedCatalogTemplates() {
   const tuples = templates.map((item,index)=>{
     const offset=index*columns.length;
     values.push(item.catalog_key,item.sku,item.name,item.category,item.description,JSON.stringify(item.modes),item.detail_label,item.unit_label,item.low_stock);
-    return "("+columns.map((column,i)=>"$"+(offset+i+1)+(column==="modes"?"::jsonb":"")).join(",")+",FALSE,0)";
+    return "("+columns.map((column,i)=>"$"+(offset+i+1)+(column==="modes"?"::jsonb":"")).join(",")+")";
   });
   const sql = "INSERT INTO products("+columns.join(",")+",active,stock) SELECT "+
     columns.map(column=>"seeded."+column).join(",")+",FALSE,0 FROM (VALUES "+tuples.join(",")+
