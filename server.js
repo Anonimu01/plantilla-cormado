@@ -156,7 +156,7 @@ async function seedCatalogTemplates() {
     return "("+columns.map((column,i)=>"$"+(offset+i+1)+(column==="modes"?"::jsonb":"")).join(",")+")";
   });
   const sql = "INSERT INTO products("+columns.join(",")+",active,stock) SELECT "+
-    columns.map(column=>"seeded."+column).join(",")+",FALSE,0 FROM (VALUES "+tuples.join(",")+
+    columns.map(column=>column==="low_stock"?"seeded.low_stock::numeric":column==="modes"?"seeded.modes::jsonb":"seeded."+column).join(",")+",FALSE,0 FROM (VALUES "+tuples.join(",")+
     ") AS seeded("+columns.join(",")+") WHERE NOT EXISTS (SELECT 1 FROM products existing WHERE "+
     "existing.catalog_key=seeded.catalog_key OR (LOWER(existing.name)=LOWER(seeded.name) AND existing.category=seeded.category)) "+
     "ON CONFLICT DO NOTHING";
