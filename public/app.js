@@ -17,7 +17,7 @@ const AREA_INFO = {
 const state = {
   products:[], settings:{businessName:"Mi Colmado",deliveryFee:0,itbisEnabled:false,itbisRate:18},
   category:"Todos", search:"", cart:[], user:null, areas:[], view:"dashboard",
-  adminProducts:[], invoices:[], employees:[], orders:[], inventory:[], productEditId:null, posItems:[],
+  adminProducts:[], invoices:[], employees:[], orders:[], inventory:[], productEditId:null, employeeEditId:null, posItems:[],
   lastInvoice:null
 };
 const fmt = (value) => new Intl.NumberFormat("es-DO",{style:"currency",currency:"DOP",minimumFractionDigits:2}).format(Number(value)||0);
@@ -270,7 +270,7 @@ async function saveProduct(event) {
   event.preventDefault();const form=event.currentTarget,fd=new FormData(form);
   try {
     let imageUrl=fd.get("image_url")||"";
-    const file=form.elements.image_file.files[0];if(file) imageUrl=await readProductImage(file);
+    const file=form.elements.image_file.files[0];if(file) imageUrl=await readProductImage(file);else if(!imageUrl&&state.productEditId){const previous=state.adminProducts.find(p=>Number(p.id)===Number(state.productEditId));imageUrl=previous?.image_url||"";}
     const body={
       name:fd.get("name"),category:fd.get("category"),sku:fd.get("sku"),description:fd.get("description"),image_url:imageUrl,
       modes:$$('input[name="mode"]:checked',form).map(el=>el.value),
@@ -384,19 +384,20 @@ async function renderInventory(target) {
 }
 async function renderEmployees(target) {
   const data=await api("/api/admin/employees");state.employees=data.employees;
-  target.innerHTML=pageIntro("Empleados y áreas","Crea accesos individuales y asigna las funciones que puede utilizar cada persona.")+
-    `<div class="panel-card"><div class="panel-heading"><h3>Registrar empleado</h3></div>
+  const employee=state.employees.find(e=>Number(e.id)===Number(state.employeeEditId));
+  target.innerHTML=pageIntro("Empleados y áreas","Crea, modifica y asigna funciones específicas a cada persona.")+
+    `<div class="panel-card"><div class="panel-heading"><h3>${employee?"Editar empleado":"Registrar empleado"}</h3></div>
     <form id="employee-form"><div class="form-grid">
-      <div class="field"><label>Nombre completo *</label><input name="name" required></div>
-      <div class="field"><label>Usuario *</label><input name="username" required minlength="3" autocomplete="off"></div>
-      <div class="field"><label>Teléfono</label><input name="phone"></div>
-      <div class="field"><label>Contraseña inicial *</label><input name="password" type="password" required minlength="8"></div>
-      <div class="field"><label>PIN de acceso (opcional)</label><input name="pin" inputmode="numeric" minlength="4" maxlength="8"></div>
-      <div class="field"><label>Turno</label><input name="shift" placeholder="Mañana / Tarde / Noche"></div>
-      <div class="field full"><label>Áreas autorizadas</label><div class="check-row">${Object.entries(AREA_INFO).filter(([k])=>k!=="empleados"&&k!=="configuracion").map(([k,[label]])=>`<label><input type="checkbox" name="area" value="${k}">${label}</label>`).join("")}</div></div>
-    </div><div class="form-actions"><button class="button button-primary" type="submit">Crear empleado</button></div></form></div>
+      <div class="field"><label>Nombre completo *</label><input name="name" required value="${esc(employee?.name||"")}"></div>
+      <div class="field"><label>Usuario *</label><input name="username" required minlength="3" autocomplete="off" value="${esc(employee?.username||"")}" ${employee?"readonly":""}></div>
+      <div class="field"><label>Teléfono</label><input name="phone" value="${esc(employee?.phone||"")}"></div>
+      <div class="field"><label>${employee?"Nueva contraseña (opcional)":"Contraseña inicial *"}</label><input name="password" type="password" ${employee?"":"required"} minlength="8"></div>
+      <div class="field"><label>PIN de acceso (opcional)</label><input name="pin" inputmode="numeric" minlength="4" maxlength="8" placeholder="Dejar vacío para conservarlo"></div>
+      <div class="field"><label>Turno</label><input name="shift" value="${esc(employee?.shift||"")}" placeholder="Mañana / Tarde / Noche"></div>
+      <div class="field full"><label>Áreas autorizadas</label><div class="check-row">${Object.entries(AREA_INFO).filter(([k])=>k!=="empleados"&&k!=="configuracion").map(([k,[label]])=>`<label><input type="checkbox" name="area" value="${k}" ${employee?.areas?.includes(k)?"checked":""}>${label}</label>`).join("")}</div></div>
+    </div><div class="form-actions"><button class="button button-primary" type="submit">${employee?"Guardar cambios":"Crear empleado"}</button></div></form></div>
     <div class="panel-card"><div class="panel-heading"><h3>Personal registrado</h3></div>
-    <div class="data-table-wrap"><table><thead><tr><th>Empleado</th><th>Usuario</th><th>Turno</th><th>Áreas</th><th>Estado</th><th>Acción</th></tr></thead><tbody>${state.employees.map(e=>`<tr><td class="table-title">${esc(e.name)}</td><td>${esc(e.username)}</td><td>${esc(e.shift||"—")}</td><td>${(e.areas||[]).map(a=>AREA_INFO[a]?.[0]||a).join(", ")||"Sin áreas"}</td><td>${e.active?statusPill("Activo"):statusPill("Inactivo")}</td><td>${e.role==="admin"?"—":`<button class="mini-button" data-toggle-employee="${e.id}" data-active="${e.active}">${e.active?"Desactivar":"Activar"}</button>`}</td></tr>`).join("")}</tbody></table></div></div>`;
+    <div class="data-table-wrap"><table><thead><tr><th>Empleado</th><th>Usuario</th><th>Turno</th><th>Áreas</th><th>Estado</th><th>Acción</th></tr></thead><tbody>${state.employees.map(e=>`<tr><td class="table-title">${esc(e.name)}</td><td>${esc(e.username)}</td><td>${esc(e.shift||"—")}</td><td>${(e.areas||[]).map(a=>AREA_INFO[a]?.[0]||a).join(", ")||"Sin áreas"}</td><td>${e.active?statusPill("Activo"):statusPill("Inactivo")}</td><td>${e.role==="admin"?"—":`<div class="table-actions"><button class="mini-button" data-edit-employee="${e.id}">Editar</button><button class="mini-button" data-toggle-employee="${e.id}" data-active="${e.active}">${e.active?"Desactivar":"Activar"}</button></div>`}</td></tr>`).join("")}</tbody></table></div></div>`;
 }
 async function renderClosing(target) {
   const data=await api("/api/admin/closings");
@@ -442,9 +443,11 @@ async function submitInventory(event) {
 }
 async function submitEmployee(event) {
   event.preventDefault();const form=event.currentTarget,fd=new FormData(form);
+  const body={name:fd.get('name'),username:fd.get('username'),phone:fd.get('phone'),password:fd.get('password'),pin:fd.get('pin'),shift:fd.get('shift'),active:true,areas:$$('input[name="area"]:checked',form).map(x=>x.value)};
   try {
-    await post("/api/admin/employees",{name:fd.get("name"),username:fd.get("username"),phone:fd.get("phone"),password:fd.get("password"),pin:fd.get("pin"),shift:fd.get("shift"),areas:$$('input[name="area"]:checked',form).map(x=>x.value)});
-    await renderAdminView("empleados");toast("Empleado creado.");
+    if(state.employeeEditId) await put('/api/admin/employees/'+state.employeeEditId,body);
+    else await post('/api/admin/employees',body);
+    state.employeeEditId=null;await renderAdminView('empleados');toast('Datos del empleado guardados.');
   }catch(error){toast(error.message,true);}
 }
 async function submitClosing(event) {
@@ -492,6 +495,7 @@ document.addEventListener("click",async event=>{
   if(target.id==="pos-add")return addPOSProduct();
   if(target.dataset.posRemove!==undefined){state.posItems.splice(Number(target.dataset.posRemove),1);return renderPOSLines();}
   if(target.id==="pos-save")return saveInvoice();
+  if(target.dataset.editEmployee){state.employeeEditId=Number(target.dataset.editEmployee);return renderAdminView("empleados");}
   if(target.dataset.toggleEmployee){
     const employee=state.employees.find(e=>Number(e.id)===Number(target.dataset.toggleEmployee));
     try{await put("/api/admin/employees/"+employee.id,{name:employee.name,phone:employee.phone,areas:employee.areas,shift:employee.shift,active:!employee.active});await renderAdminView("empleados");toast("Estado de empleado actualizado.");}
