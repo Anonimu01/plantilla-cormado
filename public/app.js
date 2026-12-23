@@ -210,7 +210,7 @@ function stat(label,value,icon,foot="") {
 async function renderDashboard(target) {
   const data=await api("/api/admin/dashboard");
   target.innerHTML=pageIntro("Resumen del negocio","Indicadores y actividad de hoy.")+
-    `<div class="stats-grid">${stat("Ventas de hoy",fmt(data.salesToday),"▤","Facturación interna y pedidos entregados")}${stat("Facturas de mostrador",data.invoicesToday,"▧","Ventas registradas en caja")}${stat("Pedidos abiertos",data.openOrders,"⌁","Pedidos pendientes de completar")}${stat("Productos bajos de stock",data.lowStock,"▥","Requieren reposición")}${stat("Ganancia estimada",data.costsConfigured?fmt(data.estimatedProfitToday):"Configurar costos","↗",data.costsConfigured?"Ventas menos costo por modalidad":"Completa costos por modalidad en Productos")}</div>
+    `<div class="stats-grid">${stat("Ventas de hoy",fmt(data.salesToday),"▤","Facturación interna y pedidos entregados")}${stat("Facturas de mostrador",data.invoicesToday,"▧","Ventas registradas en caja")}${stat("Pedidos abiertos",data.openOrders,"⌁","Pedidos pendientes de completar")}${stat("Pedidos WhatsApp pendientes",data.pendingOrders,"◷","Esperando preparación")}${stat("Productos bajos de stock",data.lowStock,"▥","Requieren reposición")}${stat("Ganancia estimada",data.costsConfigured?fmt(data.estimatedProfitToday):"Configurar costos","↗",data.costsConfigured?"Ventas menos costo por modalidad":"Completa costos por modalidad en Productos")}</div>
     <div class="panel-card"><div class="panel-heading"><h3>Pedidos recientes</h3><button class="mini-button" data-admin-view="pedidos">Ver todos</button></div>
     ${data.recentOrders.length?`<div class="data-table-wrap"><table><thead><tr><th>Pedido</th><th>Cliente</th><th>Total</th><th>Estado</th><th>Fecha</th></tr></thead><tbody>${data.recentOrders.map(o=>`<tr><td class="table-title">#${o.id}</td><td>${esc(o.customer_name)}</td><td>${fmt(o.total)}</td><td><div style="display:grid;gap:5px"><input class="mini-select" style="width:125px" data-delivery-person="${o.id}" value="${esc(o.delivery_person||"")}" placeholder="Nombre repartidor"><input class="mini-select" style="width:100px" data-delivery-cost="${o.id}" type="number" min="0" step=".01" value="${num(o.delivery_cost)}" aria-label="Costo delivery"></div></td><td>${statusPill(o.status)}</td><td><div style="display:grid;gap:5px"><select class="mini-select" data-order-status="${o.id}">${["Pendiente","Preparando","En camino","Entregado","Cancelado"].map(s=>`<option ${o.status===s?"selected":""}>${s}</option>`).join("")}</select><button type="button" class="mini-button" data-save-delivery="${o.id}">Guardar delivery</button></div></td></tr>`).join("")}</tbody></table></div>`:'<div class="empty-state">Todavía no hay pedidos registrados.</div>'}
     <div class="inline-note">Los importes reflejan las ventas registradas en el sistema. La ganancia estimada requiere configurar el costo de compra de cada producto.</div></div>`;
@@ -399,10 +399,901 @@ async function renderEmployees(target) {
     <div class="panel-card"><div class="panel-heading"><h3>Personal registrado</h3></div>
     <div class="data-table-wrap"><table><thead><tr><th>Empleado</th><th>Usuario</th><th>Turno</th><th>Áreas</th><th>Estado</th><th>Acción</th></tr></thead><tbody>${state.employees.map(e=>`<tr><td class="table-title">${esc(e.name)}</td><td>${esc(e.username)}</td><td>${esc(e.shift||"—")}</td><td>${(e.areas||[]).map(a=>AREA_INFO[a]?.[0]||a).join(", ")||"Sin áreas"}</td><td>${e.active?statusPill("Activo"):statusPill("Inactivo")}</td><td>${e.role==="admin"?"—":`<div class="table-actions"><button class="mini-button" data-edit-employee="${e.id}">Editar</button><button class="mini-button" data-toggle-employee="${e.id}" data-active="${e.active}">${e.active?"Desactivar":"Activar"}</button></div>`}</td></tr>`).join("")}</tbody></table></div></div>`;
 }
+async function exportClosings() {
+  try {
+    const data=await api('/api/admin/closings');
+    const rows=[['Fecha','Ventas RD
+  const data=await api("/api/admin/closings");
+  const today=new Date(),date=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
+  target.innerHTML=pageIntro("Cuadre general de caja","Consolida facturas presenciales y pedidos marcados como entregados.",'<button class="button button-outline" type="button" id="export-closings">Exportar CSV</button>')+
+    `<div class="panel-card"><div class="panel-heading"><div><h3>Tirar cuadre</h3><p>Compara el efectivo declarado con los cobros en efectivo del día.</p></div></div>
+    <form id="closing-form"><div class="form-grid"><div class="field"><label>Fecha del cierre</label><input name="date" type="date" value="${date}" required></div><div class="field"><label>Efectivo contado en caja (RD$)</label><input name="cashDeclared" type="number" min="0" step=".01" value="0" required></div></div>
+    <div class="form-actions"><button class="button button-primary" type="submit">Tirar cuadre y guardar cierre</button></div></form></div>
+    <div class="panel-card"><div class="panel-heading"><h3>Historial de cierres</h3></div>${data.closings.length?`<div class="data-table-wrap"><table><thead><tr><th>Fecha</th><th>Ventas totales</th><th>Costo delivery</th><th>Neto menos delivery</th><th>Efectivo esperado</th><th>Efectivo declarado</th><th>Sobrante / faltante</th><th>Detalle</th></tr></thead><tbody>${data.closings.map(c=>`<tr><td>${esc(c.closing_date).slice(0,10)}</td><td><strong>${fmt(c.totals?.grandTotal)}</strong></td><td>${fmt(c.totals?.deliveryCosts||0)}</td><td><strong>${fmt(c.totals?.netAfterDeliveryCosts??c.totals?.grandTotal)}</strong></td><td>${fmt(c.cash_expected)}</td><td>${fmt(c.cash_declared)}</td><td>${num(c.difference)>=0?'<span class="status-pill">Sobrante</span>':'<span class="status-pill danger">Faltante</span>'} ${fmt(Math.abs(num(c.difference)))}</td><td>${Object.entries(c.totals?.payments||{}).map(([k,v])=>`${esc(k)} ${fmt(v)}`).join("<br>")}</td></tr>`).join("")}</tbody></table></div>`:'<div class="empty-state">No hay cierres guardados.</div>'}</div>`;
+}
+async function renderSettings(target) {
+  const data=await api("/api/admin/settings");state.settings={...state.settings,...data.settings};const s=state.settings;
+  target.innerHTML=pageIntro("Configuración general","Datos del colmado y valores que utiliza el catálogo público.")+
+    `<div class="panel-card"><div class="panel-heading"><h3>Datos del negocio</h3></div><form id="settings-form"><div class="form-grid">
+      <div class="field"><label>Nombre del colmado</label><input name="businessName" value="${esc(s.businessName)}" required></div>
+      <div class="field"><label>RNC (opcional)</label><input name="rnc" value="${esc(s.rnc||"")}"></div>
+      <div class="field"><label>Teléfono</label><input name="phone" value="${esc(s.phone||"")}"></div>
+      <div class="field"><label>WhatsApp de pedidos</label><input name="whatsapp" value="${esc(s.whatsapp||"")}" placeholder="18090000000"></div>
+      <div class="field"><label>Tarifa de delivery (RD$)</label><input name="deliveryFee" type="number" min="0" step=".01" value="${num(s.deliveryFee)}"></div>
+      <div class="field"><label>ITBIS (%)</label><input name="itbisRate" type="number" min="0" max="100" step=".01" value="${num(s.itbisRate)}"></div>
+      <div class="field full"><label>Dirección</label><input name="address" value="${esc(s.address||"")}"></div>
+      <div class="field full"><label>Mensaje inicial de WhatsApp</label><textarea name="whatsappMessage" rows="2">${esc(s.whatsappMessage||"")}</textarea></div>
+      <div class="field full"><div class="check-row"><label><input type="checkbox" name="itbisEnabled" ${s.itbisEnabled?"checked":""}> Aplicar ITBIS a las ventas</label></div></div>
+    </div><div class="form-actions"><button class="button button-primary" type="submit">Guardar configuración</button></div></form></div>
+    <div class="panel-card"><div class="panel-heading"><h3>Seguridad y persistencia</h3></div><p class="inline-note">La primera cuenta creada queda como administrador principal. Las cuentas de empleados usan permisos por área. Configura DATABASE_URL y SESSION_SECRET en el proveedor de alojamiento; utiliza una base PostgreSQL persistente y no compartas las credenciales.</p></div>`;
+}
+async function submitSettings(event) {
+  event.preventDefault();const fd=new FormData(event.currentTarget);
+  try {
+    const result=await put("/api/admin/settings",{
+      businessName:fd.get("businessName"),rnc:fd.get("rnc"),phone:fd.get("phone"),whatsapp:fd.get("whatsapp"),
+      deliveryFee:fd.get("deliveryFee"),itbisRate:fd.get("itbisRate"),address:fd.get("address"),
+      whatsappMessage:fd.get("whatsappMessage"),itbisEnabled:fd.get("itbisEnabled")==="on"
+    });
+    state.settings={...state.settings,...result.settings};await loadCatalog();toast("Configuración actualizada.");
+  }catch(error){toast(error.message,true);}
+}
+async function submitInventory(event) {
+  event.preventDefault();const form=event.currentTarget,fd=new FormData(form);
+  const items=state.adminProducts.map(p=>({productId:p.id,countedStock:fd.get("count_"+p.id),reason:fd.get("reason_"+p.id)}));
+  try {await post("/api/admin/inventory/counts",{notes:fd.get("notes"),items});await loadCatalog();await renderAdminView("inventario");toast("Toma de inventario guardada.");}
+  catch(error){toast(error.message,true);}
+}
+async function submitEmployee(event) {
+  event.preventDefault();const form=event.currentTarget,fd=new FormData(form);
+  const body={name:fd.get('name'),username:fd.get('username'),phone:fd.get('phone'),password:fd.get('password'),pin:fd.get('pin'),shift:fd.get('shift'),active:true,areas:$$('input[name="area"]:checked',form).map(x=>x.value)};
+  try {
+    if(state.employeeEditId) await put('/api/admin/employees/'+state.employeeEditId,body);
+    else await post('/api/admin/employees',body);
+    state.employeeEditId=null;await renderAdminView('empleados');toast('Datos del empleado guardados.');
+  }catch(error){toast(error.message,true);}
+}
+async function submitClosing(event) {
+  event.preventDefault();const fd=new FormData(event.currentTarget);
+  try {
+    const result=await post("/api/admin/closings",{date:fd.get("date"),cashDeclared:fd.get("cashDeclared")});
+    const c=result.closing;
+    toast("Cuadre guardado. Diferencia: "+fmt(c.difference));
+    await renderAdminView("cuadre");
+  }catch(error){toast(error.message,true);}
+}
+async function logout() {
+  try {await post("/api/logout",{});}catch{}
+  state.user=null;showView("public");toast("Sesión cerrada.");
+}
+function goPublic() {showView("public");}
+async function init() {
+  try {await loadCatalog();}catch(error){$("#catalog-status").textContent="No se pudo conectar al servidor. Verifica la configuración de la base de datos.";}
+  try {await loadAdminSession();}catch{showView("public");}
+}
+
+document.addEventListener("click",async event=>{
+  const target=event.target.closest("button");if(!target)return;
+  if(target.id==="admin-open") return openAuth();
+  if(target.id==="cart-open") return startCheckout();
+  if(target.id==="auth-back") return goPublic();
+  if(target.id==="logout-button") return logout();
+  if(target.id==="go-store"||target.id==="admin-brand") return goPublic();
+  if(target.dataset.category){state.category=target.dataset.category;renderCategories();renderCatalog();return;}
+  if(target.dataset.addProduct){
+    const card=target.closest(".product-card");
+    addToCart(target.dataset.addProduct,$(".catalog-mode",card).value,$(".catalog-qty",card).value);return;
+  }
+  if(target.dataset.removeCart!==undefined){state.cart.splice(Number(target.dataset.removeCart),1);renderCartCount();renderCart();return;}
+  if(target.dataset.closeModal){closeModal(target.dataset.closeModal);return;}
+  if(target.id==="receipt-print"){window.print();return;}
+  if(target.id==="export-closings")return exportClosings();
+  if(target.dataset.adminView){return renderAdminView(target.dataset.adminView);}
+  if(target.dataset.editProduct){state.productEditId=Number(target.dataset.editProduct);return renderAdminView("productos");}
+  if(target.dataset.cancelEdit!==undefined){state.productEditId=null;return renderAdminView("productos");}
+  if(target.dataset.disableProduct){
+    if(!confirm("¿Desactivar este producto del catálogo?"))return;
+    try{await api("/api/admin/products/"+target.dataset.disableProduct,{method:"DELETE"});await loadCatalog();await renderAdminView("productos");toast("Producto desactivado.");}catch(error){toast(error.message,true);}return;
+  }
+  if(target.dataset.saveDelivery)return saveOrderDelivery(target.dataset.saveDelivery);
+  if(target.id==="pos-add")return addPOSProduct();
+  if(target.dataset.posRemove!==undefined){state.posItems.splice(Number(target.dataset.posRemove),1);return renderPOSLines();}
+  if(target.id==="pos-save")return saveInvoice();
+  if(target.dataset.editEmployee){state.employeeEditId=Number(target.dataset.editEmployee);return renderAdminView("empleados");}
+  if(target.dataset.toggleEmployee){
+    const employee=state.employees.find(e=>Number(e.id)===Number(target.dataset.toggleEmployee));
+    try{await put("/api/admin/employees/"+employee.id,{name:employee.name,phone:employee.phone,areas:employee.areas,shift:employee.shift,active:!employee.active});await renderAdminView("empleados");toast("Estado de empleado actualizado.");}
+    catch(error){toast(error.message,true);}return;
+  }
+});
+document.addEventListener("change",async event=>{
+  if(event.target.matches(".catalog-mode")) {
+    const card=event.target.closest(".product-card"),product=state.products.find(p=>Number(p.id)===Number(card.dataset.productId));
+    const price=productPrice(product,event.target.value),line=$(".price-current",card);
+    line.textContent=fmt(price);
+  }
+  if(event.target.matches("[data-order-status]")) {
+    const orderId=event.target.dataset.orderStatus,row=event.target.closest("tr");
+    try {
+      await api("/api/admin/orders/"+orderId,{method:"PATCH",body:JSON.stringify({status:event.target.value,deliveryPerson:row.querySelector("[data-delivery-person]")?.value||"",deliveryCost:row.querySelector("[data-delivery-cost]")?.value||0})});
+      toast("Estado del pedido actualizado.");await renderAdminView("pedidos");
+    } catch(error) {toast(error.message,true);await renderAdminView("pedidos");}
+    return;
+  }
+  if(event.target.matches("#pos-product")) {
+    const product=state.adminProducts.find(p=>Number(p.id)===Number(event.target.value));
+    if(product){$("#pos-mode").innerHTML=(product.modes||[]).map(mode=>`<option value="${mode}">${esc(modeLabel(product,mode))}</option>`).join("");}
+  }
+  if(event.target.matches("[data-pos-qty]")) {
+    const index=Number(event.target.dataset.posQty),qty=num(event.target.value);
+    if(qty>0)state.posItems[index].qty=qty;renderPOSLines();
+  }
+  if(event.target.matches("#pos-payment")) {
+    $("#pos-cash").disabled=event.target.value!=="Efectivo";
+  }
+});
+document.addEventListener("input",event=>{
+  if(event.target.id==="product-search"){state.search=event.target.value;renderCatalog();}
+  if(event.target.id==="pos-discount"||event.target.id==="pos-cash")renderPOSLines();
+});
+document.addEventListener("submit",event=>{
+  if(event.target.id==="auth-form")return submitAuth(event);
+  if(event.target.id==="checkout-form")return sendOrder(event);
+  if(event.target.id==="product-form")return saveProduct(event);
+  if(event.target.id==="inventory-form")return submitInventory(event);
+  if(event.target.id==="employee-form")return submitEmployee(event);
+  if(event.target.id==="closing-form")return submitClosing(event);
+  if(event.target.id==="settings-form")return submitSettings(event);
+});
+document.addEventListener("click",event=>{
+  if(event.target.classList.contains("modal-backdrop"))closeModal(event.target.id);
+});
+init();
+,'Delivery RD
+  const data=await api("/api/admin/closings");
+  const today=new Date(),date=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
+  target.innerHTML=pageIntro("Cuadre general de caja","Consolida facturas presenciales y pedidos marcados como entregados.",'<button class="button button-outline" type="button" id="export-closings">Exportar CSV</button>')+
+    `<div class="panel-card"><div class="panel-heading"><div><h3>Tirar cuadre</h3><p>Compara el efectivo declarado con los cobros en efectivo del día.</p></div></div>
+    <form id="closing-form"><div class="form-grid"><div class="field"><label>Fecha del cierre</label><input name="date" type="date" value="${date}" required></div><div class="field"><label>Efectivo contado en caja (RD$)</label><input name="cashDeclared" type="number" min="0" step=".01" value="0" required></div></div>
+    <div class="form-actions"><button class="button button-primary" type="submit">Tirar cuadre y guardar cierre</button></div></form></div>
+    <div class="panel-card"><div class="panel-heading"><h3>Historial de cierres</h3></div>${data.closings.length?`<div class="data-table-wrap"><table><thead><tr><th>Fecha</th><th>Ventas totales</th><th>Costo delivery</th><th>Neto menos delivery</th><th>Efectivo esperado</th><th>Efectivo declarado</th><th>Sobrante / faltante</th><th>Detalle</th></tr></thead><tbody>${data.closings.map(c=>`<tr><td>${esc(c.closing_date).slice(0,10)}</td><td><strong>${fmt(c.totals?.grandTotal)}</strong></td><td>${fmt(c.totals?.deliveryCosts||0)}</td><td><strong>${fmt(c.totals?.netAfterDeliveryCosts??c.totals?.grandTotal)}</strong></td><td>${fmt(c.cash_expected)}</td><td>${fmt(c.cash_declared)}</td><td>${num(c.difference)>=0?'<span class="status-pill">Sobrante</span>':'<span class="status-pill danger">Faltante</span>'} ${fmt(Math.abs(num(c.difference)))}</td><td>${Object.entries(c.totals?.payments||{}).map(([k,v])=>`${esc(k)} ${fmt(v)}`).join("<br>")}</td></tr>`).join("")}</tbody></table></div>`:'<div class="empty-state">No hay cierres guardados.</div>'}</div>`;
+}
+async function renderSettings(target) {
+  const data=await api("/api/admin/settings");state.settings={...state.settings,...data.settings};const s=state.settings;
+  target.innerHTML=pageIntro("Configuración general","Datos del colmado y valores que utiliza el catálogo público.")+
+    `<div class="panel-card"><div class="panel-heading"><h3>Datos del negocio</h3></div><form id="settings-form"><div class="form-grid">
+      <div class="field"><label>Nombre del colmado</label><input name="businessName" value="${esc(s.businessName)}" required></div>
+      <div class="field"><label>RNC (opcional)</label><input name="rnc" value="${esc(s.rnc||"")}"></div>
+      <div class="field"><label>Teléfono</label><input name="phone" value="${esc(s.phone||"")}"></div>
+      <div class="field"><label>WhatsApp de pedidos</label><input name="whatsapp" value="${esc(s.whatsapp||"")}" placeholder="18090000000"></div>
+      <div class="field"><label>Tarifa de delivery (RD$)</label><input name="deliveryFee" type="number" min="0" step=".01" value="${num(s.deliveryFee)}"></div>
+      <div class="field"><label>ITBIS (%)</label><input name="itbisRate" type="number" min="0" max="100" step=".01" value="${num(s.itbisRate)}"></div>
+      <div class="field full"><label>Dirección</label><input name="address" value="${esc(s.address||"")}"></div>
+      <div class="field full"><label>Mensaje inicial de WhatsApp</label><textarea name="whatsappMessage" rows="2">${esc(s.whatsappMessage||"")}</textarea></div>
+      <div class="field full"><div class="check-row"><label><input type="checkbox" name="itbisEnabled" ${s.itbisEnabled?"checked":""}> Aplicar ITBIS a las ventas</label></div></div>
+    </div><div class="form-actions"><button class="button button-primary" type="submit">Guardar configuración</button></div></form></div>
+    <div class="panel-card"><div class="panel-heading"><h3>Seguridad y persistencia</h3></div><p class="inline-note">La primera cuenta creada queda como administrador principal. Las cuentas de empleados usan permisos por área. Configura DATABASE_URL y SESSION_SECRET en el proveedor de alojamiento; utiliza una base PostgreSQL persistente y no compartas las credenciales.</p></div>`;
+}
+async function submitSettings(event) {
+  event.preventDefault();const fd=new FormData(event.currentTarget);
+  try {
+    const result=await put("/api/admin/settings",{
+      businessName:fd.get("businessName"),rnc:fd.get("rnc"),phone:fd.get("phone"),whatsapp:fd.get("whatsapp"),
+      deliveryFee:fd.get("deliveryFee"),itbisRate:fd.get("itbisRate"),address:fd.get("address"),
+      whatsappMessage:fd.get("whatsappMessage"),itbisEnabled:fd.get("itbisEnabled")==="on"
+    });
+    state.settings={...state.settings,...result.settings};await loadCatalog();toast("Configuración actualizada.");
+  }catch(error){toast(error.message,true);}
+}
+async function submitInventory(event) {
+  event.preventDefault();const form=event.currentTarget,fd=new FormData(form);
+  const items=state.adminProducts.map(p=>({productId:p.id,countedStock:fd.get("count_"+p.id),reason:fd.get("reason_"+p.id)}));
+  try {await post("/api/admin/inventory/counts",{notes:fd.get("notes"),items});await loadCatalog();await renderAdminView("inventario");toast("Toma de inventario guardada.");}
+  catch(error){toast(error.message,true);}
+}
+async function submitEmployee(event) {
+  event.preventDefault();const form=event.currentTarget,fd=new FormData(form);
+  const body={name:fd.get('name'),username:fd.get('username'),phone:fd.get('phone'),password:fd.get('password'),pin:fd.get('pin'),shift:fd.get('shift'),active:true,areas:$$('input[name="area"]:checked',form).map(x=>x.value)};
+  try {
+    if(state.employeeEditId) await put('/api/admin/employees/'+state.employeeEditId,body);
+    else await post('/api/admin/employees',body);
+    state.employeeEditId=null;await renderAdminView('empleados');toast('Datos del empleado guardados.');
+  }catch(error){toast(error.message,true);}
+}
+async function submitClosing(event) {
+  event.preventDefault();const fd=new FormData(event.currentTarget);
+  try {
+    const result=await post("/api/admin/closings",{date:fd.get("date"),cashDeclared:fd.get("cashDeclared")});
+    const c=result.closing;
+    toast("Cuadre guardado. Diferencia: "+fmt(c.difference));
+    await renderAdminView("cuadre");
+  }catch(error){toast(error.message,true);}
+}
+async function logout() {
+  try {await post("/api/logout",{});}catch{}
+  state.user=null;showView("public");toast("Sesión cerrada.");
+}
+function goPublic() {showView("public");}
+async function init() {
+  try {await loadCatalog();}catch(error){$("#catalog-status").textContent="No se pudo conectar al servidor. Verifica la configuración de la base de datos.";}
+  try {await loadAdminSession();}catch{showView("public");}
+}
+
+document.addEventListener("click",async event=>{
+  const target=event.target.closest("button");if(!target)return;
+  if(target.id==="admin-open") return openAuth();
+  if(target.id==="cart-open") return startCheckout();
+  if(target.id==="auth-back") return goPublic();
+  if(target.id==="logout-button") return logout();
+  if(target.id==="go-store"||target.id==="admin-brand") return goPublic();
+  if(target.dataset.category){state.category=target.dataset.category;renderCategories();renderCatalog();return;}
+  if(target.dataset.addProduct){
+    const card=target.closest(".product-card");
+    addToCart(target.dataset.addProduct,$(".catalog-mode",card).value,$(".catalog-qty",card).value);return;
+  }
+  if(target.dataset.removeCart!==undefined){state.cart.splice(Number(target.dataset.removeCart),1);renderCartCount();renderCart();return;}
+  if(target.dataset.closeModal){closeModal(target.dataset.closeModal);return;}
+  if(target.id==="receipt-print"){window.print();return;}
+  if(target.dataset.adminView){return renderAdminView(target.dataset.adminView);}
+  if(target.dataset.editProduct){state.productEditId=Number(target.dataset.editProduct);return renderAdminView("productos");}
+  if(target.dataset.cancelEdit!==undefined){state.productEditId=null;return renderAdminView("productos");}
+  if(target.dataset.disableProduct){
+    if(!confirm("¿Desactivar este producto del catálogo?"))return;
+    try{await api("/api/admin/products/"+target.dataset.disableProduct,{method:"DELETE"});await loadCatalog();await renderAdminView("productos");toast("Producto desactivado.");}catch(error){toast(error.message,true);}return;
+  }
+  if(target.dataset.saveDelivery)return saveOrderDelivery(target.dataset.saveDelivery);
+  if(target.id==="pos-add")return addPOSProduct();
+  if(target.dataset.posRemove!==undefined){state.posItems.splice(Number(target.dataset.posRemove),1);return renderPOSLines();}
+  if(target.id==="pos-save")return saveInvoice();
+  if(target.dataset.editEmployee){state.employeeEditId=Number(target.dataset.editEmployee);return renderAdminView("empleados");}
+  if(target.dataset.toggleEmployee){
+    const employee=state.employees.find(e=>Number(e.id)===Number(target.dataset.toggleEmployee));
+    try{await put("/api/admin/employees/"+employee.id,{name:employee.name,phone:employee.phone,areas:employee.areas,shift:employee.shift,active:!employee.active});await renderAdminView("empleados");toast("Estado de empleado actualizado.");}
+    catch(error){toast(error.message,true);}return;
+  }
+});
+document.addEventListener("change",async event=>{
+  if(event.target.matches(".catalog-mode")) {
+    const card=event.target.closest(".product-card"),product=state.products.find(p=>Number(p.id)===Number(card.dataset.productId));
+    const price=productPrice(product,event.target.value),line=$(".price-current",card);
+    line.textContent=fmt(price);
+  }
+  if(event.target.matches("[data-order-status]")) {
+    const orderId=event.target.dataset.orderStatus,row=event.target.closest("tr");
+    try {
+      await api("/api/admin/orders/"+orderId,{method:"PATCH",body:JSON.stringify({status:event.target.value,deliveryPerson:row.querySelector("[data-delivery-person]")?.value||"",deliveryCost:row.querySelector("[data-delivery-cost]")?.value||0})});
+      toast("Estado del pedido actualizado.");await renderAdminView("pedidos");
+    } catch(error) {toast(error.message,true);await renderAdminView("pedidos");}
+    return;
+  }
+  if(event.target.matches("#pos-product")) {
+    const product=state.adminProducts.find(p=>Number(p.id)===Number(event.target.value));
+    if(product){$("#pos-mode").innerHTML=(product.modes||[]).map(mode=>`<option value="${mode}">${esc(modeLabel(product,mode))}</option>`).join("");}
+  }
+  if(event.target.matches("[data-pos-qty]")) {
+    const index=Number(event.target.dataset.posQty),qty=num(event.target.value);
+    if(qty>0)state.posItems[index].qty=qty;renderPOSLines();
+  }
+  if(event.target.matches("#pos-payment")) {
+    $("#pos-cash").disabled=event.target.value!=="Efectivo";
+  }
+});
+document.addEventListener("input",event=>{
+  if(event.target.id==="product-search"){state.search=event.target.value;renderCatalog();}
+  if(event.target.id==="pos-discount"||event.target.id==="pos-cash")renderPOSLines();
+});
+document.addEventListener("submit",event=>{
+  if(event.target.id==="auth-form")return submitAuth(event);
+  if(event.target.id==="checkout-form")return sendOrder(event);
+  if(event.target.id==="product-form")return saveProduct(event);
+  if(event.target.id==="inventory-form")return submitInventory(event);
+  if(event.target.id==="employee-form")return submitEmployee(event);
+  if(event.target.id==="closing-form")return submitClosing(event);
+  if(event.target.id==="settings-form")return submitSettings(event);
+});
+document.addEventListener("click",event=>{
+  if(event.target.classList.contains("modal-backdrop"))closeModal(event.target.id);
+});
+init();
+,'Neto menos delivery RD
+  const data=await api("/api/admin/closings");
+  const today=new Date(),date=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
+  target.innerHTML=pageIntro("Cuadre general de caja","Consolida facturas presenciales y pedidos marcados como entregados.",'<button class="button button-outline" type="button" id="export-closings">Exportar CSV</button>')+
+    `<div class="panel-card"><div class="panel-heading"><div><h3>Tirar cuadre</h3><p>Compara el efectivo declarado con los cobros en efectivo del día.</p></div></div>
+    <form id="closing-form"><div class="form-grid"><div class="field"><label>Fecha del cierre</label><input name="date" type="date" value="${date}" required></div><div class="field"><label>Efectivo contado en caja (RD$)</label><input name="cashDeclared" type="number" min="0" step=".01" value="0" required></div></div>
+    <div class="form-actions"><button class="button button-primary" type="submit">Tirar cuadre y guardar cierre</button></div></form></div>
+    <div class="panel-card"><div class="panel-heading"><h3>Historial de cierres</h3></div>${data.closings.length?`<div class="data-table-wrap"><table><thead><tr><th>Fecha</th><th>Ventas totales</th><th>Costo delivery</th><th>Neto menos delivery</th><th>Efectivo esperado</th><th>Efectivo declarado</th><th>Sobrante / faltante</th><th>Detalle</th></tr></thead><tbody>${data.closings.map(c=>`<tr><td>${esc(c.closing_date).slice(0,10)}</td><td><strong>${fmt(c.totals?.grandTotal)}</strong></td><td>${fmt(c.totals?.deliveryCosts||0)}</td><td><strong>${fmt(c.totals?.netAfterDeliveryCosts??c.totals?.grandTotal)}</strong></td><td>${fmt(c.cash_expected)}</td><td>${fmt(c.cash_declared)}</td><td>${num(c.difference)>=0?'<span class="status-pill">Sobrante</span>':'<span class="status-pill danger">Faltante</span>'} ${fmt(Math.abs(num(c.difference)))}</td><td>${Object.entries(c.totals?.payments||{}).map(([k,v])=>`${esc(k)} ${fmt(v)}`).join("<br>")}</td></tr>`).join("")}</tbody></table></div>`:'<div class="empty-state">No hay cierres guardados.</div>'}</div>`;
+}
+async function renderSettings(target) {
+  const data=await api("/api/admin/settings");state.settings={...state.settings,...data.settings};const s=state.settings;
+  target.innerHTML=pageIntro("Configuración general","Datos del colmado y valores que utiliza el catálogo público.")+
+    `<div class="panel-card"><div class="panel-heading"><h3>Datos del negocio</h3></div><form id="settings-form"><div class="form-grid">
+      <div class="field"><label>Nombre del colmado</label><input name="businessName" value="${esc(s.businessName)}" required></div>
+      <div class="field"><label>RNC (opcional)</label><input name="rnc" value="${esc(s.rnc||"")}"></div>
+      <div class="field"><label>Teléfono</label><input name="phone" value="${esc(s.phone||"")}"></div>
+      <div class="field"><label>WhatsApp de pedidos</label><input name="whatsapp" value="${esc(s.whatsapp||"")}" placeholder="18090000000"></div>
+      <div class="field"><label>Tarifa de delivery (RD$)</label><input name="deliveryFee" type="number" min="0" step=".01" value="${num(s.deliveryFee)}"></div>
+      <div class="field"><label>ITBIS (%)</label><input name="itbisRate" type="number" min="0" max="100" step=".01" value="${num(s.itbisRate)}"></div>
+      <div class="field full"><label>Dirección</label><input name="address" value="${esc(s.address||"")}"></div>
+      <div class="field full"><label>Mensaje inicial de WhatsApp</label><textarea name="whatsappMessage" rows="2">${esc(s.whatsappMessage||"")}</textarea></div>
+      <div class="field full"><div class="check-row"><label><input type="checkbox" name="itbisEnabled" ${s.itbisEnabled?"checked":""}> Aplicar ITBIS a las ventas</label></div></div>
+    </div><div class="form-actions"><button class="button button-primary" type="submit">Guardar configuración</button></div></form></div>
+    <div class="panel-card"><div class="panel-heading"><h3>Seguridad y persistencia</h3></div><p class="inline-note">La primera cuenta creada queda como administrador principal. Las cuentas de empleados usan permisos por área. Configura DATABASE_URL y SESSION_SECRET en el proveedor de alojamiento; utiliza una base PostgreSQL persistente y no compartas las credenciales.</p></div>`;
+}
+async function submitSettings(event) {
+  event.preventDefault();const fd=new FormData(event.currentTarget);
+  try {
+    const result=await put("/api/admin/settings",{
+      businessName:fd.get("businessName"),rnc:fd.get("rnc"),phone:fd.get("phone"),whatsapp:fd.get("whatsapp"),
+      deliveryFee:fd.get("deliveryFee"),itbisRate:fd.get("itbisRate"),address:fd.get("address"),
+      whatsappMessage:fd.get("whatsappMessage"),itbisEnabled:fd.get("itbisEnabled")==="on"
+    });
+    state.settings={...state.settings,...result.settings};await loadCatalog();toast("Configuración actualizada.");
+  }catch(error){toast(error.message,true);}
+}
+async function submitInventory(event) {
+  event.preventDefault();const form=event.currentTarget,fd=new FormData(form);
+  const items=state.adminProducts.map(p=>({productId:p.id,countedStock:fd.get("count_"+p.id),reason:fd.get("reason_"+p.id)}));
+  try {await post("/api/admin/inventory/counts",{notes:fd.get("notes"),items});await loadCatalog();await renderAdminView("inventario");toast("Toma de inventario guardada.");}
+  catch(error){toast(error.message,true);}
+}
+async function submitEmployee(event) {
+  event.preventDefault();const form=event.currentTarget,fd=new FormData(form);
+  const body={name:fd.get('name'),username:fd.get('username'),phone:fd.get('phone'),password:fd.get('password'),pin:fd.get('pin'),shift:fd.get('shift'),active:true,areas:$$('input[name="area"]:checked',form).map(x=>x.value)};
+  try {
+    if(state.employeeEditId) await put('/api/admin/employees/'+state.employeeEditId,body);
+    else await post('/api/admin/employees',body);
+    state.employeeEditId=null;await renderAdminView('empleados');toast('Datos del empleado guardados.');
+  }catch(error){toast(error.message,true);}
+}
+async function submitClosing(event) {
+  event.preventDefault();const fd=new FormData(event.currentTarget);
+  try {
+    const result=await post("/api/admin/closings",{date:fd.get("date"),cashDeclared:fd.get("cashDeclared")});
+    const c=result.closing;
+    toast("Cuadre guardado. Diferencia: "+fmt(c.difference));
+    await renderAdminView("cuadre");
+  }catch(error){toast(error.message,true);}
+}
+async function logout() {
+  try {await post("/api/logout",{});}catch{}
+  state.user=null;showView("public");toast("Sesión cerrada.");
+}
+function goPublic() {showView("public");}
+async function init() {
+  try {await loadCatalog();}catch(error){$("#catalog-status").textContent="No se pudo conectar al servidor. Verifica la configuración de la base de datos.";}
+  try {await loadAdminSession();}catch{showView("public");}
+}
+
+document.addEventListener("click",async event=>{
+  const target=event.target.closest("button");if(!target)return;
+  if(target.id==="admin-open") return openAuth();
+  if(target.id==="cart-open") return startCheckout();
+  if(target.id==="auth-back") return goPublic();
+  if(target.id==="logout-button") return logout();
+  if(target.id==="go-store"||target.id==="admin-brand") return goPublic();
+  if(target.dataset.category){state.category=target.dataset.category;renderCategories();renderCatalog();return;}
+  if(target.dataset.addProduct){
+    const card=target.closest(".product-card");
+    addToCart(target.dataset.addProduct,$(".catalog-mode",card).value,$(".catalog-qty",card).value);return;
+  }
+  if(target.dataset.removeCart!==undefined){state.cart.splice(Number(target.dataset.removeCart),1);renderCartCount();renderCart();return;}
+  if(target.dataset.closeModal){closeModal(target.dataset.closeModal);return;}
+  if(target.id==="receipt-print"){window.print();return;}
+  if(target.dataset.adminView){return renderAdminView(target.dataset.adminView);}
+  if(target.dataset.editProduct){state.productEditId=Number(target.dataset.editProduct);return renderAdminView("productos");}
+  if(target.dataset.cancelEdit!==undefined){state.productEditId=null;return renderAdminView("productos");}
+  if(target.dataset.disableProduct){
+    if(!confirm("¿Desactivar este producto del catálogo?"))return;
+    try{await api("/api/admin/products/"+target.dataset.disableProduct,{method:"DELETE"});await loadCatalog();await renderAdminView("productos");toast("Producto desactivado.");}catch(error){toast(error.message,true);}return;
+  }
+  if(target.dataset.saveDelivery)return saveOrderDelivery(target.dataset.saveDelivery);
+  if(target.id==="pos-add")return addPOSProduct();
+  if(target.dataset.posRemove!==undefined){state.posItems.splice(Number(target.dataset.posRemove),1);return renderPOSLines();}
+  if(target.id==="pos-save")return saveInvoice();
+  if(target.dataset.editEmployee){state.employeeEditId=Number(target.dataset.editEmployee);return renderAdminView("empleados");}
+  if(target.dataset.toggleEmployee){
+    const employee=state.employees.find(e=>Number(e.id)===Number(target.dataset.toggleEmployee));
+    try{await put("/api/admin/employees/"+employee.id,{name:employee.name,phone:employee.phone,areas:employee.areas,shift:employee.shift,active:!employee.active});await renderAdminView("empleados");toast("Estado de empleado actualizado.");}
+    catch(error){toast(error.message,true);}return;
+  }
+});
+document.addEventListener("change",async event=>{
+  if(event.target.matches(".catalog-mode")) {
+    const card=event.target.closest(".product-card"),product=state.products.find(p=>Number(p.id)===Number(card.dataset.productId));
+    const price=productPrice(product,event.target.value),line=$(".price-current",card);
+    line.textContent=fmt(price);
+  }
+  if(event.target.matches("[data-order-status]")) {
+    const orderId=event.target.dataset.orderStatus,row=event.target.closest("tr");
+    try {
+      await api("/api/admin/orders/"+orderId,{method:"PATCH",body:JSON.stringify({status:event.target.value,deliveryPerson:row.querySelector("[data-delivery-person]")?.value||"",deliveryCost:row.querySelector("[data-delivery-cost]")?.value||0})});
+      toast("Estado del pedido actualizado.");await renderAdminView("pedidos");
+    } catch(error) {toast(error.message,true);await renderAdminView("pedidos");}
+    return;
+  }
+  if(event.target.matches("#pos-product")) {
+    const product=state.adminProducts.find(p=>Number(p.id)===Number(event.target.value));
+    if(product){$("#pos-mode").innerHTML=(product.modes||[]).map(mode=>`<option value="${mode}">${esc(modeLabel(product,mode))}</option>`).join("");}
+  }
+  if(event.target.matches("[data-pos-qty]")) {
+    const index=Number(event.target.dataset.posQty),qty=num(event.target.value);
+    if(qty>0)state.posItems[index].qty=qty;renderPOSLines();
+  }
+  if(event.target.matches("#pos-payment")) {
+    $("#pos-cash").disabled=event.target.value!=="Efectivo";
+  }
+});
+document.addEventListener("input",event=>{
+  if(event.target.id==="product-search"){state.search=event.target.value;renderCatalog();}
+  if(event.target.id==="pos-discount"||event.target.id==="pos-cash")renderPOSLines();
+});
+document.addEventListener("submit",event=>{
+  if(event.target.id==="auth-form")return submitAuth(event);
+  if(event.target.id==="checkout-form")return sendOrder(event);
+  if(event.target.id==="product-form")return saveProduct(event);
+  if(event.target.id==="inventory-form")return submitInventory(event);
+  if(event.target.id==="employee-form")return submitEmployee(event);
+  if(event.target.id==="closing-form")return submitClosing(event);
+  if(event.target.id==="settings-form")return submitSettings(event);
+});
+document.addEventListener("click",event=>{
+  if(event.target.classList.contains("modal-backdrop"))closeModal(event.target.id);
+});
+init();
+,'Efectivo esperado RD
+  const data=await api("/api/admin/closings");
+  const today=new Date(),date=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
+  target.innerHTML=pageIntro("Cuadre general de caja","Consolida facturas presenciales y pedidos marcados como entregados.",'<button class="button button-outline" type="button" id="export-closings">Exportar CSV</button>')+
+    `<div class="panel-card"><div class="panel-heading"><div><h3>Tirar cuadre</h3><p>Compara el efectivo declarado con los cobros en efectivo del día.</p></div></div>
+    <form id="closing-form"><div class="form-grid"><div class="field"><label>Fecha del cierre</label><input name="date" type="date" value="${date}" required></div><div class="field"><label>Efectivo contado en caja (RD$)</label><input name="cashDeclared" type="number" min="0" step=".01" value="0" required></div></div>
+    <div class="form-actions"><button class="button button-primary" type="submit">Tirar cuadre y guardar cierre</button></div></form></div>
+    <div class="panel-card"><div class="panel-heading"><h3>Historial de cierres</h3></div>${data.closings.length?`<div class="data-table-wrap"><table><thead><tr><th>Fecha</th><th>Ventas totales</th><th>Costo delivery</th><th>Neto menos delivery</th><th>Efectivo esperado</th><th>Efectivo declarado</th><th>Sobrante / faltante</th><th>Detalle</th></tr></thead><tbody>${data.closings.map(c=>`<tr><td>${esc(c.closing_date).slice(0,10)}</td><td><strong>${fmt(c.totals?.grandTotal)}</strong></td><td>${fmt(c.totals?.deliveryCosts||0)}</td><td><strong>${fmt(c.totals?.netAfterDeliveryCosts??c.totals?.grandTotal)}</strong></td><td>${fmt(c.cash_expected)}</td><td>${fmt(c.cash_declared)}</td><td>${num(c.difference)>=0?'<span class="status-pill">Sobrante</span>':'<span class="status-pill danger">Faltante</span>'} ${fmt(Math.abs(num(c.difference)))}</td><td>${Object.entries(c.totals?.payments||{}).map(([k,v])=>`${esc(k)} ${fmt(v)}`).join("<br>")}</td></tr>`).join("")}</tbody></table></div>`:'<div class="empty-state">No hay cierres guardados.</div>'}</div>`;
+}
+async function renderSettings(target) {
+  const data=await api("/api/admin/settings");state.settings={...state.settings,...data.settings};const s=state.settings;
+  target.innerHTML=pageIntro("Configuración general","Datos del colmado y valores que utiliza el catálogo público.")+
+    `<div class="panel-card"><div class="panel-heading"><h3>Datos del negocio</h3></div><form id="settings-form"><div class="form-grid">
+      <div class="field"><label>Nombre del colmado</label><input name="businessName" value="${esc(s.businessName)}" required></div>
+      <div class="field"><label>RNC (opcional)</label><input name="rnc" value="${esc(s.rnc||"")}"></div>
+      <div class="field"><label>Teléfono</label><input name="phone" value="${esc(s.phone||"")}"></div>
+      <div class="field"><label>WhatsApp de pedidos</label><input name="whatsapp" value="${esc(s.whatsapp||"")}" placeholder="18090000000"></div>
+      <div class="field"><label>Tarifa de delivery (RD$)</label><input name="deliveryFee" type="number" min="0" step=".01" value="${num(s.deliveryFee)}"></div>
+      <div class="field"><label>ITBIS (%)</label><input name="itbisRate" type="number" min="0" max="100" step=".01" value="${num(s.itbisRate)}"></div>
+      <div class="field full"><label>Dirección</label><input name="address" value="${esc(s.address||"")}"></div>
+      <div class="field full"><label>Mensaje inicial de WhatsApp</label><textarea name="whatsappMessage" rows="2">${esc(s.whatsappMessage||"")}</textarea></div>
+      <div class="field full"><div class="check-row"><label><input type="checkbox" name="itbisEnabled" ${s.itbisEnabled?"checked":""}> Aplicar ITBIS a las ventas</label></div></div>
+    </div><div class="form-actions"><button class="button button-primary" type="submit">Guardar configuración</button></div></form></div>
+    <div class="panel-card"><div class="panel-heading"><h3>Seguridad y persistencia</h3></div><p class="inline-note">La primera cuenta creada queda como administrador principal. Las cuentas de empleados usan permisos por área. Configura DATABASE_URL y SESSION_SECRET en el proveedor de alojamiento; utiliza una base PostgreSQL persistente y no compartas las credenciales.</p></div>`;
+}
+async function submitSettings(event) {
+  event.preventDefault();const fd=new FormData(event.currentTarget);
+  try {
+    const result=await put("/api/admin/settings",{
+      businessName:fd.get("businessName"),rnc:fd.get("rnc"),phone:fd.get("phone"),whatsapp:fd.get("whatsapp"),
+      deliveryFee:fd.get("deliveryFee"),itbisRate:fd.get("itbisRate"),address:fd.get("address"),
+      whatsappMessage:fd.get("whatsappMessage"),itbisEnabled:fd.get("itbisEnabled")==="on"
+    });
+    state.settings={...state.settings,...result.settings};await loadCatalog();toast("Configuración actualizada.");
+  }catch(error){toast(error.message,true);}
+}
+async function submitInventory(event) {
+  event.preventDefault();const form=event.currentTarget,fd=new FormData(form);
+  const items=state.adminProducts.map(p=>({productId:p.id,countedStock:fd.get("count_"+p.id),reason:fd.get("reason_"+p.id)}));
+  try {await post("/api/admin/inventory/counts",{notes:fd.get("notes"),items});await loadCatalog();await renderAdminView("inventario");toast("Toma de inventario guardada.");}
+  catch(error){toast(error.message,true);}
+}
+async function submitEmployee(event) {
+  event.preventDefault();const form=event.currentTarget,fd=new FormData(form);
+  const body={name:fd.get('name'),username:fd.get('username'),phone:fd.get('phone'),password:fd.get('password'),pin:fd.get('pin'),shift:fd.get('shift'),active:true,areas:$$('input[name="area"]:checked',form).map(x=>x.value)};
+  try {
+    if(state.employeeEditId) await put('/api/admin/employees/'+state.employeeEditId,body);
+    else await post('/api/admin/employees',body);
+    state.employeeEditId=null;await renderAdminView('empleados');toast('Datos del empleado guardados.');
+  }catch(error){toast(error.message,true);}
+}
+async function submitClosing(event) {
+  event.preventDefault();const fd=new FormData(event.currentTarget);
+  try {
+    const result=await post("/api/admin/closings",{date:fd.get("date"),cashDeclared:fd.get("cashDeclared")});
+    const c=result.closing;
+    toast("Cuadre guardado. Diferencia: "+fmt(c.difference));
+    await renderAdminView("cuadre");
+  }catch(error){toast(error.message,true);}
+}
+async function logout() {
+  try {await post("/api/logout",{});}catch{}
+  state.user=null;showView("public");toast("Sesión cerrada.");
+}
+function goPublic() {showView("public");}
+async function init() {
+  try {await loadCatalog();}catch(error){$("#catalog-status").textContent="No se pudo conectar al servidor. Verifica la configuración de la base de datos.";}
+  try {await loadAdminSession();}catch{showView("public");}
+}
+
+document.addEventListener("click",async event=>{
+  const target=event.target.closest("button");if(!target)return;
+  if(target.id==="admin-open") return openAuth();
+  if(target.id==="cart-open") return startCheckout();
+  if(target.id==="auth-back") return goPublic();
+  if(target.id==="logout-button") return logout();
+  if(target.id==="go-store"||target.id==="admin-brand") return goPublic();
+  if(target.dataset.category){state.category=target.dataset.category;renderCategories();renderCatalog();return;}
+  if(target.dataset.addProduct){
+    const card=target.closest(".product-card");
+    addToCart(target.dataset.addProduct,$(".catalog-mode",card).value,$(".catalog-qty",card).value);return;
+  }
+  if(target.dataset.removeCart!==undefined){state.cart.splice(Number(target.dataset.removeCart),1);renderCartCount();renderCart();return;}
+  if(target.dataset.closeModal){closeModal(target.dataset.closeModal);return;}
+  if(target.id==="receipt-print"){window.print();return;}
+  if(target.dataset.adminView){return renderAdminView(target.dataset.adminView);}
+  if(target.dataset.editProduct){state.productEditId=Number(target.dataset.editProduct);return renderAdminView("productos");}
+  if(target.dataset.cancelEdit!==undefined){state.productEditId=null;return renderAdminView("productos");}
+  if(target.dataset.disableProduct){
+    if(!confirm("¿Desactivar este producto del catálogo?"))return;
+    try{await api("/api/admin/products/"+target.dataset.disableProduct,{method:"DELETE"});await loadCatalog();await renderAdminView("productos");toast("Producto desactivado.");}catch(error){toast(error.message,true);}return;
+  }
+  if(target.dataset.saveDelivery)return saveOrderDelivery(target.dataset.saveDelivery);
+  if(target.id==="pos-add")return addPOSProduct();
+  if(target.dataset.posRemove!==undefined){state.posItems.splice(Number(target.dataset.posRemove),1);return renderPOSLines();}
+  if(target.id==="pos-save")return saveInvoice();
+  if(target.dataset.editEmployee){state.employeeEditId=Number(target.dataset.editEmployee);return renderAdminView("empleados");}
+  if(target.dataset.toggleEmployee){
+    const employee=state.employees.find(e=>Number(e.id)===Number(target.dataset.toggleEmployee));
+    try{await put("/api/admin/employees/"+employee.id,{name:employee.name,phone:employee.phone,areas:employee.areas,shift:employee.shift,active:!employee.active});await renderAdminView("empleados");toast("Estado de empleado actualizado.");}
+    catch(error){toast(error.message,true);}return;
+  }
+});
+document.addEventListener("change",async event=>{
+  if(event.target.matches(".catalog-mode")) {
+    const card=event.target.closest(".product-card"),product=state.products.find(p=>Number(p.id)===Number(card.dataset.productId));
+    const price=productPrice(product,event.target.value),line=$(".price-current",card);
+    line.textContent=fmt(price);
+  }
+  if(event.target.matches("[data-order-status]")) {
+    const orderId=event.target.dataset.orderStatus,row=event.target.closest("tr");
+    try {
+      await api("/api/admin/orders/"+orderId,{method:"PATCH",body:JSON.stringify({status:event.target.value,deliveryPerson:row.querySelector("[data-delivery-person]")?.value||"",deliveryCost:row.querySelector("[data-delivery-cost]")?.value||0})});
+      toast("Estado del pedido actualizado.");await renderAdminView("pedidos");
+    } catch(error) {toast(error.message,true);await renderAdminView("pedidos");}
+    return;
+  }
+  if(event.target.matches("#pos-product")) {
+    const product=state.adminProducts.find(p=>Number(p.id)===Number(event.target.value));
+    if(product){$("#pos-mode").innerHTML=(product.modes||[]).map(mode=>`<option value="${mode}">${esc(modeLabel(product,mode))}</option>`).join("");}
+  }
+  if(event.target.matches("[data-pos-qty]")) {
+    const index=Number(event.target.dataset.posQty),qty=num(event.target.value);
+    if(qty>0)state.posItems[index].qty=qty;renderPOSLines();
+  }
+  if(event.target.matches("#pos-payment")) {
+    $("#pos-cash").disabled=event.target.value!=="Efectivo";
+  }
+});
+document.addEventListener("input",event=>{
+  if(event.target.id==="product-search"){state.search=event.target.value;renderCatalog();}
+  if(event.target.id==="pos-discount"||event.target.id==="pos-cash")renderPOSLines();
+});
+document.addEventListener("submit",event=>{
+  if(event.target.id==="auth-form")return submitAuth(event);
+  if(event.target.id==="checkout-form")return sendOrder(event);
+  if(event.target.id==="product-form")return saveProduct(event);
+  if(event.target.id==="inventory-form")return submitInventory(event);
+  if(event.target.id==="employee-form")return submitEmployee(event);
+  if(event.target.id==="closing-form")return submitClosing(event);
+  if(event.target.id==="settings-form")return submitSettings(event);
+});
+document.addEventListener("click",event=>{
+  if(event.target.classList.contains("modal-backdrop"))closeModal(event.target.id);
+});
+init();
+,'Efectivo declarado RD
+  const data=await api("/api/admin/closings");
+  const today=new Date(),date=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
+  target.innerHTML=pageIntro("Cuadre general de caja","Consolida facturas presenciales y pedidos marcados como entregados.",'<button class="button button-outline" type="button" id="export-closings">Exportar CSV</button>')+
+    `<div class="panel-card"><div class="panel-heading"><div><h3>Tirar cuadre</h3><p>Compara el efectivo declarado con los cobros en efectivo del día.</p></div></div>
+    <form id="closing-form"><div class="form-grid"><div class="field"><label>Fecha del cierre</label><input name="date" type="date" value="${date}" required></div><div class="field"><label>Efectivo contado en caja (RD$)</label><input name="cashDeclared" type="number" min="0" step=".01" value="0" required></div></div>
+    <div class="form-actions"><button class="button button-primary" type="submit">Tirar cuadre y guardar cierre</button></div></form></div>
+    <div class="panel-card"><div class="panel-heading"><h3>Historial de cierres</h3></div>${data.closings.length?`<div class="data-table-wrap"><table><thead><tr><th>Fecha</th><th>Ventas totales</th><th>Costo delivery</th><th>Neto menos delivery</th><th>Efectivo esperado</th><th>Efectivo declarado</th><th>Sobrante / faltante</th><th>Detalle</th></tr></thead><tbody>${data.closings.map(c=>`<tr><td>${esc(c.closing_date).slice(0,10)}</td><td><strong>${fmt(c.totals?.grandTotal)}</strong></td><td>${fmt(c.totals?.deliveryCosts||0)}</td><td><strong>${fmt(c.totals?.netAfterDeliveryCosts??c.totals?.grandTotal)}</strong></td><td>${fmt(c.cash_expected)}</td><td>${fmt(c.cash_declared)}</td><td>${num(c.difference)>=0?'<span class="status-pill">Sobrante</span>':'<span class="status-pill danger">Faltante</span>'} ${fmt(Math.abs(num(c.difference)))}</td><td>${Object.entries(c.totals?.payments||{}).map(([k,v])=>`${esc(k)} ${fmt(v)}`).join("<br>")}</td></tr>`).join("")}</tbody></table></div>`:'<div class="empty-state">No hay cierres guardados.</div>'}</div>`;
+}
+async function renderSettings(target) {
+  const data=await api("/api/admin/settings");state.settings={...state.settings,...data.settings};const s=state.settings;
+  target.innerHTML=pageIntro("Configuración general","Datos del colmado y valores que utiliza el catálogo público.")+
+    `<div class="panel-card"><div class="panel-heading"><h3>Datos del negocio</h3></div><form id="settings-form"><div class="form-grid">
+      <div class="field"><label>Nombre del colmado</label><input name="businessName" value="${esc(s.businessName)}" required></div>
+      <div class="field"><label>RNC (opcional)</label><input name="rnc" value="${esc(s.rnc||"")}"></div>
+      <div class="field"><label>Teléfono</label><input name="phone" value="${esc(s.phone||"")}"></div>
+      <div class="field"><label>WhatsApp de pedidos</label><input name="whatsapp" value="${esc(s.whatsapp||"")}" placeholder="18090000000"></div>
+      <div class="field"><label>Tarifa de delivery (RD$)</label><input name="deliveryFee" type="number" min="0" step=".01" value="${num(s.deliveryFee)}"></div>
+      <div class="field"><label>ITBIS (%)</label><input name="itbisRate" type="number" min="0" max="100" step=".01" value="${num(s.itbisRate)}"></div>
+      <div class="field full"><label>Dirección</label><input name="address" value="${esc(s.address||"")}"></div>
+      <div class="field full"><label>Mensaje inicial de WhatsApp</label><textarea name="whatsappMessage" rows="2">${esc(s.whatsappMessage||"")}</textarea></div>
+      <div class="field full"><div class="check-row"><label><input type="checkbox" name="itbisEnabled" ${s.itbisEnabled?"checked":""}> Aplicar ITBIS a las ventas</label></div></div>
+    </div><div class="form-actions"><button class="button button-primary" type="submit">Guardar configuración</button></div></form></div>
+    <div class="panel-card"><div class="panel-heading"><h3>Seguridad y persistencia</h3></div><p class="inline-note">La primera cuenta creada queda como administrador principal. Las cuentas de empleados usan permisos por área. Configura DATABASE_URL y SESSION_SECRET en el proveedor de alojamiento; utiliza una base PostgreSQL persistente y no compartas las credenciales.</p></div>`;
+}
+async function submitSettings(event) {
+  event.preventDefault();const fd=new FormData(event.currentTarget);
+  try {
+    const result=await put("/api/admin/settings",{
+      businessName:fd.get("businessName"),rnc:fd.get("rnc"),phone:fd.get("phone"),whatsapp:fd.get("whatsapp"),
+      deliveryFee:fd.get("deliveryFee"),itbisRate:fd.get("itbisRate"),address:fd.get("address"),
+      whatsappMessage:fd.get("whatsappMessage"),itbisEnabled:fd.get("itbisEnabled")==="on"
+    });
+    state.settings={...state.settings,...result.settings};await loadCatalog();toast("Configuración actualizada.");
+  }catch(error){toast(error.message,true);}
+}
+async function submitInventory(event) {
+  event.preventDefault();const form=event.currentTarget,fd=new FormData(form);
+  const items=state.adminProducts.map(p=>({productId:p.id,countedStock:fd.get("count_"+p.id),reason:fd.get("reason_"+p.id)}));
+  try {await post("/api/admin/inventory/counts",{notes:fd.get("notes"),items});await loadCatalog();await renderAdminView("inventario");toast("Toma de inventario guardada.");}
+  catch(error){toast(error.message,true);}
+}
+async function submitEmployee(event) {
+  event.preventDefault();const form=event.currentTarget,fd=new FormData(form);
+  const body={name:fd.get('name'),username:fd.get('username'),phone:fd.get('phone'),password:fd.get('password'),pin:fd.get('pin'),shift:fd.get('shift'),active:true,areas:$$('input[name="area"]:checked',form).map(x=>x.value)};
+  try {
+    if(state.employeeEditId) await put('/api/admin/employees/'+state.employeeEditId,body);
+    else await post('/api/admin/employees',body);
+    state.employeeEditId=null;await renderAdminView('empleados');toast('Datos del empleado guardados.');
+  }catch(error){toast(error.message,true);}
+}
+async function submitClosing(event) {
+  event.preventDefault();const fd=new FormData(event.currentTarget);
+  try {
+    const result=await post("/api/admin/closings",{date:fd.get("date"),cashDeclared:fd.get("cashDeclared")});
+    const c=result.closing;
+    toast("Cuadre guardado. Diferencia: "+fmt(c.difference));
+    await renderAdminView("cuadre");
+  }catch(error){toast(error.message,true);}
+}
+async function logout() {
+  try {await post("/api/logout",{});}catch{}
+  state.user=null;showView("public");toast("Sesión cerrada.");
+}
+function goPublic() {showView("public");}
+async function init() {
+  try {await loadCatalog();}catch(error){$("#catalog-status").textContent="No se pudo conectar al servidor. Verifica la configuración de la base de datos.";}
+  try {await loadAdminSession();}catch{showView("public");}
+}
+
+document.addEventListener("click",async event=>{
+  const target=event.target.closest("button");if(!target)return;
+  if(target.id==="admin-open") return openAuth();
+  if(target.id==="cart-open") return startCheckout();
+  if(target.id==="auth-back") return goPublic();
+  if(target.id==="logout-button") return logout();
+  if(target.id==="go-store"||target.id==="admin-brand") return goPublic();
+  if(target.dataset.category){state.category=target.dataset.category;renderCategories();renderCatalog();return;}
+  if(target.dataset.addProduct){
+    const card=target.closest(".product-card");
+    addToCart(target.dataset.addProduct,$(".catalog-mode",card).value,$(".catalog-qty",card).value);return;
+  }
+  if(target.dataset.removeCart!==undefined){state.cart.splice(Number(target.dataset.removeCart),1);renderCartCount();renderCart();return;}
+  if(target.dataset.closeModal){closeModal(target.dataset.closeModal);return;}
+  if(target.id==="receipt-print"){window.print();return;}
+  if(target.dataset.adminView){return renderAdminView(target.dataset.adminView);}
+  if(target.dataset.editProduct){state.productEditId=Number(target.dataset.editProduct);return renderAdminView("productos");}
+  if(target.dataset.cancelEdit!==undefined){state.productEditId=null;return renderAdminView("productos");}
+  if(target.dataset.disableProduct){
+    if(!confirm("¿Desactivar este producto del catálogo?"))return;
+    try{await api("/api/admin/products/"+target.dataset.disableProduct,{method:"DELETE"});await loadCatalog();await renderAdminView("productos");toast("Producto desactivado.");}catch(error){toast(error.message,true);}return;
+  }
+  if(target.dataset.saveDelivery)return saveOrderDelivery(target.dataset.saveDelivery);
+  if(target.id==="pos-add")return addPOSProduct();
+  if(target.dataset.posRemove!==undefined){state.posItems.splice(Number(target.dataset.posRemove),1);return renderPOSLines();}
+  if(target.id==="pos-save")return saveInvoice();
+  if(target.dataset.editEmployee){state.employeeEditId=Number(target.dataset.editEmployee);return renderAdminView("empleados");}
+  if(target.dataset.toggleEmployee){
+    const employee=state.employees.find(e=>Number(e.id)===Number(target.dataset.toggleEmployee));
+    try{await put("/api/admin/employees/"+employee.id,{name:employee.name,phone:employee.phone,areas:employee.areas,shift:employee.shift,active:!employee.active});await renderAdminView("empleados");toast("Estado de empleado actualizado.");}
+    catch(error){toast(error.message,true);}return;
+  }
+});
+document.addEventListener("change",async event=>{
+  if(event.target.matches(".catalog-mode")) {
+    const card=event.target.closest(".product-card"),product=state.products.find(p=>Number(p.id)===Number(card.dataset.productId));
+    const price=productPrice(product,event.target.value),line=$(".price-current",card);
+    line.textContent=fmt(price);
+  }
+  if(event.target.matches("[data-order-status]")) {
+    const orderId=event.target.dataset.orderStatus,row=event.target.closest("tr");
+    try {
+      await api("/api/admin/orders/"+orderId,{method:"PATCH",body:JSON.stringify({status:event.target.value,deliveryPerson:row.querySelector("[data-delivery-person]")?.value||"",deliveryCost:row.querySelector("[data-delivery-cost]")?.value||0})});
+      toast("Estado del pedido actualizado.");await renderAdminView("pedidos");
+    } catch(error) {toast(error.message,true);await renderAdminView("pedidos");}
+    return;
+  }
+  if(event.target.matches("#pos-product")) {
+    const product=state.adminProducts.find(p=>Number(p.id)===Number(event.target.value));
+    if(product){$("#pos-mode").innerHTML=(product.modes||[]).map(mode=>`<option value="${mode}">${esc(modeLabel(product,mode))}</option>`).join("");}
+  }
+  if(event.target.matches("[data-pos-qty]")) {
+    const index=Number(event.target.dataset.posQty),qty=num(event.target.value);
+    if(qty>0)state.posItems[index].qty=qty;renderPOSLines();
+  }
+  if(event.target.matches("#pos-payment")) {
+    $("#pos-cash").disabled=event.target.value!=="Efectivo";
+  }
+});
+document.addEventListener("input",event=>{
+  if(event.target.id==="product-search"){state.search=event.target.value;renderCatalog();}
+  if(event.target.id==="pos-discount"||event.target.id==="pos-cash")renderPOSLines();
+});
+document.addEventListener("submit",event=>{
+  if(event.target.id==="auth-form")return submitAuth(event);
+  if(event.target.id==="checkout-form")return sendOrder(event);
+  if(event.target.id==="product-form")return saveProduct(event);
+  if(event.target.id==="inventory-form")return submitInventory(event);
+  if(event.target.id==="employee-form")return submitEmployee(event);
+  if(event.target.id==="closing-form")return submitClosing(event);
+  if(event.target.id==="settings-form")return submitSettings(event);
+});
+document.addEventListener("click",event=>{
+  if(event.target.classList.contains("modal-backdrop"))closeModal(event.target.id);
+});
+init();
+,'Diferencia RD
+  const data=await api("/api/admin/closings");
+  const today=new Date(),date=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
+  target.innerHTML=pageIntro("Cuadre general de caja","Consolida facturas presenciales y pedidos marcados como entregados.",'<button class="button button-outline" type="button" id="export-closings">Exportar CSV</button>')+
+    `<div class="panel-card"><div class="panel-heading"><div><h3>Tirar cuadre</h3><p>Compara el efectivo declarado con los cobros en efectivo del día.</p></div></div>
+    <form id="closing-form"><div class="form-grid"><div class="field"><label>Fecha del cierre</label><input name="date" type="date" value="${date}" required></div><div class="field"><label>Efectivo contado en caja (RD$)</label><input name="cashDeclared" type="number" min="0" step=".01" value="0" required></div></div>
+    <div class="form-actions"><button class="button button-primary" type="submit">Tirar cuadre y guardar cierre</button></div></form></div>
+    <div class="panel-card"><div class="panel-heading"><h3>Historial de cierres</h3></div>${data.closings.length?`<div class="data-table-wrap"><table><thead><tr><th>Fecha</th><th>Ventas totales</th><th>Costo delivery</th><th>Neto menos delivery</th><th>Efectivo esperado</th><th>Efectivo declarado</th><th>Sobrante / faltante</th><th>Detalle</th></tr></thead><tbody>${data.closings.map(c=>`<tr><td>${esc(c.closing_date).slice(0,10)}</td><td><strong>${fmt(c.totals?.grandTotal)}</strong></td><td>${fmt(c.totals?.deliveryCosts||0)}</td><td><strong>${fmt(c.totals?.netAfterDeliveryCosts??c.totals?.grandTotal)}</strong></td><td>${fmt(c.cash_expected)}</td><td>${fmt(c.cash_declared)}</td><td>${num(c.difference)>=0?'<span class="status-pill">Sobrante</span>':'<span class="status-pill danger">Faltante</span>'} ${fmt(Math.abs(num(c.difference)))}</td><td>${Object.entries(c.totals?.payments||{}).map(([k,v])=>`${esc(k)} ${fmt(v)}`).join("<br>")}</td></tr>`).join("")}</tbody></table></div>`:'<div class="empty-state">No hay cierres guardados.</div>'}</div>`;
+}
+async function renderSettings(target) {
+  const data=await api("/api/admin/settings");state.settings={...state.settings,...data.settings};const s=state.settings;
+  target.innerHTML=pageIntro("Configuración general","Datos del colmado y valores que utiliza el catálogo público.")+
+    `<div class="panel-card"><div class="panel-heading"><h3>Datos del negocio</h3></div><form id="settings-form"><div class="form-grid">
+      <div class="field"><label>Nombre del colmado</label><input name="businessName" value="${esc(s.businessName)}" required></div>
+      <div class="field"><label>RNC (opcional)</label><input name="rnc" value="${esc(s.rnc||"")}"></div>
+      <div class="field"><label>Teléfono</label><input name="phone" value="${esc(s.phone||"")}"></div>
+      <div class="field"><label>WhatsApp de pedidos</label><input name="whatsapp" value="${esc(s.whatsapp||"")}" placeholder="18090000000"></div>
+      <div class="field"><label>Tarifa de delivery (RD$)</label><input name="deliveryFee" type="number" min="0" step=".01" value="${num(s.deliveryFee)}"></div>
+      <div class="field"><label>ITBIS (%)</label><input name="itbisRate" type="number" min="0" max="100" step=".01" value="${num(s.itbisRate)}"></div>
+      <div class="field full"><label>Dirección</label><input name="address" value="${esc(s.address||"")}"></div>
+      <div class="field full"><label>Mensaje inicial de WhatsApp</label><textarea name="whatsappMessage" rows="2">${esc(s.whatsappMessage||"")}</textarea></div>
+      <div class="field full"><div class="check-row"><label><input type="checkbox" name="itbisEnabled" ${s.itbisEnabled?"checked":""}> Aplicar ITBIS a las ventas</label></div></div>
+    </div><div class="form-actions"><button class="button button-primary" type="submit">Guardar configuración</button></div></form></div>
+    <div class="panel-card"><div class="panel-heading"><h3>Seguridad y persistencia</h3></div><p class="inline-note">La primera cuenta creada queda como administrador principal. Las cuentas de empleados usan permisos por área. Configura DATABASE_URL y SESSION_SECRET en el proveedor de alojamiento; utiliza una base PostgreSQL persistente y no compartas las credenciales.</p></div>`;
+}
+async function submitSettings(event) {
+  event.preventDefault();const fd=new FormData(event.currentTarget);
+  try {
+    const result=await put("/api/admin/settings",{
+      businessName:fd.get("businessName"),rnc:fd.get("rnc"),phone:fd.get("phone"),whatsapp:fd.get("whatsapp"),
+      deliveryFee:fd.get("deliveryFee"),itbisRate:fd.get("itbisRate"),address:fd.get("address"),
+      whatsappMessage:fd.get("whatsappMessage"),itbisEnabled:fd.get("itbisEnabled")==="on"
+    });
+    state.settings={...state.settings,...result.settings};await loadCatalog();toast("Configuración actualizada.");
+  }catch(error){toast(error.message,true);}
+}
+async function submitInventory(event) {
+  event.preventDefault();const form=event.currentTarget,fd=new FormData(form);
+  const items=state.adminProducts.map(p=>({productId:p.id,countedStock:fd.get("count_"+p.id),reason:fd.get("reason_"+p.id)}));
+  try {await post("/api/admin/inventory/counts",{notes:fd.get("notes"),items});await loadCatalog();await renderAdminView("inventario");toast("Toma de inventario guardada.");}
+  catch(error){toast(error.message,true);}
+}
+async function submitEmployee(event) {
+  event.preventDefault();const form=event.currentTarget,fd=new FormData(form);
+  const body={name:fd.get('name'),username:fd.get('username'),phone:fd.get('phone'),password:fd.get('password'),pin:fd.get('pin'),shift:fd.get('shift'),active:true,areas:$$('input[name="area"]:checked',form).map(x=>x.value)};
+  try {
+    if(state.employeeEditId) await put('/api/admin/employees/'+state.employeeEditId,body);
+    else await post('/api/admin/employees',body);
+    state.employeeEditId=null;await renderAdminView('empleados');toast('Datos del empleado guardados.');
+  }catch(error){toast(error.message,true);}
+}
+async function submitClosing(event) {
+  event.preventDefault();const fd=new FormData(event.currentTarget);
+  try {
+    const result=await post("/api/admin/closings",{date:fd.get("date"),cashDeclared:fd.get("cashDeclared")});
+    const c=result.closing;
+    toast("Cuadre guardado. Diferencia: "+fmt(c.difference));
+    await renderAdminView("cuadre");
+  }catch(error){toast(error.message,true);}
+}
+async function logout() {
+  try {await post("/api/logout",{});}catch{}
+  state.user=null;showView("public");toast("Sesión cerrada.");
+}
+function goPublic() {showView("public");}
+async function init() {
+  try {await loadCatalog();}catch(error){$("#catalog-status").textContent="No se pudo conectar al servidor. Verifica la configuración de la base de datos.";}
+  try {await loadAdminSession();}catch{showView("public");}
+}
+
+document.addEventListener("click",async event=>{
+  const target=event.target.closest("button");if(!target)return;
+  if(target.id==="admin-open") return openAuth();
+  if(target.id==="cart-open") return startCheckout();
+  if(target.id==="auth-back") return goPublic();
+  if(target.id==="logout-button") return logout();
+  if(target.id==="go-store"||target.id==="admin-brand") return goPublic();
+  if(target.dataset.category){state.category=target.dataset.category;renderCategories();renderCatalog();return;}
+  if(target.dataset.addProduct){
+    const card=target.closest(".product-card");
+    addToCart(target.dataset.addProduct,$(".catalog-mode",card).value,$(".catalog-qty",card).value);return;
+  }
+  if(target.dataset.removeCart!==undefined){state.cart.splice(Number(target.dataset.removeCart),1);renderCartCount();renderCart();return;}
+  if(target.dataset.closeModal){closeModal(target.dataset.closeModal);return;}
+  if(target.id==="receipt-print"){window.print();return;}
+  if(target.dataset.adminView){return renderAdminView(target.dataset.adminView);}
+  if(target.dataset.editProduct){state.productEditId=Number(target.dataset.editProduct);return renderAdminView("productos");}
+  if(target.dataset.cancelEdit!==undefined){state.productEditId=null;return renderAdminView("productos");}
+  if(target.dataset.disableProduct){
+    if(!confirm("¿Desactivar este producto del catálogo?"))return;
+    try{await api("/api/admin/products/"+target.dataset.disableProduct,{method:"DELETE"});await loadCatalog();await renderAdminView("productos");toast("Producto desactivado.");}catch(error){toast(error.message,true);}return;
+  }
+  if(target.dataset.saveDelivery)return saveOrderDelivery(target.dataset.saveDelivery);
+  if(target.id==="pos-add")return addPOSProduct();
+  if(target.dataset.posRemove!==undefined){state.posItems.splice(Number(target.dataset.posRemove),1);return renderPOSLines();}
+  if(target.id==="pos-save")return saveInvoice();
+  if(target.dataset.editEmployee){state.employeeEditId=Number(target.dataset.editEmployee);return renderAdminView("empleados");}
+  if(target.dataset.toggleEmployee){
+    const employee=state.employees.find(e=>Number(e.id)===Number(target.dataset.toggleEmployee));
+    try{await put("/api/admin/employees/"+employee.id,{name:employee.name,phone:employee.phone,areas:employee.areas,shift:employee.shift,active:!employee.active});await renderAdminView("empleados");toast("Estado de empleado actualizado.");}
+    catch(error){toast(error.message,true);}return;
+  }
+});
+document.addEventListener("change",async event=>{
+  if(event.target.matches(".catalog-mode")) {
+    const card=event.target.closest(".product-card"),product=state.products.find(p=>Number(p.id)===Number(card.dataset.productId));
+    const price=productPrice(product,event.target.value),line=$(".price-current",card);
+    line.textContent=fmt(price);
+  }
+  if(event.target.matches("[data-order-status]")) {
+    const orderId=event.target.dataset.orderStatus,row=event.target.closest("tr");
+    try {
+      await api("/api/admin/orders/"+orderId,{method:"PATCH",body:JSON.stringify({status:event.target.value,deliveryPerson:row.querySelector("[data-delivery-person]")?.value||"",deliveryCost:row.querySelector("[data-delivery-cost]")?.value||0})});
+      toast("Estado del pedido actualizado.");await renderAdminView("pedidos");
+    } catch(error) {toast(error.message,true);await renderAdminView("pedidos");}
+    return;
+  }
+  if(event.target.matches("#pos-product")) {
+    const product=state.adminProducts.find(p=>Number(p.id)===Number(event.target.value));
+    if(product){$("#pos-mode").innerHTML=(product.modes||[]).map(mode=>`<option value="${mode}">${esc(modeLabel(product,mode))}</option>`).join("");}
+  }
+  if(event.target.matches("[data-pos-qty]")) {
+    const index=Number(event.target.dataset.posQty),qty=num(event.target.value);
+    if(qty>0)state.posItems[index].qty=qty;renderPOSLines();
+  }
+  if(event.target.matches("#pos-payment")) {
+    $("#pos-cash").disabled=event.target.value!=="Efectivo";
+  }
+});
+document.addEventListener("input",event=>{
+  if(event.target.id==="product-search"){state.search=event.target.value;renderCatalog();}
+  if(event.target.id==="pos-discount"||event.target.id==="pos-cash")renderPOSLines();
+});
+document.addEventListener("submit",event=>{
+  if(event.target.id==="auth-form")return submitAuth(event);
+  if(event.target.id==="checkout-form")return sendOrder(event);
+  if(event.target.id==="product-form")return saveProduct(event);
+  if(event.target.id==="inventory-form")return submitInventory(event);
+  if(event.target.id==="employee-form")return submitEmployee(event);
+  if(event.target.id==="closing-form")return submitClosing(event);
+  if(event.target.id==="settings-form")return submitSettings(event);
+});
+document.addEventListener("click",event=>{
+  if(event.target.classList.contains("modal-backdrop"))closeModal(event.target.id);
+});
+init();
+,'Formas de pago']];
+    for(const item of data.closings){
+      const payments=Object.entries(item.totals?.payments||{}).map(([key,value])=>key+': '+value).join(' | ');
+      rows.push([String(item.closing_date).slice(0,10),item.totals?.grandTotal||0,item.totals?.deliveryCosts||0,item.totals?.netAfterDeliveryCosts??item.totals?.grandTotal??0,item.cash_expected,item.cash_declared,item.difference,payments]);
+    }
+    const csv='\uFEFF'+rows.map(row=>row.map(value=>'"'+String(value??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');
+    const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+    const link=document.createElement('a');link.href=url;link.download='cuadres-colmado.csv';document.body.appendChild(link);link.click();link.remove();URL.revokeObjectURL(url);
+    toast('Historial de cuadres exportado.');
+  } catch(error){toast(error.message,true);}
+}
 async function renderClosing(target) {
   const data=await api("/api/admin/closings");
   const today=new Date(),date=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
-  target.innerHTML=pageIntro("Cuadre general de caja","Consolida facturas presenciales y pedidos marcados como entregados.")+
+  target.innerHTML=pageIntro("Cuadre general de caja","Consolida facturas presenciales y pedidos marcados como entregados.",'<button class="button button-outline" type="button" id="export-closings">Exportar CSV</button>')+
     `<div class="panel-card"><div class="panel-heading"><div><h3>Tirar cuadre</h3><p>Compara el efectivo declarado con los cobros en efectivo del día.</p></div></div>
     <form id="closing-form"><div class="form-grid"><div class="field"><label>Fecha del cierre</label><input name="date" type="date" value="${date}" required></div><div class="field"><label>Efectivo contado en caja (RD$)</label><input name="cashDeclared" type="number" min="0" step=".01" value="0" required></div></div>
     <div class="form-actions"><button class="button button-primary" type="submit">Tirar cuadre y guardar cierre</button></div></form></div>
