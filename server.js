@@ -221,6 +221,7 @@ function productInput(body) {
     offer_start:body.offer_start||null,offer_end:body.offer_end||null,active:body.active!==false
   };
   if(!p.name||!p.category||!p.modes.length) throw fail(400,"Nombre, categoría y modalidad son obligatorios.");
+  if((p.modes.includes("lb")&&p.price_lb<=0)||(p.modes.includes("detail")&&p.price_detail<=0)||(p.modes.includes("unit")&&p.price_unit<=0)) throw fail(400,"Configura un precio mayor que cero para cada modalidad activa.");
   return p;
 }
 const productColumns=["name","category","sku","description","image_url","modes","price_lb","price_detail","price_unit","cost_price","cost_lb","cost_detail","cost_unit","detail_label","unit_label","stock","low_stock","offer_price","offer_start","offer_end","active"];
@@ -328,6 +329,7 @@ app.post("/api/admin/employees",authenticate,requireArea("empleados"),asyncRoute
   const username=clean(req.body.username,40).toLowerCase(),name=clean(req.body.name,100),password=String(req.body.password||""),pin=String(req.body.pin||"");
   const areas=Array.isArray(req.body.areas)?req.body.areas.filter(a=>AREAS.includes(a)):[];
   if(!/^[a-z0-9_.-]{3,40}$/.test(username)||name.length<2||password.length<8) throw fail(400,"Usuario inválido, nombre requerido y contraseña de al menos 8 caracteres.");
+  if(pin&&(pin.length<4||pin.length>8||!Array.from(pin).every(ch=>ch>="0"&&ch<="9"))) throw fail(400,"El PIN debe contener entre 4 y 8 dígitos.");
   const hash=await bcrypt.hash(password,12),pinHash=pin?await bcrypt.hash(pin,10):null;
   const {rows}=await pool.query("INSERT INTO users(username,name,phone,role,password_hash,pin_hash,areas,shift) VALUES($1,$2,$3,'employee',$4,$5,$6::jsonb,$7) RETURNING id,username,name,phone,role,areas,shift,active",
     [username,name,clean(req.body.phone,40),hash,pinHash,JSON.stringify(areas),clean(req.body.shift,60)]);
