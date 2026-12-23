@@ -6,7 +6,7 @@ Aplicación web para administrar un colmado en República Dominicana, con catál
 
 - Node.js 20 o superior
 - Express
-- PostgreSQL
+- PostgreSQL: PGlite local y persistente para desarrollo; PostgreSQL remoto opcional para producción
 - HTML, CSS y JavaScript sin framework de frontend
 - Contraseñas y PIN almacenados con hash bcrypt
 - Sesiones firmadas en cookie HttpOnly
@@ -18,7 +18,7 @@ Aplicación web para administrar un colmado en República Dominicana, con catál
 - Modalidades por libra, al detalle/porción y por unidad/paquete/caja.
 - Disponibilidad, ofertas por fecha, búsqueda y carrito.
 - Dirección, sector, teléfono, nota y método de pago.
-- Registro del pedido en PostgreSQL antes de abrir el mensaje preparado de WhatsApp.
+- Registro del pedido antes de abrir el mensaje preparado de WhatsApp.
 
 ### Administración privada
 - Resumen de ventas, pedidos abiertos y productos bajos de inventario.
@@ -30,44 +30,45 @@ Aplicación web para administrar un colmado en República Dominicana, con catál
 - Configuración del negocio, teléfono y WhatsApp, tarifa de delivery e ITBIS configurable.
 - Cuadre diario, métodos de pago, efectivo esperado, diferencias y costos de delivery.
 
-## Ejecución local
+## Ejecución en GitHub Codespaces
 
-1. Instala Node.js 20+ y PostgreSQL.
-2. Crea una base de datos vacía, por ejemplo `colmado`.
-3. Copia `.env.example` a `.env`.
-4. Completa `DATABASE_URL` y configura un `SESSION_SECRET` largo y aleatorio.
-5. Instala dependencias y arranca:
+No necesitas instalar PostgreSQL ni crear una base de datos externa para comenzar.
 
 ```bash
 npm install
 npm start
 ```
 
-Abre `http://localhost:3000`. El primer acceso a **Administración** permite crear el administrador principal. Esa opción se cierra automáticamente cuando existe la primera cuenta.
+Abre el puerto **3000** desde la pestaña **Ports** de Codespaces. La primera ejecución crea automáticamente la base de datos local.
+
+Los datos se guardan en `data/colmado` y permanecen entre reinicios mientras conserves esa carpeta. Está excluida de Git para evitar subir datos del negocio al repositorio. Haz copias de seguridad de esa carpeta con regularidad.
+
+El primer acceso a **Administración** permite crear el administrador principal. Esa opción se cierra automáticamente cuando existe la primera cuenta.
 
 ## Variables de entorno
 
 | Variable | Uso |
 | --- | --- |
-| `DATABASE_URL` | URL de conexión PostgreSQL |
-| `PGSSL` | `true` si el proveedor PostgreSQL requiere SSL |
-| `SESSION_SECRET` | Secreto privado para firmar sesiones |
+| `USE_REMOTE_DATABASE` | `true` para PostgreSQL remoto; por defecto se usa la base local integrada |
+| `DATABASE_URL` | URL de PostgreSQL remoto; solo se necesita cuando `USE_REMOTE_DATABASE=true` |
+| `PGSSL` | `true` si el proveedor PostgreSQL remoto requiere SSL |
+| `SESSION_SECRET` | Secreto privado para firmar sesiones; obligatorio en producción |
 | `PORT` | Puerto HTTP; el proveedor puede asignarlo automáticamente |
 | `NODE_ENV` | Usa `production` en producción |
 
-No subas el archivo `.env` ni compartas sus secretos. Usa variables de entorno privadas en el alojamiento.
+En desarrollo, la base local se selecciona por defecto aunque exista una variable `DATABASE_URL` antigua. Para usar PostgreSQL remoto, activa explícitamente `USE_REMOTE_DATABASE=true`.
 
 ## Publicación
 
 Para publicarlo en Render u otro proveedor:
 
-- Crea una base PostgreSQL persistente.
-- Configura `DATABASE_URL`, `SESSION_SECRET` y, cuando corresponda, `PGSSL=true`.
+- Configura una base PostgreSQL persistente.
+- Define `USE_REMOTE_DATABASE=true`, `DATABASE_URL`, `SESSION_SECRET` y, cuando corresponda, `PGSSL=true`.
 - Build command: `npm install`.
 - Start command: `npm start`.
 - Configura el servicio para usar el puerto definido por `PORT`.
 
-La tabla de base de datos y los valores iniciales se crean al arrancar el servidor. La aplicación no incluye una base de datos de ejemplo ni productos ficticios: añade el inventario real desde el panel.
+La aplicación crea las tablas y valores iniciales al arrancar. Añade el inventario real desde el panel; no se incluyen productos ficticios.
 
 ## Notas importantes antes de operar
 
@@ -76,8 +77,8 @@ La tabla de base de datos y los valores iniciales se crean al arrancar el servid
 - Verifica precios, unidades de inventario, tasa de ITBIS y tarifa de delivery antes de empezar a vender.
 - Las órdenes se guardan antes de abrir WhatsApp. Abrir WhatsApp no significa que el cliente haya enviado o confirmado el mensaje.
 - El estado Entregado descuenta inventario una sola vez. No se permite retroceder un pedido ya entregado.
-- La aplicación aún debe conectarse a una base PostgreSQL real y desplegarse en un proveedor para recibir pedidos por Internet. El repositorio por sí solo no constituye un servicio publicado.
+- La base local está pensada para desarrollo o uso en una instancia individual. Para producción con varios procesos/instancias, utiliza PostgreSQL remoto persistente.
 
 ## API de salud
 
-`GET /api/health` comprueba que el servidor puede conectarse a PostgreSQL.
+`GET /api/health` comprueba que el servidor puede conectarse a la base activa.
