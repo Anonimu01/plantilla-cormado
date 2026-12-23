@@ -157,6 +157,11 @@ const authenticate = asyncRoute(async(req,res,next)=>{
   if (!rows[0] || !rows[0].active) throw fail(401,"La sesión no está activa.");
   req.user=rows[0]; next();
 });
+app.get("/admin", (req,res)=>res.sendFile(path.join(__dirname,"private","login.html")));
+app.get("/admin/login.js", (req,res)=>res.sendFile(path.join(__dirname,"private","login.js")));
+app.get("/admin/panel", authenticate, (req,res)=>res.sendFile(path.join(__dirname,"private","admin.html")));
+app.get("/admin/panel.js", authenticate, (req,res)=>res.sendFile(path.join(__dirname,"private","admin.js")));
+
 function requireArea(area) {
   return (req,res,next)=>{
     if (req.user.role==="admin" || (Array.isArray(req.user.areas)&&req.user.areas.includes(area))) return next();
