@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123c2c">
+  <meta name="description" content="Catálogo y sistema de administración de colmado en República Dominicana.">
+  <title>Mi Colmado</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <header id="public-header" class="public-header">
+    <a class="brand" href="/" aria-label="Inicio"><span class="brand-mark">C</span><span><strong id="brand-name">Mi Colmado</strong><small>Del colmado a tu casa</small></span></a>
+    <div class="header-actions">
+      <a id="header-phone" class="header-phone" href="#" hidden></a>
+      <button id="cart-open" class="button button-dark cart-trigger" type="button">Mi carrito <span id="cart-count" class="cart-count">0</span></button>
+      <button id="admin-open" class="button button-outline" type="button">Administración</button>
+    </div>
+  </header>
+
+  <main id="public-view">
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">TU COLMADO DE CONFIANZA</span>
+        <h1>Lo que necesitas,<br><em>cerca de ti.</em></h1>
+        <p>Explora nuestros productos, arma tu pedido y recíbelo en tu casa.</p>
+        <a href="#catalogo" class="button button-light">Ver productos <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="hero-circle"><span>RD$</span><strong>Compra<br>fácil</strong><small>Fresco · Cerca · Rápido</small></div>
+        <span class="hero-leaf leaf-one">✦</span><span class="hero-leaf leaf-two">✳</span>
+      </div>
+    </section>
+
+    <section id="catalogo" class="catalog-section">
+      <div class="section-heading">
+        <div><span class="eyebrow">CATÁLOGO</span><h2>Compra en el colmado</h2><p>Productos y precios actualizados por nuestro equipo.</p></div>
+        <label class="search-box"><span aria-hidden="true">⌕</span><input id="product-search" type="search" placeholder="Buscar arroz, leche, refresco..."></label>
+      </div>
+      <div id="category-list" class="category-list"></div>
+      <div id="catalog-status" class="subtle-status">Cargando productos…</div>
+      <div id="product-grid" class="product-grid"></div>
+    </section>
+    <section class="delivery-banner"><div><span class="eyebrow">PEDIDOS SENCILLOS</span><h2>Arma tu compra.<br>Nosotros la preparamos.</h2><p>Envía tu pedido por WhatsApp y recibe la confirmación del colmado.</p></div><div class="delivery-icon" aria-hidden="true">🛵</div></section>
+    <footer class="public-footer"><strong id="footer-name">Mi Colmado</strong><span id="footer-address"></span><span id="footer-contact"></span><small>Catálogo de pedidos · República Dominicana</small></footer>
+  </main>
+
+  <main id="auth-view" class="auth-screen" hidden>
+    <section class="auth-card">
+      <button id="auth-back" class="back-link" type="button">← Volver al catálogo</button>
+      <span class="eyebrow">ÁREA PRIVADA</span>
+      <h1 id="auth-title">Acceso administrativo</h1>
+      <p id="auth-description">Ingresa con tus credenciales para administrar el colmado.</p>
+      <form id="auth-form" class="form-stack">
+        <label id="auth-name-wrap" hidden>Nombre completo<input name="name" autocomplete="name"></label>
+        <label>Usuario<input name="username" required autocomplete="username"></label>
+        <label>Contraseña<input name="password" type="password" required minlength="8" autocomplete="current-password"></label>
+        <small id="setup-hint" class="form-hint" hidden>La primera cuenta será el administrador principal. Usa una contraseña de al menos 10 caracteres.</small>
+        <button class="button button-primary button-wide" type="submit" id="auth-submit">Entrar al panel</button>
+      </form>
+      <p class="auth-security">Acceso protegido · Solo personal autorizado</p>
+    </section>
+  </main>
+
+  <main id="admin-view" class="admin-shell" hidden>
+    <aside class="sidebar">
+      <a href="#" id="admin-brand" class="sidebar-brand"><span class="brand-mark">C</span><span><strong id="admin-business-name">Mi Colmado</strong><small>Panel de control</small></span></a>
+      <div class="sidebar-label">MENÚ PRINCIPAL</div>
+      <nav id="admin-nav" class="admin-nav"></nav>
+      <div class="sidebar-bottom"><div class="user-chip"><span class="user-avatar" id="user-avatar">A</span><span><strong id="user-name">Administrador</strong><small id="user-role">Administrador</small></span></div><button id="logout-button" class="logout-button" type="button">Cerrar sesión ↗</button></div>
+    </aside>
+    <section class="admin-main">
+      <header class="admin-topbar"><div><span class="eyebrow">SISTEMA DE COLMADO</span><h1 id="admin-page-title">Resumen general</h1></div><div class="topbar-right"><span class="live-dot"></span><span>Panel privado</span><button id="go-store" class="button button-outline" type="button">Ver catálogo ↗</button></div></header>
+      <div id="admin-content" class="admin-content"></div>
+    </section>
+  </main>
+
+  <div id="cart-modal" class="modal-backdrop" hidden>
+    <section class="modal modal-cart" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+      <div class="modal-heading"><div><span class="eyebrow">TU COMPRA</span><h2 id="cart-title">Carrito de compras</h2></div><button class="icon-button" data-close-modal="cart-modal" aria-label="Cerrar">×</button></div>
+      <div id="cart-items" class="cart-items"></div>
+      <div id="cart-totals" class="cart-totals"></div>
+      <form id="checkout-form" class="form-stack checkout-form">
+        <div class="form-two"><label>Nombre<input name="customerName" required minlength="2" placeholder="Tu nombre"></label><label>Teléfono<input name="customerPhone" required minlength="7" placeholder="809 000 0000"></label></div>
+        <label>Dirección<input name="address" required minlength="5" placeholder="Calle y número de casa"></label>
+        <div class="form-two"><label>Sector<input name="sector" placeholder="Sector / barrio"></label><label>Forma de pago<select name="paymentMethod"><option>Efectivo</option><option>Transferencia</option><option>Tarjeta</option><option>Fiado</option></select></label></div>
+        <label>Nota para el colmado<textarea name="note" rows="2" placeholder="Referencia de la casa, indicaciones…"></textarea></label>
+        <button class="button button-whatsapp button-wide" type="submit">Enviar pedido por WhatsApp <span>↗</span></button>
+        <small class="form-hint">El pedido se registra en el sistema antes de abrir WhatsApp. El colmado confirmará la disponibilidad y entrega.</small>
+      </form>
+    </section>
+  </div>
+
+  <div id="receipt-modal" class="modal-backdrop" hidden>
+    <section class="modal receipt-modal" role="dialog" aria-modal="true" aria-labelledby="receipt-title">
+      <div class="modal-heading"><div><span class="eyebrow">FACTURA GUARDADA</span><h2 id="receipt-title">Comprobante de venta</h2></div><button class="icon-button" data-close-modal="receipt-modal" aria-label="Cerrar">×</button></div>
+      <div id="receipt-body" class="receipt-body"></div>
+      <div class="modal-actions"><button id="receipt-print" class="button button-primary" type="button">Imprimir ticket</button><button class="button button-outline" data-close-modal="receipt-modal" type="button">Cerrar</button></div>
+    </section>
+  </div>
+  <script src="/app.js" defer></script>
+</body>
+</html>
