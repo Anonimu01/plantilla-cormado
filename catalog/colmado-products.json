@@ -10254,280 +10254,6 @@
     "variant_label": "Unidad / paquete / botella"
   },
   {
-    "catalog_key": "colmado-0637",
-    "sku": "COL-0637",
-    "name": "Arroz Campos  funda lb",
-    "category": "Abarrotes y Granos",
-    "description": "Arroz Campos, presentación funda funda lb.",
-    "modes": [
-      "unit"
-    ],
-    "detail_label": "Porción",
-    "unit_label": "Funda funda lb",
-    "low_stock": 3,
-    "family_key": "arroz-campos",
-    "family_name": "Arroz Campos",
-    "variant_label": "funda lb"
-  },
-  {
-    "catalog_key": "colmado-0638",
-    "sku": "COL-0638",
-    "name": "Arroz Campos https://img.plazalama.com.do/d6546e92-0661-4c84-d43b-1d2d56f45900/base funda lb",
-    "category": "Abarrotes y Granos",
-    "description": "Arroz Campos, presentación funda funda lb.",
-    "modes": [
-      "unit"
-    ],
-    "detail_label": "Porción",
-    "unit_label": "Funda funda lb",
-    "low_stock": 3,
-    "image_url": "https://plazalama.com.do/p/arroz-premium-grano-extra-largo-campos-fortificado-5-lb-7466555500151",
-    "image_source": "",
-    "image_license": "Imagen de fabricante o comercio; verificar autorización para uso comercial.",
-    "family_key": "arroz-campos",
-    "family_name": "Arroz Campos",
-    "variant_label": "https://img.plazalama.com.do/d6546e92-0661-4c84-d43b-1d2d56f45900/base funda lb"
-  },
-  {
-    "catalog_key": "colmado-0639",
-    "sku": "COL-0639",
-    "name": "Arroz Campos  saco lb",
-    "category": "Abarrotes y Granos",
-    "description": "Arroz Campos, presentación funda saco lb.",
-    "modes": [
-      "unit"
-    ],
-    "detail_label": "Porción",
-    "unit_label": "Funda saco lb",
-    "low_stock": 3,
-    "family_key": "arroz-campos",
-    "family_name": "Arroz Campos",
-    "variant_label": "saco lb"
-  },
-  {
-    "catalog_key": "colmado-0640",
-    "sku": "COL-0640",
-    "name": "Arroz Campos funda libra lb",
-    "category": "Abarrotes y Granos",
-    "description": "Arroz Campos, presentación funda libra lb.",
-    "modes": [
-      "unit"
-    ],
-    "detail_label": "Porción",
-    "unit_label": "Funda libra lb",
-    "low_stock": 3,
-    "family_key": "arroz-campos",
-    "family_name": "Arroz Campos",
-    "variant_label": "funda libra lb"
-  },
-  {
-    "catalog_key": "colmado-0641",
-    "sku": "COL-0641",
-    "name": "Arroz La Garza https://storage.googleapis.com/cloudcom_product_catalog_images_prod/64b50bae-db7b-4a59-80b2-8261de9c578e/big/7460083780146.jpg funda lb",
-    "category": "Abarrotes y Granos",
-    "description": "Arroz La Garza, presentación funda funda lb.",
-    "modes": [
-      "unit"
-    ],
-    "detail_label": "Porción",
-    "unit_label": "Funda funda lb",
-    "low_stock": 3,
-    "image_url": "https://supermercadosrd.com/productos/arroz-enriquecido-la-garza/17771",
-    "image_source": "",
-    "image_license": "Imagen de fabricante o comercio; verificar autorización para uso comercial.",
-    "family_key": "arroz-la-garza",
-    "family_name": "Arroz La Garza",
-    "variant_label": "https://storage.googleapis.com/cloudcom_product_catalog_images_prod/64b50bae-db7b-4a59-80b2-8261de9c578e/big/7460083780146.jpg funda lb"
-  },
-  {
-    "catalog_key": "colmado-0642",
-    "sku": "COL-0642",
-    "name": "Arroz La Garza https://gruporamos.vtexassets.com/arquivos/ids/167373/1-und-7460083780023.webp?v=639117243259330000 funda lb",
-    "category": "Abarrotes y Granos",
-    "description": "Arroz La Garza, presentación funda funda lb.",
-    "modes": [
-      "unit"
-    ],
-    "detail_label": "Porción",
-    "unit_label": "Funda funda lb",
-    "low_stock": 3,
-    "image_url": "https://www.sirena.do/la-garza-arroz-premium-20-lb-1020320/p",
-    "image_source": "",
-    "image_license": "Imagen de fabricante o comercio; verificar autorización para uso comercial.",
-    "family_key": "arroz-la-garza",
-    "family_name": "Arroz La Garza",
-    "variant_label": "https://gruporamos.vtexassets.com/arquivos/ids/167373/1-und-7460083780023.webp?v=639117243259330000 funda lb"
-  },
-  {
-    "catalog_key": "colmado-0643",
-    "sku": "COL-0643",
-    "name": "Arroz La Garza https://gruporamos.vtexassets.com/arquivos/ids/165414-800-800?aspect=true&height=800&v=639105870481970000&width=800 saco lb",
-    "category": "Abarrotes y Granos",
-    "description": "Arroz La Garza, presentación funda saco lb.",
-    "modes": [
-      "unit"
-    ],
-    "detail_label": "Porción",
-    "unit_label": "Funda saco lb",
-    "low_stock": 3,
-    "image_url": "https://www.sirena.do/la-garza-arroz-premium-30-lb-1020321/p",
-    "image_source": "",
-    "image_license": "Imagen de fabricante o comercio; verificar autorización para uso comercial.",
-    "family_key": "arroz-la-garza",
-    "family_name": "Arroz La Garza",
-    "variant_label": "https://gruporamos.vtexassets.com/arquivos/ids/165414-800-800?aspect=true&height=800&v=639105870481970000&width=800 saco lb"
-  },
-  {
-    "catalog_key": "colmado-0644",
-    "sku": "COL-0644",
-    "name": "Arroz La Garza funda libra lb",
-    "category": "Abarrotes y Granos",
-    "description": "Arroz La Garza, presentación funda libra lb.",
-    "modes": [
-      "unit"
-    ],
-    "detail_label": "Porción",
-    "unit_label": "Funda libra lb",
-    "low_stock": 3,
-    "family_key": "arroz-la-garza",
-    "family_name": "Arroz La Garza",
-    "variant_label": "funda libra lb"
-  },
-  {
-    "catalog_key": "colmado-0645",
-    "sku": "COL-0645",
-    "name": "Arroz Bisonó https://assets-sirenago.s3-us-west-1.amazonaws.com/product/large/00/00/02/ea/14485f18a2532258e5a096194f05bf43.png funda lb",
-    "category": "Abarrotes y Granos",
-    "description": "Arroz Bisonó, presentación funda funda lb.",
-    "modes": [
-      "unit"
-    ],
-    "detail_label": "Porción",
-    "unit_label": "Funda funda lb",
-    "low_stock": 3,
-    "image_url": "https://sirena.do/products/index/arroz-selecto-bisono-5-lbs",
-    "image_source": "",
-    "image_license": "Imagen de fabricante o comercio; verificar autorización para uso comercial.",
-    "family_key": "arroz-bison-",
-    "family_name": "Arroz Bisonó",
-    "variant_label": "https://assets-sirenago.s3-us-west-1.amazonaws.com/product/large/00/00/02/ea/14485f18a2532258e5a096194f05bf43.png funda lb"
-  },
-  {
-    "catalog_key": "colmado-0646",
-    "sku": "COL-0646",
-    "name": "Arroz Bisonó  funda lb",
-    "category": "Abarrotes y Granos",
-    "description": "Arroz Bisonó, presentación funda funda lb.",
-    "modes": [
-      "unit"
-    ],
-    "detail_label": "Porción",
-    "unit_label": "Funda funda lb",
-    "low_stock": 3,
-    "family_key": "arroz-bison-",
-    "family_name": "Arroz Bisonó",
-    "variant_label": "funda lb"
-  },
-  {
-    "catalog_key": "colmado-0647",
-    "sku": "COL-0647",
-    "name": "Arroz Bisonó  saco lb",
-    "category": "Abarrotes y Granos",
-    "description": "Arroz Bisonó, presentación funda saco lb.",
-    "modes": [
-      "unit"
-    ],
-    "detail_label": "Porción",
-    "unit_label": "Funda saco lb",
-    "low_stock": 3,
-    "family_key": "arroz-bison-",
-    "family_name": "Arroz Bisonó",
-    "variant_label": "saco lb"
-  },
-  {
-    "catalog_key": "colmado-0648",
-    "sku": "COL-0648",
-    "name": "Arroz Bisonó funda libra lb",
-    "category": "Abarrotes y Granos",
-    "description": "Arroz Bisonó, presentación funda libra lb.",
-    "modes": [
-      "unit"
-    ],
-    "detail_label": "Porción",
-    "unit_label": "Funda libra lb",
-    "low_stock": 3,
-    "family_key": "arroz-bison-",
-    "family_name": "Arroz Bisonó",
-    "variant_label": "funda libra lb"
-  },
-  {
-    "catalog_key": "colmado-0649",
-    "sku": "COL-0649",
-    "name": "Arroz Pimco  funda lb",
-    "category": "Abarrotes y Granos",
-    "description": "Arroz Pimco, presentación funda funda lb.",
-    "modes": [
-      "unit"
-    ],
-    "detail_label": "Porción",
-    "unit_label": "Funda funda lb",
-    "low_stock": 3,
-    "family_key": "arroz-pimco",
-    "family_name": "Arroz Pimco",
-    "variant_label": "funda lb"
-  },
-  {
-    "catalog_key": "colmado-0650",
-    "sku": "COL-0650",
-    "name": "Arroz Pimco https://assets-sirenago.s3-us-west-1.amazonaws.com/product/large/00/00/00/cd/2c63d849fbf985ffcb6db56a1fac0d1c.png funda lb",
-    "category": "Abarrotes y Granos",
-    "description": "Arroz Pimco, presentación funda funda lb.",
-    "modes": [
-      "unit"
-    ],
-    "detail_label": "Porción",
-    "unit_label": "Funda funda lb",
-    "low_stock": 3,
-    "image_url": "https://sirena.do/products/index/arroz-pimco-selecto-10-lbs",
-    "image_source": "",
-    "image_license": "Imagen de fabricante o comercio; verificar autorización para uso comercial.",
-    "family_key": "arroz-pimco",
-    "family_name": "Arroz Pimco",
-    "variant_label": "https://assets-sirenago.s3-us-west-1.amazonaws.com/product/large/00/00/00/cd/2c63d849fbf985ffcb6db56a1fac0d1c.png funda lb"
-  },
-  {
-    "catalog_key": "colmado-0651",
-    "sku": "COL-0651",
-    "name": "Arroz Pimco  saco lb",
-    "category": "Abarrotes y Granos",
-    "description": "Arroz Pimco, presentación funda saco lb.",
-    "modes": [
-      "unit"
-    ],
-    "detail_label": "Porción",
-    "unit_label": "Funda saco lb",
-    "low_stock": 3,
-    "family_key": "arroz-pimco",
-    "family_name": "Arroz Pimco",
-    "variant_label": "saco lb"
-  },
-  {
-    "catalog_key": "colmado-0652",
-    "sku": "COL-0652",
-    "name": "Arroz Pimco funda libra lb",
-    "category": "Abarrotes y Granos",
-    "description": "Arroz Pimco, presentación funda libra lb.",
-    "modes": [
-      "unit"
-    ],
-    "detail_label": "Porción",
-    "unit_label": "Funda libra lb",
-    "low_stock": 3,
-    "family_key": "arroz-pimco",
-    "family_name": "Arroz Pimco",
-    "variant_label": "funda libra lb"
-  },
-  {
     "catalog_key": "colmado-0653",
     "sku": "COL-0653",
     "name": "Cerveza Presidente caja 24 botellas 12 oz",
@@ -10615,5 +10341,359 @@
     "family_key": "cerveza-the",
     "family_name": "Cerveza The",
     "variant_label": "One caja 24 botellas 12 oz"
+  },
+  {
+    "catalog_key": "colmado-0642",
+    "sku": "COL-0642",
+    "name": "Arroz Campos paquete 1 lb",
+    "category": "Abarrotes y Granos",
+    "description": "Arroz Campos, presentación funda 1 lb.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Funda 1 lb",
+    "low_stock": 3,
+    "family_key": "arroz-campos",
+    "family_name": "Arroz Campos",
+    "variant_label": "Funda 1 lb"
+  },
+  {
+    "catalog_key": "colmado-0643",
+    "sku": "COL-0643",
+    "name": "Arroz Campos paquete 5 lb",
+    "category": "Abarrotes y Granos",
+    "description": "Arroz Campos, presentación funda 5 lb.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Funda 5 lb",
+    "low_stock": 3,
+    "family_key": "arroz-campos",
+    "family_name": "Arroz Campos",
+    "variant_label": "Funda 5 lb",
+    "image_url": "https://img.plazalama.com.do/d6546e92-0661-4c84-d43b-1d2d56f45900/base",
+    "image_source": "https://plazalama.com.do/p/arroz-premium-grano-extra-largo-campos-fortificado-5-lb-7466555500151",
+    "image_license": "Imagen publicada por fabricante o comercio; verificar autorización para uso comercial."
+  },
+  {
+    "catalog_key": "colmado-0644",
+    "sku": "COL-0644",
+    "name": "Arroz Campos paquete 10 lb",
+    "category": "Abarrotes y Granos",
+    "description": "Arroz Campos, presentación funda 10 lb.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Funda 10 lb",
+    "low_stock": 3,
+    "family_key": "arroz-campos",
+    "family_name": "Arroz Campos",
+    "variant_label": "Funda 10 lb"
+  },
+  {
+    "catalog_key": "colmado-0645",
+    "sku": "COL-0645",
+    "name": "Arroz Campos paquete 20 lb",
+    "category": "Abarrotes y Granos",
+    "description": "Arroz Campos, presentación funda 20 lb.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Funda 20 lb",
+    "low_stock": 3,
+    "family_key": "arroz-campos",
+    "family_name": "Arroz Campos",
+    "variant_label": "Funda 20 lb"
+  },
+  {
+    "catalog_key": "colmado-0646",
+    "sku": "COL-0646",
+    "name": "Arroz Campos saco 30 lb",
+    "category": "Abarrotes y Granos",
+    "description": "Arroz Campos, presentación saco 30 lb.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Saco 30 lb",
+    "low_stock": 3,
+    "family_key": "arroz-campos",
+    "family_name": "Arroz Campos",
+    "variant_label": "Saco 30 lb"
+  },
+  {
+    "catalog_key": "colmado-0647",
+    "sku": "COL-0647",
+    "name": "Arroz Campos saco 50 lb",
+    "category": "Abarrotes y Granos",
+    "description": "Arroz Campos, presentación saco 50 lb.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Saco 50 lb",
+    "low_stock": 3,
+    "family_key": "arroz-campos",
+    "family_name": "Arroz Campos",
+    "variant_label": "Saco 50 lb"
+  },
+  {
+    "catalog_key": "colmado-0648",
+    "sku": "COL-0648",
+    "name": "Arroz Campos a granel",
+    "category": "Abarrotes y Granos",
+    "description": "Arroz Campos, presentación a granel · por libra.",
+    "modes": [
+      "lb"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "A granel · por libra",
+    "low_stock": 5,
+    "family_key": "arroz-campos",
+    "family_name": "Arroz Campos",
+    "variant_label": "A granel · por libra"
+  },
+  {
+    "catalog_key": "colmado-0649",
+    "sku": "COL-0649",
+    "name": "Arroz La Garza paquete 10 lb",
+    "category": "Abarrotes y Granos",
+    "description": "Arroz La Garza, presentación funda 10 lb.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Funda 10 lb",
+    "low_stock": 3,
+    "family_key": "arroz-la-garza",
+    "family_name": "Arroz La Garza",
+    "variant_label": "Funda 10 lb",
+    "image_url": "https://storage.googleapis.com/cloudcom_product_catalog_images_prod/64b50bae-db7b-4a59-80b2-8261de9c578e/big/7460083780146.jpg",
+    "image_source": "https://supermercadosrd.com/productos/arroz-enriquecido-la-garza/17771",
+    "image_license": "Imagen publicada por fabricante o comercio; verificar autorización para uso comercial."
+  },
+  {
+    "catalog_key": "colmado-0650",
+    "sku": "COL-0650",
+    "name": "Arroz La Garza paquete 20 lb",
+    "category": "Abarrotes y Granos",
+    "description": "Arroz La Garza, presentación funda 20 lb.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Funda 20 lb",
+    "low_stock": 3,
+    "family_key": "arroz-la-garza",
+    "family_name": "Arroz La Garza",
+    "variant_label": "Funda 20 lb",
+    "image_url": "https://gruporamos.vtexassets.com/arquivos/ids/167373/1-und-7460083780023.webp?v=639117243259330000",
+    "image_source": "https://www.sirena.do/la-garza-arroz-premium-20-lb-1020320/p",
+    "image_license": "Imagen publicada por fabricante o comercio; verificar autorización para uso comercial."
+  },
+  {
+    "catalog_key": "colmado-0651",
+    "sku": "COL-0651",
+    "name": "Arroz La Garza saco 30 lb",
+    "category": "Abarrotes y Granos",
+    "description": "Arroz La Garza, presentación saco 30 lb.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Saco 30 lb",
+    "low_stock": 3,
+    "family_key": "arroz-la-garza",
+    "family_name": "Arroz La Garza",
+    "variant_label": "Saco 30 lb",
+    "image_url": "https://gruporamos.vtexassets.com/arquivos/ids/165414-800-800?aspect=true&height=800&v=639105870481970000&width=800",
+    "image_source": "https://www.sirena.do/la-garza-arroz-premium-30-lb-1020321/p",
+    "image_license": "Imagen publicada por fabricante o comercio; verificar autorización para uso comercial."
+  },
+  {
+    "catalog_key": "colmado-0652",
+    "sku": "COL-0652",
+    "name": "Arroz La Garza a granel",
+    "category": "Abarrotes y Granos",
+    "description": "Arroz La Garza, presentación a granel · por libra.",
+    "modes": [
+      "lb"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "A granel · por libra",
+    "low_stock": 5,
+    "family_key": "arroz-la-garza",
+    "family_name": "Arroz La Garza",
+    "variant_label": "A granel · por libra"
+  },
+  {
+    "catalog_key": "colmado-0653",
+    "sku": "COL-0653",
+    "name": "Arroz Bisonó paquete 5 lb",
+    "category": "Abarrotes y Granos",
+    "description": "Arroz Bisonó, presentación funda 5 lb.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Funda 5 lb",
+    "low_stock": 3,
+    "family_key": "arroz-bisono",
+    "family_name": "Arroz Bisonó",
+    "variant_label": "Funda 5 lb",
+    "image_url": "https://assets-sirenago.s3-us-west-1.amazonaws.com/product/large/00/00/02/ea/14485f18a2532258e5a096194f05bf43.png",
+    "image_source": "https://sirena.do/products/index/arroz-selecto-bisono-5-lbs",
+    "image_license": "Imagen publicada por fabricante o comercio; verificar autorización para uso comercial."
+  },
+  {
+    "catalog_key": "colmado-0654",
+    "sku": "COL-0654",
+    "name": "Arroz Bisonó paquete 10 lb",
+    "category": "Abarrotes y Granos",
+    "description": "Arroz Bisonó, presentación funda 10 lb.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Funda 10 lb",
+    "low_stock": 3,
+    "family_key": "arroz-bisono",
+    "family_name": "Arroz Bisonó",
+    "variant_label": "Funda 10 lb"
+  },
+  {
+    "catalog_key": "colmado-0655",
+    "sku": "COL-0655",
+    "name": "Arroz Bisonó paquete 20 lb",
+    "category": "Abarrotes y Granos",
+    "description": "Arroz Bisonó, presentación funda 20 lb.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Funda 20 lb",
+    "low_stock": 3,
+    "family_key": "arroz-bisono",
+    "family_name": "Arroz Bisonó",
+    "variant_label": "Funda 20 lb"
+  },
+  {
+    "catalog_key": "colmado-0656",
+    "sku": "COL-0656",
+    "name": "Arroz Bisonó saco 50 lb",
+    "category": "Abarrotes y Granos",
+    "description": "Arroz Bisonó, presentación saco 50 lb.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Saco 50 lb",
+    "low_stock": 3,
+    "family_key": "arroz-bisono",
+    "family_name": "Arroz Bisonó",
+    "variant_label": "Saco 50 lb"
+  },
+  {
+    "catalog_key": "colmado-0657",
+    "sku": "COL-0657",
+    "name": "Arroz Bisonó a granel",
+    "category": "Abarrotes y Granos",
+    "description": "Arroz Bisonó, presentación a granel · por libra.",
+    "modes": [
+      "lb"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "A granel · por libra",
+    "low_stock": 5,
+    "family_key": "arroz-bisono",
+    "family_name": "Arroz Bisonó",
+    "variant_label": "A granel · por libra"
+  },
+  {
+    "catalog_key": "colmado-0658",
+    "sku": "COL-0658",
+    "name": "Arroz Pimco paquete 5 lb",
+    "category": "Abarrotes y Granos",
+    "description": "Arroz Pimco, presentación funda 5 lb.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Funda 5 lb",
+    "low_stock": 3,
+    "family_key": "arroz-pimco",
+    "family_name": "Arroz Pimco",
+    "variant_label": "Funda 5 lb"
+  },
+  {
+    "catalog_key": "colmado-0659",
+    "sku": "COL-0659",
+    "name": "Arroz Pimco paquete 10 lb",
+    "category": "Abarrotes y Granos",
+    "description": "Arroz Pimco, presentación funda 10 lb.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Funda 10 lb",
+    "low_stock": 3,
+    "family_key": "arroz-pimco",
+    "family_name": "Arroz Pimco",
+    "variant_label": "Funda 10 lb",
+    "image_url": "https://assets-sirenago.s3-us-west-1.amazonaws.com/product/large/00/00/00/cd/2c63d849fbf985ffcb6db56a1fac0d1c.png",
+    "image_source": "https://sirena.do/products/index/arroz-pimco-selecto-10-lbs",
+    "image_license": "Imagen publicada por fabricante o comercio; verificar autorización para uso comercial."
+  },
+  {
+    "catalog_key": "colmado-0660",
+    "sku": "COL-0660",
+    "name": "Arroz Pimco paquete 20 lb",
+    "category": "Abarrotes y Granos",
+    "description": "Arroz Pimco, presentación funda 20 lb.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Funda 20 lb",
+    "low_stock": 3,
+    "family_key": "arroz-pimco",
+    "family_name": "Arroz Pimco",
+    "variant_label": "Funda 20 lb"
+  },
+  {
+    "catalog_key": "colmado-0661",
+    "sku": "COL-0661",
+    "name": "Arroz Pimco saco 30 lb",
+    "category": "Abarrotes y Granos",
+    "description": "Arroz Pimco, presentación saco 30 lb.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Saco 30 lb",
+    "low_stock": 3,
+    "family_key": "arroz-pimco",
+    "family_name": "Arroz Pimco",
+    "variant_label": "Saco 30 lb"
+  },
+  {
+    "catalog_key": "colmado-0662",
+    "sku": "COL-0662",
+    "name": "Arroz Pimco a granel",
+    "category": "Abarrotes y Granos",
+    "description": "Arroz Pimco, presentación a granel · por libra.",
+    "modes": [
+      "lb"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "A granel · por libra",
+    "low_stock": 5,
+    "family_key": "arroz-pimco",
+    "family_name": "Arroz Pimco",
+    "variant_label": "A granel · por libra"
   }
 ]
