@@ -336,8 +336,13 @@ app.post("/api/admin/employees",authenticate,requireArea("empleados"),asyncRoute
 app.put("/api/admin/employees/:id",authenticate,requireArea("empleados"),asyncRoute(async(req,res)=>{
   const id=Number(req.params.id);if(id===Number(req.user.id)&&req.body.active===false) throw fail(400,"No puedes desactivar tu propio usuario.");
   const areas=Array.isArray(req.body.areas)?req.body.areas.filter(a=>AREAS.includes(a)):[];
-  const {rows}=await pool.query("UPDATE users SET name=$1,phone=$2,areas=$3::jsonb,shift=$4,active=$5 WHERE id=$6 AND role<>'admin' RETURNING id,username,name,phone,role,areas,shift,active",
-    [clean(req.body.name,100),clean(req.body.phone,40),JSON.stringify(areas),clean(req.body.shift,60),req.body.active!==false,id]);
+  const password=String(req.body.password||""),pin=String(req.body.pin||"");
+  if(password&&password.length<8) throw fail(400,"La nueva contraseña debe tener al menos 8 caracteres.");
+  if(pin&&(pin.length<4||pin.length>8||!Array.from(pin).every(ch=>ch>="0"&&ch<="9"))) throw fail(400,"El PIN debe contener entre 4 y 8 dígitos.");
+  const passwordHash=password?await bcrypt.hash(password,12):null;
+  const pinHash=pin?await bcrypt.hash(pin,10):null;
+  const {rows}=await pool.query("UPDATE users SET name=$1,phone=$2,areas=$3::jsonb,shift=$4,active=$5,password_hash=COALESCE($6,password_hash),pin_hash=COALESCE($7,pin_hash) WHERE id=$8 AND role<>'admin' RETURNING id,username,name,phone,role,areas,shift,active",
+    [clean(req.body.name,100),clean(req.body.phone,40),JSON.stringify(areas),clean(req.body.shift,60),req.body.active!==false,passwordHash,pinHash,id]);
   if(!rows[0]) throw fail(404,"Empleado no encontrado o no editable.");res.json({employee:rows[0]});
 }));
 
