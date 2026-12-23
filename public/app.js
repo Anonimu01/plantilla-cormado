@@ -210,7 +210,7 @@ function stat(label,value,icon,foot="") {
 async function renderDashboard(target) {
   const data=await api("/api/admin/dashboard");
   target.innerHTML=pageIntro("Resumen del negocio","Indicadores y actividad de hoy.")+
-    `<div class="stats-grid">${stat("Ventas de hoy",fmt(data.salesToday),"▤","Facturación interna y pedidos entregados")}${stat("Facturas de mostrador",data.invoicesToday,"▧","Ventas registradas en caja")}${stat("Pedidos abiertos",data.openOrders,"⌁","Pedidos pendientes de completar")}${stat("Productos bajos de stock",data.lowStock,"▥","Requieren reposición")}${stat("Ganancia estimada",fmt(data.estimatedProfitToday),"↗","Ventas menos costo registrado")}</div>
+    `<div class="stats-grid">${stat("Ventas de hoy",fmt(data.salesToday),"▤","Facturación interna y pedidos entregados")}${stat("Facturas de mostrador",data.invoicesToday,"▧","Ventas registradas en caja")}${stat("Pedidos abiertos",data.openOrders,"⌁","Pedidos pendientes de completar")}${stat("Productos bajos de stock",data.lowStock,"▥","Requieren reposición")}${stat("Ganancia estimada",data.costsConfigured?fmt(data.estimatedProfitToday):"Configurar costos","↗",data.costsConfigured?"Ventas menos costo por modalidad":"Completa costos por modalidad en Productos")}</div>
     <div class="panel-card"><div class="panel-heading"><h3>Pedidos recientes</h3><button class="mini-button" data-admin-view="pedidos">Ver todos</button></div>
     ${data.recentOrders.length?`<div class="data-table-wrap"><table><thead><tr><th>Pedido</th><th>Cliente</th><th>Total</th><th>Estado</th><th>Fecha</th></tr></thead><tbody>${data.recentOrders.map(o=>`<tr><td class="table-title">#${o.id}</td><td>${esc(o.customer_name)}</td><td>${fmt(o.total)}</td><td><div style="display:grid;gap:5px"><input class="mini-select" style="width:125px" data-delivery-person="${o.id}" value="${esc(o.delivery_person||"")}" placeholder="Nombre repartidor"><input class="mini-select" style="width:100px" data-delivery-cost="${o.id}" type="number" min="0" step=".01" value="${num(o.delivery_cost)}" aria-label="Costo delivery"></div></td><td>${statusPill(o.status)}</td><td><div style="display:grid;gap:5px"><select class="mini-select" data-order-status="${o.id}">${["Pendiente","Preparando","En camino","Entregado","Cancelado"].map(s=>`<option ${o.status===s?"selected":""}>${s}</option>`).join("")}</select><button type="button" class="mini-button" data-save-delivery="${o.id}">Guardar delivery</button></div></td></tr>`).join("")}</tbody></table></div>`:'<div class="empty-state">Todavía no hay pedidos registrados.</div>'}
     <div class="inline-note">Los importes reflejan las ventas registradas en el sistema. La ganancia estimada requiere configurar el costo de compra de cada producto.</div></div>`;
@@ -242,7 +242,9 @@ async function renderProducts(target) {
       ${priceInput("price_lb","Precio por libra (RD$)",p?.price_lb||0)}
       ${priceInput("price_detail","Precio al detalle (RD$)",p?.price_detail||0)}
       ${priceInput("price_unit","Precio por unidad (RD$)",p?.price_unit||0)}
-      ${priceInput("cost_price","Costo de compra unitario (RD$)",p?.cost_price||0)}
+      ${priceInput("cost_lb","Costo de compra por libra (RD$)",p?.cost_lb||0)}
+      ${priceInput("cost_detail","Costo de compra al detalle (RD$)",p?.cost_detail||0)}
+      ${priceInput("cost_unit","Costo de compra por unidad (RD$)",p?.cost_unit||0)}
       <div class="field"><label>Nombre del detalle</label><input name="detail_label" value="${esc(p?.detail_label||"Porción")}"></div>
       <div class="field"><label>Nombre de unidad</label><input name="unit_label" value="${esc(p?.unit_label||"Unidad")}"></div>
       ${priceInput("stock","Existencia actual",p?.stock||0)}
@@ -272,7 +274,7 @@ async function saveProduct(event) {
     const body={
       name:fd.get("name"),category:fd.get("category"),sku:fd.get("sku"),description:fd.get("description"),image_url:imageUrl,
       modes:$$('input[name="mode"]:checked',form).map(el=>el.value),
-      price_lb:fd.get("price_lb"),price_detail:fd.get("price_detail"),price_unit:fd.get("price_unit"),cost_price:fd.get("cost_price"),
+      price_lb:fd.get("price_lb"),price_detail:fd.get("price_detail"),price_unit:fd.get("price_unit"),cost_price:0,cost_lb:fd.get("cost_lb"),cost_detail:fd.get("cost_detail"),cost_unit:fd.get("cost_unit"),
       detail_label:fd.get("detail_label"),unit_label:fd.get("unit_label"),stock:fd.get("stock"),low_stock:fd.get("low_stock"),
       offer_price:fd.get("offer_price"),offer_start:fd.get("offer_start")||null,offer_end:fd.get("offer_end")||null,active:fd.get("active")==="true"
     };
