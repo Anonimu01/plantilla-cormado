@@ -9,16 +9,10 @@ const CATEGORY_ICONS = {
   "Bebidas y Refrescos":"🥤","Picadera / Dulces":"🍪","Limpieza y Hogar":"🧼",
   "Cuidado Personal":"🧴","Fiado / Combos":"🧺"
 };
-const AREA_INFO = {
-  dashboard:["Resumen","▦"], productos:["Productos","▣"], caja:["Caja / Facturación","▤"],
-  pedidos:["Pedidos / Delivery","⌁"], inventario:["Inventario","▥"], empleados:["Empleados","♙"],
-  cuadre:["Tirar cuadre","◷"], configuracion:["Configuración","⚙"]
-};
 const state = {
-  products:[], settings:{businessName:"Mi Colmado",deliveryFee:0,itbisEnabled:false,itbisRate:18},
-  category:"Todos", search:"", cart:[], user:null, areas:[], view:"dashboard",
-  adminProducts:[], invoices:[], employees:[], orders:[], inventory:[], productEditId:null, employeeEditId:null, posItems:[],
-  lastInvoice:null
+  products:[],
+  settings:{businessName:"Mi Colmado",deliveryFee:0,itbisEnabled:false,itbisRate:18},
+  category:"Todos",search:"",cart:[]
 };
 const fmt = (value) => new Intl.NumberFormat("es-DO",{style:"currency",currency:"DOP",minimumFractionDigits:2}).format(Number(value)||0);
 const num = (value) => Number.isFinite(Number(value)) ? Number(value) : 0;
@@ -36,12 +30,6 @@ async function api(url,options={}) {
 }
 const post = (url,body) => api(url,{method:"POST",body:JSON.stringify(body)});
 const put = (url,body) => api(url,{method:"PUT",body:JSON.stringify(body)});
-function showView(id) {
-  $("#public-view").hidden=id!=="public";
-  $("#public-header").hidden=id==="admin";
-  $("#auth-view").hidden=id!=="auth";
-  $("#admin-view").hidden=id!=="admin";
-}
 function activeOffer(product) {
   if(product.offer_price===null||product.offer_price===undefined) return false;
   const now=Date.now();
