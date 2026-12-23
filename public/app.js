@@ -457,7 +457,8 @@ async function submitInventory(event) {
 }
 async function submitEmployee(event) {
   event.preventDefault();const form=event.currentTarget,fd=new FormData(form);
-  const body={name:fd.get('name'),username:fd.get('username'),phone:fd.get('phone'),password:fd.get('password'),pin:fd.get('pin'),shift:fd.get('shift'),active:true,areas:$$('input[name="area"]:checked',form).map(x=>x.value)};
+  const currentEmployee=state.employees.find(e=>Number(e.id)===Number(state.employeeEditId));
+  const body={name:fd.get('name'),username:fd.get('username'),phone:fd.get('phone'),password:fd.get('password'),pin:fd.get('pin'),shift:fd.get('shift'),active:currentEmployee?.active??true,areas:$$('input[name="area"]:checked',form).map(x=>x.value)};
   try {
     if(state.employeeEditId) await put('/api/admin/employees/'+state.employeeEditId,body);
     else await post('/api/admin/employees',body);
