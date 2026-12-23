@@ -194,13 +194,14 @@ app.post("/api/logout",(req,res)=>{res.clearCookie("colmado_session",{httpOnly:t
 app.get("/api/admin/me",authenticate,(req,res)=>res.json({user:req.user,areas:AREAS}));
 
 app.get("/api/admin/dashboard",authenticate,requireArea("dashboard"),asyncRoute(async(req,res)=>{
-  const [sales,pending,low,recent]=await Promise.all([
+  const [sales,pending,low,recent,profit]=await Promise.all([
     pool.query("SELECT COALESCE((SELECT SUM(total) FROM invoices WHERE created_at::date=CURRENT_DATE),0)+COALESCE((SELECT SUM(total) FROM orders WHERE status='Entregado' AND created_at::date=CURRENT_DATE),0) AS sales_today,(SELECT COUNT(*) FROM invoices WHERE created_at::date=CURRENT_DATE)::int AS invoices_today,(SELECT COUNT(*) FROM orders WHERE status NOT IN ('Entregado','Cancelado'))::int AS open_orders"),
     pool.query("SELECT COUNT(*)::int AS count FROM orders WHERE status='Pendiente'"),
     pool.query("SELECT COUNT(*)::int AS count FROM products WHERE active=TRUE AND stock<=low_stock"),
-    pool.query("SELECT id,customer_name,total,status,created_at FROM orders ORDER BY created_at DESC LIMIT 6")
+    pool.query("SELECT id,customer_name,total,status,created_at FROM orders ORDER BY created_at DESC LIMIT 6"),
+    pool.query("SELECT COALESCE((SELECT SUM(COALESCE((item->>'lineTotal')::numeric,0)-COALESCE((item->>'unitCost')::numeric,0)*COALESCE((item->>'qty')::numeric,0)) FROM invoices i CROSS JOIN LATERAL jsonb_array_elements(i.items) item WHERE i.created_at::date=CURRENT_DATE),0)+COALESCE((SELECT SUM(COALESCE((item->>'lineTotal')::numeric,0)-COALESCE((item->>'unitCost')::numeric,0)*COALESCE((item->>'qty')::numeric,0)) FROM orders o CROSS JOIN LATERAL jsonb_array_elements(o.items) item WHERE o.status='Entregado' AND o.created_at::date=CURRENT_DATE),0) AS estimated_profit_today")
   ]);
-  res.json({salesToday:n(sales.rows[0].sales_today),invoicesToday:sales.rows[0].invoices_today,openOrders:sales.rows[0].open_orders,pendingOrders:pending.rows[0].count,lowStock:low.rows[0].count,recentOrders:recent.rows});
+  res.json({salesToday:n(sales.rows[0].sales_today),invoicesToday:sales.rows[0].invoices_today,openOrders:sales.rows[0].open_orders,pendingOrders:pending.rows[0].count,lowStock:low.rows[0].count,estimatedProfitToday:n(profit.rows[0].estimated_profit_today),recentOrders:recent.rows});
 }));
 
 app.get("/api/admin/products",authenticate,requireArea("productos"),asyncRoute(async(req,res)=>{const {rows}=await pool.query("SELECT * FROM products ORDER BY category,name");res.json({products:rows});}));
@@ -351,13 +352,15 @@ app.get("/api/admin/closings",authenticate,requireArea("cuadre"),asyncRoute(asyn
 app.post("/api/admin/closings",authenticate,requireArea("cuadre"),asyncRoute(async(req,res)=>{
   const date=/^\d{4}-\d{2}-\d{2}$/.test(req.body.date||"")?req.body.date:new Date().toISOString().slice(0,10);
   const declared=Math.max(0,money(req.body.cashDeclared));
-  const [invoices,orders]=await Promise.all([
+  const [invoices,orders,deliveryCosts]=await Promise.all([
     pool.query("SELECT payment_method,COALESCE(SUM(total),0) AS amount,COUNT(*)::int AS count FROM invoices WHERE created_at::date=$1 GROUP BY payment_method",[date]),
-    pool.query("SELECT payment_method,COALESCE(SUM(total),0) AS amount,COUNT(*)::int AS count FROM orders WHERE status='Entregado' AND created_at::date=$1 GROUP BY payment_method",[date])
+    pool.query("SELECT payment_method,COALESCE(SUM(total),0) AS amount,COUNT(*)::int AS count FROM orders WHERE status='Entregado' AND created_at::date=$1 GROUP BY payment_method",[date]),
+    pool.query("SELECT COALESCE(SUM(delivery_cost),0) AS amount FROM orders WHERE status='Entregado' AND created_at::date=$1",[date])
   ]);
   const payments={};for(const row of [...invoices.rows,...orders.rows]) payments[row.payment_method]=money((payments[row.payment_method]||0)+n(row.amount));
   const expected=money(payments.Efectivo||0),grand=money(Object.values(payments).reduce((sum,v)=>sum+v,0));
-  const totals={date,payments,grandTotal:grand,invoiceCount:invoices.rows.reduce((s,r)=>s+r.count,0),deliveredOrders:orders.rows.reduce((s,r)=>s+r.count,0)};
+  const totalDeliveryCost=money(deliveryCosts.rows[0].amount);
+  const totals={date,payments,grandTotal:grand,deliveryCosts:totalDeliveryCost,netAfterDeliveryCosts:money(grand-totalDeliveryCost),invoiceCount:invoices.rows.reduce((s,r)=>s+r.count,0),deliveredOrders:orders.rows.reduce((s,r)=>s+r.count,0)};
   const {rows}=await pool.query("INSERT INTO cash_closings(closing_date,totals,cash_declared,cash_expected,difference,employee_id) VALUES($1,$2::jsonb,$3,$4,$5,$6) RETURNING *",[date,JSON.stringify(totals),declared,expected,money(declared-expected),req.user.id]);
   res.status(201).json({closing:rows[0]});
 }));
