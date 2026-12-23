@@ -1,0 +1,6034 @@
+[
+  {
+    "catalog_key": "colmado-0001",
+    "sku": "COL-0001",
+    "name": "Arroz selecto a granel",
+    "category": "Abarrotes y Granos",
+    "description": "Granos y productos secos de despensa.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Paquete / unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0002",
+    "sku": "COL-0002",
+    "name": "Arroz súper selecto a granel",
+    "category": "Abarrotes y Granos",
+    "description": "Granos y productos secos de despensa.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Paquete / unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0003",
+    "sku": "COL-0003",
+    "name": "Arroz premium a granel",
+    "category": "Abarrotes y Granos",
+    "description": "Granos y productos secos de despensa.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Paquete / unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0004",
+    "sku": "COL-0004",
+    "name": "Arroz integral a granel",
+    "category": "Abarrotes y Granos",
+    "description": "Granos y productos secos de despensa.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Paquete / unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0005",
+    "sku": "COL-0005",
+    "name": "Arroz parbolizado a granel",
+    "category": "Abarrotes y Granos",
+    "description": "Granos y productos secos de despensa.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Paquete / unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0006",
+    "sku": "COL-0006",
+    "name": "Arroz selecto paquete 1 lb",
+    "category": "Abarrotes y Granos",
+    "description": "Granos y productos secos de despensa.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Paquete / unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0007",
+    "sku": "COL-0007",
+    "name": "Arroz selecto paquete 5 lb",
+    "category": "Abarrotes y Granos",
+    "description": "Granos y productos secos de despensa.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Paquete / unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0008",
+    "sku": "COL-0008",
+    "name": "Arroz selecto paquete 10 lb",
+    "category": "Abarrotes y Granos",
+    "description": "Granos y productos secos de despensa.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Paquete / unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0009",
+    "sku": "COL-0009",
+    "name": "Arroz selecto saco 25 lb",
+    "category": "Abarrotes y Granos",
+    "description": "Granos y productos secos de despensa.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Paquete / unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0010",
+    "sku": "COL-0010",
+    "name": "Habichuelas rojas a granel",
+    "category": "Abarrotes y Granos",
+    "description": "Granos y productos secos de despensa.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Paquete / unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0011",
+    "sku": "COL-0011",
+    "name": "Habichuelas negras a granel",
+    "category": "Abarrotes y Granos",
+    "description": "Granos y productos secos de despensa.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Paquete / unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0012",
+    "sku": "COL-0012",
+    "name": "Habichuelas blancas a granel",
+    "category": "Abarrotes y Granos",
+    "description": "Granos y productos secos de despensa.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Paquete / unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0013",
+    "sku": "COL-0013",
+    "name": "Habichuelas pintas a granel",
+    "category": "Abarrotes y Granos",
+    "description": "Granos y productos secos de despensa.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Paquete / unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0014",
+    "sku": "COL-0014",
+    "name": "Lentejas a granel",
+    "category": "Abarrotes y Granos",
+    "description": "Granos y productos secos de despensa.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Paquete / unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0015",
+    "sku": "COL-0015",
+    "name": "Garbanzos a granel",
+    "category": "Abarrotes y Granos",
+    "description": "Granos y productos secos de despensa.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Paquete / unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0016",
+    "sku": "COL-0016",
+    "name": "Guandules secos a granel",
+    "category": "Abarrotes y Granos",
+    "description": "Granos y productos secos de despensa.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Paquete / unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0017",
+    "sku": "COL-0017",
+    "name": "Habas secas a granel",
+    "category": "Abarrotes y Granos",
+    "description": "Granos y productos secos de despensa.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Paquete / unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0018",
+    "sku": "COL-0018",
+    "name": "Maíz seco a granel",
+    "category": "Abarrotes y Granos",
+    "description": "Granos y productos secos de despensa.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Paquete / unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0019",
+    "sku": "COL-0019",
+    "name": "Azúcar blanca a granel",
+    "category": "Abarrotes y Granos",
+    "description": "Granos y productos secos de despensa.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Paquete / unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0020",
+    "sku": "COL-0020",
+    "name": "Azúcar crema a granel",
+    "category": "Abarrotes y Granos",
+    "description": "Granos y productos secos de despensa.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Paquete / unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0021",
+    "sku": "COL-0021",
+    "name": "Azúcar refino paquete 1 lb",
+    "category": "Abarrotes y Granos",
+    "description": "Granos y productos secos de despensa.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Paquete / unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0022",
+    "sku": "COL-0022",
+    "name": "Azúcar morena paquete 1 lb",
+    "category": "Abarrotes y Granos",
+    "description": "Granos y productos secos de despensa.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Paquete / unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0023",
+    "sku": "COL-0023",
+    "name": "Sal molida paquete 1 lb",
+    "category": "Abarrotes y Granos",
+    "description": "Granos y productos secos de despensa.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Paquete / unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0024",
+    "sku": "COL-0024",
+    "name": "Sal gruesa paquete 1 lb",
+    "category": "Abarrotes y Granos",
+    "description": "Granos y productos secos de despensa.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Paquete / unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0025",
+    "sku": "COL-0025",
+    "name": "Harina de trigo paquete 1 lb",
+    "category": "Abarrotes y Granos",
+    "description": "Granos y productos secos de despensa.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Paquete / unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0026",
+    "sku": "COL-0026",
+    "name": "Harina de maíz paquete 1 lb",
+    "category": "Abarrotes y Granos",
+    "description": "Granos y productos secos de despensa.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Paquete / unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0027",
+    "sku": "COL-0027",
+    "name": "Harina de maíz Mazorca",
+    "category": "Abarrotes y Granos",
+    "description": "Granos y productos secos de despensa.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Paquete / unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0028",
+    "sku": "COL-0028",
+    "name": "Harina para pancakes",
+    "category": "Abarrotes y Granos",
+    "description": "Granos y productos secos de despensa.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Paquete / unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0029",
+    "sku": "COL-0029",
+    "name": "Avena en hojuelas paquete",
+    "category": "Abarrotes y Granos",
+    "description": "Granos y productos secos de despensa.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Paquete / unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0030",
+    "sku": "COL-0030",
+    "name": "Avena instantánea sobre",
+    "category": "Abarrotes y Granos",
+    "description": "Granos y productos secos de despensa.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Paquete / unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0031",
+    "sku": "COL-0031",
+    "name": "Espaguetis paquete",
+    "category": "Abarrotes y Granos",
+    "description": "Granos y productos secos de despensa.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Paquete / unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0032",
+    "sku": "COL-0032",
+    "name": "Coditos paquete",
+    "category": "Abarrotes y Granos",
+    "description": "Granos y productos secos de despensa.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Paquete / unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0033",
+    "sku": "COL-0033",
+    "name": "Macarrones paquete",
+    "category": "Abarrotes y Granos",
+    "description": "Granos y productos secos de despensa.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Paquete / unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0034",
+    "sku": "COL-0034",
+    "name": "Fideos para sopa paquete",
+    "category": "Abarrotes y Granos",
+    "description": "Granos y productos secos de despensa.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Paquete / unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0035",
+    "sku": "COL-0035",
+    "name": "Pasta de lasaña paquete",
+    "category": "Abarrotes y Granos",
+    "description": "Granos y productos secos de despensa.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Paquete / unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0036",
+    "sku": "COL-0036",
+    "name": "Maicena paquete",
+    "category": "Abarrotes y Granos",
+    "description": "Granos y productos secos de despensa.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Paquete / unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0037",
+    "sku": "COL-0037",
+    "name": "Cereal de maíz paquete",
+    "category": "Abarrotes y Granos",
+    "description": "Granos y productos secos de despensa.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Paquete / unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0038",
+    "sku": "COL-0038",
+    "name": "Cereal de avena paquete",
+    "category": "Abarrotes y Granos",
+    "description": "Granos y productos secos de despensa.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Paquete / unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0039",
+    "sku": "COL-0039",
+    "name": "Pan rallado paquete",
+    "category": "Abarrotes y Granos",
+    "description": "Granos y productos secos de despensa.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Paquete / unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0040",
+    "sku": "COL-0040",
+    "name": "Arroz La Garza paquete 5 lb",
+    "category": "Abarrotes y Granos",
+    "description": "Granos y productos secos de despensa.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Paquete / unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0041",
+    "sku": "COL-0041",
+    "name": "Arroz Líder paquete 10 lb",
+    "category": "Abarrotes y Granos",
+    "description": "Granos y productos secos de despensa.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Paquete / unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0042",
+    "sku": "COL-0042",
+    "name": "Habichuelas Victorina lata",
+    "category": "Abarrotes y Granos",
+    "description": "Granos y productos secos de despensa.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Paquete / unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0043",
+    "sku": "COL-0043",
+    "name": "Maíz en grano paquete",
+    "category": "Abarrotes y Granos",
+    "description": "Granos y productos secos de despensa.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Paquete / unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0044",
+    "sku": "COL-0044",
+    "name": "Arroz selecto por libra",
+    "category": "Abarrotes y Granos",
+    "description": "Producto vendido al peso; la existencia se registra en libras.",
+    "modes": [
+      "lb"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Libra",
+    "low_stock": 8
+  },
+  {
+    "catalog_key": "colmado-0045",
+    "sku": "COL-0045",
+    "name": "Habichuelas rojas por libra",
+    "category": "Abarrotes y Granos",
+    "description": "Producto vendido al peso; la existencia se registra en libras.",
+    "modes": [
+      "lb"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Libra",
+    "low_stock": 8
+  },
+  {
+    "catalog_key": "colmado-0046",
+    "sku": "COL-0046",
+    "name": "Habichuelas negras por libra",
+    "category": "Abarrotes y Granos",
+    "description": "Producto vendido al peso; la existencia se registra en libras.",
+    "modes": [
+      "lb"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Libra",
+    "low_stock": 8
+  },
+  {
+    "catalog_key": "colmado-0047",
+    "sku": "COL-0047",
+    "name": "Azúcar crema por libra",
+    "category": "Abarrotes y Granos",
+    "description": "Producto vendido al peso; la existencia se registra en libras.",
+    "modes": [
+      "lb"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Libra",
+    "low_stock": 8
+  },
+  {
+    "catalog_key": "colmado-0048",
+    "sku": "COL-0048",
+    "name": "Azúcar blanca por libra",
+    "category": "Abarrotes y Granos",
+    "description": "Producto vendido al peso; la existencia se registra en libras.",
+    "modes": [
+      "lb"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Libra",
+    "low_stock": 8
+  },
+  {
+    "catalog_key": "colmado-0049",
+    "sku": "COL-0049",
+    "name": "Harina de maíz por libra",
+    "category": "Abarrotes y Granos",
+    "description": "Producto vendido al peso; la existencia se registra en libras.",
+    "modes": [
+      "lb"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Libra",
+    "low_stock": 8
+  },
+  {
+    "catalog_key": "colmado-0050",
+    "sku": "COL-0050",
+    "name": "Avena por libra",
+    "category": "Abarrotes y Granos",
+    "description": "Producto vendido al peso; la existencia se registra en libras.",
+    "modes": [
+      "lb"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Libra",
+    "low_stock": 8
+  },
+  {
+    "catalog_key": "colmado-0051",
+    "sku": "COL-0051",
+    "name": "Maíz seco por libra",
+    "category": "Abarrotes y Granos",
+    "description": "Producto vendido al peso; la existencia se registra en libras.",
+    "modes": [
+      "lb"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Libra",
+    "low_stock": 8
+  },
+  {
+    "catalog_key": "colmado-0052",
+    "sku": "COL-0052",
+    "name": "Sardinas Líder en salsa de tomate 15 oz",
+    "category": "Enlatados y Conservas",
+    "description": "Conserva, salsa o aderezo empacado.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Lata / frasco / botella",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0053",
+    "sku": "COL-0053",
+    "name": "Sardinas en aceite 15 oz",
+    "category": "Enlatados y Conservas",
+    "description": "Conserva, salsa o aderezo empacado.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Lata / frasco / botella",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0054",
+    "sku": "COL-0054",
+    "name": "Atún en agua lata",
+    "category": "Enlatados y Conservas",
+    "description": "Conserva, salsa o aderezo empacado.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Lata / frasco / botella",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0055",
+    "sku": "COL-0055",
+    "name": "Atún en aceite lata",
+    "category": "Enlatados y Conservas",
+    "description": "Conserva, salsa o aderezo empacado.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Lata / frasco / botella",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0056",
+    "sku": "COL-0056",
+    "name": "Salchichas Vienna lata",
+    "category": "Enlatados y Conservas",
+    "description": "Conserva, salsa o aderezo empacado.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Lata / frasco / botella",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0057",
+    "sku": "COL-0057",
+    "name": "Jamón endiablado lata",
+    "category": "Enlatados y Conservas",
+    "description": "Conserva, salsa o aderezo empacado.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Lata / frasco / botella",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0058",
+    "sku": "COL-0058",
+    "name": "Maíz dulce lata",
+    "category": "Enlatados y Conservas",
+    "description": "Conserva, salsa o aderezo empacado.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Lata / frasco / botella",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0059",
+    "sku": "COL-0059",
+    "name": "Petit pois lata",
+    "category": "Enlatados y Conservas",
+    "description": "Conserva, salsa o aderezo empacado.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Lata / frasco / botella",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0060",
+    "sku": "COL-0060",
+    "name": "Vegetales mixtos lata",
+    "category": "Enlatados y Conservas",
+    "description": "Conserva, salsa o aderezo empacado.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Lata / frasco / botella",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0061",
+    "sku": "COL-0061",
+    "name": "Guandules verdes lata",
+    "category": "Enlatados y Conservas",
+    "description": "Conserva, salsa o aderezo empacado.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Lata / frasco / botella",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0062",
+    "sku": "COL-0062",
+    "name": "Habichuelas rojas guisadas lata",
+    "category": "Enlatados y Conservas",
+    "description": "Conserva, salsa o aderezo empacado.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Lata / frasco / botella",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0063",
+    "sku": "COL-0063",
+    "name": "Habichuelas negras guisadas lata",
+    "category": "Enlatados y Conservas",
+    "description": "Conserva, salsa o aderezo empacado.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Lata / frasco / botella",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0064",
+    "sku": "COL-0064",
+    "name": "Garbanzos cocidos lata",
+    "category": "Enlatados y Conservas",
+    "description": "Conserva, salsa o aderezo empacado.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Lata / frasco / botella",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0065",
+    "sku": "COL-0065",
+    "name": "Tomates pelados lata",
+    "category": "Enlatados y Conservas",
+    "description": "Conserva, salsa o aderezo empacado.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Lata / frasco / botella",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0066",
+    "sku": "COL-0066",
+    "name": "Pasta de tomate lata pequeña",
+    "category": "Enlatados y Conservas",
+    "description": "Conserva, salsa o aderezo empacado.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Lata / frasco / botella",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0067",
+    "sku": "COL-0067",
+    "name": "Pasta de tomate lata grande",
+    "category": "Enlatados y Conservas",
+    "description": "Conserva, salsa o aderezo empacado.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Lata / frasco / botella",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0068",
+    "sku": "COL-0068",
+    "name": "Salsa de tomate lata",
+    "category": "Enlatados y Conservas",
+    "description": "Conserva, salsa o aderezo empacado.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Lata / frasco / botella",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0069",
+    "sku": "COL-0069",
+    "name": "Cóctel de frutas lata",
+    "category": "Enlatados y Conservas",
+    "description": "Conserva, salsa o aderezo empacado.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Lata / frasco / botella",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0070",
+    "sku": "COL-0070",
+    "name": "Piña en rodajas lata",
+    "category": "Enlatados y Conservas",
+    "description": "Conserva, salsa o aderezo empacado.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Lata / frasco / botella",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0071",
+    "sku": "COL-0071",
+    "name": "Champiñones rebanados lata",
+    "category": "Enlatados y Conservas",
+    "description": "Conserva, salsa o aderezo empacado.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Lata / frasco / botella",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0072",
+    "sku": "COL-0072",
+    "name": "Crema de maíz lata",
+    "category": "Enlatados y Conservas",
+    "description": "Conserva, salsa o aderezo empacado.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Lata / frasco / botella",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0073",
+    "sku": "COL-0073",
+    "name": "Sopa de pollo en lata",
+    "category": "Enlatados y Conservas",
+    "description": "Conserva, salsa o aderezo empacado.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Lata / frasco / botella",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0074",
+    "sku": "COL-0074",
+    "name": "Sopa de tomate en lata",
+    "category": "Enlatados y Conservas",
+    "description": "Conserva, salsa o aderezo empacado.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Lata / frasco / botella",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0075",
+    "sku": "COL-0075",
+    "name": "Pimientos morrones en frasco",
+    "category": "Enlatados y Conservas",
+    "description": "Conserva, salsa o aderezo empacado.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Lata / frasco / botella",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0076",
+    "sku": "COL-0076",
+    "name": "Aceitunas verdes frasco",
+    "category": "Enlatados y Conservas",
+    "description": "Conserva, salsa o aderezo empacado.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Lata / frasco / botella",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0077",
+    "sku": "COL-0077",
+    "name": "Pepinillos en vinagre frasco",
+    "category": "Enlatados y Conservas",
+    "description": "Conserva, salsa o aderezo empacado.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Lata / frasco / botella",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0078",
+    "sku": "COL-0078",
+    "name": "Mermelada de fresa frasco",
+    "category": "Enlatados y Conservas",
+    "description": "Conserva, salsa o aderezo empacado.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Lata / frasco / botella",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0079",
+    "sku": "COL-0079",
+    "name": "Mantequilla de maní frasco",
+    "category": "Enlatados y Conservas",
+    "description": "Conserva, salsa o aderezo empacado.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Lata / frasco / botella",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0080",
+    "sku": "COL-0080",
+    "name": "Mayonesa Baldom frasco",
+    "category": "Enlatados y Conservas",
+    "description": "Conserva, salsa o aderezo empacado.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Lata / frasco / botella",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0081",
+    "sku": "COL-0081",
+    "name": "Mayonesa clásica frasco",
+    "category": "Enlatados y Conservas",
+    "description": "Conserva, salsa o aderezo empacado.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Lata / frasco / botella",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0082",
+    "sku": "COL-0082",
+    "name": "Ketchup frasco",
+    "category": "Enlatados y Conservas",
+    "description": "Conserva, salsa o aderezo empacado.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Lata / frasco / botella",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0083",
+    "sku": "COL-0083",
+    "name": "Mostaza frasco",
+    "category": "Enlatados y Conservas",
+    "description": "Conserva, salsa o aderezo empacado.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Lata / frasco / botella",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0084",
+    "sku": "COL-0084",
+    "name": "Salsa picante frasco",
+    "category": "Enlatados y Conservas",
+    "description": "Conserva, salsa o aderezo empacado.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Lata / frasco / botella",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0085",
+    "sku": "COL-0085",
+    "name": "Salsa inglesa botella",
+    "category": "Enlatados y Conservas",
+    "description": "Conserva, salsa o aderezo empacado.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Lata / frasco / botella",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0086",
+    "sku": "COL-0086",
+    "name": "Salsa de soya botella",
+    "category": "Enlatados y Conservas",
+    "description": "Conserva, salsa o aderezo empacado.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Lata / frasco / botella",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0087",
+    "sku": "COL-0087",
+    "name": "Vinagre blanco botella",
+    "category": "Enlatados y Conservas",
+    "description": "Conserva, salsa o aderezo empacado.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Lata / frasco / botella",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0088",
+    "sku": "COL-0088",
+    "name": "Vinagre de manzana botella",
+    "category": "Enlatados y Conservas",
+    "description": "Conserva, salsa o aderezo empacado.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Lata / frasco / botella",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0089",
+    "sku": "COL-0089",
+    "name": "Aderezo ranch botella",
+    "category": "Enlatados y Conservas",
+    "description": "Conserva, salsa o aderezo empacado.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Lata / frasco / botella",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0090",
+    "sku": "COL-0090",
+    "name": "Aderezo italiano botella",
+    "category": "Enlatados y Conservas",
+    "description": "Conserva, salsa o aderezo empacado.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Lata / frasco / botella",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0091",
+    "sku": "COL-0091",
+    "name": "Pollo entero fresco",
+    "category": "Carnes y Embutidos",
+    "description": "Carne, pollo, pescado o embutido vendido al peso.",
+    "modes": [
+      "lb"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Libra",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0092",
+    "sku": "COL-0092",
+    "name": "Pechuga de pollo",
+    "category": "Carnes y Embutidos",
+    "description": "Carne, pollo, pescado o embutido vendido al peso.",
+    "modes": [
+      "lb"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Libra",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0093",
+    "sku": "COL-0093",
+    "name": "Muslos de pollo",
+    "category": "Carnes y Embutidos",
+    "description": "Carne, pollo, pescado o embutido vendido al peso.",
+    "modes": [
+      "lb"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Libra",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0094",
+    "sku": "COL-0094",
+    "name": "Masa de pollo",
+    "category": "Carnes y Embutidos",
+    "description": "Carne, pollo, pescado o embutido vendido al peso.",
+    "modes": [
+      "lb"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Libra",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0095",
+    "sku": "COL-0095",
+    "name": "Alas de pollo",
+    "category": "Carnes y Embutidos",
+    "description": "Carne, pollo, pescado o embutido vendido al peso.",
+    "modes": [
+      "lb"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Libra",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0096",
+    "sku": "COL-0096",
+    "name": "Chicharrón de pollo",
+    "category": "Carnes y Embutidos",
+    "description": "Carne, pollo, pescado o embutido vendido al peso.",
+    "modes": [
+      "lb"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Libra",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0097",
+    "sku": "COL-0097",
+    "name": "Carne de res para guisar",
+    "category": "Carnes y Embutidos",
+    "description": "Carne, pollo, pescado o embutido vendido al peso.",
+    "modes": [
+      "lb"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Libra",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0098",
+    "sku": "COL-0098",
+    "name": "Carne molida de res",
+    "category": "Carnes y Embutidos",
+    "description": "Carne, pollo, pescado o embutido vendido al peso.",
+    "modes": [
+      "lb"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Libra",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0099",
+    "sku": "COL-0099",
+    "name": "Bistec de res",
+    "category": "Carnes y Embutidos",
+    "description": "Carne, pollo, pescado o embutido vendido al peso.",
+    "modes": [
+      "lb"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Libra",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0100",
+    "sku": "COL-0100",
+    "name": "Costilla de res",
+    "category": "Carnes y Embutidos",
+    "description": "Carne, pollo, pescado o embutido vendido al peso.",
+    "modes": [
+      "lb"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Libra",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0101",
+    "sku": "COL-0101",
+    "name": "Hígado de res",
+    "category": "Carnes y Embutidos",
+    "description": "Carne, pollo, pescado o embutido vendido al peso.",
+    "modes": [
+      "lb"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Libra",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0102",
+    "sku": "COL-0102",
+    "name": "Chuleta de cerdo",
+    "category": "Carnes y Embutidos",
+    "description": "Carne, pollo, pescado o embutido vendido al peso.",
+    "modes": [
+      "lb"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Libra",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0103",
+    "sku": "COL-0103",
+    "name": "Costilla de cerdo",
+    "category": "Carnes y Embutidos",
+    "description": "Carne, pollo, pescado o embutido vendido al peso.",
+    "modes": [
+      "lb"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Libra",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0104",
+    "sku": "COL-0104",
+    "name": "Carne de cerdo para guisar",
+    "category": "Carnes y Embutidos",
+    "description": "Carne, pollo, pescado o embutido vendido al peso.",
+    "modes": [
+      "lb"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Libra",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0105",
+    "sku": "COL-0105",
+    "name": "Longaniza fresca",
+    "category": "Carnes y Embutidos",
+    "description": "Carne, pollo, pescado o embutido vendido al peso.",
+    "modes": [
+      "lb"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Libra",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0106",
+    "sku": "COL-0106",
+    "name": "Chorizo parrillero",
+    "category": "Carnes y Embutidos",
+    "description": "Carne, pollo, pescado o embutido vendido al peso.",
+    "modes": [
+      "lb"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Libra",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0107",
+    "sku": "COL-0107",
+    "name": "Filete de pescado",
+    "category": "Carnes y Embutidos",
+    "description": "Carne, pollo, pescado o embutido vendido al peso.",
+    "modes": [
+      "lb"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Libra",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0108",
+    "sku": "COL-0108",
+    "name": "Pescado entero fresco",
+    "category": "Carnes y Embutidos",
+    "description": "Carne, pollo, pescado o embutido vendido al peso.",
+    "modes": [
+      "lb"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Libra",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0109",
+    "sku": "COL-0109",
+    "name": "Bacalao salado",
+    "category": "Carnes y Embutidos",
+    "description": "Carne, pollo, pescado o embutido vendido al peso.",
+    "modes": [
+      "lb"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Libra",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0110",
+    "sku": "COL-0110",
+    "name": "Camarones pequeños",
+    "category": "Carnes y Embutidos",
+    "description": "Carne, pollo, pescado o embutido vendido al peso.",
+    "modes": [
+      "lb"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Libra",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0111",
+    "sku": "COL-0111",
+    "name": "Salami Induveca Súper Especial",
+    "category": "Carnes y Embutidos",
+    "description": "Carne, pollo, pescado o embutido vendido al peso.",
+    "modes": [
+      "lb"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Libra",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0112",
+    "sku": "COL-0112",
+    "name": "Salami Induveca Cocido",
+    "category": "Carnes y Embutidos",
+    "description": "Carne, pollo, pescado o embutido vendido al peso.",
+    "modes": [
+      "lb"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Libra",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0113",
+    "sku": "COL-0113",
+    "name": "Salami Don Pedro",
+    "category": "Carnes y Embutidos",
+    "description": "Carne, pollo, pescado o embutido vendido al peso.",
+    "modes": [
+      "lb"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Libra",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0114",
+    "sku": "COL-0114",
+    "name": "Salchichas para hot dog",
+    "category": "Carnes y Embutidos",
+    "description": "Carne, pollo, pescado o embutido vendido al peso.",
+    "modes": [
+      "lb"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Libra",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0115",
+    "sku": "COL-0115",
+    "name": "Jamón de pierna rebanado",
+    "category": "Carnes y Embutidos",
+    "description": "Carne, pollo, pescado o embutido vendido al peso.",
+    "modes": [
+      "lb"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Libra",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0116",
+    "sku": "COL-0116",
+    "name": "Jamón de pavo rebanado",
+    "category": "Carnes y Embutidos",
+    "description": "Carne, pollo, pescado o embutido vendido al peso.",
+    "modes": [
+      "lb"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Libra",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0117",
+    "sku": "COL-0117",
+    "name": "Tocineta rebanada",
+    "category": "Carnes y Embutidos",
+    "description": "Carne, pollo, pescado o embutido vendido al peso.",
+    "modes": [
+      "lb"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Libra",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0118",
+    "sku": "COL-0118",
+    "name": "Mortadela rebanada",
+    "category": "Carnes y Embutidos",
+    "description": "Carne, pollo, pescado o embutido vendido al peso.",
+    "modes": [
+      "lb"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Libra",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0119",
+    "sku": "COL-0119",
+    "name": "Queso de hoja",
+    "category": "Carnes y Embutidos",
+    "description": "Carne, pollo, pescado o embutido vendido al peso.",
+    "modes": [
+      "lb"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Libra",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0120",
+    "sku": "COL-0120",
+    "name": "Queso blanco de freír",
+    "category": "Carnes y Embutidos",
+    "description": "Carne, pollo, pescado o embutido vendido al peso.",
+    "modes": [
+      "lb"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Libra",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0121",
+    "sku": "COL-0121",
+    "name": "Salami Induveca Súper Especial pieza",
+    "category": "Carnes y Embutidos",
+    "description": "Embutido empacado para venta por pieza o paquete.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Paquete / pieza",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0122",
+    "sku": "COL-0122",
+    "name": "Salchichas para hot dog paquete",
+    "category": "Carnes y Embutidos",
+    "description": "Embutido empacado para venta por pieza o paquete.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Paquete / pieza",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0123",
+    "sku": "COL-0123",
+    "name": "Longaniza empacada",
+    "category": "Carnes y Embutidos",
+    "description": "Embutido empacado para venta por pieza o paquete.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Paquete / pieza",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0124",
+    "sku": "COL-0124",
+    "name": "Plátano verde",
+    "category": "Frutas, Víveres y Vegetales",
+    "description": "Víveres, frutas y vegetales frescos; existencia registrada por libra.",
+    "modes": [
+      "lb"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Libra",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0125",
+    "sku": "COL-0125",
+    "name": "Plátano maduro",
+    "category": "Frutas, Víveres y Vegetales",
+    "description": "Víveres, frutas y vegetales frescos; existencia registrada por libra.",
+    "modes": [
+      "lb"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Libra",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0126",
+    "sku": "COL-0126",
+    "name": "Guineo verde",
+    "category": "Frutas, Víveres y Vegetales",
+    "description": "Víveres, frutas y vegetales frescos; existencia registrada por libra.",
+    "modes": [
+      "lb"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Libra",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0127",
+    "sku": "COL-0127",
+    "name": "Guineo maduro",
+    "category": "Frutas, Víveres y Vegetales",
+    "description": "Víveres, frutas y vegetales frescos; existencia registrada por libra.",
+    "modes": [
+      "lb"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Libra",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0128",
+    "sku": "COL-0128",
+    "name": "Yuca",
+    "category": "Frutas, Víveres y Vegetales",
+    "description": "Víveres, frutas y vegetales frescos; existencia registrada por libra.",
+    "modes": [
+      "lb"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Libra",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0129",
+    "sku": "COL-0129",
+    "name": "Yautía blanca",
+    "category": "Frutas, Víveres y Vegetales",
+    "description": "Víveres, frutas y vegetales frescos; existencia registrada por libra.",
+    "modes": [
+      "lb"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Libra",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0130",
+    "sku": "COL-0130",
+    "name": "Yautía amarilla",
+    "category": "Frutas, Víveres y Vegetales",
+    "description": "Víveres, frutas y vegetales frescos; existencia registrada por libra.",
+    "modes": [
+      "lb"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Libra",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0131",
+    "sku": "COL-0131",
+    "name": "Yame",
+    "category": "Frutas, Víveres y Vegetales",
+    "description": "Víveres, frutas y vegetales frescos; existencia registrada por libra.",
+    "modes": [
+      "lb"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Libra",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0132",
+    "sku": "COL-0132",
+    "name": "Batata",
+    "category": "Frutas, Víveres y Vegetales",
+    "description": "Víveres, frutas y vegetales frescos; existencia registrada por libra.",
+    "modes": [
+      "lb"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Libra",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0133",
+    "sku": "COL-0133",
+    "name": "Papa",
+    "category": "Frutas, Víveres y Vegetales",
+    "description": "Víveres, frutas y vegetales frescos; existencia registrada por libra.",
+    "modes": [
+      "lb"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Libra",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0134",
+    "sku": "COL-0134",
+    "name": "Papa roja",
+    "category": "Frutas, Víveres y Vegetales",
+    "description": "Víveres, frutas y vegetales frescos; existencia registrada por libra.",
+    "modes": [
+      "lb"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Libra",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0135",
+    "sku": "COL-0135",
+    "name": "Tayota",
+    "category": "Frutas, Víveres y Vegetales",
+    "description": "Víveres, frutas y vegetales frescos; existencia registrada por libra.",
+    "modes": [
+      "lb"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Libra",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0136",
+    "sku": "COL-0136",
+    "name": "Auyama",
+    "category": "Frutas, Víveres y Vegetales",
+    "description": "Víveres, frutas y vegetales frescos; existencia registrada por libra.",
+    "modes": [
+      "lb"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Libra",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0137",
+    "sku": "COL-0137",
+    "name": "Maíz tierno",
+    "category": "Frutas, Víveres y Vegetales",
+    "description": "Víveres, frutas y vegetales frescos; existencia registrada por libra.",
+    "modes": [
+      "lb"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Libra",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0138",
+    "sku": "COL-0138",
+    "name": "Cebolla roja",
+    "category": "Frutas, Víveres y Vegetales",
+    "description": "Víveres, frutas y vegetales frescos; existencia registrada por libra.",
+    "modes": [
+      "lb"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Libra",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0139",
+    "sku": "COL-0139",
+    "name": "Cebolla blanca",
+    "category": "Frutas, Víveres y Vegetales",
+    "description": "Víveres, frutas y vegetales frescos; existencia registrada por libra.",
+    "modes": [
+      "lb"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Libra",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0140",
+    "sku": "COL-0140",
+    "name": "Ajo",
+    "category": "Frutas, Víveres y Vegetales",
+    "description": "Víveres, frutas y vegetales frescos; existencia registrada por libra.",
+    "modes": [
+      "lb"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Libra",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0141",
+    "sku": "COL-0141",
+    "name": "Tomate bugalú",
+    "category": "Frutas, Víveres y Vegetales",
+    "description": "Víveres, frutas y vegetales frescos; existencia registrada por libra.",
+    "modes": [
+      "lb"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Libra",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0142",
+    "sku": "COL-0142",
+    "name": "Tomate de ensalada",
+    "category": "Frutas, Víveres y Vegetales",
+    "description": "Víveres, frutas y vegetales frescos; existencia registrada por libra.",
+    "modes": [
+      "lb"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Libra",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0143",
+    "sku": "COL-0143",
+    "name": "Ají cubanela",
+    "category": "Frutas, Víveres y Vegetales",
+    "description": "Víveres, frutas y vegetales frescos; existencia registrada por libra.",
+    "modes": [
+      "lb"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Libra",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0144",
+    "sku": "COL-0144",
+    "name": "Ají morrón verde",
+    "category": "Frutas, Víveres y Vegetales",
+    "description": "Víveres, frutas y vegetales frescos; existencia registrada por libra.",
+    "modes": [
+      "lb"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Libra",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0145",
+    "sku": "COL-0145",
+    "name": "Ají morrón rojo",
+    "category": "Frutas, Víveres y Vegetales",
+    "description": "Víveres, frutas y vegetales frescos; existencia registrada por libra.",
+    "modes": [
+      "lb"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Libra",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0146",
+    "sku": "COL-0146",
+    "name": "Zanahoria",
+    "category": "Frutas, Víveres y Vegetales",
+    "description": "Víveres, frutas y vegetales frescos; existencia registrada por libra.",
+    "modes": [
+      "lb"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Libra",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0147",
+    "sku": "COL-0147",
+    "name": "Repollo",
+    "category": "Frutas, Víveres y Vegetales",
+    "description": "Víveres, frutas y vegetales frescos; existencia registrada por libra.",
+    "modes": [
+      "lb"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Libra",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0148",
+    "sku": "COL-0148",
+    "name": "Lechuga",
+    "category": "Frutas, Víveres y Vegetales",
+    "description": "Víveres, frutas y vegetales frescos; existencia registrada por libra.",
+    "modes": [
+      "lb"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Libra",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0149",
+    "sku": "COL-0149",
+    "name": "Pepino",
+    "category": "Frutas, Víveres y Vegetales",
+    "description": "Víveres, frutas y vegetales frescos; existencia registrada por libra.",
+    "modes": [
+      "lb"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Libra",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0150",
+    "sku": "COL-0150",
+    "name": "Remolacha",
+    "category": "Frutas, Víveres y Vegetales",
+    "description": "Víveres, frutas y vegetales frescos; existencia registrada por libra.",
+    "modes": [
+      "lb"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Libra",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0151",
+    "sku": "COL-0151",
+    "name": "Berenjena",
+    "category": "Frutas, Víveres y Vegetales",
+    "description": "Víveres, frutas y vegetales frescos; existencia registrada por libra.",
+    "modes": [
+      "lb"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Libra",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0152",
+    "sku": "COL-0152",
+    "name": "Aguacate",
+    "category": "Frutas, Víveres y Vegetales",
+    "description": "Víveres, frutas y vegetales frescos; existencia registrada por libra.",
+    "modes": [
+      "lb"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Libra",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0153",
+    "sku": "COL-0153",
+    "name": "Limón",
+    "category": "Frutas, Víveres y Vegetales",
+    "description": "Víveres, frutas y vegetales frescos; existencia registrada por libra.",
+    "modes": [
+      "lb"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Libra",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0154",
+    "sku": "COL-0154",
+    "name": "Naranja agria",
+    "category": "Frutas, Víveres y Vegetales",
+    "description": "Víveres, frutas y vegetales frescos; existencia registrada por libra.",
+    "modes": [
+      "lb"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Libra",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0155",
+    "sku": "COL-0155",
+    "name": "Naranja dulce",
+    "category": "Frutas, Víveres y Vegetales",
+    "description": "Víveres, frutas y vegetales frescos; existencia registrada por libra.",
+    "modes": [
+      "lb"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Libra",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0156",
+    "sku": "COL-0156",
+    "name": "Chinola",
+    "category": "Frutas, Víveres y Vegetales",
+    "description": "Víveres, frutas y vegetales frescos; existencia registrada por libra.",
+    "modes": [
+      "lb"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Libra",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0157",
+    "sku": "COL-0157",
+    "name": "Piña",
+    "category": "Frutas, Víveres y Vegetales",
+    "description": "Víveres, frutas y vegetales frescos; existencia registrada por libra.",
+    "modes": [
+      "lb"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Libra",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0158",
+    "sku": "COL-0158",
+    "name": "Mango",
+    "category": "Frutas, Víveres y Vegetales",
+    "description": "Víveres, frutas y vegetales frescos; existencia registrada por libra.",
+    "modes": [
+      "lb"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Libra",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0159",
+    "sku": "COL-0159",
+    "name": "Cilantro ancho",
+    "category": "Frutas, Víveres y Vegetales",
+    "description": "Víveres, frutas y vegetales frescos; existencia registrada por libra.",
+    "modes": [
+      "lb"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Libra",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0160",
+    "sku": "COL-0160",
+    "name": "Verdura para sazón",
+    "category": "Frutas, Víveres y Vegetales",
+    "description": "Víveres, frutas y vegetales frescos; existencia registrada por libra.",
+    "modes": [
+      "lb"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Libra",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0161",
+    "sku": "COL-0161",
+    "name": "Apio",
+    "category": "Frutas, Víveres y Vegetales",
+    "description": "Víveres, frutas y vegetales frescos; existencia registrada por libra.",
+    "modes": [
+      "lb"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Libra",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0162",
+    "sku": "COL-0162",
+    "name": "Puerro",
+    "category": "Frutas, Víveres y Vegetales",
+    "description": "Víveres, frutas y vegetales frescos; existencia registrada por libra.",
+    "modes": [
+      "lb"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Libra",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0163",
+    "sku": "COL-0163",
+    "name": "Lechuga unidad",
+    "category": "Frutas, Víveres y Vegetales",
+    "description": "Producto fresco vendido por unidad.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0164",
+    "sku": "COL-0164",
+    "name": "Repollo unidad",
+    "category": "Frutas, Víveres y Vegetales",
+    "description": "Producto fresco vendido por unidad.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0165",
+    "sku": "COL-0165",
+    "name": "Auyama pieza",
+    "category": "Frutas, Víveres y Vegetales",
+    "description": "Producto fresco vendido por unidad.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0166",
+    "sku": "COL-0166",
+    "name": "Piña unidad",
+    "category": "Frutas, Víveres y Vegetales",
+    "description": "Producto fresco vendido por unidad.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0167",
+    "sku": "COL-0167",
+    "name": "Aguacate unidad",
+    "category": "Frutas, Víveres y Vegetales",
+    "description": "Producto fresco vendido por unidad.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0168",
+    "sku": "COL-0168",
+    "name": "Coco seco unidad",
+    "category": "Frutas, Víveres y Vegetales",
+    "description": "Producto fresco vendido por unidad.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0169",
+    "sku": "COL-0169",
+    "name": "Plátano verde unidad",
+    "category": "Frutas, Víveres y Vegetales",
+    "description": "Producto fresco vendido por unidad.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0170",
+    "sku": "COL-0170",
+    "name": "Plátano maduro unidad",
+    "category": "Frutas, Víveres y Vegetales",
+    "description": "Producto fresco vendido por unidad.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0171",
+    "sku": "COL-0171",
+    "name": "Yuca por pieza",
+    "category": "Frutas, Víveres y Vegetales",
+    "description": "Producto fresco vendido por unidad.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0172",
+    "sku": "COL-0172",
+    "name": "Ajo cabeza",
+    "category": "Frutas, Víveres y Vegetales",
+    "description": "Producto fresco vendido por unidad.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0173",
+    "sku": "COL-0173",
+    "name": "Limón unidad",
+    "category": "Frutas, Víveres y Vegetales",
+    "description": "Producto fresco vendido por unidad.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0174",
+    "sku": "COL-0174",
+    "name": "Leche Rica UHT entera 1 litro",
+    "category": "Lácteos y Huevos",
+    "description": "Lácteo refrigerado o empacado; conservar según la etiqueta.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Envase / paquete / litro",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0175",
+    "sku": "COL-0175",
+    "name": "Leche Rica UHT semidescremada 1 litro",
+    "category": "Lácteos y Huevos",
+    "description": "Lácteo refrigerado o empacado; conservar según la etiqueta.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Envase / paquete / litro",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0176",
+    "sku": "COL-0176",
+    "name": "Leche Rica UHT descremada 1 litro",
+    "category": "Lácteos y Huevos",
+    "description": "Lácteo refrigerado o empacado; conservar según la etiqueta.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Envase / paquete / litro",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0177",
+    "sku": "COL-0177",
+    "name": "Leche evaporada lata pequeña",
+    "category": "Lácteos y Huevos",
+    "description": "Lácteo refrigerado o empacado; conservar según la etiqueta.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Envase / paquete / litro",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0178",
+    "sku": "COL-0178",
+    "name": "Leche evaporada lata grande",
+    "category": "Lácteos y Huevos",
+    "description": "Lácteo refrigerado o empacado; conservar según la etiqueta.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Envase / paquete / litro",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0179",
+    "sku": "COL-0179",
+    "name": "Leche en polvo Milex bolsa",
+    "category": "Lácteos y Huevos",
+    "description": "Lácteo refrigerado o empacado; conservar según la etiqueta.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Envase / paquete / litro",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0180",
+    "sku": "COL-0180",
+    "name": "Leche en polvo Milex lata",
+    "category": "Lácteos y Huevos",
+    "description": "Lácteo refrigerado o empacado; conservar según la etiqueta.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Envase / paquete / litro",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0181",
+    "sku": "COL-0181",
+    "name": "Leche en polvo Nido lata",
+    "category": "Lácteos y Huevos",
+    "description": "Lácteo refrigerado o empacado; conservar según la etiqueta.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Envase / paquete / litro",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0182",
+    "sku": "COL-0182",
+    "name": "Leche en polvo Nido bolsa",
+    "category": "Lácteos y Huevos",
+    "description": "Lácteo refrigerado o empacado; conservar según la etiqueta.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Envase / paquete / litro",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0183",
+    "sku": "COL-0183",
+    "name": "Yogur natural vaso",
+    "category": "Lácteos y Huevos",
+    "description": "Lácteo refrigerado o empacado; conservar según la etiqueta.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Envase / paquete / litro",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0184",
+    "sku": "COL-0184",
+    "name": "Yogur de fresa vaso",
+    "category": "Lácteos y Huevos",
+    "description": "Lácteo refrigerado o empacado; conservar según la etiqueta.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Envase / paquete / litro",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0185",
+    "sku": "COL-0185",
+    "name": "Yogur bebible botella",
+    "category": "Lácteos y Huevos",
+    "description": "Lácteo refrigerado o empacado; conservar según la etiqueta.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Envase / paquete / litro",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0186",
+    "sku": "COL-0186",
+    "name": "Yogur familiar 1 litro",
+    "category": "Lácteos y Huevos",
+    "description": "Lácteo refrigerado o empacado; conservar según la etiqueta.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Envase / paquete / litro",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0187",
+    "sku": "COL-0187",
+    "name": "Queso mozzarella paquete",
+    "category": "Lácteos y Huevos",
+    "description": "Lácteo refrigerado o empacado; conservar según la etiqueta.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Envase / paquete / litro",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0188",
+    "sku": "COL-0188",
+    "name": "Queso amarillo rebanado paquete",
+    "category": "Lácteos y Huevos",
+    "description": "Lácteo refrigerado o empacado; conservar según la etiqueta.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Envase / paquete / litro",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0189",
+    "sku": "COL-0189",
+    "name": "Queso cheddar rebanado paquete",
+    "category": "Lácteos y Huevos",
+    "description": "Lácteo refrigerado o empacado; conservar según la etiqueta.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Envase / paquete / litro",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0190",
+    "sku": "COL-0190",
+    "name": "Queso crema envase",
+    "category": "Lácteos y Huevos",
+    "description": "Lácteo refrigerado o empacado; conservar según la etiqueta.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Envase / paquete / litro",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0191",
+    "sku": "COL-0191",
+    "name": "Queso crema pequeño",
+    "category": "Lácteos y Huevos",
+    "description": "Lácteo refrigerado o empacado; conservar según la etiqueta.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Envase / paquete / litro",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0192",
+    "sku": "COL-0192",
+    "name": "Mantequilla Rica barra",
+    "category": "Lácteos y Huevos",
+    "description": "Lácteo refrigerado o empacado; conservar según la etiqueta.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Envase / paquete / litro",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0193",
+    "sku": "COL-0193",
+    "name": "Margarina Manicera envase",
+    "category": "Lácteos y Huevos",
+    "description": "Lácteo refrigerado o empacado; conservar según la etiqueta.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Envase / paquete / litro",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0194",
+    "sku": "COL-0194",
+    "name": "Crema de leche caja",
+    "category": "Lácteos y Huevos",
+    "description": "Lácteo refrigerado o empacado; conservar según la etiqueta.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Envase / paquete / litro",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0195",
+    "sku": "COL-0195",
+    "name": "Crema agria envase",
+    "category": "Lácteos y Huevos",
+    "description": "Lácteo refrigerado o empacado; conservar según la etiqueta.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Envase / paquete / litro",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0196",
+    "sku": "COL-0196",
+    "name": "Leche chocolatada cajita",
+    "category": "Lácteos y Huevos",
+    "description": "Lácteo refrigerado o empacado; conservar según la etiqueta.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Envase / paquete / litro",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0197",
+    "sku": "COL-0197",
+    "name": "Leche condensada lata",
+    "category": "Lácteos y Huevos",
+    "description": "Lácteo refrigerado o empacado; conservar según la etiqueta.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Envase / paquete / litro",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0198",
+    "sku": "COL-0198",
+    "name": "Huevos unidad",
+    "category": "Lácteos y Huevos",
+    "description": "Huevos y productos de granja.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad / cartón",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0199",
+    "sku": "COL-0199",
+    "name": "Huevos media docena",
+    "category": "Lácteos y Huevos",
+    "description": "Huevos y productos de granja.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad / cartón",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0200",
+    "sku": "COL-0200",
+    "name": "Huevos cartón 12 unidades",
+    "category": "Lácteos y Huevos",
+    "description": "Huevos y productos de granja.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad / cartón",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0201",
+    "sku": "COL-0201",
+    "name": "Huevos cartón 30 unidades",
+    "category": "Lácteos y Huevos",
+    "description": "Huevos y productos de granja.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad / cartón",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0202",
+    "sku": "COL-0202",
+    "name": "Queso blanco de freír al peso",
+    "category": "Lácteos y Huevos",
+    "description": "Queso vendido al peso.",
+    "modes": [
+      "lb"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Libra",
+    "low_stock": 4
+  },
+  {
+    "catalog_key": "colmado-0203",
+    "sku": "COL-0203",
+    "name": "Queso amarillo al peso",
+    "category": "Lácteos y Huevos",
+    "description": "Queso vendido al peso.",
+    "modes": [
+      "lb"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Libra",
+    "low_stock": 4
+  },
+  {
+    "catalog_key": "colmado-0204",
+    "sku": "COL-0204",
+    "name": "Queso de hoja al peso",
+    "category": "Lácteos y Huevos",
+    "description": "Queso vendido al peso.",
+    "modes": [
+      "lb"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Libra",
+    "low_stock": 4
+  },
+  {
+    "catalog_key": "colmado-0205",
+    "sku": "COL-0205",
+    "name": "Pan sobao unidad",
+    "category": "Panadería y Desayuno",
+    "description": "Pan y productos para desayuno.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0206",
+    "sku": "COL-0206",
+    "name": "Pan de agua unidad",
+    "category": "Panadería y Desayuno",
+    "description": "Pan y productos para desayuno.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0207",
+    "sku": "COL-0207",
+    "name": "Pan de manteca unidad",
+    "category": "Panadería y Desayuno",
+    "description": "Pan y productos para desayuno.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0208",
+    "sku": "COL-0208",
+    "name": "Pan integral paquete",
+    "category": "Panadería y Desayuno",
+    "description": "Pan y productos para desayuno.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0209",
+    "sku": "COL-0209",
+    "name": "Pan de sandwich blanco paquete",
+    "category": "Panadería y Desayuno",
+    "description": "Pan y productos para desayuno.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0210",
+    "sku": "COL-0210",
+    "name": "Pan de sandwich integral paquete",
+    "category": "Panadería y Desayuno",
+    "description": "Pan y productos para desayuno.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0211",
+    "sku": "COL-0211",
+    "name": "Pan para hamburguesa paquete",
+    "category": "Panadería y Desayuno",
+    "description": "Pan y productos para desayuno.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0212",
+    "sku": "COL-0212",
+    "name": "Pan para hot dog paquete",
+    "category": "Panadería y Desayuno",
+    "description": "Pan y productos para desayuno.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0213",
+    "sku": "COL-0213",
+    "name": "Pan tostado paquete",
+    "category": "Panadería y Desayuno",
+    "description": "Pan y productos para desayuno.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0214",
+    "sku": "COL-0214",
+    "name": "Galletas de soda paquete",
+    "category": "Panadería y Desayuno",
+    "description": "Pan y productos para desayuno.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0215",
+    "sku": "COL-0215",
+    "name": "Casabe paquete",
+    "category": "Panadería y Desayuno",
+    "description": "Pan y productos para desayuno.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0216",
+    "sku": "COL-0216",
+    "name": "Arepa de maíz unidad",
+    "category": "Panadería y Desayuno",
+    "description": "Pan y productos para desayuno.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0217",
+    "sku": "COL-0217",
+    "name": "Tortillas de harina paquete",
+    "category": "Panadería y Desayuno",
+    "description": "Pan y productos para desayuno.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0218",
+    "sku": "COL-0218",
+    "name": "Tortillas de maíz paquete",
+    "category": "Panadería y Desayuno",
+    "description": "Pan y productos para desayuno.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0219",
+    "sku": "COL-0219",
+    "name": "Bizcocho pequeño unidad",
+    "category": "Panadería y Desayuno",
+    "description": "Pan y productos para desayuno.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0220",
+    "sku": "COL-0220",
+    "name": "Croissant unidad",
+    "category": "Panadería y Desayuno",
+    "description": "Pan y productos para desayuno.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0221",
+    "sku": "COL-0221",
+    "name": "Donas unidad",
+    "category": "Panadería y Desayuno",
+    "description": "Pan y productos para desayuno.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0222",
+    "sku": "COL-0222",
+    "name": "Masa de pastelito paquete",
+    "category": "Panadería y Desayuno",
+    "description": "Pan y productos para desayuno.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0223",
+    "sku": "COL-0223",
+    "name": "Mezcla para waffles caja",
+    "category": "Panadería y Desayuno",
+    "description": "Pan y productos para desayuno.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0224",
+    "sku": "COL-0224",
+    "name": "Cereal de desayuno caja",
+    "category": "Panadería y Desayuno",
+    "description": "Pan y productos para desayuno.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0225",
+    "sku": "COL-0225",
+    "name": "Granola bolsa",
+    "category": "Panadería y Desayuno",
+    "description": "Pan y productos para desayuno.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0226",
+    "sku": "COL-0226",
+    "name": "Agua Planeta botella 16 oz",
+    "category": "Bebidas y Refrescos",
+    "description": "Bebida empacada; tamaño y presentación indicados en el nombre.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella / lata / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0227",
+    "sku": "COL-0227",
+    "name": "Agua Planeta botella 20 oz",
+    "category": "Bebidas y Refrescos",
+    "description": "Bebida empacada; tamaño y presentación indicados en el nombre.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella / lata / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0228",
+    "sku": "COL-0228",
+    "name": "Agua botella 500 ml",
+    "category": "Bebidas y Refrescos",
+    "description": "Bebida empacada; tamaño y presentación indicados en el nombre.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella / lata / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0229",
+    "sku": "COL-0229",
+    "name": "Agua botella 1 litro",
+    "category": "Bebidas y Refrescos",
+    "description": "Bebida empacada; tamaño y presentación indicados en el nombre.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella / lata / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0230",
+    "sku": "COL-0230",
+    "name": "Agua botella 1.5 litros",
+    "category": "Bebidas y Refrescos",
+    "description": "Bebida empacada; tamaño y presentación indicados en el nombre.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella / lata / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0231",
+    "sku": "COL-0231",
+    "name": "Agua galón",
+    "category": "Bebidas y Refrescos",
+    "description": "Bebida empacada; tamaño y presentación indicados en el nombre.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella / lata / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0232",
+    "sku": "COL-0232",
+    "name": "Agua con gas botella",
+    "category": "Bebidas y Refrescos",
+    "description": "Bebida empacada; tamaño y presentación indicados en el nombre.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella / lata / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0233",
+    "sku": "COL-0233",
+    "name": "Agua saborizada botella",
+    "category": "Bebidas y Refrescos",
+    "description": "Bebida empacada; tamaño y presentación indicados en el nombre.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella / lata / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0234",
+    "sku": "COL-0234",
+    "name": "Coca-Cola lata 12 oz",
+    "category": "Bebidas y Refrescos",
+    "description": "Bebida empacada; tamaño y presentación indicados en el nombre.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella / lata / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0235",
+    "sku": "COL-0235",
+    "name": "Coca-Cola botella 20 oz",
+    "category": "Bebidas y Refrescos",
+    "description": "Bebida empacada; tamaño y presentación indicados en el nombre.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella / lata / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0236",
+    "sku": "COL-0236",
+    "name": "Coca-Cola botella 1.25 litros",
+    "category": "Bebidas y Refrescos",
+    "description": "Bebida empacada; tamaño y presentación indicados en el nombre.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella / lata / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0237",
+    "sku": "COL-0237",
+    "name": "Coca-Cola botella 2 litros",
+    "category": "Bebidas y Refrescos",
+    "description": "Bebida empacada; tamaño y presentación indicados en el nombre.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella / lata / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0238",
+    "sku": "COL-0238",
+    "name": "Coca-Cola botella 3 litros",
+    "category": "Bebidas y Refrescos",
+    "description": "Bebida empacada; tamaño y presentación indicados en el nombre.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella / lata / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0239",
+    "sku": "COL-0239",
+    "name": "Coca-Cola Zero lata 12 oz",
+    "category": "Bebidas y Refrescos",
+    "description": "Bebida empacada; tamaño y presentación indicados en el nombre.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella / lata / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0240",
+    "sku": "COL-0240",
+    "name": "Coca-Cola Zero botella 20 oz",
+    "category": "Bebidas y Refrescos",
+    "description": "Bebida empacada; tamaño y presentación indicados en el nombre.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella / lata / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0241",
+    "sku": "COL-0241",
+    "name": "Pepsi lata 12 oz",
+    "category": "Bebidas y Refrescos",
+    "description": "Bebida empacada; tamaño y presentación indicados en el nombre.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella / lata / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0242",
+    "sku": "COL-0242",
+    "name": "Pepsi botella 20 oz",
+    "category": "Bebidas y Refrescos",
+    "description": "Bebida empacada; tamaño y presentación indicados en el nombre.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella / lata / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0243",
+    "sku": "COL-0243",
+    "name": "Pepsi botella 2 litros",
+    "category": "Bebidas y Refrescos",
+    "description": "Bebida empacada; tamaño y presentación indicados en el nombre.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella / lata / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0244",
+    "sku": "COL-0244",
+    "name": "Pepsi Black botella 20 oz",
+    "category": "Bebidas y Refrescos",
+    "description": "Bebida empacada; tamaño y presentación indicados en el nombre.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella / lata / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0245",
+    "sku": "COL-0245",
+    "name": "Country Club merengue botella 20 oz",
+    "category": "Bebidas y Refrescos",
+    "description": "Bebida empacada; tamaño y presentación indicados en el nombre.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella / lata / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0246",
+    "sku": "COL-0246",
+    "name": "Country Club frambuesa botella 20 oz",
+    "category": "Bebidas y Refrescos",
+    "description": "Bebida empacada; tamaño y presentación indicados en el nombre.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella / lata / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0247",
+    "sku": "COL-0247",
+    "name": "Country Club uva botella 20 oz",
+    "category": "Bebidas y Refrescos",
+    "description": "Bebida empacada; tamaño y presentación indicados en el nombre.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella / lata / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0248",
+    "sku": "COL-0248",
+    "name": "Country Club merengue botella 2 litros",
+    "category": "Bebidas y Refrescos",
+    "description": "Bebida empacada; tamaño y presentación indicados en el nombre.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella / lata / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0249",
+    "sku": "COL-0249",
+    "name": "Country Club frambuesa botella 2 litros",
+    "category": "Bebidas y Refrescos",
+    "description": "Bebida empacada; tamaño y presentación indicados en el nombre.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella / lata / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0250",
+    "sku": "COL-0250",
+    "name": "Country Club uva botella 2 litros",
+    "category": "Bebidas y Refrescos",
+    "description": "Bebida empacada; tamaño y presentación indicados en el nombre.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella / lata / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0251",
+    "sku": "COL-0251",
+    "name": "Kola Real cola botella 2 litros",
+    "category": "Bebidas y Refrescos",
+    "description": "Bebida empacada; tamaño y presentación indicados en el nombre.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella / lata / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0252",
+    "sku": "COL-0252",
+    "name": "Kola Real naranja botella 2 litros",
+    "category": "Bebidas y Refrescos",
+    "description": "Bebida empacada; tamaño y presentación indicados en el nombre.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella / lata / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0253",
+    "sku": "COL-0253",
+    "name": "Fanta naranja botella 20 oz",
+    "category": "Bebidas y Refrescos",
+    "description": "Bebida empacada; tamaño y presentación indicados en el nombre.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella / lata / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0254",
+    "sku": "COL-0254",
+    "name": "Fanta naranja botella 2 litros",
+    "category": "Bebidas y Refrescos",
+    "description": "Bebida empacada; tamaño y presentación indicados en el nombre.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella / lata / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0255",
+    "sku": "COL-0255",
+    "name": "Sprite botella 20 oz",
+    "category": "Bebidas y Refrescos",
+    "description": "Bebida empacada; tamaño y presentación indicados en el nombre.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella / lata / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0256",
+    "sku": "COL-0256",
+    "name": "Sprite botella 2 litros",
+    "category": "Bebidas y Refrescos",
+    "description": "Bebida empacada; tamaño y presentación indicados en el nombre.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella / lata / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0257",
+    "sku": "COL-0257",
+    "name": "7UP botella 20 oz",
+    "category": "Bebidas y Refrescos",
+    "description": "Bebida empacada; tamaño y presentación indicados en el nombre.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella / lata / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0258",
+    "sku": "COL-0258",
+    "name": "7UP botella 2 litros",
+    "category": "Bebidas y Refrescos",
+    "description": "Bebida empacada; tamaño y presentación indicados en el nombre.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella / lata / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0259",
+    "sku": "COL-0259",
+    "name": "Refresco de limón botella 2 litros",
+    "category": "Bebidas y Refrescos",
+    "description": "Bebida empacada; tamaño y presentación indicados en el nombre.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella / lata / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0260",
+    "sku": "COL-0260",
+    "name": "Malta India botella",
+    "category": "Bebidas y Refrescos",
+    "description": "Bebida empacada; tamaño y presentación indicados en el nombre.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella / lata / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0261",
+    "sku": "COL-0261",
+    "name": "Malta India lata",
+    "category": "Bebidas y Refrescos",
+    "description": "Bebida empacada; tamaño y presentación indicados en el nombre.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella / lata / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0262",
+    "sku": "COL-0262",
+    "name": "Malta Morena botella",
+    "category": "Bebidas y Refrescos",
+    "description": "Bebida empacada; tamaño y presentación indicados en el nombre.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella / lata / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0263",
+    "sku": "COL-0263",
+    "name": "Malta Morena lata",
+    "category": "Bebidas y Refrescos",
+    "description": "Bebida empacada; tamaño y presentación indicados en el nombre.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella / lata / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0264",
+    "sku": "COL-0264",
+    "name": "Jugo Rica naranja cajita",
+    "category": "Bebidas y Refrescos",
+    "description": "Bebida empacada; tamaño y presentación indicados en el nombre.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella / lata / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0265",
+    "sku": "COL-0265",
+    "name": "Jugo Rica manzana cajita",
+    "category": "Bebidas y Refrescos",
+    "description": "Bebida empacada; tamaño y presentación indicados en el nombre.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella / lata / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0266",
+    "sku": "COL-0266",
+    "name": "Jugo Rica pera cajita",
+    "category": "Bebidas y Refrescos",
+    "description": "Bebida empacada; tamaño y presentación indicados en el nombre.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella / lata / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0267",
+    "sku": "COL-0267",
+    "name": "Jugo Rica botella 1 litro",
+    "category": "Bebidas y Refrescos",
+    "description": "Bebida empacada; tamaño y presentación indicados en el nombre.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella / lata / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0268",
+    "sku": "COL-0268",
+    "name": "Jugo de naranja botella",
+    "category": "Bebidas y Refrescos",
+    "description": "Bebida empacada; tamaño y presentación indicados en el nombre.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella / lata / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0269",
+    "sku": "COL-0269",
+    "name": "Jugo de chinola botella",
+    "category": "Bebidas y Refrescos",
+    "description": "Bebida empacada; tamaño y presentación indicados en el nombre.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella / lata / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0270",
+    "sku": "COL-0270",
+    "name": "Jugo de limón botella",
+    "category": "Bebidas y Refrescos",
+    "description": "Bebida empacada; tamaño y presentación indicados en el nombre.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella / lata / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0271",
+    "sku": "COL-0271",
+    "name": "Néctar de melocotón caja",
+    "category": "Bebidas y Refrescos",
+    "description": "Bebida empacada; tamaño y presentación indicados en el nombre.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella / lata / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0272",
+    "sku": "COL-0272",
+    "name": "Néctar de pera caja",
+    "category": "Bebidas y Refrescos",
+    "description": "Bebida empacada; tamaño y presentación indicados en el nombre.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella / lata / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0273",
+    "sku": "COL-0273",
+    "name": "Bebida de avena botella",
+    "category": "Bebidas y Refrescos",
+    "description": "Bebida empacada; tamaño y presentación indicados en el nombre.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella / lata / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0274",
+    "sku": "COL-0274",
+    "name": "Té frío botella",
+    "category": "Bebidas y Refrescos",
+    "description": "Bebida empacada; tamaño y presentación indicados en el nombre.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella / lata / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0275",
+    "sku": "COL-0275",
+    "name": "Té frío lata",
+    "category": "Bebidas y Refrescos",
+    "description": "Bebida empacada; tamaño y presentación indicados en el nombre.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella / lata / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0276",
+    "sku": "COL-0276",
+    "name": "Suero oral botella",
+    "category": "Bebidas y Refrescos",
+    "description": "Bebida empacada; tamaño y presentación indicados en el nombre.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella / lata / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0277",
+    "sku": "COL-0277",
+    "name": "Gatorade botella",
+    "category": "Bebidas y Refrescos",
+    "description": "Bebida empacada; tamaño y presentación indicados en el nombre.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella / lata / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0278",
+    "sku": "COL-0278",
+    "name": "Powerade botella",
+    "category": "Bebidas y Refrescos",
+    "description": "Bebida empacada; tamaño y presentación indicados en el nombre.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella / lata / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0279",
+    "sku": "COL-0279",
+    "name": "Red Bull lata",
+    "category": "Bebidas y Refrescos",
+    "description": "Bebida empacada; tamaño y presentación indicados en el nombre.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella / lata / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0280",
+    "sku": "COL-0280",
+    "name": "Monster Energy lata",
+    "category": "Bebidas y Refrescos",
+    "description": "Bebida empacada; tamaño y presentación indicados en el nombre.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella / lata / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0281",
+    "sku": "COL-0281",
+    "name": "Bebida energética lata",
+    "category": "Bebidas y Refrescos",
+    "description": "Bebida empacada; tamaño y presentación indicados en el nombre.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella / lata / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0282",
+    "sku": "COL-0282",
+    "name": "Agua de coco botella",
+    "category": "Bebidas y Refrescos",
+    "description": "Bebida empacada; tamaño y presentación indicados en el nombre.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella / lata / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0283",
+    "sku": "COL-0283",
+    "name": "Concentrado de limón botella",
+    "category": "Bebidas y Refrescos",
+    "description": "Bebida empacada; tamaño y presentación indicados en el nombre.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella / lata / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0284",
+    "sku": "COL-0284",
+    "name": "Refresco en polvo Tang sobre",
+    "category": "Bebidas y Refrescos",
+    "description": "Bebida empacada; tamaño y presentación indicados en el nombre.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella / lata / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0285",
+    "sku": "COL-0285",
+    "name": "Refresco en polvo Clight sobre",
+    "category": "Bebidas y Refrescos",
+    "description": "Bebida empacada; tamaño y presentación indicados en el nombre.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella / lata / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0286",
+    "sku": "COL-0286",
+    "name": "Chocolate de leche listo para beber cajita",
+    "category": "Bebidas y Refrescos",
+    "description": "Bebida empacada; tamaño y presentación indicados en el nombre.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella / lata / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0287",
+    "sku": "COL-0287",
+    "name": "Cerveza Presidente pequeña botella 8 oz",
+    "category": "Cervezas",
+    "description": "Bebida alcohólica. Venta y entrega sujetas a la normativa aplicable y verificación de edad.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella / lata / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0288",
+    "sku": "COL-0288",
+    "name": "Cerveza Presidente mediana botella 12 oz",
+    "category": "Cervezas",
+    "description": "Bebida alcohólica. Venta y entrega sujetas a la normativa aplicable y verificación de edad.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella / lata / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0289",
+    "sku": "COL-0289",
+    "name": "Cerveza Presidente regular lata 12 oz",
+    "category": "Cervezas",
+    "description": "Bebida alcohólica. Venta y entrega sujetas a la normativa aplicable y verificación de edad.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella / lata / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0290",
+    "sku": "COL-0290",
+    "name": "Cerveza Presidente Light lata 12 oz",
+    "category": "Cervezas",
+    "description": "Bebida alcohólica. Venta y entrega sujetas a la normativa aplicable y verificación de edad.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella / lata / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0291",
+    "sku": "COL-0291",
+    "name": "Cerveza Presidente grande botella 22 oz",
+    "category": "Cervezas",
+    "description": "Bebida alcohólica. Venta y entrega sujetas a la normativa aplicable y verificación de edad.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella / lata / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0292",
+    "sku": "COL-0292",
+    "name": "Cerveza Presidente Jumbo botella 1 litro",
+    "category": "Cervezas",
+    "description": "Bebida alcohólica. Venta y entrega sujetas a la normativa aplicable y verificación de edad.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella / lata / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0293",
+    "sku": "COL-0293",
+    "name": "Cerveza Presidente Light botella 22 oz",
+    "category": "Cervezas",
+    "description": "Bebida alcohólica. Venta y entrega sujetas a la normativa aplicable y verificación de edad.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella / lata / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0294",
+    "sku": "COL-0294",
+    "name": "Cerveza Presidente Black botella 12 oz",
+    "category": "Cervezas",
+    "description": "Bebida alcohólica. Venta y entrega sujetas a la normativa aplicable y verificación de edad.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella / lata / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0295",
+    "sku": "COL-0295",
+    "name": "Cerveza Bohemia botella 12 oz",
+    "category": "Cervezas",
+    "description": "Bebida alcohólica. Venta y entrega sujetas a la normativa aplicable y verificación de edad.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella / lata / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0296",
+    "sku": "COL-0296",
+    "name": "Cerveza Bohemia lata 12 oz",
+    "category": "Cervezas",
+    "description": "Bebida alcohólica. Venta y entrega sujetas a la normativa aplicable y verificación de edad.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella / lata / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0297",
+    "sku": "COL-0297",
+    "name": "Cerveza The One botella 12 oz",
+    "category": "Cervezas",
+    "description": "Bebida alcohólica. Venta y entrega sujetas a la normativa aplicable y verificación de edad.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella / lata / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0298",
+    "sku": "COL-0298",
+    "name": "Cerveza The One lata 12 oz",
+    "category": "Cervezas",
+    "description": "Bebida alcohólica. Venta y entrega sujetas a la normativa aplicable y verificación de edad.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella / lata / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0299",
+    "sku": "COL-0299",
+    "name": "Cerveza The One grande botella 22 oz",
+    "category": "Cervezas",
+    "description": "Bebida alcohólica. Venta y entrega sujetas a la normativa aplicable y verificación de edad.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella / lata / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0300",
+    "sku": "COL-0300",
+    "name": "Cerveza Canita Light lata 250 ml",
+    "category": "Cervezas",
+    "description": "Bebida alcohólica. Venta y entrega sujetas a la normativa aplicable y verificación de edad.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella / lata / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0301",
+    "sku": "COL-0301",
+    "name": "Cerveza República 5.0 botella 12 oz",
+    "category": "Cervezas",
+    "description": "Bebida alcohólica. Venta y entrega sujetas a la normativa aplicable y verificación de edad.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella / lata / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0302",
+    "sku": "COL-0302",
+    "name": "Cerveza Brahma lata 12 oz",
+    "category": "Cervezas",
+    "description": "Bebida alcohólica. Venta y entrega sujetas a la normativa aplicable y verificación de edad.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella / lata / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0303",
+    "sku": "COL-0303",
+    "name": "Cerveza Corona botella 12 oz",
+    "category": "Cervezas",
+    "description": "Bebida alcohólica. Venta y entrega sujetas a la normativa aplicable y verificación de edad.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella / lata / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0304",
+    "sku": "COL-0304",
+    "name": "Cerveza Heineken botella 12 oz",
+    "category": "Cervezas",
+    "description": "Bebida alcohólica. Venta y entrega sujetas a la normativa aplicable y verificación de edad.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella / lata / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0305",
+    "sku": "COL-0305",
+    "name": "Cerveza Heineken lata 12 oz",
+    "category": "Cervezas",
+    "description": "Bebida alcohólica. Venta y entrega sujetas a la normativa aplicable y verificación de edad.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella / lata / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0306",
+    "sku": "COL-0306",
+    "name": "Cerveza Modelo botella 12 oz",
+    "category": "Cervezas",
+    "description": "Bebida alcohólica. Venta y entrega sujetas a la normativa aplicable y verificación de edad.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella / lata / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0307",
+    "sku": "COL-0307",
+    "name": "Cerveza Coors Light lata 12 oz",
+    "category": "Cervezas",
+    "description": "Bebida alcohólica. Venta y entrega sujetas a la normativa aplicable y verificación de edad.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella / lata / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0308",
+    "sku": "COL-0308",
+    "name": "Cerveza Miller botella 12 oz",
+    "category": "Cervezas",
+    "description": "Bebida alcohólica. Venta y entrega sujetas a la normativa aplicable y verificación de edad.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella / lata / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0309",
+    "sku": "COL-0309",
+    "name": "Cerveza Miller Lite lata 12 oz",
+    "category": "Cervezas",
+    "description": "Bebida alcohólica. Venta y entrega sujetas a la normativa aplicable y verificación de edad.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella / lata / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0310",
+    "sku": "COL-0310",
+    "name": "Cerveza Presidente six pack",
+    "category": "Cervezas",
+    "description": "Bebida alcohólica. Venta y entrega sujetas a la normativa aplicable y verificación de edad.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella / lata / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0311",
+    "sku": "COL-0311",
+    "name": "Cerveza Presidente Light six pack",
+    "category": "Cervezas",
+    "description": "Bebida alcohólica. Venta y entrega sujetas a la normativa aplicable y verificación de edad.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella / lata / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0312",
+    "sku": "COL-0312",
+    "name": "Cerveza Bohemia six pack",
+    "category": "Cervezas",
+    "description": "Bebida alcohólica. Venta y entrega sujetas a la normativa aplicable y verificación de edad.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella / lata / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0313",
+    "sku": "COL-0313",
+    "name": "Cerveza The One six pack",
+    "category": "Cervezas",
+    "description": "Bebida alcohólica. Venta y entrega sujetas a la normativa aplicable y verificación de edad.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella / lata / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0314",
+    "sku": "COL-0314",
+    "name": "Cerveza Corona six pack",
+    "category": "Cervezas",
+    "description": "Bebida alcohólica. Venta y entrega sujetas a la normativa aplicable y verificación de edad.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella / lata / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0315",
+    "sku": "COL-0315",
+    "name": "Cerveza Heineken six pack",
+    "category": "Cervezas",
+    "description": "Bebida alcohólica. Venta y entrega sujetas a la normativa aplicable y verificación de edad.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella / lata / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0316",
+    "sku": "COL-0316",
+    "name": "Cerveza sin alcohol Presidente Cero botella 12 oz",
+    "category": "Cervezas",
+    "description": "Bebida alcohólica. Venta y entrega sujetas a la normativa aplicable y verificación de edad.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella / lata / paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0317",
+    "sku": "COL-0317",
+    "name": "Platanitos salados funda",
+    "category": "Snacks y Dulces",
+    "description": "Picadera, galletas y dulces para compras rápidas.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Funda / paquete / unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0318",
+    "sku": "COL-0318",
+    "name": "Platanitos dulces funda",
+    "category": "Snacks y Dulces",
+    "description": "Picadera, galletas y dulces para compras rápidas.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Funda / paquete / unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0319",
+    "sku": "COL-0319",
+    "name": "Chicharrones de cerdo funda",
+    "category": "Snacks y Dulces",
+    "description": "Picadera, galletas y dulces para compras rápidas.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Funda / paquete / unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0320",
+    "sku": "COL-0320",
+    "name": "Yuquitas fritas funda",
+    "category": "Snacks y Dulces",
+    "description": "Picadera, galletas y dulces para compras rápidas.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Funda / paquete / unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0321",
+    "sku": "COL-0321",
+    "name": "Papitas clásicas funda",
+    "category": "Snacks y Dulces",
+    "description": "Picadera, galletas y dulces para compras rápidas.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Funda / paquete / unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0322",
+    "sku": "COL-0322",
+    "name": "Papitas BBQ funda",
+    "category": "Snacks y Dulces",
+    "description": "Picadera, galletas y dulces para compras rápidas.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Funda / paquete / unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0323",
+    "sku": "COL-0323",
+    "name": "Doritos queso funda",
+    "category": "Snacks y Dulces",
+    "description": "Picadera, galletas y dulces para compras rápidas.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Funda / paquete / unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0324",
+    "sku": "COL-0324",
+    "name": "Cheetos funda",
+    "category": "Snacks y Dulces",
+    "description": "Picadera, galletas y dulces para compras rápidas.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Funda / paquete / unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0325",
+    "sku": "COL-0325",
+    "name": "Nachos funda",
+    "category": "Snacks y Dulces",
+    "description": "Picadera, galletas y dulces para compras rápidas.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Funda / paquete / unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0326",
+    "sku": "COL-0326",
+    "name": "Palomitas de maíz funda",
+    "category": "Snacks y Dulces",
+    "description": "Picadera, galletas y dulces para compras rápidas.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Funda / paquete / unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0327",
+    "sku": "COL-0327",
+    "name": "Maní salado funda",
+    "category": "Snacks y Dulces",
+    "description": "Picadera, galletas y dulces para compras rápidas.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Funda / paquete / unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0328",
+    "sku": "COL-0328",
+    "name": "Maní dulce funda",
+    "category": "Snacks y Dulces",
+    "description": "Picadera, galletas y dulces para compras rápidas.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Funda / paquete / unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0329",
+    "sku": "COL-0329",
+    "name": "Almendras paquete",
+    "category": "Snacks y Dulces",
+    "description": "Picadera, galletas y dulces para compras rápidas.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Funda / paquete / unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0330",
+    "sku": "COL-0330",
+    "name": "Pasas paquete",
+    "category": "Snacks y Dulces",
+    "description": "Picadera, galletas y dulces para compras rápidas.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Funda / paquete / unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0331",
+    "sku": "COL-0331",
+    "name": "Galletas María paquete",
+    "category": "Snacks y Dulces",
+    "description": "Picadera, galletas y dulces para compras rápidas.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Funda / paquete / unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0332",
+    "sku": "COL-0332",
+    "name": "Galletas Club Social paquete",
+    "category": "Snacks y Dulces",
+    "description": "Picadera, galletas y dulces para compras rápidas.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Funda / paquete / unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0333",
+    "sku": "COL-0333",
+    "name": "Galletas Oreo paquete",
+    "category": "Snacks y Dulces",
+    "description": "Picadera, galletas y dulces para compras rápidas.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Funda / paquete / unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0334",
+    "sku": "COL-0334",
+    "name": "Galletas de chocolate paquete",
+    "category": "Snacks y Dulces",
+    "description": "Picadera, galletas y dulces para compras rápidas.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Funda / paquete / unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0335",
+    "sku": "COL-0335",
+    "name": "Galletas de coco paquete",
+    "category": "Snacks y Dulces",
+    "description": "Picadera, galletas y dulces para compras rápidas.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Funda / paquete / unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0336",
+    "sku": "COL-0336",
+    "name": "Galletas de mantequilla paquete",
+    "category": "Snacks y Dulces",
+    "description": "Picadera, galletas y dulces para compras rápidas.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Funda / paquete / unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0337",
+    "sku": "COL-0337",
+    "name": "Wafer de chocolate paquete",
+    "category": "Snacks y Dulces",
+    "description": "Picadera, galletas y dulces para compras rápidas.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Funda / paquete / unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0338",
+    "sku": "COL-0338",
+    "name": "Barra de cereal unidad",
+    "category": "Snacks y Dulces",
+    "description": "Picadera, galletas y dulces para compras rápidas.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Funda / paquete / unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0339",
+    "sku": "COL-0339",
+    "name": "Chocolate en barra unidad",
+    "category": "Snacks y Dulces",
+    "description": "Picadera, galletas y dulces para compras rápidas.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Funda / paquete / unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0340",
+    "sku": "COL-0340",
+    "name": "Chocolate en polvo sobre",
+    "category": "Snacks y Dulces",
+    "description": "Picadera, galletas y dulces para compras rápidas.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Funda / paquete / unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0341",
+    "sku": "COL-0341",
+    "name": "Caramelos surtidos funda",
+    "category": "Snacks y Dulces",
+    "description": "Picadera, galletas y dulces para compras rápidas.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Funda / paquete / unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0342",
+    "sku": "COL-0342",
+    "name": "Chupetas unidad",
+    "category": "Snacks y Dulces",
+    "description": "Picadera, galletas y dulces para compras rápidas.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Funda / paquete / unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0343",
+    "sku": "COL-0343",
+    "name": "Chicles unidad",
+    "category": "Snacks y Dulces",
+    "description": "Picadera, galletas y dulces para compras rápidas.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Funda / paquete / unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0344",
+    "sku": "COL-0344",
+    "name": "Chiclets Adams paquete",
+    "category": "Snacks y Dulces",
+    "description": "Picadera, galletas y dulces para compras rápidas.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Funda / paquete / unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0345",
+    "sku": "COL-0345",
+    "name": "Paletas de dulce unidad",
+    "category": "Snacks y Dulces",
+    "description": "Picadera, galletas y dulces para compras rápidas.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Funda / paquete / unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0346",
+    "sku": "COL-0346",
+    "name": "Dulce de leche en tabla unidad",
+    "category": "Snacks y Dulces",
+    "description": "Picadera, galletas y dulces para compras rápidas.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Funda / paquete / unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0347",
+    "sku": "COL-0347",
+    "name": "Dulce de coco unidad",
+    "category": "Snacks y Dulces",
+    "description": "Picadera, galletas y dulces para compras rápidas.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Funda / paquete / unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0348",
+    "sku": "COL-0348",
+    "name": "Jalao dominicano unidad",
+    "category": "Snacks y Dulces",
+    "description": "Picadera, galletas y dulces para compras rápidas.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Funda / paquete / unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0349",
+    "sku": "COL-0349",
+    "name": "Coconete de coco unidad",
+    "category": "Snacks y Dulces",
+    "description": "Picadera, galletas y dulces para compras rápidas.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Funda / paquete / unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0350",
+    "sku": "COL-0350",
+    "name": "Bolitas de tamarindo funda",
+    "category": "Snacks y Dulces",
+    "description": "Picadera, galletas y dulces para compras rápidas.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Funda / paquete / unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0351",
+    "sku": "COL-0351",
+    "name": "Dulce de maní unidad",
+    "category": "Snacks y Dulces",
+    "description": "Picadera, galletas y dulces para compras rápidas.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Funda / paquete / unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0352",
+    "sku": "COL-0352",
+    "name": "Suspiritos funda",
+    "category": "Snacks y Dulces",
+    "description": "Picadera, galletas y dulces para compras rápidas.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Funda / paquete / unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0353",
+    "sku": "COL-0353",
+    "name": "Merenguitos funda",
+    "category": "Snacks y Dulces",
+    "description": "Picadera, galletas y dulces para compras rápidas.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Funda / paquete / unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0354",
+    "sku": "COL-0354",
+    "name": "Gomitas dulces funda",
+    "category": "Snacks y Dulces",
+    "description": "Picadera, galletas y dulces para compras rápidas.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Funda / paquete / unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0355",
+    "sku": "COL-0355",
+    "name": "Malvaviscos funda",
+    "category": "Snacks y Dulces",
+    "description": "Picadera, galletas y dulces para compras rápidas.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Funda / paquete / unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0356",
+    "sku": "COL-0356",
+    "name": "Helado en paleta unidad",
+    "category": "Snacks y Dulces",
+    "description": "Picadera, galletas y dulces para compras rápidas.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Funda / paquete / unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0357",
+    "sku": "COL-0357",
+    "name": "Hielo funda pequeña",
+    "category": "Snacks y Dulces",
+    "description": "Picadera, galletas y dulces para compras rápidas.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Funda / paquete / unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0358",
+    "sku": "COL-0358",
+    "name": "Hielo funda grande",
+    "category": "Snacks y Dulces",
+    "description": "Picadera, galletas y dulces para compras rápidas.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Funda / paquete / unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0359",
+    "sku": "COL-0359",
+    "name": "Pollo congelado entero",
+    "category": "Congelados y Helados",
+    "description": "Producto congelado; mantener en congelación según su etiqueta.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Paquete / pote / funda",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0360",
+    "sku": "COL-0360",
+    "name": "Pechuga de pollo congelada",
+    "category": "Congelados y Helados",
+    "description": "Producto congelado; mantener en congelación según su etiqueta.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Paquete / pote / funda",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0361",
+    "sku": "COL-0361",
+    "name": "Alitas de pollo congeladas",
+    "category": "Congelados y Helados",
+    "description": "Producto congelado; mantener en congelación según su etiqueta.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Paquete / pote / funda",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0362",
+    "sku": "COL-0362",
+    "name": "Chuleta de cerdo congelada",
+    "category": "Congelados y Helados",
+    "description": "Producto congelado; mantener en congelación según su etiqueta.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Paquete / pote / funda",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0363",
+    "sku": "COL-0363",
+    "name": "Hamburguesas de res congeladas paquete",
+    "category": "Congelados y Helados",
+    "description": "Producto congelado; mantener en congelación según su etiqueta.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Paquete / pote / funda",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0364",
+    "sku": "COL-0364",
+    "name": "Salchichas congeladas paquete",
+    "category": "Congelados y Helados",
+    "description": "Producto congelado; mantener en congelación según su etiqueta.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Paquete / pote / funda",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0365",
+    "sku": "COL-0365",
+    "name": "Papas fritas congeladas funda",
+    "category": "Congelados y Helados",
+    "description": "Producto congelado; mantener en congelación según su etiqueta.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Paquete / pote / funda",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0366",
+    "sku": "COL-0366",
+    "name": "Vegetales mixtos congelados funda",
+    "category": "Congelados y Helados",
+    "description": "Producto congelado; mantener en congelación según su etiqueta.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Paquete / pote / funda",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0367",
+    "sku": "COL-0367",
+    "name": "Yuca congelada funda",
+    "category": "Congelados y Helados",
+    "description": "Producto congelado; mantener en congelación según su etiqueta.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Paquete / pote / funda",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0368",
+    "sku": "COL-0368",
+    "name": "Empanaditas congeladas paquete",
+    "category": "Congelados y Helados",
+    "description": "Producto congelado; mantener en congelación según su etiqueta.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Paquete / pote / funda",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0369",
+    "sku": "COL-0369",
+    "name": "Pastelitos congelados paquete",
+    "category": "Congelados y Helados",
+    "description": "Producto congelado; mantener en congelación según su etiqueta.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Paquete / pote / funda",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0370",
+    "sku": "COL-0370",
+    "name": "Croquetas congeladas paquete",
+    "category": "Congelados y Helados",
+    "description": "Producto congelado; mantener en congelación según su etiqueta.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Paquete / pote / funda",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0371",
+    "sku": "COL-0371",
+    "name": "Pizza personal congelada",
+    "category": "Congelados y Helados",
+    "description": "Producto congelado; mantener en congelación según su etiqueta.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Paquete / pote / funda",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0372",
+    "sku": "COL-0372",
+    "name": "Helado de vainilla pote",
+    "category": "Congelados y Helados",
+    "description": "Producto congelado; mantener en congelación según su etiqueta.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Paquete / pote / funda",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0373",
+    "sku": "COL-0373",
+    "name": "Helado de chocolate pote",
+    "category": "Congelados y Helados",
+    "description": "Producto congelado; mantener en congelación según su etiqueta.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Paquete / pote / funda",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0374",
+    "sku": "COL-0374",
+    "name": "Helado de fresa pote",
+    "category": "Congelados y Helados",
+    "description": "Producto congelado; mantener en congelación según su etiqueta.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Paquete / pote / funda",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0375",
+    "sku": "COL-0375",
+    "name": "Paletas de helado caja",
+    "category": "Congelados y Helados",
+    "description": "Producto congelado; mantener en congelación según su etiqueta.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Paquete / pote / funda",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0376",
+    "sku": "COL-0376",
+    "name": "Hielo bolsa 5 lb",
+    "category": "Congelados y Helados",
+    "description": "Producto congelado; mantener en congelación según su etiqueta.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Paquete / pote / funda",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0377",
+    "sku": "COL-0377",
+    "name": "Hielo bolsa 10 lb",
+    "category": "Congelados y Helados",
+    "description": "Producto congelado; mantener en congelación según su etiqueta.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Paquete / pote / funda",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0378",
+    "sku": "COL-0378",
+    "name": "Detergente en polvo bolsa pequeña",
+    "category": "Limpieza y Hogar",
+    "description": "Artículo de limpieza o uso cotidiano del hogar.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad / paquete / botella",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0379",
+    "sku": "COL-0379",
+    "name": "Detergente en polvo bolsa mediana",
+    "category": "Limpieza y Hogar",
+    "description": "Artículo de limpieza o uso cotidiano del hogar.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad / paquete / botella",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0380",
+    "sku": "COL-0380",
+    "name": "Detergente en polvo bolsa grande",
+    "category": "Limpieza y Hogar",
+    "description": "Artículo de limpieza o uso cotidiano del hogar.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad / paquete / botella",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0381",
+    "sku": "COL-0381",
+    "name": "Detergente líquido botella",
+    "category": "Limpieza y Hogar",
+    "description": "Artículo de limpieza o uso cotidiano del hogar.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad / paquete / botella",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0382",
+    "sku": "COL-0382",
+    "name": "Cloro botella pequeña",
+    "category": "Limpieza y Hogar",
+    "description": "Artículo de limpieza o uso cotidiano del hogar.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad / paquete / botella",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0383",
+    "sku": "COL-0383",
+    "name": "Cloro botella grande",
+    "category": "Limpieza y Hogar",
+    "description": "Artículo de limpieza o uso cotidiano del hogar.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad / paquete / botella",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0384",
+    "sku": "COL-0384",
+    "name": "Desinfectante de piso botella",
+    "category": "Limpieza y Hogar",
+    "description": "Artículo de limpieza o uso cotidiano del hogar.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad / paquete / botella",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0385",
+    "sku": "COL-0385",
+    "name": "Limpiador multiuso botella",
+    "category": "Limpieza y Hogar",
+    "description": "Artículo de limpieza o uso cotidiano del hogar.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad / paquete / botella",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0386",
+    "sku": "COL-0386",
+    "name": "Lavaplatos líquido botella",
+    "category": "Limpieza y Hogar",
+    "description": "Artículo de limpieza o uso cotidiano del hogar.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad / paquete / botella",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0387",
+    "sku": "COL-0387",
+    "name": "Lavaplatos en pasta pote",
+    "category": "Limpieza y Hogar",
+    "description": "Artículo de limpieza o uso cotidiano del hogar.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad / paquete / botella",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0388",
+    "sku": "COL-0388",
+    "name": "Jabón de lavar barra",
+    "category": "Limpieza y Hogar",
+    "description": "Artículo de limpieza o uso cotidiano del hogar.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad / paquete / botella",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0389",
+    "sku": "COL-0389",
+    "name": "Jabón de lavar paquete",
+    "category": "Limpieza y Hogar",
+    "description": "Artículo de limpieza o uso cotidiano del hogar.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad / paquete / botella",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0390",
+    "sku": "COL-0390",
+    "name": "Suavizante de ropa botella",
+    "category": "Limpieza y Hogar",
+    "description": "Artículo de limpieza o uso cotidiano del hogar.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad / paquete / botella",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0391",
+    "sku": "COL-0391",
+    "name": "Quitamanchas botella",
+    "category": "Limpieza y Hogar",
+    "description": "Artículo de limpieza o uso cotidiano del hogar.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad / paquete / botella",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0392",
+    "sku": "COL-0392",
+    "name": "Esponja de fregar unidad",
+    "category": "Limpieza y Hogar",
+    "description": "Artículo de limpieza o uso cotidiano del hogar.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad / paquete / botella",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0393",
+    "sku": "COL-0393",
+    "name": "Fibra verde unidad",
+    "category": "Limpieza y Hogar",
+    "description": "Artículo de limpieza o uso cotidiano del hogar.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad / paquete / botella",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0394",
+    "sku": "COL-0394",
+    "name": "Paño de cocina unidad",
+    "category": "Limpieza y Hogar",
+    "description": "Artículo de limpieza o uso cotidiano del hogar.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad / paquete / botella",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0395",
+    "sku": "COL-0395",
+    "name": "Fundas de basura rollo",
+    "category": "Limpieza y Hogar",
+    "description": "Artículo de limpieza o uso cotidiano del hogar.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad / paquete / botella",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0396",
+    "sku": "COL-0396",
+    "name": "Papel higiénico rollo",
+    "category": "Limpieza y Hogar",
+    "description": "Artículo de limpieza o uso cotidiano del hogar.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad / paquete / botella",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0397",
+    "sku": "COL-0397",
+    "name": "Papel higiénico paquete 4 rollos",
+    "category": "Limpieza y Hogar",
+    "description": "Artículo de limpieza o uso cotidiano del hogar.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad / paquete / botella",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0398",
+    "sku": "COL-0398",
+    "name": "Papel toalla rollo",
+    "category": "Limpieza y Hogar",
+    "description": "Artículo de limpieza o uso cotidiano del hogar.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad / paquete / botella",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0399",
+    "sku": "COL-0399",
+    "name": "Servilletas paquete",
+    "category": "Limpieza y Hogar",
+    "description": "Artículo de limpieza o uso cotidiano del hogar.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad / paquete / botella",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0400",
+    "sku": "COL-0400",
+    "name": "Fósforos caja",
+    "category": "Limpieza y Hogar",
+    "description": "Artículo de limpieza o uso cotidiano del hogar.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad / paquete / botella",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0401",
+    "sku": "COL-0401",
+    "name": "Encendedor unidad",
+    "category": "Limpieza y Hogar",
+    "description": "Artículo de limpieza o uso cotidiano del hogar.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad / paquete / botella",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0402",
+    "sku": "COL-0402",
+    "name": "Velas paquete",
+    "category": "Limpieza y Hogar",
+    "description": "Artículo de limpieza o uso cotidiano del hogar.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad / paquete / botella",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0403",
+    "sku": "COL-0403",
+    "name": "Pilas AA paquete",
+    "category": "Limpieza y Hogar",
+    "description": "Artículo de limpieza o uso cotidiano del hogar.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad / paquete / botella",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0404",
+    "sku": "COL-0404",
+    "name": "Pilas AAA paquete",
+    "category": "Limpieza y Hogar",
+    "description": "Artículo de limpieza o uso cotidiano del hogar.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad / paquete / botella",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0405",
+    "sku": "COL-0405",
+    "name": "Bombillo LED unidad",
+    "category": "Limpieza y Hogar",
+    "description": "Artículo de limpieza o uso cotidiano del hogar.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad / paquete / botella",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0406",
+    "sku": "COL-0406",
+    "name": "Cinta adhesiva rollo",
+    "category": "Limpieza y Hogar",
+    "description": "Artículo de limpieza o uso cotidiano del hogar.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad / paquete / botella",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0407",
+    "sku": "COL-0407",
+    "name": "Papel aluminio rollo",
+    "category": "Limpieza y Hogar",
+    "description": "Artículo de limpieza o uso cotidiano del hogar.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad / paquete / botella",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0408",
+    "sku": "COL-0408",
+    "name": "Fundas plásticas paquete",
+    "category": "Limpieza y Hogar",
+    "description": "Artículo de limpieza o uso cotidiano del hogar.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad / paquete / botella",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0409",
+    "sku": "COL-0409",
+    "name": "Vasos desechables paquete",
+    "category": "Limpieza y Hogar",
+    "description": "Artículo de limpieza o uso cotidiano del hogar.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad / paquete / botella",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0410",
+    "sku": "COL-0410",
+    "name": "Platos desechables paquete",
+    "category": "Limpieza y Hogar",
+    "description": "Artículo de limpieza o uso cotidiano del hogar.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad / paquete / botella",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0411",
+    "sku": "COL-0411",
+    "name": "Cubiertos desechables paquete",
+    "category": "Limpieza y Hogar",
+    "description": "Artículo de limpieza o uso cotidiano del hogar.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad / paquete / botella",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0412",
+    "sku": "COL-0412",
+    "name": "Escoba unidad",
+    "category": "Limpieza y Hogar",
+    "description": "Artículo de limpieza o uso cotidiano del hogar.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad / paquete / botella",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0413",
+    "sku": "COL-0413",
+    "name": "Suape unidad",
+    "category": "Limpieza y Hogar",
+    "description": "Artículo de limpieza o uso cotidiano del hogar.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad / paquete / botella",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0414",
+    "sku": "COL-0414",
+    "name": "Recogedor unidad",
+    "category": "Limpieza y Hogar",
+    "description": "Artículo de limpieza o uso cotidiano del hogar.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad / paquete / botella",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0415",
+    "sku": "COL-0415",
+    "name": "Ambientador aerosol",
+    "category": "Limpieza y Hogar",
+    "description": "Artículo de limpieza o uso cotidiano del hogar.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad / paquete / botella",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0416",
+    "sku": "COL-0416",
+    "name": "Insecticida aerosol",
+    "category": "Limpieza y Hogar",
+    "description": "Artículo de limpieza o uso cotidiano del hogar.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad / paquete / botella",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0417",
+    "sku": "COL-0417",
+    "name": "Repelente de insectos aerosol",
+    "category": "Limpieza y Hogar",
+    "description": "Artículo de limpieza o uso cotidiano del hogar.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad / paquete / botella",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0418",
+    "sku": "COL-0418",
+    "name": "Alcohol de limpieza botella",
+    "category": "Limpieza y Hogar",
+    "description": "Artículo de limpieza o uso cotidiano del hogar.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad / paquete / botella",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0419",
+    "sku": "COL-0419",
+    "name": "Jabón de baño barra",
+    "category": "Cuidado Personal y Bebé",
+    "description": "Higiene personal, cuidado familiar y artículos para bebé.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad / paquete / envase",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0420",
+    "sku": "COL-0420",
+    "name": "Jabón antibacterial barra",
+    "category": "Cuidado Personal y Bebé",
+    "description": "Higiene personal, cuidado familiar y artículos para bebé.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad / paquete / envase",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0421",
+    "sku": "COL-0421",
+    "name": "Jabón líquido de manos botella",
+    "category": "Cuidado Personal y Bebé",
+    "description": "Higiene personal, cuidado familiar y artículos para bebé.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad / paquete / envase",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0422",
+    "sku": "COL-0422",
+    "name": "Champú botella pequeña",
+    "category": "Cuidado Personal y Bebé",
+    "description": "Higiene personal, cuidado familiar y artículos para bebé.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad / paquete / envase",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0423",
+    "sku": "COL-0423",
+    "name": "Champú botella grande",
+    "category": "Cuidado Personal y Bebé",
+    "description": "Higiene personal, cuidado familiar y artículos para bebé.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad / paquete / envase",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0424",
+    "sku": "COL-0424",
+    "name": "Acondicionador botella",
+    "category": "Cuidado Personal y Bebé",
+    "description": "Higiene personal, cuidado familiar y artículos para bebé.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad / paquete / envase",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0425",
+    "sku": "COL-0425",
+    "name": "Pasta dental tubo pequeño",
+    "category": "Cuidado Personal y Bebé",
+    "description": "Higiene personal, cuidado familiar y artículos para bebé.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad / paquete / envase",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0426",
+    "sku": "COL-0426",
+    "name": "Pasta dental tubo grande",
+    "category": "Cuidado Personal y Bebé",
+    "description": "Higiene personal, cuidado familiar y artículos para bebé.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad / paquete / envase",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0427",
+    "sku": "COL-0427",
+    "name": "Cepillo dental unidad",
+    "category": "Cuidado Personal y Bebé",
+    "description": "Higiene personal, cuidado familiar y artículos para bebé.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad / paquete / envase",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0428",
+    "sku": "COL-0428",
+    "name": "Enjuague bucal botella",
+    "category": "Cuidado Personal y Bebé",
+    "description": "Higiene personal, cuidado familiar y artículos para bebé.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad / paquete / envase",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0429",
+    "sku": "COL-0429",
+    "name": "Desodorante roll-on",
+    "category": "Cuidado Personal y Bebé",
+    "description": "Higiene personal, cuidado familiar y artículos para bebé.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad / paquete / envase",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0430",
+    "sku": "COL-0430",
+    "name": "Desodorante aerosol",
+    "category": "Cuidado Personal y Bebé",
+    "description": "Higiene personal, cuidado familiar y artículos para bebé.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad / paquete / envase",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0431",
+    "sku": "COL-0431",
+    "name": "Crema corporal botella",
+    "category": "Cuidado Personal y Bebé",
+    "description": "Higiene personal, cuidado familiar y artículos para bebé.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad / paquete / envase",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0432",
+    "sku": "COL-0432",
+    "name": "Vaselina pote",
+    "category": "Cuidado Personal y Bebé",
+    "description": "Higiene personal, cuidado familiar y artículos para bebé.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad / paquete / envase",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0433",
+    "sku": "COL-0433",
+    "name": "Talco corporal envase",
+    "category": "Cuidado Personal y Bebé",
+    "description": "Higiene personal, cuidado familiar y artículos para bebé.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad / paquete / envase",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0434",
+    "sku": "COL-0434",
+    "name": "Máquina de afeitar desechable",
+    "category": "Cuidado Personal y Bebé",
+    "description": "Higiene personal, cuidado familiar y artículos para bebé.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad / paquete / envase",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0435",
+    "sku": "COL-0435",
+    "name": "Crema de afeitar tubo",
+    "category": "Cuidado Personal y Bebé",
+    "description": "Higiene personal, cuidado familiar y artículos para bebé.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad / paquete / envase",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0436",
+    "sku": "COL-0436",
+    "name": "Toallas sanitarias paquete",
+    "category": "Cuidado Personal y Bebé",
+    "description": "Higiene personal, cuidado familiar y artículos para bebé.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad / paquete / envase",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0437",
+    "sku": "COL-0437",
+    "name": "Protectores diarios paquete",
+    "category": "Cuidado Personal y Bebé",
+    "description": "Higiene personal, cuidado familiar y artículos para bebé.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad / paquete / envase",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0438",
+    "sku": "COL-0438",
+    "name": "Tampones caja",
+    "category": "Cuidado Personal y Bebé",
+    "description": "Higiene personal, cuidado familiar y artículos para bebé.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad / paquete / envase",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0439",
+    "sku": "COL-0439",
+    "name": "Algodón bolsa",
+    "category": "Cuidado Personal y Bebé",
+    "description": "Higiene personal, cuidado familiar y artículos para bebé.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad / paquete / envase",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0440",
+    "sku": "COL-0440",
+    "name": "Hisopos caja",
+    "category": "Cuidado Personal y Bebé",
+    "description": "Higiene personal, cuidado familiar y artículos para bebé.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad / paquete / envase",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0441",
+    "sku": "COL-0441",
+    "name": "Toallitas húmedas paquete",
+    "category": "Cuidado Personal y Bebé",
+    "description": "Higiene personal, cuidado familiar y artículos para bebé.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad / paquete / envase",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0442",
+    "sku": "COL-0442",
+    "name": "Pañales Pampers talla P",
+    "category": "Cuidado Personal y Bebé",
+    "description": "Higiene personal, cuidado familiar y artículos para bebé.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad / paquete / envase",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0443",
+    "sku": "COL-0443",
+    "name": "Pañales Pampers talla M",
+    "category": "Cuidado Personal y Bebé",
+    "description": "Higiene personal, cuidado familiar y artículos para bebé.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad / paquete / envase",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0444",
+    "sku": "COL-0444",
+    "name": "Pañales Pampers talla G",
+    "category": "Cuidado Personal y Bebé",
+    "description": "Higiene personal, cuidado familiar y artículos para bebé.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad / paquete / envase",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0445",
+    "sku": "COL-0445",
+    "name": "Pañales Pampers talla XG",
+    "category": "Cuidado Personal y Bebé",
+    "description": "Higiene personal, cuidado familiar y artículos para bebé.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad / paquete / envase",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0446",
+    "sku": "COL-0446",
+    "name": "Pañales Huggies talla P",
+    "category": "Cuidado Personal y Bebé",
+    "description": "Higiene personal, cuidado familiar y artículos para bebé.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad / paquete / envase",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0447",
+    "sku": "COL-0447",
+    "name": "Pañales Huggies talla M",
+    "category": "Cuidado Personal y Bebé",
+    "description": "Higiene personal, cuidado familiar y artículos para bebé.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad / paquete / envase",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0448",
+    "sku": "COL-0448",
+    "name": "Pañales Huggies talla G",
+    "category": "Cuidado Personal y Bebé",
+    "description": "Higiene personal, cuidado familiar y artículos para bebé.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad / paquete / envase",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0449",
+    "sku": "COL-0449",
+    "name": "Pañales Huggies talla XG",
+    "category": "Cuidado Personal y Bebé",
+    "description": "Higiene personal, cuidado familiar y artículos para bebé.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad / paquete / envase",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0450",
+    "sku": "COL-0450",
+    "name": "Crema para bebé tubo",
+    "category": "Cuidado Personal y Bebé",
+    "description": "Higiene personal, cuidado familiar y artículos para bebé.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad / paquete / envase",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0451",
+    "sku": "COL-0451",
+    "name": "Champú para bebé botella",
+    "category": "Cuidado Personal y Bebé",
+    "description": "Higiene personal, cuidado familiar y artículos para bebé.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad / paquete / envase",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0452",
+    "sku": "COL-0452",
+    "name": "Jabón para bebé barra",
+    "category": "Cuidado Personal y Bebé",
+    "description": "Higiene personal, cuidado familiar y artículos para bebé.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad / paquete / envase",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0453",
+    "sku": "COL-0453",
+    "name": "Fórmula infantil etapa 1 lata",
+    "category": "Cuidado Personal y Bebé",
+    "description": "Higiene personal, cuidado familiar y artículos para bebé.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad / paquete / envase",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0454",
+    "sku": "COL-0454",
+    "name": "Fórmula infantil etapa 2 lata",
+    "category": "Cuidado Personal y Bebé",
+    "description": "Higiene personal, cuidado familiar y artículos para bebé.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad / paquete / envase",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0455",
+    "sku": "COL-0455",
+    "name": "Compota para bebé frasco",
+    "category": "Cuidado Personal y Bebé",
+    "description": "Higiene personal, cuidado familiar y artículos para bebé.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad / paquete / envase",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0456",
+    "sku": "COL-0456",
+    "name": "Cereal infantil caja",
+    "category": "Cuidado Personal y Bebé",
+    "description": "Higiene personal, cuidado familiar y artículos para bebé.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad / paquete / envase",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0457",
+    "sku": "COL-0457",
+    "name": "Biberón unidad",
+    "category": "Cuidado Personal y Bebé",
+    "description": "Higiene personal, cuidado familiar y artículos para bebé.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad / paquete / envase",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0458",
+    "sku": "COL-0458",
+    "name": "Chupete para bebé unidad",
+    "category": "Cuidado Personal y Bebé",
+    "description": "Higiene personal, cuidado familiar y artículos para bebé.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad / paquete / envase",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0459",
+    "sku": "COL-0459",
+    "name": "Combo desayuno familiar",
+    "category": "Ofertas y Combos",
+    "description": "Combo configurable por el colmadero; agrega precio y existencias disponibles.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Combo",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0460",
+    "sku": "COL-0460",
+    "name": "Combo de arroz y habichuelas",
+    "category": "Ofertas y Combos",
+    "description": "Combo configurable por el colmadero; agrega precio y existencias disponibles.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Combo",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0461",
+    "sku": "COL-0461",
+    "name": "Combo de limpieza del hogar",
+    "category": "Ofertas y Combos",
+    "description": "Combo configurable por el colmadero; agrega precio y existencias disponibles.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Combo",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0462",
+    "sku": "COL-0462",
+    "name": "Combo de meriendas escolares",
+    "category": "Ofertas y Combos",
+    "description": "Combo configurable por el colmadero; agrega precio y existencias disponibles.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Combo",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0463",
+    "sku": "COL-0463",
+    "name": "Combo de bebidas para compartir",
+    "category": "Ofertas y Combos",
+    "description": "Combo configurable por el colmadero; agrega precio y existencias disponibles.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Combo",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0464",
+    "sku": "COL-0464",
+    "name": "Combo de víveres surtidos",
+    "category": "Ofertas y Combos",
+    "description": "Combo configurable por el colmadero; agrega precio y existencias disponibles.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Combo",
+    "low_stock": 5
+  }
+]
