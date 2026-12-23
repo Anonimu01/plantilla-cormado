@@ -50,6 +50,10 @@ function publicModes(product) {
   return (product.modes||["unit"]).map(mode=>`<option value="${esc(mode)}">${esc(modeLabel(product,mode))} · ${fmt(productPrice(product,mode))}</option>`).join("");
 }
 async function loadCatalog() {
+  const previousControls=new Map($(".product-card").map(card=>[
+    Number(card.dataset.productId),
+    {mode:$(".catalog-mode",card)?.value,qty:$(".catalog-qty",card)?.value}
+  ]));
   const data=await api("/api/public/catalog");
   state.products=data.products||[];state.settings={...state.settings,...data.settings};
   $("#alcohol-legal-note").hidden=!state.products.some(product=>product.category==="Cervezas");
@@ -62,6 +66,15 @@ async function loadCatalog() {
   $("#footer-contact").textContent=state.settings.phone?"Tel. "+state.settings.phone:"";
   document.title=(state.settings.businessName||"Mi Colmado")+" | Catálogo";
   renderCategories();renderCatalog();
+  for(const card of $(".product-card")){
+    const previous=previousControls.get(Number(card.dataset.productId));
+    if(!previous)continue;
+    const mode=$(".catalog-mode",card),quantity=$(".catalog-qty",card);
+    if(mode&&[...mode.options].some(option=>option.value===previous.mode))mode.value=previous.mode;
+    if(quantity&&previous.qty)quantity.value=previous.qty;
+    const product=state.products.find(item=>Number(item.id)===Number(card.dataset.productId));
+    if(product)$(".price-current",card).textContent=fmt(productPrice(product,mode?.value||product.modes?.[0]||"unit"));
+  }
 }
 function renderCategories() {
   const cats=["Todos",...CATEGORIES];
