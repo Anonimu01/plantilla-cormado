@@ -1,13 +1,17 @@
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 const CATEGORIES = [
-  "Provisiones / Granos","Carnes y Embutidos","Lácteos y Huevos","Bebidas y Refrescos",
-  "Picadera / Dulces","Limpieza y Hogar","Cuidado Personal","Fiado / Combos"
+  "Abarrotes y Granos","Enlatados y Conservas","Carnes y Embutidos",
+  "Frutas, Víveres y Vegetales","Lácteos y Huevos","Panadería y Desayuno",
+  "Bebidas y Refrescos","Cervezas","Snacks y Dulces","Congelados y Helados",
+  "Limpieza y Hogar","Cuidado Personal y Bebé","Ofertas y Combos"
 ];
 const CATEGORY_ICONS = {
-  "Provisiones / Granos":"🌾","Carnes y Embutidos":"🥩","Lácteos y Huevos":"🥛",
-  "Bebidas y Refrescos":"🥤","Picadera / Dulces":"🍪","Limpieza y Hogar":"🧼",
-  "Cuidado Personal":"🧴","Fiado / Combos":"🧺"
+  "Abarrotes y Granos":"🌾","Enlatados y Conservas":"🥫","Carnes y Embutidos":"🥩",
+  "Frutas, Víveres y Vegetales":"🥑","Lácteos y Huevos":"🥛","Panadería y Desayuno":"🥖",
+  "Bebidas y Refrescos":"🥤","Cervezas":"🍺","Snacks y Dulces":"🍪",
+  "Congelados y Helados":"🧊","Limpieza y Hogar":"🧼","Cuidado Personal y Bebé":"🧴",
+  "Ofertas y Combos":"🧺"
 };
 const AREA_INFO = {
   dashboard:["Resumen","▦"], productos:["Productos","▣"], caja:["Caja / Facturación","▤"],
@@ -209,14 +213,23 @@ function stat(label,value,icon,foot="") {
 }
 async function renderDashboard(target) {
   const data=await api("/api/admin/dashboard");
+  const lowRows=(data.lowStockProducts||[]).map(p=>{
+    const stock=num(p.stock),unit=(p.modes||[]).includes("lb")?"lb":(p.unit_label||"unidades");
+    const label=stock<=0?"AGOTADO":"POR AGOTARSE";
+    return `<div class="low-stock-row"><div class="low-stock-copy"><strong>${esc(p.name)}</strong><small>${esc(p.category)} · ${stock} ${esc(unit)} disponibles · alerta en ${num(p.low_stock)}</small></div><span class="status-pill ${stock<=0?"danger":"warning"}">${label}</span><button type="button" class="mini-button" data-edit-product="${p.id}">Actualizar existencia</button></div>`;
+  }).join("");
+  const stockAlert=(data.lowStockProducts||[]).length
+    ?`<div class="panel-card stock-alert-panel"><div class="panel-heading"><div><h3>Inventario que necesita atención</h3><p>Actualiza las existencias antes de que se agoten.</p></div><span class="status-pill warning">${data.lowStock} avisos</span></div><div class="low-stock-list">${lowRows}</div></div>`
+    :`<div class="panel-card stock-clear-panel"><strong>Inventario al día</strong><p>No hay productos por debajo de su nivel de alerta.</p></div>`;
   target.innerHTML=pageIntro("Resumen del negocio","Indicadores y actividad de hoy.")+
     `<div class="stats-grid">${stat("Ventas de hoy",fmt(data.salesToday),"▤","Facturación interna y pedidos entregados")}${stat("Facturas de mostrador",data.invoicesToday,"▧","Ventas registradas en caja")}${stat("Pedidos abiertos",data.openOrders,"⌁","Pedidos pendientes de completar")}${stat("Pedidos WhatsApp pendientes",data.pendingOrders,"◷","Esperando preparación")}${stat("Productos bajos de stock",data.lowStock,"▥","Requieren reposición")}${stat("Ganancia estimada",data.costsConfigured?fmt(data.estimatedProfitToday):"Configurar costos","↗",data.costsConfigured?"Ventas menos costo por modalidad":"Completa costos por modalidad en Productos")}</div>
+    ${stockAlert}
     <div class="panel-card"><div class="panel-heading"><h3>Pedidos recientes</h3><button class="mini-button" data-admin-view="pedidos">Ver todos</button></div>
-    ${data.recentOrders.length?`<div class="data-table-wrap"><table><thead><tr><th>Pedido</th><th>Cliente</th><th>Total</th><th>Estado</th><th>Fecha</th></tr></thead><tbody>${data.recentOrders.map(o=>`<tr><td class="table-title">#${o.id}</td><td>${esc(o.customer_name)}</td><td>${fmt(o.total)}</td><td><div style="display:grid;gap:5px"><input class="mini-select" style="width:125px" data-delivery-person="${o.id}" value="${esc(o.delivery_person||"")}" placeholder="Nombre repartidor"><input class="mini-select" style="width:100px" data-delivery-cost="${o.id}" type="number" min="0" step=".01" value="${num(o.delivery_cost)}" aria-label="Costo delivery"></div></td><td>${statusPill(o.status)}</td><td><div style="display:grid;gap:5px"><select class="mini-select" data-order-status="${o.id}">${["Pendiente","Preparando","En camino","Entregado","Cancelado"].map(s=>`<option ${o.status===s?"selected":""}>${s}</option>`).join("")}</select><button type="button" class="mini-button" data-save-delivery="${o.id}">Guardar delivery</button></div></td></tr>`).join("")}</tbody></table></div>`:'<div class="empty-state">Todavía no hay pedidos registrados.</div>'}
-    <div class="inline-note">Los importes reflejan las ventas registradas en el sistema. La ganancia estimada requiere configurar el costo de compra de cada producto.</div></div>`;
+    ${data.recentOrders.length?`<div class="data-table-wrap"><table><thead><tr><th>Pedido</th><th>Cliente</th><th>Total</th><th>Estado</th><th>Fecha</th></tr></thead><tbody>${data.recentOrders.map(o=>`<tr><td class="table-title">#${o.id}</td><td>${esc(o.customer_name)}</td><td>${fmt(o.total)}</td><td>${statusPill(o.status)}</td><td>${dateTime(o.created_at)}</td></tr>`).join("")}</tbody></table></div>`:'<div class="empty-state">Todavía no hay pedidos registrados.</div>'}
+    <div class="inline-note">Los pedidos de la página reservan existencias al registrarse; si se cancelan, el inventario se devuelve automáticamente. La ganancia estimada requiere configurar los costos de compra.</div></div>`;
 }
 function statusPill(status) {
-  const cls=status==="Cancelado"?"danger":status==="Pendiente"?"warning":"";
+  const cls=["Cancelado","Agotado"].includes(status)?"danger":["Pendiente","Por agotarse","Bajo"].includes(status)?"warning":"";
   return `<span class="status-pill ${cls}">${esc(status)}</span>`;
 }
 function priceInput(name,label,value=0) {
@@ -226,7 +239,32 @@ async function renderProducts(target) {
   const data=await api("/api/admin/products");state.adminProducts=data.products;
   const p=state.adminProducts.find(x=>Number(x.id)===Number(state.productEditId));
   const selectedModes=p?.modes||["unit"];
-  target.innerHTML=pageIntro("Productos e inventario","Administra nombres, modalidades de venta, precios, ofertas y existencias.")+
+  const templateProducts=state.adminProducts.filter(item=>item.catalog_key&&(!item.active||num(item.stock)<=num(item.low_stock)));
+  const templateRows=templateProducts.map(item=>{
+    const mode=(item.modes||["unit"])[0];
+    const field=mode==="lb"?"price_lb":mode==="detail"?"price_detail":"price_unit";
+    const priceLabel=mode==="lb"?"Precio por libra RD$":mode==="detail"?"Precio al detalle RD$":"Precio por unidad RD$";
+    const stockLabel=mode==="lb"?"Libras disponibles":"Unidades disponibles";
+    const step=mode==="lb"?"0.001":"1";
+    return `<tr data-catalog-setup-row data-catalog-search="${esc((item.name+" "+item.category).toLowerCase())}">
+      <td><strong class="table-title">${esc(item.name)}</strong><br><small>${esc(item.category)}</small></td>
+      <td>${mode==="lb"?"Por libra":mode==="detail"?"Al detalle":esc(item.unit_label||"Unidad")}</td>
+      <td><label class="catalog-quick-field"><span>${priceLabel}</span><input data-catalog-price type="number" min="0.01" step="0.01" value="${num(item[field])>0?num(item[field]):""}" placeholder="Coloca el precio"></label></td>
+      <td><label class="catalog-quick-field"><span>${stockLabel}</span><input data-catalog-stock type="number" min="0.001" step="${step}" value="${num(item.stock)>0?num(item.stock):""}" placeholder="Cantidad"></label></td>
+      <td><button class="button button-small button-primary" type="button" data-publish-product="${item.id}">${item.active?"Actualizar":"Publicar"}</button></td>
+    </tr>`;
+  }).join("");
+  const setupPanel=`<details class="panel-card catalog-setup-details"><summary><span><strong>Catálogo base dominicano</strong><small>${templateProducts.length} productos pendientes de configurar o reponer</small></span><span class="summary-action">Abrir catálogo ↓</span></summary>
+    <div class="catalog-setup-body"><p>Los productos ya están creados con su categoría y forma de venta. Solo coloca el precio y la existencia real de tu colmado; el catálogo público no mostrará los productos que sigan sin configurar.</p>
+      <label class="search-box catalog-template-search"><span aria-hidden="true">⌕</span><input id="catalog-template-search" type="search" placeholder="Buscar arroz, cerveza, leche, detergente..."></label>
+      <div class="data-table-wrap"><table><thead><tr><th>Producto</th><th>Presentación</th><th>Precio</th><th>Existencia</th><th>Acción</th></tr></thead><tbody>${templateRows||'<tr><td colspan="5"><div class="empty-state">No hay productos pendientes.</div></td></tr>'}</tbody></table></div>
+    </div></details>`;
+  const productTableRows=state.adminProducts.map(item=>{
+    const stock=num(item.stock),status=!item.active?(item.catalog_key?"Pendiente":"Inactivo"):stock<=0?"Agotado":stock<=num(item.low_stock)?"Por agotarse":"Disponible";
+    return `<tr><td><div style="display:flex;align-items:center;gap:9px">${item.image_url?`<img class="product-admin-image" src="${esc(item.image_url)}" alt="">`:'<span class="product-admin-image" style="display:grid;place-items:center">🛍️</span>'}<span class="table-title">${esc(item.name)}</span></div></td><td>${esc(item.category)}</td><td>${(item.modes||[]).map(m=>`<span class="mode-tag">${m==="lb"?"Libra":m==="detail"?"Detalle":"Unidad"} ${fmt(productPrice(item,m))}</span>`).join("")}</td><td>${stock} ${stock<=num(item.low_stock)?'<span class="status-pill warning">Bajo</span>':""}</td><td>${statusPill(status)}</td><td><div class="table-actions"><button class="mini-button" data-edit-product="${item.id}">Editar</button>${item.active?`<button class="mini-button" data-disable-product="${item.id}">Desactivar</button>`:""}</div></td></tr>`;
+  }).join("");
+  target.innerHTML=pageIntro("Productos e inventario","Catálogo preparado para colmados dominicanos: configura precios y cantidades reales.")+
+    setupPanel+
     `<div class="panel-card"><div class="panel-heading"><div><h3>${p?"Editar producto":"Agregar producto"}</h3><p>Los cambios se reflejan en el catálogo público.</p></div>${p?'<button type="button" class="mini-button" data-cancel-edit>Cancelar edición</button>':""}</div>
     <form id="product-form"><div class="form-grid">
       <div class="field"><label>Nombre del producto *</label><input name="name" required value="${esc(p?.name||"")}" placeholder="Ej. Arroz selecto"></div>
@@ -256,7 +294,7 @@ async function renderProducts(target) {
     </div><div class="form-actions"><button class="button button-primary" type="submit">${p?"Guardar cambios":"Crear producto"}</button></div></form></div>
     <div class="panel-card"><div class="panel-heading"><h3>Inventario de productos</h3><span class="muted">${state.adminProducts.length} registros</span></div>
     <div class="data-table-wrap"><table><thead><tr><th>Producto</th><th>Categoría</th><th>Precios</th><th>Stock</th><th>Estado</th><th>Acciones</th></tr></thead><tbody>
-    ${state.adminProducts.length?state.adminProducts.map(item=>`<tr><td><div style="display:flex;align-items:center;gap:9px">${item.image_url?`<img class="product-admin-image" src="${esc(item.image_url)}" alt="">`:'<span class="product-admin-image" style="display:grid;place-items:center">🛍️</span>'}<span class="table-title">${esc(item.name)}</span></div></td><td>${esc(item.category)}</td><td>${(item.modes||[]).map(m=>`<span class="mode-tag">${m==="lb"?"Libra":m==="detail"?"Detalle":"Unidad"} ${fmt(productPrice(item,m))}</span>`).join("")}</td><td>${num(item.stock)} ${num(item.stock)<=num(item.low_stock)?'<span class="status-pill warning">Bajo</span>':""}</td><td>${item.active?statusPill("Activo"):statusPill("Inactivo")}</td><td><div class="table-actions"><button class="mini-button" data-edit-product="${item.id}">Editar</button>${item.active?`<button class="mini-button" data-disable-product="${item.id}">Desactivar</button>`:""}</div></td></tr>`).join(""):'<tr><td colspan="6"><div class="empty-state">No hay productos. Agrega el primero con el formulario.</div></td></tr>'}</tbody></table></div></div>`;
+    ${productTableRows||'<tr><td colspan="6"><div class="empty-state">No hay productos. Agrega el primero con el formulario.</div></td></tr>'}</tbody></table></div></div>`;
 }
 async function readProductImage(file) {
   if(!file) return null;
@@ -285,7 +323,7 @@ async function saveProduct(event) {
 }
 async function renderPOS(target) {
   const [products,history]=await Promise.all([api("/api/admin/products"),api("/api/admin/invoices")]);
-  state.adminProducts=products.products.filter(p=>p.active);state.invoices=history.invoices;
+  state.adminProducts=products.products.filter(p=>p.active&&num(p.stock)>0);state.invoices=history.invoices;
   target.innerHTML=pageIntro("Caja y facturación interna","Registra ventas presenciales o por teléfono. Cada venta descuenta inventario.")+
     `<div class="pos-layout"><div class="panel-card"><div class="panel-heading"><h3>Agregar productos a la venta</h3></div>
       <div class="form-stack"><label>Producto<select id="pos-product"><option value="">Selecciona un producto</option>${state.adminProducts.map(p=>`<option value="${p.id}">${esc(p.name)} · Stock ${num(p.stock)}</option>`).join("")}</select></label>
@@ -358,7 +396,7 @@ function receiptHtml(invoice) {
 }
 async function renderOrders(target) {
   const data=await api("/api/admin/orders");state.orders=data.orders;
-  target.innerHTML=pageIntro("Pedidos y delivery","Pedidos que llegaron desde el catálogo y se registraron antes de abrir WhatsApp.")+
+  target.innerHTML=pageIntro("Pedidos y delivery","Los pedidos web reservan inventario al registrarse; al cancelarlos, las existencias regresan automáticamente.")+
     `<div class="panel-card"><div class="panel-heading"><h3>Control de pedidos</h3><span class="muted">${state.orders.length} registros recientes</span></div>
     ${state.orders.length?`<div class="data-table-wrap"><table><thead><tr><th>Pedido / Fecha</th><th>Cliente</th><th>Detalle</th><th>Total</th><th>Repartidor / costo delivery</th><th>Estado</th><th>Actualizar</th></tr></thead><tbody>${state.orders.map(o=>`<tr><td><strong class="table-title">#${o.id}</strong><br><small>${dateTime(o.created_at)}</small></td><td>${esc(o.customer_name)}<br><small>${esc(o.customer_phone)}</small><br><small>${esc(o.address)} ${esc(o.sector)}</small></td><td>${(o.items||[]).map(i=>`${esc(i.name)} (${i.qty} ${esc(i.label)})`).join("<br>")}</td><td><strong>${fmt(o.total)}</strong><br><small>${esc(o.payment_method)}</small></td><td>${statusPill(o.status)}</td><td><select class="mini-select" data-order-status="${o.id}">${["Pendiente","Preparando","En camino","Entregado","Cancelado"].map(s=>`<option ${o.status===s?"selected":""}>${s}</option>`).join("")}</select></td></tr>`).join("")}</tbody></table></div>`:'<div class="empty-state">No hay pedidos todavía. Los pedidos nuevos del catálogo aparecerán aquí.</div>'}
     <p class="inline-note">El inventario se descuenta una sola vez al marcar el pedido como Entregado. Un pedido cancelado no se descuenta.</p></div>`;
@@ -501,6 +539,18 @@ document.addEventListener("click",async event=>{
   if(target.id==="receipt-print"){window.print();return;}
   if(target.id==="export-closings")return exportClosings();
   if(target.dataset.adminView){return renderAdminView(target.dataset.adminView);}
+  if(target.dataset.publishProduct){
+    const row=target.closest("[data-catalog-setup-row]");
+    const price=row?.querySelector("[data-catalog-price]")?.value??"";
+    const stock=row?.querySelector("[data-catalog-stock]")?.value??"";
+    target.disabled=true;
+    try{
+      await api("/api/admin/products/"+target.dataset.publishProduct+"/quick-setup",{method:"PATCH",body:JSON.stringify({price,stock})});
+      await renderAdminView("productos");
+      toast("Producto publicado o existencia actualizada.");
+    }catch(error){target.disabled=false;toast(error.message,true);}
+    return;
+  }
   if(target.dataset.editProduct){state.productEditId=Number(target.dataset.editProduct);return renderAdminView("productos");}
   if(target.dataset.cancelEdit!==undefined){state.productEditId=null;return renderAdminView("productos");}
   if(target.dataset.disableProduct){
@@ -546,6 +596,10 @@ document.addEventListener("change",async event=>{
 });
 document.addEventListener("input",event=>{
   if(event.target.id==="product-search"){state.search=event.target.value;renderCatalog();}
+  if(event.target.id==="catalog-template-search"){
+    const term=event.target.value.trim().toLowerCase();
+    $("[data-catalog-setup-row]").forEach(row=>{row.hidden=!row.dataset.catalogSearch.includes(term);});
+  }
   if(event.target.id==="pos-discount"||event.target.id==="pos-cash")renderPOSLines();
 });
 document.addEventListener("submit",event=>{
