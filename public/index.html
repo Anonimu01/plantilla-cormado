@@ -42,7 +42,7 @@
       <div id="product-grid" class="product-grid"></div>
     </section>
     <section class="delivery-banner"><div><span class="eyebrow">PEDIDOS SENCILLOS</span><h2>Arma tu compra.<br>Nosotros la preparamos.</h2><p>Envía tu pedido por WhatsApp y recibe la confirmación del colmado.</p></div><div class="delivery-icon" aria-hidden="true">🛵</div></section>
-    <footer class="public-footer"><strong id="footer-name">Mi Colmado</strong><span id="footer-address"></span><span id="footer-contact"></span><small>Catálogo de pedidos · República Dominicana</small></footer>
+    <footer class="public-footer"><strong id="footer-name">Mi Colmado</strong><span id="footer-address"></span><span id="footer-contact"></span><small id="alcohol-legal-note" class="alcohol-legal-note" hidden>Prohibida la venta de bebidas alcohólicas a menores de 18 años. El consumo de alcohol perjudica la salud.</small><small>Catálogo de pedidos · República Dominicana</small></footer>
   </main>
 
   
@@ -59,6 +59,10 @@
         <label>Dirección<input name="address" required minlength="5" placeholder="Calle y número de casa"></label>
         <div class="form-two"><label>Sector<input name="sector" placeholder="Sector / barrio"></label><label>Forma de pago<select name="paymentMethod"><option>Efectivo</option><option>Transferencia</option><option>Tarjeta</option><option>Fiado</option></select></label></div>
         <label>Nota para el colmado<textarea name="note" rows="2" placeholder="Referencia de la casa, indicaciones…"></textarea></label>
+        <div id="age-verification-wrap" class="age-verification" hidden>
+          <label><input id="age-confirmed" type="checkbox" name="ageConfirmed"> Confirmo que tengo 18 años o más. El colmado verificará mi identificación al entregar bebidas alcohólicas.</label>
+          <small>Prohibida la venta de bebidas alcohólicas a menores de 18 años.</small>
+        </div>
         <button class="button button-whatsapp button-wide" type="submit">Enviar pedido por WhatsApp <span>↗</span></button>
         <small class="form-hint">El pedido se registra en el sistema antes de abrir WhatsApp. El colmado confirmará la disponibilidad y entrega.</small>
       </form>
