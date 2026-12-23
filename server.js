@@ -51,7 +51,7 @@ async function initDatabase() {
       sku TEXT NOT NULL DEFAULT '', description TEXT NOT NULL DEFAULT '', image_url TEXT NOT NULL DEFAULT '',
       modes JSONB NOT NULL DEFAULT '["unit"]'::jsonb,
       price_lb NUMERIC(12,2) NOT NULL DEFAULT 0, price_detail NUMERIC(12,2) NOT NULL DEFAULT 0,
-      price_unit NUMERIC(12,2) NOT NULL DEFAULT 0, detail_label TEXT NOT NULL DEFAULT 'Porción',
+      price_unit NUMERIC(12,2) NOT NULL DEFAULT 0, cost_price NUMERIC(12,2) NOT NULL DEFAULT 0, detail_label TEXT NOT NULL DEFAULT 'Porción',
       unit_label TEXT NOT NULL DEFAULT 'Unidad', stock NUMERIC(12,3) NOT NULL DEFAULT 0,
       low_stock NUMERIC(12,3) NOT NULL DEFAULT 5, offer_price NUMERIC(12,2),
       offer_start TIMESTAMPTZ, offer_end TIMESTAMPTZ, active BOOLEAN NOT NULL DEFAULT TRUE,
@@ -66,7 +66,7 @@ async function initDatabase() {
       itbis NUMERIC(12,2) NOT NULL DEFAULT 0, total NUMERIC(12,2) NOT NULL,
       payment_method TEXT NOT NULL DEFAULT 'Efectivo', status TEXT NOT NULL DEFAULT 'Pendiente',
       items JSONB NOT NULL, employee_id BIGINT REFERENCES users(id),
-      stock_deducted BOOLEAN NOT NULL DEFAULT FALSE, created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+      stock_deducted BOOLEAN NOT NULL DEFAULT FALSE, delivery_person TEXT NOT NULL DEFAULT '', delivery_cost NUMERIC(12,2) NOT NULL DEFAULT 0, created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
       updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
     );
     CREATE INDEX IF NOT EXISTS orders_created_idx ON orders(created_at DESC);
@@ -92,6 +92,9 @@ async function initDatabase() {
     );
     CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value JSONB NOT NULL);
   \`);
+  await pool.query("ALTER TABLE products ADD COLUMN IF NOT EXISTS cost_price NUMERIC(12,2) NOT NULL DEFAULT 0");
+  await pool.query("ALTER TABLE orders ADD COLUMN IF NOT EXISTS delivery_person TEXT NOT NULL DEFAULT ''");
+  await pool.query("ALTER TABLE orders ADD COLUMN IF NOT EXISTS delivery_cost NUMERIC(12,2) NOT NULL DEFAULT 0");
   for (const [key,value] of Object.entries(DEFAULT_SETTINGS)) {
     await pool.query("INSERT INTO settings(key,value) VALUES($1,$2::jsonb) ON CONFLICT(key) DO NOTHING",[key,JSON.stringify(value)]);
   }
@@ -146,7 +149,7 @@ async function quoteItems(db,rawItems,lock=false) {
     const offer=p.offer_price!=null&&(!p.offer_start||new Date(p.offer_start).getTime()<=now)&&(!p.offer_end||new Date(p.offer_end).getTime()>=now);
     const unitPrice=money(offer?p.offer_price:base);
     if(n(p.stock)<qty) throw fail(409,"Existencia insuficiente de "+p.name+". Disponible: "+p.stock+".");
-    result.push({productId:p.id,name:p.name,mode,label:mode==="lb"?"lb":mode==="detail"?p.detail_label:p.unit_label,qty:money(qty),unitPrice,lineTotal:money(unitPrice*qty)});
+    result.push({productId:p.id,name:p.name,mode,label:mode==="lb"?"lb":mode==="detail"?p.detail_label:p.unit_label,qty:money(qty),unitPrice,unitCost:n(p.cost_price),lineTotal:money(unitPrice*qty)});
   }
   return result;
 }
@@ -204,8 +207,8 @@ app.get("/api/admin/products",authenticate,requireArea("productos"),asyncRoute(a
 function productInput(body) {
   const p={
     name:clean(body.name,140),category:clean(body.category,80),sku:clean(body.sku,50),description:clean(body.description,500),
-    image_url:clean(body.image_url,1000),modes:Array.isArray(body.modes)?[...new Set(body.modes.filter(m=>["lb","detail","unit"].includes(m)))]:[],
-    price_lb:Math.max(0,money(body.price_lb)),price_detail:Math.max(0,money(body.price_detail)),price_unit:Math.max(0,money(body.price_unit)),
+    image_url:clean(body.image_url,1000000),modes:Array.isArray(body.modes)?[...new Set(body.modes.filter(m=>["lb","detail","unit"].includes(m)))]:[],
+    price_lb:Math.max(0,money(body.price_lb)),price_detail:Math.max(0,money(body.price_detail)),price_unit:Math.max(0,money(body.price_unit)),cost_price:Math.max(0,money(body.cost_price)),
     detail_label:clean(body.detail_label||"Porción",40),unit_label:clean(body.unit_label||"Unidad",40),
     stock:Math.max(0,n(body.stock)),low_stock:Math.max(0,n(body.low_stock)),
     offer_price:body.offer_price===""||body.offer_price==null?null:Math.max(0,money(body.offer_price)),
@@ -214,7 +217,7 @@ function productInput(body) {
   if(!p.name||!p.category||!p.modes.length) throw fail(400,"Nombre, categoría y modalidad son obligatorios.");
   return p;
 }
-const productColumns=["name","category","sku","description","image_url","modes","price_lb","price_detail","price_unit","detail_label","unit_label","stock","low_stock","offer_price","offer_start","offer_end","active"];
+const productColumns=["name","category","sku","description","image_url","modes","price_lb","price_detail","price_unit","cost_price","detail_label","unit_label","stock","low_stock","offer_price","offer_start","offer_end","active"];
 app.post("/api/admin/products",authenticate,requireArea("productos"),asyncRoute(async(req,res)=>{
   const p=productInput(req.body),values=productColumns.map(k=>k==="modes"?JSON.stringify(p[k]):p[k]);
   const marks=productColumns.map((k,i)=>"$"+(i+1)+(k==="modes"?"::jsonb":""));
@@ -242,13 +245,16 @@ app.patch("/api/admin/orders/:id",authenticate,requireArea("pedidos"),asyncRoute
     const {rows}=await client.query("SELECT * FROM orders WHERE id=$1 FOR UPDATE",[Number(req.params.id)]),order=rows[0];
     if(!order) throw fail(404,"Pedido no encontrado.");
     if(order.status==="Cancelado"&&status!=="Cancelado") throw fail(409,"No se puede reabrir un pedido cancelado desde aquí.");
+    if(order.status==="Entregado"&&status!=="Entregado") throw fail(409,"Un pedido entregado no puede retroceder de estado.");
     if(status==="Entregado"&&!order.stock_deducted) {
       for(const item of order.items) {
         const updated=await client.query("UPDATE products SET stock=stock-$1,updated_at=NOW() WHERE id=$2 AND stock >= $1",[n(item.qty),item.productId]);
         if(!updated.rowCount) throw fail(409,"No hay existencia suficiente para completar "+item.name+".");
       }
     }
-    const saved=await client.query("UPDATE orders SET status=$1,employee_id=$2,stock_deducted=CASE WHEN $1='Entregado' THEN TRUE ELSE stock_deducted END,updated_at=NOW() WHERE id=$3 RETURNING *",[status,req.user.id,order.id]);
+    const deliveryPerson=clean(req.body.deliveryPerson??order.delivery_person,100);
+    const deliveryCost=Math.max(0,money(req.body.deliveryCost??order.delivery_cost));
+    const saved=await client.query("UPDATE orders SET status=$1,employee_id=$2,stock_deducted=CASE WHEN $1='Entregado' THEN TRUE ELSE stock_deducted END,delivery_person=$4,delivery_cost=$5,updated_at=NOW() WHERE id=$3 RETURNING *",[status,req.user.id,order.id,deliveryPerson,deliveryCost]);
     await client.query("COMMIT");res.json({order:saved.rows[0]});
   } catch(error) {await client.query("ROLLBACK");throw error;} finally {client.release();}
 }));
