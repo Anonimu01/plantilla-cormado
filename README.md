@@ -14,12 +14,12 @@ Aplicación web para administrar un colmado en República Dominicana, con catál
 ## Funciones incluidas
 
 ### Catálogo público
-- Catálogo base precargado con 464 productos únicos en 13 categorías dominicanas; el colmadero solo debe introducir el precio y la existencia real para publicarlos.
+- Catálogo base precargado con 636 productos únicos en 13 categorías dominicanas; el colmadero solo debe introducir el precio y la existencia real para publicarlos.
 - Modalidades por libra, al detalle/porción y por unidad/paquete/caja.
 - Disponibilidad en tiempo real, ofertas por fecha, búsqueda y carrito.
 - Los productos sin precio y existencia permanecen ocultos a los clientes. Los artículos agotados se muestran como agotados, sin permitir agregarlos al carrito.
 - Los pedidos de la página reservan inventario al registrarse; cancelar un pedido devuelve las existencias. Las ventas de caja también descuentan inventario.
-- Avisos de productos por agotarse y accesos rápidos para actualizar precios y cantidades desde Administración.
+- Avisos de productos por agotarse y accesos rápidos para actualizar precios y cantidades desde Administración. El catálogo de clientes refresca existencias cada 15 segundos y el panel refresca las alertas del resumen cada 30 segundos.
 - Para cerveza, el cliente declara ser mayor de 18 años y el personal debe verificar la identificación antes de entregar.
 - Dirección, sector, teléfono, nota y método de pago.
 - Registro del pedido antes de abrir el mensaje preparado de WhatsApp.
