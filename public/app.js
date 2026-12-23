@@ -52,6 +52,7 @@ function publicModes(product) {
 async function loadCatalog() {
   const data=await api("/api/public/catalog");
   state.products=data.products||[];state.settings={...state.settings,...data.settings};
+  $("#alcohol-legal-note").hidden=!state.products.some(product=>product.category==="Cervezas");
   $("#brand-name").textContent=state.settings.businessName||"Mi Colmado";
   $("#footer-name").textContent=state.settings.businessName||"Mi Colmado";
   $("#header-phone").hidden=!state.settings.phone;
@@ -117,6 +118,10 @@ function openModal(id) {$("#"+id).hidden=false;document.body.style.overflow="hid
 function closeModal(id) {$("#"+id).hidden=true;document.body.style.overflow="";}
 function renderCart() {
   $("#cart-items").innerHTML=state.cart.length?state.cart.map((item,index)=>`<div class="cart-item"><div><strong>${esc(item.name)}</strong><small>${item.qty} ${esc(item.label)} · ${fmt(item.unitPrice)} c/u</small></div><div><strong>${fmt(item.qty*item.unitPrice)}</strong><br><button type="button" data-remove-cart="${index}">Quitar</button></div></div>`).join(""):'<div class="empty-state"><strong>Tu carrito está vacío</strong>Agrega productos del catálogo para continuar.</div>';
+  const containsAlcohol=state.cart.some(item=>state.products.find(product=>Number(product.id)===Number(item.productId))?.category==="Cervezas");
+  const ageWrap=$("#age-verification-wrap"),ageCheck=$("#age-confirmed");
+  ageWrap.hidden=!containsAlcohol;ageCheck.required=containsAlcohol;
+  if(!containsAlcohol)ageCheck.checked=false;
   const totals=cartTotals();
   $("#cart-totals").innerHTML=`<div class="total-line"><span>Subtotal</span><strong>${fmt(totals.subtotal)}</strong></div><div class="total-line"><span>ITBIS ${state.settings.itbisEnabled?`(${num(state.settings.itbisRate)}%)`:"(no aplicado)"}</span><strong>${fmt(totals.itbis)}</strong></div><div class="total-line"><span>Delivery</span><strong>${fmt(totals.delivery)}</strong></div><div class="total-line grand"><span>Total</span><strong>${fmt(totals.total)}</strong></div>`;
   $("#checkout-form button[type=submit]").disabled=!state.cart.length;
@@ -127,6 +132,8 @@ function startCheckout() {
 async function sendOrder(event) {
   event.preventDefault();
   if(!state.cart.length) return toast("Agrega productos antes de enviar.",true);
+  const containsAlcohol=state.cart.some(item=>state.products.find(product=>Number(product.id)===Number(item.productId))?.category==="Cervezas");
+  if(containsAlcohol&&!$("#age-confirmed").checked) return toast("Debes confirmar que tienes 18 años o más para solicitar cerveza.",true);
   const popup=window.open("about:blank","_blank");
   try {
     const form=new FormData(event.currentTarget);
@@ -134,6 +141,7 @@ async function sendOrder(event) {
       customerName:form.get("customerName"),customerPhone:form.get("customerPhone"),
       address:form.get("address"),sector:form.get("sector"),note:form.get("note"),
       paymentMethod:form.get("paymentMethod"),
+      ageConfirmed:$("#age-confirmed").checked,
       items:state.cart.map(item=>({productId:item.productId,mode:item.mode,qty:item.qty}))
     };
     const result=await post("/api/public/orders",body);
