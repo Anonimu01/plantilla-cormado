@@ -155,8 +155,11 @@ async function seedCatalogTemplates() {
     values.push(item.catalog_key,item.sku,item.name,item.category,item.description,JSON.stringify(item.modes),item.detail_label,item.unit_label,item.low_stock);
     return "("+columns.map((column,i)=>"$"+(offset+i+1)+(column==="modes"?"::jsonb":"")).join(",")+",FALSE,0)";
   });
-  const sql = "INSERT INTO products("+columns.join(",")+",active,stock) VALUES "+tuples.join(",")+
-    " ON CONFLICT DO NOTHING";
+  const sql = "INSERT INTO products("+columns.join(",")+",active,stock) SELECT "+
+    columns.map(column=>"seeded."+column).join(",")+",FALSE,0 FROM (VALUES "+tuples.join(",")+
+    ") AS seeded("+columns.join(",")+") WHERE NOT EXISTS (SELECT 1 FROM products existing WHERE "+
+    "existing.catalog_key=seeded.catalog_key OR (LOWER(existing.name)=LOWER(seeded.name) AND existing.category=seeded.category)) "+
+    "ON CONFLICT DO NOTHING";
   await pool.query(sql,values);
   console.log("Catálogo base cargado: "+templates.length+" productos preconfigurados sin precio ni existencia.");
 }
