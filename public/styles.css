@@ -56,3 +56,12 @@ h1,h2,h3,h4,strong{font-family:Manrope,sans-serif}h1,h2,h3,p{margin-top:0}h1{let
   .catalog-setup-details>summary{align-items:flex-start}
   .summary-action{font-size:10px}
 }
+
+.category-chip{display:inline-flex;align-items:center;gap:7px}
+.category-count{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border-radius:20px;background:#edf2e9;color:#55705e;font-size:10px;font-weight:800}
+.category-chip.active .category-count{background:rgba(255,255,255,.18);color:#fff}
+.product-card.preview{border-style:dashed}
+.product-badge.preview-badge{background:#e9efe7;color:#355b43}
+.price-pending{font-size:12px;font-weight:700;color:#8b744f}
+.stock-line.preview-status{color:#8b744f}
+.preview-only{margin-top:auto;padding:10px;border-radius:9px;background:#f5f6f2;color:#68736b;font-size:10px;line-height:1.45}
