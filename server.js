@@ -161,7 +161,50 @@ async function seedCatalogTemplates() {
     "existing.catalog_key=seeded.catalog_key OR (LOWER(existing.name)=LOWER(seeded.name) AND existing.category=seeded.category)) "+
     "ON CONFLICT DO NOTHING";
   await pool.query(sql,values);
-  console.log("Catálogo base cargado: "+templates.length+" productos preconfigurados sin precio ni existencia.");
+  // Valores temporales de demostración: solo se aplican a plantillas aún no activadas.
+  // Los productos configurados manualmente por el colmadero no se sobrescriben.
+  await pool.query(`
+    UPDATE products
+    SET
+      price_lb = CASE category
+        WHEN 'Carnes y Embutidos' THEN 185
+        WHEN 'Frutas, Víveres y Vegetales' THEN 65
+        WHEN 'Abarrotes y Granos' THEN 75
+        WHEN 'Lácteos y Huevos' THEN 110
+        ELSE 85
+      END,
+      price_detail = CASE category
+        WHEN 'Carnes y Embutidos' THEN 95
+        WHEN 'Frutas, Víveres y Vegetales' THEN 45
+        WHEN 'Panadería y Desayuno' THEN 55
+        WHEN 'Bebidas y Refrescos' THEN 45
+        WHEN 'Cervezas' THEN 125
+        WHEN 'Snacks y Dulces' THEN 40
+        WHEN 'Congelados y Helados' THEN 75
+        ELSE 65
+      END,
+      price_unit = CASE category
+        WHEN 'Abarrotes y Granos' THEN 95
+        WHEN 'Enlatados y Conservas' THEN 85
+        WHEN 'Carnes y Embutidos' THEN 220
+        WHEN 'Frutas, Víveres y Vegetales' THEN 60
+        WHEN 'Lácteos y Huevos' THEN 105
+        WHEN 'Panadería y Desayuno' THEN 55
+        WHEN 'Bebidas y Refrescos' THEN 50
+        WHEN 'Cervezas' THEN 135
+        WHEN 'Snacks y Dulces' THEN 45
+        WHEN 'Congelados y Helados' THEN 90
+        WHEN 'Limpieza y Hogar' THEN 115
+        WHEN 'Cuidado Personal y Bebé' THEN 125
+        WHEN 'Ofertas y Combos' THEN 250
+        ELSE 75
+      END,
+      stock = 25,
+      active = TRUE,
+      updated_at = NOW()
+    WHERE catalog_key IS NOT NULL AND active = FALSE
+  `);
+  console.log("Catálogo base cargado: "+templates.length+" productos; las plantillas nuevas se activan con precios y existencias temporales de demostración.");
 }
 async function getSettings(db=pool) {
   const {rows} = await db.query("SELECT key,value FROM settings");
