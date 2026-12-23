@@ -616,3 +616,8 @@ document.addEventListener("click",event=>{
   if(event.target.classList.contains("modal-backdrop"))closeModal(event.target.id);
 });
 init();
+setInterval(()=>{
+  if(document.visibilityState==="visible"&&state.view==="dashboard") {
+    renderAdminView("dashboard").catch(()=>{});
+  }
+},30000);
