@@ -170,7 +170,7 @@ async function submitAuth(event) {
   const form=new FormData(event.currentTarget),setup=$("#auth-form").dataset.setup==="true";
   try {
     await post(setup?"/api/setup":"/api/login",{
-      name:form.get("name"),username:form.get("username"),password:form.get("password")
+      name:form.get("name"),username:form.get("username"),password:form.get("password"),pin:form.get("pin")
     });
     await loadAdminSession();toast(setup?"Administrador creado correctamente.":"Sesión iniciada.");
   } catch(error) {toast(error.message,true);}
@@ -180,7 +180,7 @@ async function loadAdminSession() {
   $("#user-name").textContent=state.user.name;$("#user-role").textContent=state.user.role==="admin"?"Administrador":"Empleado";
   $("#user-avatar").textContent=(state.user.name||"A").trim().charAt(0).toUpperCase();
   $("#admin-business-name").textContent=state.settings.businessName||"Mi Colmado";
-  buildNav();showView("admin");await renderAdminView("dashboard");
+  buildNav();showView("admin");const initial=state.areas.includes("dashboard")?"dashboard":(state.areas[0]||"");if(initial)await renderAdminView(initial);else $("#admin-content").innerHTML="<div class=\"empty-state\">Tu cuenta aún no tiene áreas asignadas. Solicita acceso al administrador.</div>";
 }
 function buildNav() {
   $("#admin-nav").innerHTML=Object.entries(AREA_INFO).filter(([key])=>state.areas.includes(key)).map(([key,[label,icon]])=>`<button class="nav-button ${state.view===key?"active":""}" type="button" data-admin-view="${key}"><span class="nav-icon">${icon}</span><span>${label}</span></button>`).join("");
@@ -210,7 +210,7 @@ function stat(label,value,icon,foot="") {
 async function renderDashboard(target) {
   const data=await api("/api/admin/dashboard");
   target.innerHTML=pageIntro("Resumen del negocio","Indicadores y actividad de hoy.")+
-    `<div class="stats-grid">${stat("Ventas de hoy",fmt(data.salesToday),"▤","Facturación interna y pedidos entregados")}${stat("Facturas de mostrador",data.invoicesToday,"▧","Ventas registradas en caja")}${stat("Pedidos abiertos",data.openOrders,"⌁","Pedidos pendientes de completar")}${stat("Productos bajos de stock",data.lowStock,"▥","Requieren reposición")}</div>
+    `<div class="stats-grid">${stat("Ventas de hoy",fmt(data.salesToday),"▤","Facturación interna y pedidos entregados")}${stat("Facturas de mostrador",data.invoicesToday,"▧","Ventas registradas en caja")}${stat("Pedidos abiertos",data.openOrders,"⌁","Pedidos pendientes de completar")}${stat("Productos bajos de stock",data.lowStock,"▥","Requieren reposición")}${stat("Ganancia estimada",fmt(data.estimatedProfitToday),"↗","Ventas menos costo registrado")}</div>
     <div class="panel-card"><div class="panel-heading"><h3>Pedidos recientes</h3><button class="mini-button" data-admin-view="pedidos">Ver todos</button></div>
     ${data.recentOrders.length?`<div class="data-table-wrap"><table><thead><tr><th>Pedido</th><th>Cliente</th><th>Total</th><th>Estado</th><th>Fecha</th></tr></thead><tbody>${data.recentOrders.map(o=>`<tr><td class="table-title">#${o.id}</td><td>${esc(o.customer_name)}</td><td>${fmt(o.total)}</td><td>${statusPill(o.status)}</td><td>${dateTime(o.created_at)}</td></tr>`).join("")}</tbody></table></div>`:'<div class="empty-state">Todavía no hay pedidos registrados.</div>'}
     <div class="inline-note">Los importes reflejan las ventas registradas en el sistema. La ganancia estimada requiere configurar el costo de compra de cada producto.</div></div>`;
@@ -242,6 +242,7 @@ async function renderProducts(target) {
       ${priceInput("price_lb","Precio por libra (RD$)",p?.price_lb||0)}
       ${priceInput("price_detail","Precio al detalle (RD$)",p?.price_detail||0)}
       ${priceInput("price_unit","Precio por unidad (RD$)",p?.price_unit||0)}
+      ${priceInput("cost_price","Costo de compra unitario (RD$)",p?.cost_price||0)}
       <div class="field"><label>Nombre del detalle</label><input name="detail_label" value="${esc(p?.detail_label||"Porción")}"></div>
       <div class="field"><label>Nombre de unidad</label><input name="unit_label" value="${esc(p?.unit_label||"Unidad")}"></div>
       ${priceInput("stock","Existencia actual",p?.stock||0)}
@@ -271,7 +272,7 @@ async function saveProduct(event) {
     const body={
       name:fd.get("name"),category:fd.get("category"),sku:fd.get("sku"),description:fd.get("description"),image_url:imageUrl,
       modes:$$('input[name="mode"]:checked',form).map(el=>el.value),
-      price_lb:fd.get("price_lb"),price_detail:fd.get("price_detail"),price_unit:fd.get("price_unit"),
+      price_lb:fd.get("price_lb"),price_detail:fd.get("price_detail"),price_unit:fd.get("price_unit"),cost_price:fd.get("cost_price"),
       detail_label:fd.get("detail_label"),unit_label:fd.get("unit_label"),stock:fd.get("stock"),low_stock:fd.get("low_stock"),
       offer_price:fd.get("offer_price"),offer_start:fd.get("offer_start")||null,offer_end:fd.get("offer_end")||null,active:fd.get("active")==="true"
     };
