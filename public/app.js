@@ -16,7 +16,7 @@ const CATEGORY_ICONS = {
 const state = {
   products:[],
   settings:{businessName:"Mi Colmado",deliveryFee:0,itbisEnabled:false,itbisRate:18},
-  category:"Todos",search:"",cart:[],selectedProduct:null
+  category:"Todos",search:"",cart:[],selectedProduct:null,selectedFamilyKey:null
 };
 const fmt = (value) => new Intl.NumberFormat("es-DO",{style:"currency",currency:"DOP",minimumFractionDigits:2}).format(Number(value)||0);
 const num = (value) => Number.isFinite(Number(value)) ? Number(value) : 0;
@@ -84,57 +84,141 @@ function renderCategories() {
     return `<button class="category-chip ${state.category===cat?"active":""}" type="button" data-category="${esc(cat)}"><span>${label}</span><span class="category-count">${count}</span></button>`;
   }).join("");
 }
+function getCatalogFamilies() {
+  const groups=new Map();
+  for(const product of state.products){
+    const key=product.family_key||("product-"+product.id);
+    if(!groups.has(key))groups.set(key,{key,name:product.family_name||product.name,category:product.category,items:[]});
+    groups.get(key).items.push(product);
+  }
+  return Array.from(groups.values()).map(group=>{
+    group.items.sort((a,b)=>String(a.variant_label||a.unit_label||a.name).localeCompare(String(b.variant_label||b.unit_label||b.name),"es"));
+    return group;
+  }).sort((a,b)=>a.category.localeCompare(b.category,"es")||a.name.localeCompare(b.name,"es"));
+}
+function imageMarkup(product) {
+  if(product.image_url) return '<img src="'+esc(product.image_url)+'" alt="'+esc(product.name)+'" loading="lazy" referrerpolicy="no-referrer">';
+  return '<div class="catalog-image-missing"><span>'+(CATEGORY_ICONS[product.category]||"🛍️")+'</span><small>Foto por incorporar</small></div>';
+}
+function currentFamilyProduct(card) {
+  const id=Number($(".family-variant",card)?.value||card.dataset.defaultProductId);
+  return state.products.find(p=>Number(p.id)===id)||null;
+}
+function renderFamilyCard(family) {
+  const first=family.items[0];
+  const variantOptions=family.items.map(item=>'<option value="'+item.id+'" '+(Number(item.id)===Number(first.id)?"selected":"")+'>'+esc(item.variant_label||item.unit_label||item.name)+'</option>').join("");
+  const mode=first.modes?.[0]||"unit";
+  const price=productPrice(first,mode);
+  const available=first.active===true&&price>0&&num(first.stock)>0;
+  const stockText=first.active!==true?"No disponible":num(first.stock)<=0?"Agotado":"Disponible · "+num(first.stock)+" "+(first.unit_label||"unidades");
+  const imageSource=first.image_source?'<a class="image-source-link" href="'+esc(first.image_source)+'" target="_blank" rel="noopener noreferrer">Fuente de imagen</a>':"";
+  return '<article class="product-card family-card" data-family-key="'+esc(family.key)+'" data-default-product-id="'+first.id+'">'+
+    '<button type="button" class="family-photo-button" data-open-family="'+esc(family.key)+'" aria-label="Ver '+esc(family.name)+'"><div class="product-photo">'+imageMarkup(first)+'</div></button>'+
+    '<div class="product-content"><span class="product-category">'+esc(family.category)+'</span><h3>'+esc(family.name)+'</h3>'+
+    '<div class="variant-caption">'+esc(first.variant_label||first.unit_label||first.name)+'</div>'+
+    '<label class="variant-picker-label">Marca / tamaño / presentación<select class="family-variant" aria-label="Elegir presentación">'+variantOptions+'</select></label>'+
+    '<div class="product-description">'+esc(first.description||"Producto del catálogo del colmado.")+'</div>'+
+    '<div class="price-line"><strong class="price-current">'+fmt(price)+'</strong></div>'+
+    '<div class="stock-line '+(available?"":"out")+'">'+stockText+'</div>'+
+    '<div class="product-controls"><select class="catalog-mode" aria-label="Forma de venta">'+publicModes(first)+'</select>'+
+    '<input class="catalog-qty" aria-label="Cantidad" type="number" min="0.01" max="'+Math.max(.01,num(first.stock))+'" step="0.01" value="1">'+
+    '<button type="button" data-add-product="'+first.id+'" aria-label="Agregar '+esc(first.name)+'" '+(available?"":"disabled")+'>+</button></div>'+imageSource+
+    '</div></article>';
+}
+function refreshFamilyCard(card) {
+  const product=currentFamilyProduct(card);
+  if(!product)return;
+  const photo=$(".product-photo",card);
+  photo.innerHTML=imageMarkup(product);
+  $(".variant-caption",card).textContent=product.variant_label||product.unit_label||product.name;
+  $(".product-description",card).textContent=product.description||"Producto del catálogo del colmado.";
+  const modeSelect=$(".catalog-mode",card);
+  modeSelect.innerHTML=publicModes(product);
+  const price=productPrice(product,modeSelect.value||product.modes?.[0]||"unit");
+  $(".price-current",card).textContent=fmt(price);
+  const available=product.active===true&&price>0&&num(product.stock)>0;
+  const stock=$(".stock-line",card);
+  stock.textContent=product.active!==true?"No disponible":num(product.stock)<=0?"Agotado":"Disponible · "+num(product.stock)+" "+(product.unit_label||"unidades");
+  stock.classList.toggle("out",!available);
+  const quantity=$(".catalog-qty",card);
+  quantity.max=Math.max(.01,num(product.stock));
+  const add=$("[data-add-product]",card);
+  add.dataset.addProduct=product.id;
+  add.setAttribute("aria-label","Agregar "+product.name);
+  add.disabled=!available;
+}
 function renderCatalog() {
-  const filtered=state.products.filter(p=>{
-    const matchesCat=state.category==="Todos"||p.category===state.category;
-    const term=state.search.toLowerCase();
-    return matchesCat&&(!term||(p.name+" "+p.category+" "+p.description).toLowerCase().includes(term));
+  const term=state.search.toLowerCase();
+  const families=getCatalogFamilies().filter(family=>{
+    const matchesCat=state.category==="Todos"||family.category===state.category;
+    const haystack=(family.name+" "+family.category+" "+family.items.map(p=>p.name+" "+p.variant_label+" "+p.description).join(" ")).toLowerCase();
+    return matchesCat&&(!term||haystack.includes(term));
   });
-  $("#catalog-status").textContent=filtered.length?`${filtered.length} producto(s) · vista previa del catálogo completo`:"No encontramos productos con esa búsqueda.";
-  $("#product-grid").innerHTML=filtered.map(product=>{
-    const mode=(product.modes||["unit"])[0],price=productPrice(product,mode),offer=activeOffer(product);
-    const stock=num(product.stock),preview=product.active!==true,priceReady=price>0;
-    const out=stock<=0,low=!out&&stock<=num(product.low_stock),canBuy=!preview&&priceReady&&stock>0;
-    const image=product.image_url?`<img src="${esc(product.image_url)}" alt="${esc(product.name)}" loading="lazy">`:`<span class="product-placeholder">${CATEGORY_ICONS[product.category]||"🛍️"}</span>`;
-    const stockLabel=preview?"Vista previa · pendiente de configurar":!priceReady?"Precio pendiente de configurar":out?"Agotado / No disponible":low?`Pocas existencias · ${stock} ${mode==="lb"?"lb":esc(product.unit_label||"unidades")}`:"Disponible";
-    const priceMarkup=preview||!priceReady?'<span class="price-pending">Precio por configurar</span>':`<strong class="price-current">${fmt(price)}</strong>`;
-    const controls=canBuy?`<div class="product-controls">
-          <select aria-label="Modalidad de venta" class="catalog-mode">${publicModes(product)}</select>
-          <input aria-label="Cantidad" class="catalog-qty" type="number" min="0.01" max="${Math.max(.01,stock)}" step="0.01" value="1">
-          <button type="button" data-add-product="${product.id}" aria-label="Agregar ${esc(product.name)}">+</button>
-        </div>`:`<div class="preview-only">${preview?"Producto visible para revisión. Configura precio y existencia para habilitar pedidos.":!priceReady?"Agrega el precio para habilitar pedidos.":"Sin existencia disponible por ahora."}</div>`;
-    return `<article class="product-card ${preview?"preview":""}" data-product-id="${product.id}" data-product-open="${product.id}" tabindex="0" role="button" aria-label="Ver ${esc(product.name)}">
-      <div class="product-photo">${image}${preview?'<span class="product-badge preview-badge">VISTA PREVIA</span>':offer?'<span class="product-badge">OFERTA</span>':""}</div>
-      <div class="product-content">
-        <span class="product-category">${esc(product.category)}</span><h3>${esc(product.name)}</h3>
-        <div class="product-description">${esc(product.description||"Producto del catálogo del colmado.")}</div>
-        <div class="price-line">${priceMarkup}${offer&&!preview?`<span class="price-old">${fmt(product[(mode==="lb"?"price_lb":mode==="detail"?"price_detail":"price_unit")])}</span>`:""}</div>
-        <div class="stock-line ${preview||!priceReady?"preview-status":out?"out":low?"low":""}">${stockLabel}</div>
-        ${controls}
-      </div></article>`;
-  }).join("");
+  const productCount=families.reduce((sum,family)=>sum+family.items.length,0);
+  $("#catalog-status").textContent=productCount
+    ? productCount+" presentaciones disponibles en "+families.length+" familias. Selecciona la marca y el tamaño antes de agregar."
+    : "No encontramos productos con esa búsqueda.";
+  $("#product-grid").innerHTML=families.map(renderFamilyCard).join("");
+}
+function getFamilyByKey(key) {
+  return getCatalogFamilies().find(family=>family.key===key)||null;
+}
+function renderProductDetail(family,productId,quantityValue) {
+  if(!family)return;
+  const product=family.items.find(item=>Number(item.id)===Number(productId))||family.items[0];
+  state.selectedProduct=product;
+  state.selectedFamilyKey=family.key;
+  const variants=family.items.map(item=>'<option value="'+item.id+'" '+(Number(item.id)===Number(product.id)?"selected":"")+'>'+esc(item.variant_label||item.unit_label||item.name)+'</option>').join("");
+  const modes=(product.modes||["unit"]).map(mode=>'<option value="'+esc(mode)+'">'+esc(modeLabel(product,mode))+' · '+fmt(productPrice(product,mode))+'</option>').join("");
+  const photo=product.image_url?'<img src="'+esc(product.image_url)+'" alt="'+esc(product.name)+'" referrerpolicy="no-referrer">':'<div class="catalog-image-missing detail-missing"><span>'+(CATEGORY_ICONS[product.category]||"🛍️")+'</span><small>Foto por incorporar</small></div>';
+  const source=product.image_source?'<a class="image-source-link" href="'+esc(product.image_source)+'" target="_blank" rel="noopener noreferrer">Ver fuente de imagen</a>':"";
+  const mode=product.modes?.[0]||"unit";
+  const price=productPrice(product,mode);
+  const available=product.active===true&&price>0&&num(product.stock)>0;
+  $("#product-detail-content").innerHTML=
+    '<div class="detail-photo">'+photo+'</div><div class="detail-info"><span class="product-category">'+esc(product.category)+'</span>'+
+    '<h2>'+esc(family.name)+'</h2><p>'+esc(product.description||"Producto del colmado.")+'</p>'+
+    '<label>Marca / tamaño / presentación<select id="detail-variant">'+variants+'</select></label>'+
+    '<label>Forma de venta<select id="detail-mode">'+modes+'</select></label>'+
+    '<label>Cantidad<input id="detail-qty" type="number" min="0.01" max="'+Math.max(.01,num(product.stock))+'" step="0.01" value="'+esc(quantityValue||1)+'"></label>'+
+    '<strong id="detail-price">'+fmt(price)+'</strong>'+
+    '<span id="detail-stock" class="detail-stock">'+(available?"Disponible · "+num(product.stock)+" "+esc(product.unit_label||"unidades"):"No disponible")+'</span>'+
+    source+
+    '<button class="button button-primary button-wide" type="button" id="detail-add" '+(available?"":"disabled")+'>Agregar al carrito</button></div>';
 }
 function openProduct(productId) {
-  const product=state.products.find(p=>Number(p.id)===Number(productId)); if(!product)return;
-  state.selectedProduct=product;
-  const modes=(product.modes||["unit"]).map(mode=>'<option value="'+esc(mode)+'">'+esc(modeLabel(product,mode))+(productPrice(product,mode)>0?' · '+fmt(productPrice(product,mode)):' · Precio por configurar')+'</option>').join("");
-  const photo=product.image_url?'<img src="'+esc(product.image_url)+'" alt="'+esc(product.name)+'">':'<span class="product-placeholder">'+(CATEGORY_ICONS[product.category]||"🛍️")+'</span>';
-  $("#product-detail-content").innerHTML='<div class="detail-photo">'+photo+'</div><div class="detail-info"><span class="product-category">'+esc(product.category)+'</span><h2>'+esc(product.name)+'</h2><p>'+esc(product.description||"Producto del colmado.")+'</p><label>Presentación / forma de venta<select id="detail-mode">'+modes+'</select></label><label>Cantidad<input id="detail-qty" type="number" min="0.01" step="0.01" value="1"></label><strong id="detail-price">'+fmt(productPrice(product,(product.modes||["unit"])[0]))+'</strong><button class="button button-primary button-wide" type="button" id="detail-add">Agregar al carrito</button></div>';
-  $("#product-detail-modal").hidden=false; document.body.style.overflow="hidden";
+  const product=state.products.find(p=>Number(p.id)===Number(productId));
+  if(!product)return;
+  const family=getCatalogFamilies().find(group=>group.key===(product.family_key||("product-"+product.id)));
+  if(!family)return;
+  renderProductDetail(family,product.id,1);
+  $("#product-detail-modal").hidden=false;
+  document.body.style.overflow="hidden";
 }
-function cartItemKey(item) {return `${item.productId}:${item.mode}`;}
+function updateProductDetailVariant() {
+  const family=getFamilyByKey(state.selectedFamilyKey);
+  if(family)renderProductDetail(family,$("#detail-variant").value,$("#detail-qty").value);
+}
+function cartItemKey(item) {return String(item.productId)+":"+item.mode;}
 function addToCart(productId,mode,qty) {
   const product=state.products.find(p=>Number(p.id)===Number(productId));
-  if(!product||product.active!==true||productPrice(product,mode)<=0) return toast("Este producto todavía está en vista previa.",true);
+  if(!product||product.active!==true||productPrice(product,mode)<=0) return toast("Este producto todavía no está disponible.",true);
   if(num(product.stock)<=0) return toast("Este producto está agotado.",true);
   const amount=num(qty);
   if(amount<=0||amount>num(product.stock)) return toast("Revisa la cantidad disponible.",true);
-  const existing=state.cart.find(item=>cartItemKey(item)===`${product.id}:${mode}`);
+  const existing=state.cart.find(item=>cartItemKey(item)===String(product.id)+":"+mode);
   const nextQty=(existing?.qty||0)+amount;
   if(nextQty>num(product.stock)) return toast("No hay suficiente existencia para esa cantidad.",true);
   if(existing) existing.qty=nextQty;
-  else state.cart.push({productId:product.id,name:product.name,image_url:product.image_url||"",mode,label:mode==="lb"?"lb":mode==="detail"?product.detail_label:product.unit_label,qty:amount,unitPrice:productPrice(product,mode)});
-  renderCartCount();toast("Producto agregado al carrito.");
+  else state.cart.push({
+    productId:product.id,name:product.name,familyName:product.family_name||product.name,
+    variantLabel:product.variant_label||product.unit_label,image_url:product.image_url||"",
+    imageSource:product.image_source||"",mode,
+    label:mode==="lb"?"lb":mode==="detail"?product.detail_label:product.unit_label,
+    qty:amount,unitPrice:productPrice(product,mode)
+  });
+  renderCartCount();
+  toast("Producto agregado al carrito.");
 }
 function cartTotals() {
   const subtotal=state.cart.reduce((sum,item)=>sum+item.qty*item.unitPrice,0);
@@ -146,7 +230,7 @@ function renderCartCount() {$("#cart-count").textContent=state.cart.reduce((sum,
 function openModal(id) {$("#"+id).hidden=false;document.body.style.overflow="hidden";}
 function closeModal(id) {$("#"+id).hidden=true;document.body.style.overflow="";}
 function renderCart() {
-  $("#cart-items").innerHTML=state.cart.length?state.cart.map((item,index)=>`<div class="cart-item"><div class="cart-item-main">${item.image_url?`<img src="${esc(item.image_url)}" alt="${esc(item.name)}">`:`<span class="cart-item-placeholder">🛍️</span>`}<span><strong>${esc(item.name)}</strong><small>${item.qty} ${esc(item.label)} · ${fmt(item.unitPrice)} c/u</small></span></div><div><strong>${fmt(item.qty*item.unitPrice)}</strong><br><button type="button" data-remove-cart="${index}">Quitar</button></div></div>`).join(""):'<div class="empty-state"><strong>Tu carrito está vacío</strong>Agrega productos del catálogo para continuar.</div>';
+  $("#cart-items").innerHTML=state.cart.length?state.cart.map((item,index)=>`<div class="cart-item"><div class="cart-item-main">${item.image_url?`<img src="${esc(item.image_url)}" alt="${esc(item.name)}">`:`<span class="cart-item-placeholder">🛍️</span>`}<span><strong>${esc(item.familyName||item.name)}</strong><small>${esc(item.variantLabel||item.name)} · ${item.qty} ${esc(item.label)} × ${fmt(item.unitPrice)} c/u</small></span></div><div><strong>${fmt(item.qty*item.unitPrice)}</strong><br><button type="button" data-remove-cart="${index}">Quitar</button></div></div>`).join(""):'<div class="empty-state"><strong>Tu carrito está vacío</strong>Agrega productos del catálogo para continuar.</div>';
   const containsAlcohol=state.cart.some(item=>state.products.find(product=>Number(product.id)===Number(item.productId))?.category==="Cervezas");
   const ageWrap=$("#age-verification-wrap"),ageCheck=$("#age-confirmed");
   ageWrap.hidden=!containsAlcohol;ageCheck.required=containsAlcohol;
@@ -184,12 +268,12 @@ async function sendOrder(event) {
 document.addEventListener("click",event=>{
   const target=event.target.closest("button");
   const productCard=event.target.closest(".product-card");
-  if(!target&&productCard){openProduct(productCard.dataset.productId);return;}
+  if(productCard&&!event.target.closest("button,select,input,a")){const selected=currentFamilyProduct(productCard);if(selected)openProduct(selected.id);return;}
   if(!target)return;
   if(target.id==="cart-open")return startCheckout();
   if(target.dataset.category){state.category=target.dataset.category;renderCategories();renderCatalog();return;}
-  if(target.dataset.productOpen){openProduct(target.dataset.productOpen);return;}
-  if(target.id==="detail-add"){const p=state.selectedProduct;if(p)addToCart(p.id,$("#detail-mode").value,$("#detail-qty").value);closeModal("product-detail-modal");return;}
+  if(target.dataset.openFamily){const card=target.closest(".family-card"),selected=card&&currentFamilyProduct(card);if(selected)openProduct(selected.id);return;}
+  if(target.id==="detail-add"){const p=state.products.find(item=>Number(item.id)===Number($("#detail-variant").value));if(p)addToCart(p.id,$("#detail-mode").value,$("#detail-qty").value);closeModal("product-detail-modal");return;}
   if(target.dataset.addProduct){
     const card=target.closest(".product-card");
     addToCart(target.dataset.addProduct,$(".catalog-mode",card).value,$(".catalog-qty",card).value);return;
@@ -198,10 +282,17 @@ document.addEventListener("click",event=>{
   if(target.dataset.closeModal){closeModal(target.dataset.closeModal);return;}
 });
 document.addEventListener("change",event=>{
-  if(event.target.id==="detail-mode"&&state.selectedProduct){$("#detail-price").textContent=fmt(productPrice(state.selectedProduct,event.target.value));return;}
+  if(event.target.id==="detail-variant"){updateProductDetailVariant();return;}
+  if(event.target.id==="detail-mode"){
+    const product=state.products.find(item=>Number(item.id)===Number($("#detail-variant").value));
+    if(product)$("#detail-price").textContent=fmt(productPrice(product,event.target.value));
+    return;
+  }
+  if(event.target.matches(".family-variant")){
+    refreshFamilyCard(event.target.closest(".family-card"));return;
+  }
   if(event.target.matches(".catalog-mode")){
-    const card=event.target.closest(".product-card");
-    const product=state.products.find(p=>Number(p.id)===Number(card.dataset.productId));
+    const card=event.target.closest(".family-card"),product=currentFamilyProduct(card);
     if(product)$(".price-current",card).textContent=fmt(productPrice(product,event.target.value));
   }
 });
