@@ -198,7 +198,7 @@ app.post("/api/logout",(req,res)=>{res.clearCookie("colmado_session",{httpOnly:t
 app.get("/api/admin/me",authenticate,(req,res)=>res.json({user:req.user,areas:AREAS}));
 
 app.get("/api/admin/dashboard",authenticate,requireArea("dashboard"),asyncRoute(async(req,res)=>{
-  const [sales,pending,low,recent,profit]=await Promise.all([
+  const [sales,pending,low,recent,profit,costs]=await Promise.all([
     pool.query("SELECT COALESCE((SELECT SUM(total) FROM invoices WHERE created_at::date=CURRENT_DATE),0)+COALESCE((SELECT SUM(total) FROM orders WHERE status='Entregado' AND created_at::date=CURRENT_DATE),0) AS sales_today,(SELECT COUNT(*) FROM invoices WHERE created_at::date=CURRENT_DATE)::int AS invoices_today,(SELECT COUNT(*) FROM orders WHERE status NOT IN ('Entregado','Cancelado'))::int AS open_orders"),
     pool.query("SELECT COUNT(*)::int AS count FROM orders WHERE status='Pendiente'"),
     pool.query("SELECT COUNT(*)::int AS count FROM products WHERE active=TRUE AND stock<=low_stock"),
