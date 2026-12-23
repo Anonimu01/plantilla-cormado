@@ -259,7 +259,8 @@ async function renderProducts(target) {
       <label class="search-box catalog-template-search"><span aria-hidden="true">⌕</span><input id="catalog-template-search" type="search" placeholder="Buscar arroz, cerveza, leche, detergente..."></label>
       <div class="data-table-wrap"><table><thead><tr><th>Producto</th><th>Presentación</th><th>Precio</th><th>Existencia</th><th>Acción</th></tr></thead><tbody>${templateRows||'<tr><td colspan="5"><div class="empty-state">No hay productos pendientes.</div></td></tr>'}</tbody></table></div>
     </div></details>`;
-  const productTableRows=state.adminProducts.map(item=>{
+  const listedProducts=state.adminProducts.filter(item=>!item.catalog_key||item.active);
+  const productTableRows=listedProducts.map(item=>{
     const stock=num(item.stock),status=!item.active?(item.catalog_key?"Pendiente":"Inactivo"):stock<=0?"Agotado":stock<=num(item.low_stock)?"Por agotarse":"Disponible";
     return `<tr><td><div style="display:flex;align-items:center;gap:9px">${item.image_url?`<img class="product-admin-image" src="${esc(item.image_url)}" alt="">`:'<span class="product-admin-image" style="display:grid;place-items:center">🛍️</span>'}<span class="table-title">${esc(item.name)}</span></div></td><td>${esc(item.category)}</td><td>${(item.modes||[]).map(m=>`<span class="mode-tag">${m==="lb"?"Libra":m==="detail"?"Detalle":"Unidad"} ${fmt(productPrice(item,m))}</span>`).join("")}</td><td>${stock} ${stock<=num(item.low_stock)?'<span class="status-pill warning">Bajo</span>':""}</td><td>${statusPill(status)}</td><td><div class="table-actions"><button class="mini-button" data-edit-product="${item.id}">Editar</button>${item.active?`<button class="mini-button" data-disable-product="${item.id}">Desactivar</button>`:""}</div></td></tr>`;
   }).join("");
@@ -292,7 +293,7 @@ async function renderProducts(target) {
       <div class="field"><label>Fin de oferta</label><input name="offer_end" type="datetime-local" value="${p?.offer_end?new Date(p.offer_end).toISOString().slice(0,16):""}"></div>
       <div class="field"><label>Estado</label><select name="active"><option value="true" ${p?.active!==false?"selected":""}>Activo</option><option value="false" ${p?.active===false?"selected":""}>Inactivo</option></select></div>
     </div><div class="form-actions"><button class="button button-primary" type="submit">${p?"Guardar cambios":"Crear producto"}</button></div></form></div>
-    <div class="panel-card"><div class="panel-heading"><h3>Inventario de productos</h3><span class="muted">${state.adminProducts.length} registros</span></div>
+    <div class="panel-card"><div class="panel-heading"><h3>Inventario de productos</h3><span class="muted">${listedProducts.length} productos publicados / activos</span></div>
     <div class="data-table-wrap"><table><thead><tr><th>Producto</th><th>Categoría</th><th>Precios</th><th>Stock</th><th>Estado</th><th>Acciones</th></tr></thead><tbody>
     ${productTableRows||'<tr><td colspan="6"><div class="empty-state">No hay productos. Agrega el primero con el formulario.</div></td></tr>'}</tbody></table></div></div>`;
 }
