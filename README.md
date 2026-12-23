@@ -30,6 +30,14 @@ Aplicación web para administrar un colmado en República Dominicana, con catál
 - Configuración del negocio, teléfono y WhatsApp, tarifa de delivery e ITBIS configurable.
 - Cuadre diario, métodos de pago, efectivo esperado, diferencias y costos de delivery.
 
+## Accesos separados
+
+- **Catálogo para clientes:** abre la dirección principal del sitio (`/`). Solo contiene productos, carrito y envío de pedidos.
+- **Acceso del personal:** abre `/admin`. Allí aparece únicamente el formulario de inicio de sesión o la creación inicial del administrador.
+- **Panel privado:** se entrega en `/admin/panel` solo cuando el servidor valida una sesión activa. Los archivos del panel están fuera de la carpeta pública y las API administrativas siguen protegidas por autenticación y permisos.
+
+Los clientes no reciben el HTML ni el JavaScript del panel desde el catálogo público. No hay un botón de Administración en la tienda.
+
 ## Ejecución en GitHub Codespaces
 
 No necesitas instalar PostgreSQL ni crear una base de datos externa para comenzar.
