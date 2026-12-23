@@ -178,13 +178,24 @@ app.get("/api/setup/status",asyncRoute(async(req,res)=>{
   const {rows}=await pool.query("SELECT COUNT(*)::int AS count FROM users");res.json({needsSetup:rows[0].count===0});
 }));
 app.post("/api/setup",asyncRoute(async(req,res)=>{
-  const {rows}=await pool.query("SELECT COUNT(*)::int AS count FROM users");
-  if(rows[0].count!==0) throw fail(403,"La configuración inicial ya fue completada.");
-  const username=clean(req.body.username,40).toLowerCase(), name=clean(req.body.name,100), password=String(req.body.password||"");
+  const username=clean(req.body.username,40).toLowerCase(),name=clean(req.body.name,100),password=String(req.body.password||"");
   if(!/^[a-z0-9_.-]{3,40}$/.test(username)||name.length<2||password.length<10) throw fail(400,"Usa un nombre, usuario válido y contraseña de al menos 10 caracteres.");
-  const hash=await bcrypt.hash(password,12);
-  const created=await pool.query("INSERT INTO users(username,name,role,password_hash,areas) VALUES($1,$2,'admin',$3,$4::jsonb) RETURNING id",[username,name,hash,JSON.stringify(AREAS)]);
-  const expiry=Date.now()+cookieOptions.maxAge;res.cookie("colmado_session",signSession(created.rows[0].id,expiry),cookieOptions);res.status(201).json({ok:true});
+  const client=await pool.connect();
+  try {
+    await client.query("BEGIN");
+    await client.query("SELECT pg_advisory_xact_lock(73192741)");
+    const {rows}=await client.query("SELECT COUNT(*)::int AS count FROM users");
+    if(rows[0].count!==0) throw fail(403,"La configuración inicial ya fue completada.");
+    const hash=await bcrypt.hash(password,12);
+    const created=await client.query("INSERT INTO users(username,name,role,password_hash,areas) VALUES($1,$2,'admin',$3,$4::jsonb) RETURNING id",[username,name,hash,JSON.stringify(AREAS)]);
+    await client.query("COMMIT");
+    const expiry=Date.now()+cookieOptions.maxAge;
+    res.cookie("colmado_session",signSession(created.rows[0].id,expiry),cookieOptions);
+    res.status(201).json({ok:true});
+  } catch(error) {
+    await client.query("ROLLBACK");
+    throw error;
+  } finally {client.release();}
 }));
 app.post("/api/login",asyncRoute(async(req,res)=>{
   const username=clean(req.body.username,40).toLowerCase(), password=String(req.body.password||""), pin=String(req.body.pin||"");
