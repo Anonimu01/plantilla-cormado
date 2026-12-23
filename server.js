@@ -93,7 +93,7 @@ async function initDatabase() {
       itbis NUMERIC(12,2) NOT NULL DEFAULT 0, total NUMERIC(12,2) NOT NULL,
       payment_method TEXT NOT NULL DEFAULT 'Efectivo', status TEXT NOT NULL DEFAULT 'Pendiente',
       items JSONB NOT NULL, employee_id BIGINT REFERENCES users(id),
-      stock_deducted BOOLEAN NOT NULL DEFAULT FALSE, delivery_person TEXT NOT NULL DEFAULT '', delivery_cost NUMERIC(12,2) NOT NULL DEFAULT 0, created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+      stock_deducted BOOLEAN NOT NULL DEFAULT FALSE, age_confirmed BOOLEAN NOT NULL DEFAULT FALSE, delivery_person TEXT NOT NULL DEFAULT '', delivery_cost NUMERIC(12,2) NOT NULL DEFAULT 0, created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
       updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
     );
     CREATE INDEX IF NOT EXISTS orders_created_idx ON orders(created_at DESC);
@@ -125,6 +125,7 @@ async function initDatabase() {
   await pool.query("ALTER TABLE products ADD COLUMN IF NOT EXISTS cost_lb NUMERIC(12,2) NOT NULL DEFAULT 0");
   await pool.query("ALTER TABLE products ADD COLUMN IF NOT EXISTS cost_detail NUMERIC(12,2) NOT NULL DEFAULT 0");
   await pool.query("ALTER TABLE products ADD COLUMN IF NOT EXISTS cost_unit NUMERIC(12,2) NOT NULL DEFAULT 0");
+  await pool.query("ALTER TABLE orders ADD COLUMN IF NOT EXISTS age_confirmed BOOLEAN NOT NULL DEFAULT FALSE");
   await pool.query("ALTER TABLE orders ADD COLUMN IF NOT EXISTS delivery_person TEXT NOT NULL DEFAULT ''");
   await pool.query("ALTER TABLE orders ADD COLUMN IF NOT EXISTS delivery_cost NUMERIC(12,2) NOT NULL DEFAULT 0");
   const categoryMigrations = [
@@ -234,7 +235,7 @@ async function quoteItems(db,rawItems,lock=false) {
     const offer=p.offer_price!=null&&(!p.offer_start||new Date(p.offer_start).getTime()<=now)&&(!p.offer_end||new Date(p.offer_end).getTime()>=now);
     const unitPrice=money(offer?p.offer_price:base);
     if(n(p.stock)<qty) throw fail(409,"Existencia insuficiente de "+p.name+". Disponible: "+p.stock+".");
-    result.push({productId:p.id,name:p.name,mode,label:mode==="lb"?"lb":mode==="detail"?p.detail_label:p.unit_label,qty:money(qty),unitPrice,unitCost:n(p[costField]||p.cost_price),lineTotal:money(unitPrice*qty)});
+    result.push({productId:p.id,name:p.name,category:p.category,mode,label:mode==="lb"?"lb":mode==="detail"?p.detail_label:p.unit_label,qty:money(qty),unitPrice,unitCost:n(p[costField]||p.cost_price),lineTotal:money(unitPrice*qty)});
   }
   return result;
 }
@@ -379,10 +380,12 @@ app.post("/api/public/orders",asyncRoute(async(req,res)=>{
     await client.query("BEGIN");
     settings=await getSettings(client);
     items=await quoteItems(client,req.body.items,true);
+    const containsAlcohol=items.some(item=>item.category==="Cervezas");
+    if(containsAlcohol&&req.body.ageConfirmed!==true) throw fail(400,"Confirma que tienes 18 años o más. El colmado verificará tu documento al entregar.");
     totals=calculateTotals(items,settings,settings.deliveryFee);
     await deductStock(client,items);
-    const saved=await client.query("INSERT INTO orders(customer_name,customer_phone,address,sector,note,delivery_fee,subtotal,itbis,total,payment_method,items,stock_deducted) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11::jsonb,TRUE) RETURNING id,total,status,created_at",
-      [name,phone,address,sector,note,totals.delivery,totals.subtotal,totals.itbis,totals.total,payment,JSON.stringify(items)]);
+    const saved=await client.query("INSERT INTO orders(customer_name,customer_phone,address,sector,note,delivery_fee,subtotal,itbis,total,payment_method,items,stock_deducted,age_confirmed) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11::jsonb,TRUE,$12) RETURNING id,total,status,created_at",
+      [name,phone,address,sector,note,totals.delivery,totals.subtotal,totals.itbis,totals.total,payment,JSON.stringify(items),items.some(item=>item.category==="Cervezas")&&req.body.ageConfirmed===true]);
     order=saved.rows[0];
     await client.query("COMMIT");
   } catch(error) {
