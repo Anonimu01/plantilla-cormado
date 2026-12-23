@@ -65,3 +65,9 @@ h1,h2,h3,h4,strong{font-family:Manrope,sans-serif}h1,h2,h3,p{margin-top:0}h1{let
 .price-pending{font-size:12px;font-weight:700;color:#8b744f}
 .stock-line.preview-status{color:#8b744f}
 .preview-only{margin-top:auto;padding:10px;border-radius:9px;background:#f5f6f2;color:#68736b;font-size:10px;line-height:1.45}
+
+/* Aviso visible mientras se revisa el catálogo con datos de demostración. */
+.demo-catalog-notice{display:flex;align-items:flex-start;gap:12px;margin:0 0 22px;padding:14px 16px;border:1px solid #e7c77f;border-radius:14px;background:#fff8e8;color:#604719;font-size:13px;line-height:1.5}
+.demo-catalog-notice strong{flex:0 0 auto;color:#805719}
+.demo-catalog-notice span{color:#765f36}
+@media(max-width:600px){.demo-catalog-notice{display:grid;gap:4px}}
