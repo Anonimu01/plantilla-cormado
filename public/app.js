@@ -212,7 +212,7 @@ async function renderDashboard(target) {
   target.innerHTML=pageIntro("Resumen del negocio","Indicadores y actividad de hoy.")+
     `<div class="stats-grid">${stat("Ventas de hoy",fmt(data.salesToday),"▤","Facturación interna y pedidos entregados")}${stat("Facturas de mostrador",data.invoicesToday,"▧","Ventas registradas en caja")}${stat("Pedidos abiertos",data.openOrders,"⌁","Pedidos pendientes de completar")}${stat("Productos bajos de stock",data.lowStock,"▥","Requieren reposición")}${stat("Ganancia estimada",fmt(data.estimatedProfitToday),"↗","Ventas menos costo registrado")}</div>
     <div class="panel-card"><div class="panel-heading"><h3>Pedidos recientes</h3><button class="mini-button" data-admin-view="pedidos">Ver todos</button></div>
-    ${data.recentOrders.length?`<div class="data-table-wrap"><table><thead><tr><th>Pedido</th><th>Cliente</th><th>Total</th><th>Estado</th><th>Fecha</th></tr></thead><tbody>${data.recentOrders.map(o=>`<tr><td class="table-title">#${o.id}</td><td>${esc(o.customer_name)}</td><td>${fmt(o.total)}</td><td>${statusPill(o.status)}</td><td>${dateTime(o.created_at)}</td></tr>`).join("")}</tbody></table></div>`:'<div class="empty-state">Todavía no hay pedidos registrados.</div>'}
+    ${data.recentOrders.length?`<div class="data-table-wrap"><table><thead><tr><th>Pedido</th><th>Cliente</th><th>Total</th><th>Estado</th><th>Fecha</th></tr></thead><tbody>${data.recentOrders.map(o=>`<tr><td class="table-title">#${o.id}</td><td>${esc(o.customer_name)}</td><td>${fmt(o.total)}</td><td><div style="display:grid;gap:5px"><input class="mini-select" style="width:125px" data-delivery-person="${o.id}" value="${esc(o.delivery_person||"")}" placeholder="Nombre repartidor"><input class="mini-select" style="width:100px" data-delivery-cost="${o.id}" type="number" min="0" step=".01" value="${num(o.delivery_cost)}" aria-label="Costo delivery"></div></td><td>${statusPill(o.status)}</td><td><div style="display:grid;gap:5px"><select class="mini-select" data-order-status="${o.id}">${["Pendiente","Preparando","En camino","Entregado","Cancelado"].map(s=>`<option ${o.status===s?"selected":""}>${s}</option>`).join("")}</select><button type="button" class="mini-button" data-save-delivery="${o.id}">Guardar delivery</button></div></td></tr>`).join("")}</tbody></table></div>`:'<div class="empty-state">Todavía no hay pedidos registrados.</div>'}
     <div class="inline-note">Los importes reflejan las ventas registradas en el sistema. La ganancia estimada requiere configurar el costo de compra de cada producto.</div></div>`;
 }
 function statusPill(status) {
@@ -358,8 +358,18 @@ async function renderOrders(target) {
   const data=await api("/api/admin/orders");state.orders=data.orders;
   target.innerHTML=pageIntro("Pedidos y delivery","Pedidos que llegaron desde el catálogo y se registraron antes de abrir WhatsApp.")+
     `<div class="panel-card"><div class="panel-heading"><h3>Control de pedidos</h3><span class="muted">${state.orders.length} registros recientes</span></div>
-    ${state.orders.length?`<div class="data-table-wrap"><table><thead><tr><th>Pedido / Fecha</th><th>Cliente</th><th>Detalle</th><th>Total</th><th>Estado</th><th>Actualizar</th></tr></thead><tbody>${state.orders.map(o=>`<tr><td><strong class="table-title">#${o.id}</strong><br><small>${dateTime(o.created_at)}</small></td><td>${esc(o.customer_name)}<br><small>${esc(o.customer_phone)}</small><br><small>${esc(o.address)} ${esc(o.sector)}</small></td><td>${(o.items||[]).map(i=>`${esc(i.name)} (${i.qty} ${esc(i.label)})`).join("<br>")}</td><td><strong>${fmt(o.total)}</strong><br><small>${esc(o.payment_method)}</small></td><td>${statusPill(o.status)}</td><td><select class="mini-select" data-order-status="${o.id}">${["Pendiente","Preparando","En camino","Entregado","Cancelado"].map(s=>`<option ${o.status===s?"selected":""}>${s}</option>`).join("")}</select></td></tr>`).join("")}</tbody></table></div>`:'<div class="empty-state">No hay pedidos todavía. Los pedidos nuevos del catálogo aparecerán aquí.</div>'}
+    ${state.orders.length?`<div class="data-table-wrap"><table><thead><tr><th>Pedido / Fecha</th><th>Cliente</th><th>Detalle</th><th>Total</th><th>Repartidor / costo delivery</th><th>Estado</th><th>Actualizar</th></tr></thead><tbody>${state.orders.map(o=>`<tr><td><strong class="table-title">#${o.id}</strong><br><small>${dateTime(o.created_at)}</small></td><td>${esc(o.customer_name)}<br><small>${esc(o.customer_phone)}</small><br><small>${esc(o.address)} ${esc(o.sector)}</small></td><td>${(o.items||[]).map(i=>`${esc(i.name)} (${i.qty} ${esc(i.label)})`).join("<br>")}</td><td><strong>${fmt(o.total)}</strong><br><small>${esc(o.payment_method)}</small></td><td>${statusPill(o.status)}</td><td><select class="mini-select" data-order-status="${o.id}">${["Pendiente","Preparando","En camino","Entregado","Cancelado"].map(s=>`<option ${o.status===s?"selected":""}>${s}</option>`).join("")}</select></td></tr>`).join("")}</tbody></table></div>`:'<div class="empty-state">No hay pedidos todavía. Los pedidos nuevos del catálogo aparecerán aquí.</div>'}
     <p class="inline-note">El inventario se descuenta una sola vez al marcar el pedido como Entregado. Un pedido cancelado no se descuenta.</p></div>`;
+}
+async function saveOrderDelivery(orderId) {
+  const person=document.querySelector('[data-delivery-person="'+orderId+'"]')?.value||'';
+  const cost=document.querySelector('[data-delivery-cost="'+orderId+'"]')?.value||0;
+  const status=document.querySelector('[data-order-status="'+orderId+'"]')?.value||'Pendiente';
+  try {
+    await api('/api/admin/orders/'+orderId,{method:'PATCH',body:JSON.stringify({status,deliveryPerson:person,deliveryCost:cost})});
+    toast('Delivery del pedido #'+orderId+' actualizado.');
+    await renderAdminView('pedidos');
+  } catch(error) {toast(error.message,true);await renderAdminView('pedidos');}
 }
 async function renderInventory(target) {
   const data=await api("/api/admin/products");state.adminProducts=data.products.filter(p=>p.active);
@@ -476,6 +486,7 @@ document.addEventListener("click",async event=>{
     if(!confirm("¿Desactivar este producto del catálogo?"))return;
     try{await api("/api/admin/products/"+target.dataset.disableProduct,{method:"DELETE"});await loadCatalog();await renderAdminView("productos");toast("Producto desactivado.");}catch(error){toast(error.message,true);}return;
   }
+  if(target.dataset.saveDelivery)return saveOrderDelivery(target.dataset.saveDelivery);
   if(target.id==="pos-add")return addPOSProduct();
   if(target.dataset.posRemove!==undefined){state.posItems.splice(Number(target.dataset.posRemove),1);return renderPOSLines();}
   if(target.id==="pos-save")return saveInvoice();
@@ -490,6 +501,14 @@ document.addEventListener("change",event=>{
     const card=event.target.closest(".product-card"),product=state.products.find(p=>Number(p.id)===Number(card.dataset.productId));
     const price=productPrice(product,event.target.value),line=$(".price-current",card);
     line.textContent=fmt(price);
+  }
+  if(event.target.matches("[data-order-status]")) {
+    const orderId=event.target.dataset.orderStatus,row=event.target.closest("tr");
+    try {
+      await api("/api/admin/orders/"+orderId,{method:"PATCH",body:JSON.stringify({status:event.target.value,deliveryPerson:row.querySelector("[data-delivery-person]")?.value||"",deliveryCost:row.querySelector("[data-delivery-cost]")?.value||0})});
+      toast("Estado del pedido actualizado.");await renderAdminView("pedidos");
+    } catch(error) {toast(error.message,true);await renderAdminView("pedidos");}
+    return;
   }
   if(event.target.matches("#pos-product")) {
     const product=state.adminProducts.find(p=>Number(p.id)===Number(event.target.value));
