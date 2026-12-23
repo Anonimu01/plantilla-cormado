@@ -74,7 +74,7 @@ async function initDatabase() {
       created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
     );
     CREATE TABLE IF NOT EXISTS products (
-      id BIGSERIAL PRIMARY KEY, name TEXT NOT NULL, category TEXT NOT NULL,
+      id BIGSERIAL PRIMARY KEY, catalog_key TEXT, name TEXT NOT NULL, category TEXT NOT NULL,
       sku TEXT NOT NULL DEFAULT '', description TEXT NOT NULL DEFAULT '', image_url TEXT NOT NULL DEFAULT '',
       modes JSONB NOT NULL DEFAULT '["unit"]'::jsonb,
       price_lb NUMERIC(12,2) NOT NULL DEFAULT 0, price_detail NUMERIC(12,2) NOT NULL DEFAULT 0,
@@ -119,15 +119,45 @@ async function initDatabase() {
     );
     CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value JSONB NOT NULL);
   `);
+  await pool.query("ALTER TABLE products ADD COLUMN IF NOT EXISTS catalog_key TEXT");
+  await pool.query("CREATE UNIQUE INDEX IF NOT EXISTS products_catalog_key_idx ON products(catalog_key) WHERE catalog_key IS NOT NULL");
   await pool.query("ALTER TABLE products ADD COLUMN IF NOT EXISTS cost_price NUMERIC(12,2) NOT NULL DEFAULT 0");
   await pool.query("ALTER TABLE products ADD COLUMN IF NOT EXISTS cost_lb NUMERIC(12,2) NOT NULL DEFAULT 0");
   await pool.query("ALTER TABLE products ADD COLUMN IF NOT EXISTS cost_detail NUMERIC(12,2) NOT NULL DEFAULT 0");
   await pool.query("ALTER TABLE products ADD COLUMN IF NOT EXISTS cost_unit NUMERIC(12,2) NOT NULL DEFAULT 0");
   await pool.query("ALTER TABLE orders ADD COLUMN IF NOT EXISTS delivery_person TEXT NOT NULL DEFAULT ''");
   await pool.query("ALTER TABLE orders ADD COLUMN IF NOT EXISTS delivery_cost NUMERIC(12,2) NOT NULL DEFAULT 0");
+  const categoryMigrations = [
+    ["Abarrotes y Granos","Provisiones / Granos"],
+    ["Snacks y Dulces","Picadera / Dulces"],
+    ["Cuidado Personal y Bebé","Cuidado Personal"],
+    ["Ofertas y Combos","Fiado / Combos"]
+  ];
+  for (const [nextCategory,oldCategory] of categoryMigrations) {
+    await pool.query("UPDATE products SET category=$1 WHERE category=$2",[nextCategory,oldCategory]);
+  }
+  await pool.query("UPDATE products SET category='Cervezas' WHERE category='Bebidas y Refrescos' AND (LOWER(name) LIKE '%cerveza%' OR LOWER(name) LIKE '%presidente%' OR LOWER(name) LIKE '%bohemia%')");
   for (const [key,value] of Object.entries(DEFAULT_SETTINGS)) {
     await pool.query("INSERT INTO settings(key,value) VALUES($1,$2::jsonb) ON CONFLICT(key) DO NOTHING",[key,JSON.stringify(value)]);
   }
+  await seedCatalogTemplates();
+}
+
+async function seedCatalogTemplates() {
+  const file = path.join(__dirname,"catalog","colmado-products.json");
+  const templates = JSON.parse(fs.readFileSync(file,"utf8"));
+  if (!Array.isArray(templates) || !templates.length) throw new Error("El catálogo base está vacío.");
+  const columns = ["catalog_key","sku","name","category","description","modes","detail_label","unit_label","low_stock"];
+  const values = [];
+  const tuples = templates.map((item,index)=>{
+    const offset=index*columns.length;
+    values.push(item.catalog_key,item.sku,item.name,item.category,item.description,JSON.stringify(item.modes),item.detail_label,item.unit_label,item.low_stock);
+    return "("+columns.map((column,i)=>"$"+(offset+i+1)+(column==="modes"?"::jsonb":"")).join(",")+")";
+  });
+  const sql = "INSERT INTO products("+columns.join(",")+",active,stock) VALUES "+tuples.join(",")+
+    " ON CONFLICT DO NOTHING";
+  await pool.query(sql,values);
+  console.log("Catálogo base cargado: "+templates.length+" productos preconfigurados sin precio ni existencia.");
 }
 async function getSettings(db=pool) {
   const {rows} = await db.query("SELECT key,value FROM settings");
@@ -167,6 +197,25 @@ function requireArea(area) {
     if (req.user.role==="admin" || (Array.isArray(req.user.areas)&&req.user.areas.includes(area))) return next();
     next(fail(403,"No tienes permiso para acceder a esta área."));
   };
+}
+async function deductStock(db,items) {
+  const quantities=new Map();
+  for (const item of items) quantities.set(Number(item.productId),(quantities.get(Number(item.productId))||0)+n(item.qty));
+  for (const [productId,quantity] of quantities) {
+    const updated=await db.query("UPDATE products SET stock=stock-$1,updated_at=NOW() WHERE id=$2 AND active=TRUE AND stock >= $1 RETURNING name,stock",[money(quantity),productId]);
+    if (!updated.rowCount) {
+      const current=await db.query("SELECT name,stock FROM products WHERE id=$1",[productId]);
+      throw fail(409,"Existencia insuficiente de "+(current.rows[0]?.name||"un producto")+". Disponible: "+n(current.rows[0]?.stock)+".");
+    }
+  }
+}
+async function restoreStock(db,items) {
+  const quantities=new Map();
+  for (const item of items) quantities.set(Number(item.productId),(quantities.get(Number(item.productId))||0)+n(item.qty));
+  for (const [productId,quantity] of quantities) {
+    const updated=await db.query("UPDATE products SET stock=stock+$1,updated_at=NOW() WHERE id=$2",[money(quantity),productId]);
+    if (!updated.rowCount) throw fail(409,"No se pudo devolver la existencia de un producto cancelado.");
+  }
 }
 async function quoteItems(db,rawItems,lock=false) {
   if (!Array.isArray(rawItems)||rawItems.length===0||rawItems.length>100) throw fail(400,"Agrega productos al pedido.");
@@ -241,15 +290,16 @@ app.post("/api/logout",(req,res)=>{res.clearCookie("colmado_session",{httpOnly:t
 app.get("/api/admin/me",authenticate,(req,res)=>res.json({user:req.user,areas:AREAS}));
 
 app.get("/api/admin/dashboard",authenticate,requireArea("dashboard"),asyncRoute(async(req,res)=>{
-  const [sales,pending,low,recent,profit,costs]=await Promise.all([
+  const [sales,pending,low,recent,profit,costs,lowStockProducts]=await Promise.all([
     pool.query("SELECT COALESCE((SELECT SUM(total) FROM invoices WHERE created_at::date=CURRENT_DATE),0)+COALESCE((SELECT SUM(total) FROM orders WHERE status='Entregado' AND created_at::date=CURRENT_DATE),0) AS sales_today,(SELECT COUNT(*) FROM invoices WHERE created_at::date=CURRENT_DATE)::int AS invoices_today,(SELECT COUNT(*) FROM orders WHERE status NOT IN ('Entregado','Cancelado'))::int AS open_orders"),
     pool.query("SELECT COUNT(*)::int AS count FROM orders WHERE status='Pendiente'"),
     pool.query("SELECT COUNT(*)::int AS count FROM products WHERE active=TRUE AND stock<=low_stock"),
     pool.query("SELECT id,customer_name,total,status,created_at FROM orders ORDER BY created_at DESC LIMIT 6"),
     pool.query("SELECT COALESCE((SELECT SUM(COALESCE((item->>'lineTotal')::numeric,0)-COALESCE((item->>'unitCost')::numeric,0)*COALESCE((item->>'qty')::numeric,0)) FROM invoices i CROSS JOIN LATERAL jsonb_array_elements(i.items) item WHERE i.created_at::date=CURRENT_DATE),0)+COALESCE((SELECT SUM(COALESCE((item->>'lineTotal')::numeric,0)-COALESCE((item->>'unitCost')::numeric,0)*COALESCE((item->>'qty')::numeric,0)) FROM orders o CROSS JOIN LATERAL jsonb_array_elements(o.items) item WHERE o.status='Entregado' AND o.created_at::date=CURRENT_DATE),0) AS estimated_profit_today"),
-    pool.query("SELECT COUNT(*)::int AS total,COUNT(*) FILTER(WHERE (modes ? 'lb' AND COALESCE(cost_lb,0)<=0) OR (modes ? 'detail' AND COALESCE(cost_detail,0)<=0) OR (modes ? 'unit' AND COALESCE(cost_unit,0)<=0))::int AS missing FROM products WHERE active=TRUE")
+    pool.query("SELECT COUNT(*)::int AS total,COUNT(*) FILTER(WHERE (modes ? 'lb' AND COALESCE(cost_lb,0)<=0) OR (modes ? 'detail' AND COALESCE(cost_detail,0)<=0) OR (modes ? 'unit' AND COALESCE(cost_unit,0)<=0))::int AS missing FROM products WHERE active=TRUE"),
+    pool.query("SELECT id,name,category,stock,low_stock,unit_label,modes FROM products WHERE active=TRUE AND stock<=low_stock ORDER BY stock ASC, name LIMIT 30")
   ]);
-  res.json({salesToday:n(sales.rows[0].sales_today),invoicesToday:sales.rows[0].invoices_today,openOrders:sales.rows[0].open_orders,pendingOrders:pending.rows[0].count,lowStock:low.rows[0].count,estimatedProfitToday:n(profit.rows[0].estimated_profit_today),costsConfigured:costs.rows[0].total>0&&costs.rows[0].missing===0,recentOrders:recent.rows});
+  res.json({salesToday:n(sales.rows[0].sales_today),invoicesToday:sales.rows[0].invoices_today,openOrders:sales.rows[0].open_orders,pendingOrders:pending.rows[0].count,lowStock:low.rows[0].count,lowStockProducts:lowStockProducts.rows,estimatedProfitToday:n(profit.rows[0].estimated_profit_today),costsConfigured:costs.rows[0].total>0&&costs.rows[0].missing===0,recentOrders:recent.rows});
 }));
 
 app.get("/api/admin/products",authenticate,requireArea("productos"),asyncRoute(async(req,res)=>{const {rows}=await pool.query("SELECT * FROM products ORDER BY category,name");res.json({products:rows});}));
@@ -280,6 +330,19 @@ app.put("/api/admin/products/:id",authenticate,requireArea("productos"),asyncRou
   const sql="UPDATE products SET "+sets.join(",")+",updated_at=NOW() WHERE id=$"+(values.length+1)+" RETURNING *";
   const {rows}=await pool.query(sql,[...values,Number(req.params.id)]);if(!rows[0]) throw fail(404,"Producto no encontrado.");res.json({product:rows[0]});
 }));
+app.patch("/api/admin/products/:id/quick-setup",authenticate,requireArea("productos"),asyncRoute(async(req,res)=>{
+  const id=Number(req.params.id),priceInput=req.body.price,stock=Math.max(0,n(req.body.stock));
+  const {rows}=await pool.query("SELECT * FROM products WHERE id=$1 AND catalog_key IS NOT NULL",[id]);
+  const product=rows[0];
+  if(!product) throw fail(404,"Plantilla de producto no encontrada.");
+  const mode=Array.isArray(product.modes)&&product.modes.length?product.modes[0]:"unit";
+  const priceField=mode==="lb"?"price_lb":mode==="detail"?"price_detail":"price_unit";
+  const price=priceInput===""||priceInput==null?n(product[priceField]):Math.max(0,money(priceInput));
+  if(price<=0) throw fail(400,"Coloca un precio mayor que cero.");
+  if(stock<=0) throw fail(400,"Coloca una existencia mayor que cero para publicar el producto.");
+  const {rows:updated}=await pool.query("UPDATE products SET "+priceField+"=$1,stock=$2,active=TRUE,updated_at=NOW() WHERE id=$3 RETURNING *",[price,stock,id]);
+  res.json({product:updated[0]});
+}));
 app.delete("/api/admin/products/:id",authenticate,requireArea("productos"),asyncRoute(async(req,res)=>{
   const {rowCount}=await pool.query("UPDATE products SET active=FALSE,updated_at=NOW() WHERE id=$1",[Number(req.params.id)]);
   if(!rowCount) throw fail(404,"Producto no encontrado.");res.json({ok:true});
@@ -296,15 +359,11 @@ app.patch("/api/admin/orders/:id",authenticate,requireArea("pedidos"),asyncRoute
     if(!order) throw fail(404,"Pedido no encontrado.");
     if(order.status==="Cancelado"&&status!=="Cancelado") throw fail(409,"No se puede reabrir un pedido cancelado desde aquí.");
     if(order.status==="Entregado"&&status!=="Entregado") throw fail(409,"Un pedido entregado no puede retroceder de estado.");
-    if(status==="Entregado"&&!order.stock_deducted) {
-      for(const item of order.items) {
-        const updated=await client.query("UPDATE products SET stock=stock-$1,updated_at=NOW() WHERE id=$2 AND stock >= $1",[n(item.qty),item.productId]);
-        if(!updated.rowCount) throw fail(409,"No hay existencia suficiente para completar "+item.name+".");
-      }
-    }
+    if(status==="Entregado"&&!order.stock_deducted) await deductStock(client,order.items);
+    if(status==="Cancelado"&&order.status!=="Cancelado"&&order.stock_deducted) await restoreStock(client,order.items);
     const deliveryPerson=clean(req.body.deliveryPerson??order.delivery_person,100);
     const deliveryCost=Math.max(0,money(req.body.deliveryCost??order.delivery_cost));
-    const saved=await client.query("UPDATE orders SET status=$1,employee_id=$2,stock_deducted=CASE WHEN $1='Entregado' THEN TRUE ELSE stock_deducted END,delivery_person=$4,delivery_cost=$5,updated_at=NOW() WHERE id=$3 RETURNING *",[status,req.user.id,order.id,deliveryPerson,deliveryCost]);
+    const saved=await client.query("UPDATE orders SET status=$1,employee_id=$2,stock_deducted=CASE WHEN $1='Cancelado' AND $6=TRUE THEN FALSE WHEN $1='Entregado' THEN TRUE ELSE stock_deducted END,delivery_person=$4,delivery_cost=$5,updated_at=NOW() WHERE id=$3 RETURNING *",[status,req.user.id,order.id,deliveryPerson,deliveryCost,status==="Cancelado"&&order.status!=="Cancelado"&&order.stock_deducted]);
     await client.query("COMMIT");res.json({order:saved.rows[0]});
   } catch(error) {await client.query("ROLLBACK");throw error;} finally {client.release();}
 }));
@@ -314,15 +373,28 @@ app.post("/api/public/orders",asyncRoute(async(req,res)=>{
   const sector=clean(req.body.sector,100),note=clean(req.body.note,500),payment=clean(req.body.paymentMethod||"Efectivo",30);
   if(name.length<2||phone.length<7||address.length<5) throw fail(400,"Completa nombre, teléfono y dirección.");
   if(!["Efectivo","Transferencia","Tarjeta","Fiado"].includes(payment)) throw fail(400,"Método de pago no válido.");
-  const settings=await getSettings(),items=await quoteItems(pool,req.body.items),totals=calculateTotals(items,settings,settings.deliveryFee);
-  const {rows}=await pool.query("INSERT INTO orders(customer_name,customer_phone,address,sector,note,delivery_fee,subtotal,itbis,total,payment_method,items) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11::jsonb) RETURNING id,total,status,created_at",[name,phone,address,sector,note,totals.delivery,totals.subtotal,totals.itbis,totals.total,payment,JSON.stringify(items)]);
+  const client=await pool.connect();
+  let settings,items,totals,order;
+  try {
+    await client.query("BEGIN");
+    settings=await getSettings(client);
+    items=await quoteItems(client,req.body.items,true);
+    totals=calculateTotals(items,settings,settings.deliveryFee);
+    await deductStock(client,items);
+    const saved=await client.query("INSERT INTO orders(customer_name,customer_phone,address,sector,note,delivery_fee,subtotal,itbis,total,payment_method,items,stock_deducted) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11::jsonb,TRUE) RETURNING id,total,status,created_at",
+      [name,phone,address,sector,note,totals.delivery,totals.subtotal,totals.itbis,totals.total,payment,JSON.stringify(items)]);
+    order=saved.rows[0];
+    await client.query("COMMIT");
+  } catch(error) {
+    await client.query("ROLLBACK");throw error;
+  } finally {client.release();}
   const digits=String(settings.whatsapp||"").replace(/\D/g,"");
   const lines=items.map(i=>"• "+i.name+" — "+i.qty+" "+i.label+" x RD$"+i.unitPrice.toFixed(2)+" = RD$"+i.lineTotal.toFixed(2));
-  const message=[settings.whatsappMessage||"Hola, quiero realizar este pedido:","Pedido #"+rows[0].id,...lines,
+  const message=[settings.whatsappMessage||"Hola, quiero realizar este pedido:","Pedido #"+order.id,...lines,
     "Subtotal: RD$"+totals.subtotal.toFixed(2),"ITBIS: RD$"+totals.itbis.toFixed(2),
     "Delivery: RD$"+totals.delivery.toFixed(2),"TOTAL: RD$"+totals.total.toFixed(2),
     "Cliente: "+name,"Teléfono: "+phone,"Dirección: "+address,sector?"Sector: "+sector:"",note?"Nota: "+note:"","Pago: "+payment].filter(Boolean).join("\n");
-  res.status(201).json({order:rows[0],whatsappUrl:digits?"https://wa.me/"+digits+"?text="+encodeURIComponent(message):null});
+  res.status(201).json({order,whatsappUrl:digits?"https://wa.me/"+digits+"?text="+encodeURIComponent(message):null});
 }));
 
 app.post("/api/admin/invoices",authenticate,requireArea("caja"),asyncRoute(async(req,res)=>{
@@ -330,10 +402,7 @@ app.post("/api/admin/invoices",authenticate,requireArea("caja"),asyncRoute(async
   try {
     await client.query("BEGIN");
     const items=await quoteItems(client,req.body.items,true);
-    for(const item of items) {
-      const updated=await client.query("UPDATE products SET stock=stock-$1,updated_at=NOW() WHERE id=$2 AND stock >= $1",[item.qty,item.productId]);
-      if(!updated.rowCount) throw fail(409,"Existencia insuficiente de "+item.name+".");
-    }
+    await deductStock(client,items);
     const settings=await getSettings(client),totals=calculateTotals(items,settings,0,req.body.discount);
     const payment=clean(req.body.paymentMethod||"Efectivo",30);
     if(!["Efectivo","Transferencia","Tarjeta","Fiado"].includes(payment)) throw fail(400,"Método de pago no válido.");
