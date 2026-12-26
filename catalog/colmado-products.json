@@ -7309,7 +7309,10 @@
     "low_stock": 5,
     "family_key": "cuidado-panales-huggies",
     "family_name": "Pañales Huggies",
-    "variant_label": "talla G"
+    "variant_label": "Talla G · paquete 48 unidades",
+    "image_url": "https://media.falabella.com/tottusPE/42757653_01/public",
+    "image_source": "https://www.tottus.com.pe/tottus-pe/articulo/116939547/panales-huggies-triple-proteccion-talla-g-empaque-48-und/116939548",
+    "image_license": "Foto real publicada por fabricante o comercio; verificar permisos de reutilización comercial."
   },
   {
     "catalog_key": "colmado-0449",
@@ -10116,7 +10119,10 @@
     "low_stock": 5,
     "family_key": "sku-colmado-0623",
     "family_name": "Suavizante Suavitel botella",
-    "variant_label": "Unidad / paquete / botella"
+    "variant_label": "Fresca Primavera · 850 ml",
+    "image_url": "https://arteli.vtexassets.com/arquivos/ids/253439-800-auto?aspect=true&height=auto&v=638635795403370000&width=800",
+    "image_source": "https://www.arteli.com.mx/suavizante-de-telas-suavitel-cuidado-superior-fresca-primavera-850ml-3063864/p",
+    "image_license": "Foto real publicada por fabricante o comercio; verificar permisos de reutilización comercial."
   },
   {
     "catalog_key": "colmado-0624",
@@ -11171,5 +11177,81 @@
     "family_key": "huevos-wala-grandes",
     "family_name": "Huevos Wala Grandes",
     "variant_label": "Cartón 30 unidades"
+  },
+  {
+    "catalog_key": "colmado-0683",
+    "sku": "COL-0683",
+    "name": "Toallitas húmedas Huggies paquete 80",
+    "category": "Cuidado Personal y Bebé",
+    "description": "Toallitas húmedas Huggies para bebé, paquete de 80 unidades.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Paquete 80 toallitas",
+    "low_stock": 2,
+    "image_url": "https://farmacorp.com/cdn/shop/files/7702425805187_1200x1200.jpg?v=1714439618",
+    "image_source": "https://farmacorp.com/products/7702425805187",
+    "image_license": "Foto real publicada por fabricante o comercio; verificar permisos de reutilización comercial.",
+    "family_key": "toallitas-huggies",
+    "family_name": "Toallitas Huggies",
+    "variant_label": "Paquete 80 unidades"
+  },
+  {
+    "catalog_key": "colmado-0684",
+    "sku": "COL-0684",
+    "name": "Champú Pantene Pro-V Restauración 400 ml",
+    "category": "Cuidado Personal y Bebé",
+    "description": "Champú Pantene Pro-V Restauración, botella de 400 ml.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella 400 ml",
+    "low_stock": 2,
+    "image_url": "https://santaisabel.vtexassets.com/arquivos/ids/520352/Shampoo-Pantene-Pro-V-Restauracion-400-ml.jpg?v=638881422636700000",
+    "image_source": "https://www.santaisabel.cl/shampoo-pantene-pro-v-restauracion-400ml/p",
+    "image_license": "Foto real publicada por fabricante o comercio; verificar permisos de reutilización comercial.",
+    "family_key": "champu-pantene-restauracion",
+    "family_name": "Champu Pantene Restauracion",
+    "variant_label": "Botella 400 ml"
+  },
+  {
+    "catalog_key": "colmado-0685",
+    "sku": "COL-0685",
+    "name": "Pasta dental Colgate Doble Frescura 100 ml",
+    "category": "Cuidado Personal y Bebé",
+    "description": "Crema dental Colgate Doble Frescura, tubo de 100 ml.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Tubo 100 ml",
+    "low_stock": 2,
+    "image_url": "https://storage.googleapis.com/stcanaveral-multimedia_ecommerce/e-products/40419.webp",
+    "image_source": "https://www.domicilioscanaveral.com/p/crema-dental-colgate-doble-frescura-100ml-40419",
+    "image_license": "Foto real publicada por fabricante o comercio; verificar permisos de reutilización comercial.",
+    "family_key": "pasta-dental-colgate",
+    "family_name": "Pasta Dental Colgate",
+    "variant_label": "Tubo 100 ml"
+  },
+  {
+    "catalog_key": "colmado-0686",
+    "sku": "COL-0686",
+    "name": "Papel toalla Líder paquete 2 rollos",
+    "category": "Limpieza y Hogar",
+    "description": "Papel toalla Líder, paquete de dos rollos.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Paquete 2 rollos",
+    "low_stock": 2,
+    "image_url": "https://supermercadosnacional.com/media/catalog/product/2/0/2020986-1.jpg",
+    "image_source": "https://supermercadosrd.com/grupos/papel-toalla",
+    "image_license": "Foto real publicada por fabricante o comercio; verificar permisos de reutilización comercial.",
+    "family_key": "papel-toalla-lider",
+    "family_name": "Papel Toalla Lider",
+    "variant_label": "Paquete 2 rollos"
   }
 ]
