@@ -2890,7 +2890,10 @@
     "low_stock": 5,
     "family_key": "lacteo-leche-rica-uht",
     "family_name": "Leche Rica UHT",
-    "variant_label": "semidescremada 1 litro"
+    "variant_label": "Cartón 1 litro · 1% grasa",
+    "image_url": "https://d31f1ehqijlcua.cloudfront.net/n/2/2/e/1/22e1c6d350cabc780545e562f3ab14220e8b0507_Dairy_108571_01.jpg",
+    "image_source": "https://supermercadosrd.com/productos/rica-leche-semidescremada-12-unidades/5888",
+    "image_license": "Foto real de producto o empaque; verificar permisos de reutilización comercial."
   },
   {
     "catalog_key": "colmado-0176",
@@ -10577,9 +10580,9 @@
     "family_key": "arroz-la-garza",
     "family_name": "Arroz La Garza",
     "variant_label": "Funda 10 lb",
-    "image_url": "https://supermercadosnacional.com/media/catalog/product/2/0/2010981-1.jpg",
-    "image_source": "https://supermercadosrd.com/grupos/arroz",
-    "image_license": "Foto de producto publicada por fabricante o comercio; derechos de reutilización comercial no verificados."
+    "image_url": "https://cdn.almacen.do/2020/12/Arroz-Premium-La-Garza_-10lb-Front.jpg",
+    "image_source": "https://almacen.do/producto/arroz-premium-la-garza-10-lbs/",
+    "image_license": "Foto real de producto o empaque; verificar permisos de reutilización comercial."
   },
   {
     "catalog_key": "colmado-0650",
@@ -10968,9 +10971,9 @@
     "family_key": "arroz-wala",
     "family_name": "Arroz Wala",
     "variant_label": "Funda 10 lb",
-    "image_url": "https://gruporamos.vtexassets.com/arquivos/ids/155580/1-und-2100003227041.webp?v=639044649028130000",
-    "image_source": "https://www.sirena.do/wala-arroz-premium-10-lb-2090757/p",
-    "image_license": "Foto de producto publicada por fabricante o comercio; derechos de reutilización comercial no verificados."
+    "image_url": "https://assets-sirenago.s3-us-west-1.amazonaws.com/product/large/00/00/51/c6/9353897c36f796a8ddbee626d88b3305.png",
+    "image_source": "https://supermercadosrd.com/productos/arroz-selecto-dona-elsa/19759",
+    "image_license": "Foto real de producto o empaque; verificar permisos de reutilización comercial."
   },
   {
     "catalog_key": "colmado-0672",
@@ -11481,5 +11484,43 @@
     "family_key": "galletas-guarina-saladitas",
     "family_name": "Galletas Guarina Saladitas",
     "variant_label": "Paquete 288 g · 12 sobres"
+  },
+  {
+    "catalog_key": "colmado-0699",
+    "sku": "COL-0699",
+    "name": "Guandules verdes Victorina 16 oz",
+    "category": "Enlatados y Conservas",
+    "description": "Guandules verdes Victorina en lata de 16 onzas (425 g).",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Lata 16 oz",
+    "low_stock": 2,
+    "image_url": "https://supermercadosnacional.com/media/catalog/product/2/0/2004589-1.jpg",
+    "image_source": "https://supermercadosrd.com/productos/guandules-verdes-victorina/15260",
+    "image_license": "Foto real de producto o empaque; verificar permisos de reutilización comercial.",
+    "family_key": "guandules-victorina",
+    "family_name": "Guandules Victorina",
+    "variant_label": "Lata 16 oz"
+  },
+  {
+    "catalog_key": "colmado-0700",
+    "sku": "COL-0700",
+    "name": "Habichuelas surtidas La Famosa six pack 15 oz",
+    "category": "Enlatados y Conservas",
+    "description": "Paquete surtido La Famosa de seis latas de habichuelas rojas, negras y pintas.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Six pack · 6 latas de 15 oz",
+    "low_stock": 2,
+    "image_url": "https://d1cft8rz0k7w99.cloudfront.net/n/f/8/d/5/f8d50171d237b6e37d9303d600552e539f73d445_Canned_Food_267855_01.jpg",
+    "image_source": "https://www.pricesmart.com/site/do/es/pagina-producto/267855",
+    "image_license": "Foto real de producto o empaque; verificar permisos de reutilización comercial.",
+    "family_key": "habichuelas-la-famosa",
+    "family_name": "Habichuelas La Famosa",
+    "variant_label": "Six pack surtido · 15 oz"
   }
 ]
