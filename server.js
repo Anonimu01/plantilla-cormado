@@ -218,6 +218,25 @@ async function seedCatalogTemplates() {
     unitConfigValues
   );
   await pool.query("UPDATE products SET catalog_unit_config_version=1 WHERE catalog_key IS NOT NULL AND catalog_unit_config_version<1");
+  // Migración v2: habilita venta fraccionada al detalle solo en productos que conservan
+  // la configuración inicial. No modifica precios, costos ni existencias personalizadas.
+  const detailConfigTemplates=templates.filter(item=>Array.isArray(item.migration_v2_previous_modes));
+  const detailConfigColumns=["catalog_key","previous_modes","previous_unit_label","previous_detail_label","modes","detail_label","unit_label"];
+  const detailConfigValues=[];
+  const detailConfigTuples=detailConfigTemplates.map((item,index)=>{
+    const offset=index*detailConfigColumns.length;
+    detailConfigValues.push(item.catalog_key,JSON.stringify(item.migration_v2_previous_modes),item.migration_v2_previous_unit_label,item.migration_v2_previous_detail_label,JSON.stringify(item.modes),item.detail_label,item.unit_label);
+    return "("+detailConfigColumns.map((column,i)=>"$"+(offset+i+1)+(column==="previous_modes"||column==="modes"?"::jsonb":"")).join(",")+")";
+  });
+  if(detailConfigTemplates.length) await pool.query(
+    "UPDATE products AS product SET modes=seeded.modes::jsonb,detail_label=seeded.detail_label,unit_label=seeded.unit_label,catalog_unit_config_version=2,updated_at=NOW() "+
+    "FROM (VALUES "+detailConfigTuples.join(",")+") AS seeded("+detailConfigColumns.join(",")+") "+
+    "WHERE product.catalog_key=seeded.catalog_key AND COALESCE(product.catalog_unit_config_version,0)<2 AND "+
+    "((product.modes=seeded.previous_modes::jsonb AND product.unit_label=seeded.previous_unit_label AND product.detail_label=seeded.previous_detail_label) "+
+    "OR (product.modes=seeded.modes::jsonb AND product.unit_label=seeded.unit_label AND product.detail_label=seeded.detail_label))",
+    detailConfigValues
+  );
+  await pool.query("UPDATE products SET catalog_unit_config_version=2 WHERE catalog_key IS NOT NULL AND catalog_unit_config_version<2");
   // Valores temporales de demostración: solo se aplican a plantillas aún no activadas.
   // Los productos configurados manualmente por el colmadero no se sobrescriben.
   await pool.query(`
