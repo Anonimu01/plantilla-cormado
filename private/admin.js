@@ -68,11 +68,11 @@ function activeOffer(product) {
   return (!product.offer_start||new Date(product.offer_start).getTime()<=now)&&(!product.offer_end||new Date(product.offer_end).getTime()>=now);
 }
 function productPrice(product,mode) {
-  const field=mode==="lb"?"price_lb":mode==="detail"?"price_detail":"price_unit";
+  const field=mode==="lb"||mode==="amount"?"price_lb":mode==="detail"?"price_detail":"price_unit";
   return activeOffer(product)?num(product.offer_price):num(product[field]);
 }
 function modeLabel(product,mode) {
-  return mode==="lb"?"Por libra":mode==="detail"?(product.detail_label||"Porción"):(product.unit_label||"Unidad");
+  return mode==="amount"?"Venta al detalle por importe":mode==="lb"?"Por libra":mode==="detail"?(product.detail_label||"Porción"):(product.unit_label||"Unidad");
 }
 function stockUnitLabel(product) {
   return (product?.modes||[]).includes("lb")?"lb":(product?.unit_label||"unidades");
@@ -305,12 +305,17 @@ async function renderProducts(target) {
       <div class="field full"><label>Imagen del producto (archivo o URL)</label><input name="image_file" type="file" accept="image/*"><input name="image_url" value="${esc(p?.image_url?.startsWith("data:")?"":p?.image_url||"")}" placeholder="https://... (opcional)"><small class="inline-note">Para guardar la foto exacta, selecciona un archivo JPG, PNG o WebP de hasta 700 KB o pega una URL. Los productos sin foto propia muestran un marcador neutro; no se reutiliza la foto de otro producto. Las fotos de Open Facts incluyen su fuente y licencia CC BY-SA 4.0.</small></div>
       <div class="field full"><label>Modalidades de venta</label><div class="check-row">
         <label><input type="checkbox" name="mode" value="lb" ${selectedModes.includes("lb")?"checked":""}> Por libra</label>
-        <label><input type="checkbox" name="mode" value="detail" ${selectedModes.includes("detail")?"checked":""}> Al detalle / porción</label>
+        <label><input type="checkbox" name="mode" value="detail" ${selectedModes.includes("detail")?"checked":""}> Porción / fracción</label>
+        <label><input type="checkbox" name="mode" value="amount" ${selectedModes.includes("amount")?"checked":""}> Venta al detalle: Sí / No</label>
         <label><input type="checkbox" name="mode" value="unit" ${selectedModes.includes("unit")?"checked":""}> Unidad / paquete / caja</label>
       </div></div>
       ${priceInput("price_lb","Precio por libra (RD$)",p?.price_lb||0)}
       ${priceInput("price_detail","Precio al detalle (RD$)",p?.price_detail||0)}
       ${priceInput("price_unit","Precio por unidad (RD$)",p?.price_unit||0)}
+      <div class="field"><label>Importe mínimo al detalle (RD$)</label><input name="amount_min" type="number" min="0.01" step="0.01" value="${esc(p?.amount_min??10)}"></div>
+      <div class="field"><label>Incremento permitido (RD$)</label><input name="amount_increment" type="number" min="0.01" step="0.01" value="${esc(p?.amount_increment??5)}"></div>
+      <div class="field"><label>Unidad base para calcular</label><select name="amount_base_unit"><option value="lb" ${(p?.amount_base_unit||"lb")==="lb"?"selected":""}>Libra</option></select></div>
+      <small class="inline-note">El cliente indica cuánto dinero desea gastar; el sistema calcula el peso con el precio por libra y descuenta ese peso del inventario.</small>
       ${priceInput("cost_lb","Costo de compra por libra (RD$)",p?.cost_lb||0)}
       ${priceInput("cost_detail","Costo de compra al detalle (RD$)",p?.cost_detail||0)}
       ${priceInput("cost_unit","Costo de compra por unidad (RD$)",p?.cost_unit||0)}
@@ -344,7 +349,7 @@ async function saveProduct(event) {
       name:fd.get("name"),category:fd.get("category"),sku:fd.get("sku"),description:fd.get("description"),image_url:imageUrl,
       modes:$$('input[name="mode"]:checked',form).map(el=>el.value),
       price_lb:fd.get("price_lb"),price_detail:fd.get("price_detail"),price_unit:fd.get("price_unit"),cost_price:0,cost_lb:fd.get("cost_lb"),cost_detail:fd.get("cost_detail"),cost_unit:fd.get("cost_unit"),
-      detail_label:fd.get("detail_label"),unit_label:fd.get("unit_label"),stock:fd.get("stock"),low_stock:fd.get("low_stock"),
+      detail_label:fd.get("detail_label"),unit_label:fd.get("unit_label"),amount_min:fd.get("amount_min"),amount_increment:fd.get("amount_increment"),amount_base_unit:fd.get("amount_base_unit"),stock:fd.get("stock"),low_stock:fd.get("low_stock"),
       offer_price:fd.get("offer_price"),offer_start:fd.get("offer_start")||null,offer_end:fd.get("offer_end")||null,active:fd.get("active")==="true"
     };
     if(!body.modes.length) throw new Error("Selecciona al menos una modalidad.");
