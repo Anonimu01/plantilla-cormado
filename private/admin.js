@@ -49,11 +49,11 @@ function activeOffer(product) {
   return (!product.offer_start||new Date(product.offer_start).getTime()<=now)&&(!product.offer_end||new Date(product.offer_end).getTime()>=now);
 }
 function productPrice(product,mode) {
-  const field=mode==="lb"?"price_lb":mode==="detail"?"price_detail":"price_unit";
+  const field=mode==="lb"||mode==="amount"?"price_lb":mode==="detail"?"price_detail":"price_unit";
   return activeOffer(product)?num(product.offer_price):num(product[field]);
 }
 function modeLabel(product,mode) {
-  return mode==="lb"?"Por libra":mode==="detail"?(product.detail_label||"Porción"):(product.unit_label||"Unidad");
+  return mode==="lb"?"Por libra":mode==="amount"?"Por monto (RD$)":mode==="detail"?(product.detail_label||"Porción"):(product.unit_label||"Unidad");
 }
 function publicModes(product) {
   return (product.modes||["unit"]).map(mode=>`<option value="${esc(mode)}">${esc(modeLabel(product,mode))} · ${fmt(productPrice(product,mode))}</option>`).join("");
@@ -277,6 +277,7 @@ async function renderProducts(target) {
         <label><input type="checkbox" name="mode" value="lb" ${selectedModes.includes("lb")?"checked":""}> Por libra</label>
         <label><input type="checkbox" name="mode" value="detail" ${selectedModes.includes("detail")?"checked":""}> Al detalle / porción</label>
         <label><input type="checkbox" name="mode" value="unit" ${selectedModes.includes("unit")?"checked":""}> Unidad / paquete / caja</label>
+        <label><input type="checkbox" name="mode" value="amount" ${selectedModes.includes("amount")?"checked":""}> Por monto (calcula peso usando precio por libra)</label>
       </div></div>
       ${priceInput("price_lb","Precio por libra (RD$)",p?.price_lb||0)}
       ${priceInput("price_detail","Precio al detalle (RD$)",p?.price_detail||0)}
@@ -328,7 +329,7 @@ async function renderPOS(target) {
   target.innerHTML=pageIntro("Caja y facturación interna","Registra ventas presenciales o por teléfono. Cada venta descuenta inventario.")+
     `<div class="pos-layout"><div class="panel-card"><div class="panel-heading"><h3>Agregar productos a la venta</h3></div>
       <div class="form-stack"><label>Producto<select id="pos-product"><option value="">Selecciona un producto</option>${state.adminProducts.map(p=>`<option value="${p.id}">${esc(p.name)} · Stock ${num(p.stock)}</option>`).join("")}</select></label>
-      <div class="form-two"><label>Modalidad<select id="pos-mode"><option value="unit">Unidad</option><option value="lb">Libra</option><option value="detail">Detalle</option></select></label><label>Cantidad<input id="pos-qty" type="number" min=".01" step=".01" value="1"></label></div>
+      <div class="form-two"><label>Modalidad<select id="pos-mode"><option value="unit">Unidad</option><option value="lb">Libra</option><option value="detail">Detalle</option><option value="amount">Por monto (RD$)</option></select></label><label>Cantidad o monto<input id="pos-qty" type="number" min=".01" step=".01" value="1"></label></div>
       <button class="button button-primary" type="button" id="pos-add">Agregar a la factura +</button></div>
       <div class="panel-heading" style="margin-top:25px"><h3>Productos de la factura</h3></div><div id="pos-lines" class="pos-list"></div>
     </div>
@@ -344,7 +345,7 @@ async function renderPOS(target) {
   state.posItems=[];renderPOSLines();
 }
 function currentPosTotals() {
-  const subtotal=state.posItems.reduce((s,item)=>s+item.qty*item.unitPrice,0);
+  const subtotal=state.posItems.reduce((s,item)=>s+(item.mode==="amount"?num(item.amount):item.qty*item.unitPrice),0);
   const discount=Math.min(subtotal,Math.max(0,num($("#pos-discount")?.value)));
   const itbis=state.settings.itbisEnabled?(subtotal-discount)*num(state.settings.itbisRate)/100:0;
   return {subtotal,discount,itbis,total:subtotal-discount+itbis};
@@ -363,11 +364,12 @@ function addPOSProduct() {
   const id=Number($("#pos-product").value),product=state.adminProducts.find(p=>Number(p.id)===id);
   if(!product) return toast("Selecciona un producto.",true);
   const mode=$("#pos-mode").value;if(!(product.modes||[]).includes(mode)) return toast("Ese producto no tiene esa modalidad de venta.",true);
-  const qty=num($("#pos-qty").value),price=productPrice(product,mode);
-  if(qty<=0||qty>num(product.stock)) return toast("Cantidad fuera de la existencia disponible.",true);
+  const requested=num($("#pos-qty").value),price=productPrice(product,mode);
+  const qty=mode==="amount"?Math.round((requested/price)*1000)/1000:requested;
+  if(requested<=0||qty>num(product.stock)) return toast("Monto o cantidad fuera de la existencia disponible.",true);
   const existing=state.posItems.find(i=>i.productId===id&&i.mode===mode);
   if(existing){existing.qty+=qty;if(existing.qty>num(product.stock))return toast("No hay existencia suficiente.",true);}
-  else state.posItems.push({productId:id,product,name:product.name,mode,qty,unitPrice:price});
+  else state.posItems.push({productId:id,product,name:product.name,mode,qty,amount:mode==="amount"?Math.round(requested*100)/100:null,unitPrice:price});
   renderPOSLines();
 }
 async function saveInvoice() {
@@ -378,7 +380,7 @@ async function saveInvoice() {
       discount:$("#pos-discount").value,
       paymentMethod:$("#pos-payment").value,
       cashReceived:$("#pos-cash").value,
-      items:state.posItems.map(i=>({productId:i.productId,mode:i.mode,qty:i.qty}))
+      items:state.posItems.map(i=>({productId:i.productId,mode:i.mode,qty:i.qty,amount:i.amount}))
     });
     state.lastInvoice=result.invoice;state.posItems=[];
     $("#receipt-body").innerHTML=receiptHtml(result.invoice);openModal("receipt-modal");
