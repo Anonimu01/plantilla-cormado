@@ -4169,7 +4169,10 @@
     "low_stock": 5,
     "family_key": "bebida-fanta-naranja",
     "family_name": "Fanta Naranja",
-    "variant_label": "botella 2 litros"
+    "variant_label": "Botella 2 litros",
+    "image_url": "https://www.ahorramas.com/on/demandware.static/-/Sites-ahorramas-master/default/dw5a72dd3c/Assets/070679_C1C1/large/4/f/f/6/4ff64a113678fcb57ad753ae7efd64cd65984a08_070679_C1C1.jpg",
+    "image_source": "https://almacen.do/producto/refresco-fanta-naranja-2-l/",
+    "image_license": "Foto real publicada por fabricante o comercio; verificar permisos de reutilización comercial."
   },
   {
     "catalog_key": "colmado-0255",
@@ -4201,7 +4204,10 @@
     "low_stock": 5,
     "family_key": "bebida-sprite",
     "family_name": "Sprite",
-    "variant_label": "botella 2 litros"
+    "variant_label": "Botella 2 litros",
+    "image_url": "https://www.coca-cola.com/content/dam/onexp/bo/es/brands/sprite/new/sprite_2l.jpg",
+    "image_source": "https://www.coca-cola.com/bo/es/brands/sprite",
+    "image_license": "Foto real publicada por fabricante o comercio; verificar permisos de reutilización comercial."
   },
   {
     "catalog_key": "colmado-0257",
@@ -4217,7 +4223,10 @@
     "low_stock": 5,
     "family_key": "bebida-7up",
     "family_name": "7UP",
-    "variant_label": "botella 20 oz"
+    "variant_label": "Botella 20 oz",
+    "image_url": "https://i5.walmartimages.com/asr/30e0be4f-48e1-4099-a738-d9f872cb19aa.623e0d007fdfcd7950971e14dc4e2a7b.jpeg",
+    "image_source": "https://www.walmart.com/ip/3-Pack-of-7UP-Soda-Lemon-Lime-Flavored-20-oz-Packaging-Varies/16671565550",
+    "image_license": "Foto real publicada por fabricante o comercio; verificar permisos de reutilización comercial."
   },
   {
     "catalog_key": "colmado-0258",
@@ -4265,7 +4274,10 @@
     "low_stock": 5,
     "family_key": "bebida-malta-india",
     "family_name": "Malta India",
-    "variant_label": "botella"
+    "variant_label": "Botella 12 oz · bebida de malta sin alcohol",
+    "image_url": "https://everydaysupplyco.com/cdn/shop/files/f75b2426-5328-4559-a4f0-827d52ee477a.jpg?v=1770659754&width=3100",
+    "image_source": "https://everydaysupplyco.com/products/malta-india-beer-12-fl-oz-case-of-24",
+    "image_license": "Foto real publicada por fabricante o comercio; verificar permisos de reutilización comercial."
   },
   {
     "catalog_key": "colmado-0261",
@@ -4329,7 +4341,10 @@
     "low_stock": 5,
     "family_key": "bebida-jugo-rica",
     "family_name": "Jugo Rica",
-    "variant_label": "naranja cajita"
+    "variant_label": "Cajita 200 ml",
+    "image_url": "https://gruporamos.vteximg.com.br/arquivos/ids/166208/1-und-7460111102568.jpg?v=639112077689770000",
+    "image_source": "https://supermercadosrd.com/productos/jugo-de-naranja-rica/23472",
+    "image_license": "Foto real publicada por fabricante o comercio; verificar permisos de reutilización comercial."
   },
   {
     "catalog_key": "colmado-0265",
