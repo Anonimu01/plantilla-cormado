@@ -108,10 +108,16 @@ function applyBrandTheme(settings={}) {
     root.style.setProperty("--green-3",`color-mix(in srgb, ${settings.brandColor} 11%, white)`);
   }
   if(/^#[0-9a-f]{6}$/i.test(settings.accentColor||""))root.style.setProperty("--gold",settings.accentColor);
-  if(/^#[0-9a-f]{6}$/i.test(settings.backgroundColor||""))root.style.setProperty("--paper",settings.backgroundColor);
-  if(/^#[0-9a-f]{6}$/i.test(settings.surfaceColor||""))root.style.setProperty("--white",settings.surfaceColor);
-  if(/^#[0-9a-f]{6}$/i.test(settings.textColor||""))root.style.setProperty("--ink",settings.textColor);
   const dark=settings.themeMode==="dark";
+  if(dark){
+    root.style.setProperty("--paper","#111b16");
+    root.style.setProperty("--white","#1b2921");
+    root.style.setProperty("--ink","#edf3ee");
+  }else{
+    if(/^#[0-9a-f]{6}$/i.test(settings.backgroundColor||""))root.style.setProperty("--paper",settings.backgroundColor);
+    if(/^#[0-9a-f]{6}$/i.test(settings.surfaceColor||""))root.style.setProperty("--white",settings.surfaceColor);
+    if(/^#[0-9a-f]{6}$/i.test(settings.textColor||""))root.style.setProperty("--ink",settings.textColor);
+  }
   root.dataset.theme=dark?"dark":"light";
   root.classList.toggle("theme-dark",dark);
   document.body.classList.toggle("theme-dark",dark);
