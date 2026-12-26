@@ -13566,7 +13566,7 @@
       "unit"
     ],
     "detail_label": "Porción",
-    "unit_label": "Caja (12 oz)",
+    "unit_label": "Caja (24 botellas)",
     "low_stock": 1,
     "family_key": "cerveza-presidente",
     "family_name": "Cerveza Presidente",
@@ -13587,7 +13587,7 @@
       "unit"
     ],
     "detail_label": "Porción",
-    "unit_label": "Caja (12 oz)",
+    "unit_label": "Caja (24 botellas)",
     "low_stock": 1,
     "family_key": "cerveza-presidente",
     "family_name": "Cerveza Presidente",
@@ -13608,7 +13608,7 @@
       "unit"
     ],
     "detail_label": "Porción",
-    "unit_label": "Caja (1 litro)",
+    "unit_label": "Caja (12 botellas)",
     "low_stock": 1,
     "family_key": "cerveza-presidente",
     "family_name": "Cerveza Presidente",
@@ -13629,7 +13629,7 @@
       "unit"
     ],
     "detail_label": "Porción",
-    "unit_label": "Caja (12 oz)",
+    "unit_label": "Caja (24 botellas)",
     "low_stock": 1,
     "family_key": "cerveza-bohemia",
     "family_name": "Cerveza Bohemia",
@@ -13650,7 +13650,7 @@
       "unit"
     ],
     "detail_label": "Porción",
-    "unit_label": "Caja (12 oz)",
+    "unit_label": "Caja (24 botellas)",
     "low_stock": 1,
     "family_key": "cerveza-the-one",
     "family_name": "Cerveza The One",
@@ -13917,7 +13917,7 @@
       "unit"
     ],
     "detail_label": "Porción",
-    "unit_label": "Paquete (5 lb)",
+    "unit_label": "Caja (24 botellas)",
     "low_stock": 3,
     "family_key": "arroz-bisono",
     "family_name": "Arroz Bisonó",
@@ -13941,7 +13941,7 @@
       "unit"
     ],
     "detail_label": "Porción",
-    "unit_label": "Paquete (10 lb)",
+    "unit_label": "Caja (24 botellas)",
     "low_stock": 3,
     "family_key": "arroz-bisono",
     "family_name": "Arroz Bisonó",
@@ -13965,7 +13965,7 @@
       "unit"
     ],
     "detail_label": "Porción",
-    "unit_label": "Paquete (20 lb)",
+    "unit_label": "Caja (12 botellas)",
     "low_stock": 3,
     "family_key": "arroz-bisono",
     "family_name": "Arroz Bisonó",
@@ -13989,7 +13989,7 @@
       "unit"
     ],
     "detail_label": "Porción",
-    "unit_label": "Saco (50 lb)",
+    "unit_label": "Caja (24 botellas)",
     "low_stock": 3,
     "family_key": "arroz-bisono",
     "family_name": "Arroz Bisonó",
@@ -14010,7 +14010,7 @@
       "lb"
     ],
     "detail_label": "Porción",
-    "unit_label": "Libra",
+    "unit_label": "Caja (24 botellas)",
     "low_stock": 5,
     "family_key": "arroz-bisono",
     "family_name": "Arroz Bisonó",
