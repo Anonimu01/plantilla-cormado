@@ -21,6 +21,7 @@ const state = {
   category:"Todos",search:"",cart:[],selectedProduct:null,selectedFamilyKey:null,businessSlug:"",cartLoadedForSlug:""
 };
 let customerProfile=null;
+let pendingCustomerAdd=null;
 async function refreshCustomerSession(){
   try{
     const result=await api("/api/public/customers/me/"+encodeURIComponent(state.businessSlug));
@@ -338,6 +339,12 @@ function updateProductDetailVariant() {
 }
 function cartItemKey(item) {return String(item.productId)+":"+item.mode;}
 function addToCart(productId,mode,qty) {
+  if(!customerProfile){
+    pendingCustomerAdd={productId,mode,qty};
+    openModal("customer-auth-modal");
+    toast("Para agregar productos, inicia sesión o crea tu cuenta en este colmado.");
+    return;
+  }
   const product=state.products.find(p=>Number(p.id)===Number(productId));
   if(!product||product.active!==true||productPrice(product,mode)<=0) return toast("Este producto todavía no está disponible.",true);
   if(num(product.stock)<=0) return toast("Este producto está agotado.",true);
@@ -399,7 +406,10 @@ async function customerLogin(register){
     const result=await post("/api/public/customers/"+endpoint+"/"+encodeURIComponent(state.businessSlug),body);
     customerProfile=result.customer;renderCustomerSession();
     try{await restoreCustomerCart();}catch(error){cartSyncReady=true;toast("No se pudo recuperar el carrito: "+error.message,true);}
-    closeModal("customer-auth-modal");toast(register?"Cuenta creada correctamente.":"Sesión iniciada correctamente.");
+    closeModal("customer-auth-modal");
+    const queuedAdd=pendingCustomerAdd;pendingCustomerAdd=null;
+    if(queuedAdd)addToCart(queuedAdd.productId,queuedAdd.mode,queuedAdd.qty);
+    toast(register?"Cuenta creada correctamente.":"Sesión iniciada correctamente.");
   }catch(error){toast(error.message,true);}
 }
 async function customerLogout(){
