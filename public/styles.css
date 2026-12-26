@@ -184,3 +184,33 @@ html[data-theme="dark"] .hero,html[data-theme="dark"] .product-card,html[data-th
 html[data-theme="dark"] .catalog-section,html[data-theme="dark"] main{background:#111b16;color:#edf3ee}
 html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="dark"] textarea{background:#142019;color:#edf3ee;border-color:#405448}
 html[data-theme="dark"] .product-description,html[data-theme="dark"] .hero p,html[data-theme="dark"] .public-footer p{color:#aab8ae}
+
+
+/* Temas completos para el catálogo público y el panel administrativo. */
+.theme-dark .hero{background:radial-gradient(circle at 75% 25%,#294d38 0,#193b2b 38%,#101b15 78%);color:var(--ink)}
+.theme-dark .hero p{color:#c5d2c8}
+.theme-dark .hero-circle{background:radial-gradient(circle at 35% 30%,#345b40,#14291d 72%)}
+.theme-dark .search-box,.theme-dark .category-chip,.theme-dark .product-card,
+.theme-dark .product-controls select,.theme-dark .product-controls input,
+.theme-dark .product-controls button,.theme-dark .auth-card,
+.theme-dark .field input,.theme-dark .field select,.theme-dark .field textarea,
+.theme-dark .form-stack input,.theme-dark .form-stack select,.theme-dark .form-stack textarea,
+.theme-dark .stat-card,.theme-dark .panel-card,.theme-dark .data-table-wrap,
+.theme-dark .mini-select,.theme-dark .mini-button,.theme-dark .icon-button{
+  background:var(--white);color:var(--ink);border-color:var(--line)
+}
+.theme-dark .search-box input,.theme-dark .product-controls input,.theme-dark .product-controls select{color:var(--ink)}
+.theme-dark .category-chip.active,.theme-dark .button-primary,.theme-dark .product-controls button{background:var(--green);color:#fff;border-color:var(--green)}
+.theme-dark .delivery-banner{background:#1b2921;color:var(--ink)}
+.theme-dark .delivery-banner p,.theme-dark .section-heading p{color:var(--muted)}
+.theme-dark .public-header{background:var(--white);color:var(--ink);border-color:var(--line)}
+.theme-dark .brand small,.theme-dark .header-phone{color:var(--muted)}
+.theme-dark .admin-shell{background:var(--paper)}
+.theme-dark .admin-main,.theme-dark .admin-content{background:var(--paper);color:var(--ink)}
+.theme-dark .admin-topbar{background:var(--white);color:var(--ink);border-color:var(--line)}
+.theme-dark .field label,.theme-dark .form-stack label,.theme-dark .field-label{color:var(--ink)}
+.theme-dark td{background:transparent;color:var(--ink);border-color:var(--line)}
+.theme-dark tbody tr:hover{background:#24372c}
+.theme-dark .empty-state,.theme-dark .inline-note{color:var(--muted)}
+.theme-dark .button-outline{background:#24372c;color:var(--ink);border-color:var(--line)}
+.theme-dark .button-outline:hover{background:#304638}
