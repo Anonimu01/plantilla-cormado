@@ -43,21 +43,23 @@ const put = (url,body) => api(url,{method:"PUT",body:JSON.stringify(body)});
 function showView(id) {
   if(id==="admin") $("#admin-view").hidden=false;
 }
-function categoryFallbackImage(product) {
-  const pool=state.adminProducts.length?state.adminProducts:state.products;
-  const sameFamily=product.family_key&&pool.find(item=>item.family_key===product.family_key&&item.image_url);
-  const sameCategory=pool.find(item=>item.category===product.category&&item.image_url);
-  const anyPhoto=pool.find(item=>item.image_url);
-  return sameFamily?.image_url||sameCategory?.image_url||anyPhoto?.image_url||"";
+function adminImageSourceLabel(product) {
+  const source=String(product.image_source||"");
+  if(source.includes("openbeautyfacts.org"))return "Open Beauty Facts · CC BY-SA 4.0";
+  if(source.includes("openproductsfacts.org"))return "Open Products Facts · CC BY-SA 4.0";
+  if(source.includes("openfoodfacts.org"))return "Open Food Facts · CC BY-SA 4.0";
+  return "Fuente externa";
 }
 function adminProductThumb(product,large=false) {
-  const exact=Boolean(product.image_url),image=product.image_url||categoryFallbackImage(product);
-  if(!image) return large?'<span class="product-placeholder">'+(CATEGORY_ICONS[product.category]||"🛍️")+'</span>':'<span class="product-admin-image product-placeholder">🛍️</span>';
-  const alt=esc(product.name)+(exact?'':' — imagen ilustrativa');
-  if(large) return exact
-    ? '<img src="'+esc(image)+'" alt="'+alt+'" loading="lazy" referrerpolicy="no-referrer">'
-    : '<div class="catalog-reference-photo"><img src="'+esc(image)+'" alt="'+alt+'" loading="lazy" referrerpolicy="no-referrer"><small>Imagen ilustrativa</small></div>';
-  return '<span class="admin-thumb-wrap"><img class="product-admin-image" src="'+esc(image)+'" alt="'+alt+'" title="'+(exact?'Foto del producto':'Imagen ilustrativa por categoría')+'" loading="lazy" referrerpolicy="no-referrer">'+(exact?'':'<small>Referencia</small>')+'</span>';
+  const image=product.image_url;
+  if(!image) return large
+    ? '<span class="product-placeholder">'+(CATEGORY_ICONS[product.category]||"🛍️")+'<small>Foto exacta pendiente</small></span>'
+    : '<span class="product-admin-image product-placeholder">🛍️</span>';
+  const alt=esc(product.name);
+  const facts=String(product.image_source||"").match(/open(food|beauty|products)facts\.org/i);
+  const credit=facts?'<small class="image-license-caption">CC BY-SA 4.0</small>':"";
+  if(large) return '<div class="admin-product-photo"><img src="'+esc(image)+'" alt="'+alt+'" loading="lazy" referrerpolicy="no-referrer">'+credit+'</div>';
+  return '<span class="admin-thumb-wrap"><img class="product-admin-image" src="'+esc(image)+'" alt="'+alt+'" title="'+esc(adminImageSourceLabel(product))+'" loading="lazy" referrerpolicy="no-referrer">'+(facts?'<small>CC BY-SA</small>':"")+'</span>';
 }
 function activeOffer(product) {
   if(product.offer_price===null||product.offer_price===undefined) return false;
@@ -299,7 +301,7 @@ async function renderProducts(target) {
       <div class="field"><label>Categoría *</label><select name="category" required>${CATEGORIES.map(c=>`<option ${p?.category===c?"selected":""}>${esc(c)}</option>`).join("")}</select></div>
       <div class="field"><label>Código / SKU</label><input name="sku" value="${esc(p?.sku||"")}"></div>
       <div class="field full"><label>Descripción</label><input name="description" value="${esc(p?.description||"")}" placeholder="Información breve para el cliente"></div>
-      <div class="field full"><label>Imagen del producto (archivo o URL)</label><input name="image_file" type="file" accept="image/*"><input name="image_url" value="${esc(p?.image_url?.startsWith("data:")?"":p?.image_url||"")}" placeholder="https://... (opcional)"><small class="inline-note">Para guardar la foto exacta, selecciona un archivo JPG, PNG o WebP de hasta 700 KB o pega una URL. Los productos sin foto propia muestran una imagen ilustrativa de su categoría.</small></div>
+      <div class="field full"><label>Imagen del producto (archivo o URL)</label><input name="image_file" type="file" accept="image/*"><input name="image_url" value="${esc(p?.image_url?.startsWith("data:")?"":p?.image_url||"")}" placeholder="https://... (opcional)"><small class="inline-note">Para guardar la foto exacta, selecciona un archivo JPG, PNG o WebP de hasta 700 KB o pega una URL. Los productos sin foto propia muestran un marcador neutro; no se reutiliza la foto de otro producto. Las fotos de Open Facts incluyen su fuente y licencia CC BY-SA 4.0.</small></div>
       <div class="field full"><label>Modalidades de venta</label><div class="check-row">
         <label><input type="checkbox" name="mode" value="lb" ${selectedModes.includes("lb")?"checked":""}> Por libra</label>
         <label><input type="checkbox" name="mode" value="detail" ${selectedModes.includes("detail")?"checked":""}> Al detalle / porción</label>
