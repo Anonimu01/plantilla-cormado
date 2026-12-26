@@ -176,9 +176,9 @@ async function seedCatalogTemplates() {
   });
   await pool.query(
     "UPDATE products AS product SET family_key=seeded.family_key,family_name=seeded.family_name,variant_label=seeded.variant_label,"+
-    "image_url=COALESCE(NULLIF(seeded.image_url,''),product.image_url),"+
-    "image_source=COALESCE(NULLIF(seeded.image_source,''),product.image_source),"+
-    "image_license=COALESCE(NULLIF(seeded.image_license,''),product.image_license) "+
+    "image_url=seeded.image_url,"+
+    "image_source=seeded.image_source,"+
+    "image_license=seeded.image_license "+
     "FROM (VALUES "+metadataTuples.join(",")+") AS seeded("+metadataColumns.join(",")+") "+
     "WHERE product.catalog_key=seeded.catalog_key",
     metadataValues
