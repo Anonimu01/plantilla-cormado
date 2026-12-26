@@ -86,6 +86,7 @@ async function initDatabase() {
       created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(), updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
     );
     ALTER TABLE products ADD COLUMN IF NOT EXISTS catalog_unit_config_version INTEGER NOT NULL DEFAULT 0;
+    ALTER TABLE products ADD COLUMN IF NOT EXISTS availability_managed BOOLEAN NOT NULL DEFAULT FALSE;
     CREATE INDEX IF NOT EXISTS products_category_idx ON products(category);
     CREATE INDEX IF NOT EXISTS products_active_idx ON products(active);
     CREATE TABLE IF NOT EXISTS orders (
@@ -303,7 +304,7 @@ async function seedCatalogTemplates() {
       stock = 25,
       active = TRUE,
       updated_at = NOW()
-    WHERE catalog_key IS NOT NULL AND active = FALSE
+    WHERE catalog_key IS NOT NULL AND active = FALSE AND availability_managed = FALSE
   `);
   console.log("Catálogo base cargado: "+templates.length+" productos; las plantillas nuevas se activan con precios y existencias temporales de demostración.");
 }
@@ -512,7 +513,7 @@ app.patch("/api/admin/products/:id/availability",authenticate,requireArea("produ
     if(n(product.stock)<=0) throw fail(400,"Registra una existencia mayor que cero antes de activar el producto.");
     if(modes.includes("unit")&&!Number.isInteger(n(product.stock))) throw fail(400,"La existencia de este producto debe ser un número entero.");
   }
-  const {rows:updated}=await pool.query("UPDATE products SET active=$1,updated_at=NOW() WHERE id=$2 RETURNING id,name,active",[active,id]);
+  const {rows:updated}=await pool.query("UPDATE products SET active=$1,availability_managed=TRUE,updated_at=NOW() WHERE id=$2 RETURNING id,name,active",[active,id]);
   res.json({product:updated[0]});
 }));
 app.delete("/api/admin/products/:id",authenticate,requireArea("productos"),asyncRoute(async(req,res)=>{
