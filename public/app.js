@@ -74,7 +74,7 @@ async function loadCatalog() {
     card.dataset.familyKey,
     {variant:$(".family-variant",card)?.value,mode:$(".catalog-mode",card)?.value,qty:$(".catalog-qty",card)?.value}
   ]));
-  const routeMatch=window.location.pathname.match(/^\\/catalogo\\/([^/]+)/);
+  const routeMatch=window.location.pathname.match(/^\/catalogo\/([^/]+)/);
   const businessSlug=routeMatch?decodeURIComponent(routeMatch[1]):"";
   if(!businessSlug)throw new Error("Falta el enlace propio del colmado.");
   state.businessSlug=businessSlug;
