@@ -73,3 +73,20 @@ h1,h2,h3,h4,strong{font-family:Manrope,sans-serif}h1,h2,h3,p{margin-top:0}h1{let
 @media(max-width:600px){.demo-catalog-notice{display:grid;gap:4px}}
 
 .product-card{cursor:pointer}.product-detail-modal{max-width:760px;width:min(760px,calc(100% - 28px))}.product-detail-content{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,1fr);gap:24px;padding:8px 0}.detail-photo{min-height:280px;border-radius:18px;background:#edf1eb;display:grid;place-items:center;overflow:hidden}.detail-photo img{width:100%;height:100%;min-height:280px;max-height:430px;object-fit:contain}.detail-photo .product-placeholder{font-size:76px}.detail-info{display:flex;flex-direction:column;gap:14px}.detail-info h2{margin:0}.detail-info p{color:var(--muted);line-height:1.6}.detail-info label{display:grid;gap:7px;font-size:12px;font-weight:700}.detail-info select,.detail-info input{width:100%;border:1px solid var(--line);border-radius:10px;padding:12px;background:#fff}.detail-info>strong{font-size:22px;color:var(--green)}.cart-item-main{display:flex;align-items:center;gap:12px;min-width:0}.cart-item-main img,.cart-item-placeholder{width:58px;height:58px;object-fit:contain;border-radius:10px;background:#f0f2ed;flex:0 0 58px}.cart-item-placeholder{display:grid;place-items:center;font-size:24px}.cart-item-main span{display:grid;gap:5px}@media(max-width:620px){.product-detail-content{grid-template-columns:1fr}.detail-photo,.detail-photo img{min-height:190px;max-height:260px}}
+
+
+/* Catalogo publico: fichas familiares y fotos de producto */
+.family-photo-button{display:block;width:100%;padding:0;border:0;background:transparent;cursor:zoom-in;text-align:left}
+.family-card .product-photo{height:190px;background:#fff}
+.family-card .product-photo img{object-fit:contain;padding:12px;background:#fff}
+.catalog-image-missing{width:100%;height:100%;min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:linear-gradient(145deg,#f4f6f2,#e9eee7);color:#738074}
+.catalog-image-missing span{font-size:46px;line-height:1}
+.catalog-image-missing small{font-size:10px;font-weight:700;letter-spacing:.02em}
+.variant-picker-label{display:grid;gap:6px;font-size:10px;font-weight:800;color:var(--muted)}
+.variant-picker-label select{width:100%;height:38px;border:1px solid var(--line);border-radius:9px;background:#fff;padding:0 9px;font:inherit;color:var(--ink)}
+.variant-caption{font-size:11px;font-weight:700;color:var(--green)}
+.image-source-link{font-size:10px;color:var(--muted);text-decoration:underline;text-underline-offset:2px}
+.family-card .product-controls button:disabled{opacity:.4;cursor:not-allowed}
+.detail-photo .catalog-image-missing{min-height:280px}
+.detail-photo .catalog-image-missing span{font-size:76px}
+@media(max-width:620px){.family-card .product-photo{height:160px}.detail-photo .catalog-image-missing{min-height:190px}}
