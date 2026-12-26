@@ -218,6 +218,7 @@ async function loadAdminSession() {
   state.user=data.user;state.areas=data.user.role==="admin"?data.areas:(data.user.areas||[]);
   const config=await api("/api/public/catalog");
   state.settings={...state.settings,...config.settings};
+  const publishButton=$("#publish-catalog-global");if(publishButton)publishButton.textContent=state.settings.catalogPublished===false?"Publicar catálogo":"Despublicar catálogo";
   applyBrandTheme(state.settings);
   $("#user-name").textContent=state.user.name;$("#user-role").textContent=state.user.role==="admin"?"Administrador":"Empleado";
   $("#user-avatar").textContent=(state.user.name||"A").trim().charAt(0).toUpperCase();
@@ -586,7 +587,7 @@ document.addEventListener("click",async event=>{
   if(target.id==="auth-back") return goPublic();
   if(target.id==="logout-button") return logout();
   if(target.id==="go-store"||target.id==="admin-brand") return goPublic();
-  if(target.id==="publish-catalog"){
+  if(target.id==="publish-catalog-global"||target.id==="publish-catalog"){
     target.disabled=true;
     try{const published=state.settings.catalogPublished===false;const result=await put("/api/admin/settings",{catalogPublished:published});state.settings={...state.settings,...result.settings};toast(published?"Catálogo publicado para los clientes.":"Catálogo despublicado.");await renderAdminView("configuracion");}
     catch(error){target.disabled=false;toast(error.message,true);}return;
