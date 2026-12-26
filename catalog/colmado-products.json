@@ -27,8 +27,8 @@
     "detail_label": "Porción",
     "unit_label": "Paquete / unidad",
     "low_stock": 5,
-    "family_key": "arroz-super-selecto",
-    "family_name": "Arroz Super Selecto",
+    "family_key": "arroz-selecto",
+    "family_name": "Arroz Selecto",
     "variant_label": "súper selecto a granel"
   },
   {
@@ -43,8 +43,8 @@
     "detail_label": "Porción",
     "unit_label": "Paquete / unidad",
     "low_stock": 5,
-    "family_key": "arroz-premium",
-    "family_name": "Arroz Premium",
+    "family_key": "arroz-selecto",
+    "family_name": "Arroz Selecto",
     "variant_label": "premium a granel"
   },
   {
@@ -59,8 +59,8 @@
     "detail_label": "Porción",
     "unit_label": "Paquete / unidad",
     "low_stock": 5,
-    "family_key": "arroz-integral",
-    "family_name": "Arroz Integral",
+    "family_key": "arroz-selecto",
+    "family_name": "Arroz Selecto",
     "variant_label": "integral a granel"
   },
   {
@@ -75,8 +75,8 @@
     "detail_label": "Porción",
     "unit_label": "Paquete / unidad",
     "low_stock": 5,
-    "family_key": "arroz-parbolizado",
-    "family_name": "Arroz Parbolizado",
+    "family_key": "arroz-selecto",
+    "family_name": "Arroz Selecto",
     "variant_label": "parbolizado a granel"
   },
   {
@@ -830,9 +830,9 @@
     "detail_label": "Porción",
     "unit_label": "Lata / frasco / botella",
     "low_stock": 5,
-    "family_key": "sku-colmado-0052",
-    "family_name": "Sardinas Líder en salsa de tomate 15 oz",
-    "variant_label": "Lata / frasco / botella"
+    "family_key": "enlatado-sardinas",
+    "family_name": "Sardinas",
+    "variant_label": "Líder en salsa de tomate 15 oz"
   },
   {
     "catalog_key": "colmado-0053",
@@ -846,9 +846,9 @@
     "detail_label": "Porción",
     "unit_label": "Lata / frasco / botella",
     "low_stock": 5,
-    "family_key": "sku-colmado-0053",
-    "family_name": "Sardinas en aceite 15 oz",
-    "variant_label": "Lata / frasco / botella"
+    "family_key": "enlatado-sardinas",
+    "family_name": "Sardinas",
+    "variant_label": "en aceite 15 oz"
   },
   {
     "catalog_key": "colmado-0054",
@@ -894,9 +894,9 @@
     "detail_label": "Porción",
     "unit_label": "Lata / frasco / botella",
     "low_stock": 5,
-    "family_key": "sku-colmado-0056",
-    "family_name": "Salchichas Vienna lata",
-    "variant_label": "Lata / frasco / botella"
+    "family_key": "enlatado-salchichas-vienna",
+    "family_name": "Salchichas Vienna",
+    "variant_label": "lata"
   },
   {
     "catalog_key": "colmado-0057",
@@ -974,9 +974,9 @@
     "detail_label": "Porción",
     "unit_label": "Lata / frasco / botella",
     "low_stock": 5,
-    "family_key": "sku-colmado-0061",
-    "family_name": "Guandules verdes lata",
-    "variant_label": "Lata / frasco / botella"
+    "family_key": "enlatado-guandules-verdes-enlatados",
+    "family_name": "Guandules verdes enlatados",
+    "variant_label": "lata"
   },
   {
     "catalog_key": "colmado-0062",
@@ -990,9 +990,9 @@
     "detail_label": "Porción",
     "unit_label": "Lata / frasco / botella",
     "low_stock": 5,
-    "family_key": "sku-colmado-0062",
-    "family_name": "Habichuelas rojas guisadas lata",
-    "variant_label": "Lata / frasco / botella"
+    "family_key": "enlatado-habichuelas-rojas-enlatadas",
+    "family_name": "Habichuelas rojas enlatadas",
+    "variant_label": "guisadas lata"
   },
   {
     "catalog_key": "colmado-0063",
@@ -1006,9 +1006,9 @@
     "detail_label": "Porción",
     "unit_label": "Lata / frasco / botella",
     "low_stock": 5,
-    "family_key": "sku-colmado-0063",
-    "family_name": "Habichuelas negras guisadas lata",
-    "variant_label": "Lata / frasco / botella"
+    "family_key": "enlatado-habichuelas-negras-enlatadas",
+    "family_name": "Habichuelas negras enlatadas",
+    "variant_label": "guisadas lata"
   },
   {
     "catalog_key": "colmado-0064",
@@ -1678,9 +1678,9 @@
     "detail_label": "Porción",
     "unit_label": "Libra",
     "low_stock": 5,
-    "family_key": "sku-colmado-0105",
-    "family_name": "Longaniza fresca",
-    "variant_label": "Libra"
+    "family_key": "carne-longaniza",
+    "family_name": "Longaniza",
+    "variant_label": "fresca"
   },
   {
     "catalog_key": "colmado-0106",
@@ -1790,7 +1790,7 @@
     "detail_label": "Porción",
     "unit_label": "Libra",
     "low_stock": 5,
-    "family_key": "sku-colmado-0112",
+    "family_key": "carne-salami-induveca-cocido",
     "family_name": "Salami Induveca Cocido",
     "variant_label": "Libra"
   },
@@ -1822,7 +1822,7 @@
     "detail_label": "Porción",
     "unit_label": "Libra",
     "low_stock": 5,
-    "family_key": "sku-colmado-0114",
+    "family_key": "carne-salchichas-para-hot-dog",
     "family_name": "Salchichas para hot dog",
     "variant_label": "Libra"
   },
@@ -1950,9 +1950,9 @@
     "detail_label": "Porción",
     "unit_label": "Paquete / pieza",
     "low_stock": 5,
-    "family_key": "sku-colmado-0122",
-    "family_name": "Salchichas para hot dog paquete",
-    "variant_label": "Paquete / pieza"
+    "family_key": "carne-salchichas-para-hot-dog",
+    "family_name": "Salchichas para hot dog",
+    "variant_label": "paquete"
   },
   {
     "catalog_key": "colmado-0123",
@@ -1966,9 +1966,9 @@
     "detail_label": "Porción",
     "unit_label": "Paquete / pieza",
     "low_stock": 5,
-    "family_key": "sku-colmado-0123",
-    "family_name": "Longaniza empacada",
-    "variant_label": "Paquete / pieza"
+    "family_key": "carne-longaniza",
+    "family_name": "Longaniza",
+    "variant_label": "empacada"
   },
   {
     "catalog_key": "colmado-0124",
@@ -2174,7 +2174,7 @@
     "detail_label": "Porción",
     "unit_label": "Libra",
     "low_stock": 5,
-    "family_key": "sku-colmado-0136",
+    "family_key": "fruta-auyama",
     "family_name": "Auyama",
     "variant_label": "Libra"
   },
@@ -2350,7 +2350,7 @@
     "detail_label": "Porción",
     "unit_label": "Libra",
     "low_stock": 5,
-    "family_key": "sku-colmado-0147",
+    "family_key": "fruta-repollo",
     "family_name": "Repollo",
     "variant_label": "Libra"
   },
@@ -2366,7 +2366,7 @@
     "detail_label": "Porción",
     "unit_label": "Libra",
     "low_stock": 5,
-    "family_key": "sku-colmado-0148",
+    "family_key": "fruta-lechuga",
     "family_name": "Lechuga",
     "variant_label": "Libra"
   },
@@ -2430,7 +2430,7 @@
     "detail_label": "Porción",
     "unit_label": "Libra",
     "low_stock": 5,
-    "family_key": "sku-colmado-0152",
+    "family_key": "fruta-aguacate",
     "family_name": "Aguacate",
     "variant_label": "Libra"
   },
@@ -2510,7 +2510,7 @@
     "detail_label": "Porción",
     "unit_label": "Libra",
     "low_stock": 5,
-    "family_key": "sku-colmado-0157",
+    "family_key": "fruta-pina",
     "family_name": "Piña",
     "variant_label": "Libra"
   },
@@ -2606,9 +2606,9 @@
     "detail_label": "Porción",
     "unit_label": "Unidad",
     "low_stock": 5,
-    "family_key": "sku-colmado-0163",
-    "family_name": "Lechuga unidad",
-    "variant_label": "Unidad"
+    "family_key": "fruta-lechuga",
+    "family_name": "Lechuga",
+    "variant_label": "unidad"
   },
   {
     "catalog_key": "colmado-0164",
@@ -2622,9 +2622,9 @@
     "detail_label": "Porción",
     "unit_label": "Unidad",
     "low_stock": 5,
-    "family_key": "sku-colmado-0164",
-    "family_name": "Repollo unidad",
-    "variant_label": "Unidad"
+    "family_key": "fruta-repollo",
+    "family_name": "Repollo",
+    "variant_label": "unidad"
   },
   {
     "catalog_key": "colmado-0165",
@@ -2638,9 +2638,9 @@
     "detail_label": "Porción",
     "unit_label": "Unidad",
     "low_stock": 5,
-    "family_key": "sku-colmado-0165",
-    "family_name": "Auyama pieza",
-    "variant_label": "Unidad"
+    "family_key": "fruta-auyama",
+    "family_name": "Auyama",
+    "variant_label": "pieza"
   },
   {
     "catalog_key": "colmado-0166",
@@ -2654,9 +2654,9 @@
     "detail_label": "Porción",
     "unit_label": "Unidad",
     "low_stock": 5,
-    "family_key": "sku-colmado-0166",
-    "family_name": "Piña unidad",
-    "variant_label": "Unidad"
+    "family_key": "fruta-pina",
+    "family_name": "Piña",
+    "variant_label": "unidad"
   },
   {
     "catalog_key": "colmado-0167",
@@ -2670,9 +2670,9 @@
     "detail_label": "Porción",
     "unit_label": "Unidad",
     "low_stock": 5,
-    "family_key": "sku-colmado-0167",
-    "family_name": "Aguacate unidad",
-    "variant_label": "Unidad"
+    "family_key": "fruta-aguacate",
+    "family_name": "Aguacate",
+    "variant_label": "unidad"
   },
   {
     "catalog_key": "colmado-0168",
@@ -2782,12 +2782,12 @@
     "detail_label": "Porción",
     "unit_label": "Envase / paquete / litro",
     "low_stock": 5,
-    "family_key": "sku-colmado-0174",
-    "family_name": "Leche Rica UHT entera 1 litro",
-    "variant_label": "Envase / paquete / litro",
-    "image_url": "https://img.supermercadosrd.com/products/b94ff4cede11a8606fb6374b94a43a86.webp",
+    "family_key": "lacteo-leche-rica-uht",
+    "family_name": "Leche Rica UHT",
+    "variant_label": "entera 1 litro",
+    "image_url": "https://supermercadosnacional.com/media/catalog/product/2/0/2002005-1.jpg",
     "image_source": "https://supermercadosrd.com/productos/leche-entera-rica-listamilk/5559",
-    "image_license": "Imagen de producto publicada por comercio minorista; verificar autorización para uso comercial."
+    "image_license": "Fotografía de producto publicada por fabricante o comercio; derechos de reutilización comercial no verificados."
   },
   {
     "catalog_key": "colmado-0175",
@@ -2801,9 +2801,9 @@
     "detail_label": "Porción",
     "unit_label": "Envase / paquete / litro",
     "low_stock": 5,
-    "family_key": "sku-colmado-0175",
-    "family_name": "Leche Rica UHT semidescremada 1 litro",
-    "variant_label": "Envase / paquete / litro",
+    "family_key": "lacteo-leche-rica-uht",
+    "family_name": "Leche Rica UHT",
+    "variant_label": "semidescremada 1 litro",
     "image_url": "https://img.supermercadosrd.com/products/b94ff4cede11a8606fb6374b94a43a86.webp",
     "image_source": "https://supermercadosrd.com/productos/leche-entera-rica-listamilk/5559",
     "image_license": "Imagen de producto publicada por comercio minorista; verificar autorización para uso comercial."
@@ -2820,9 +2820,9 @@
     "detail_label": "Porción",
     "unit_label": "Envase / paquete / litro",
     "low_stock": 5,
-    "family_key": "sku-colmado-0176",
-    "family_name": "Leche Rica UHT descremada 1 litro",
-    "variant_label": "Envase / paquete / litro",
+    "family_key": "lacteo-leche-rica-uht",
+    "family_name": "Leche Rica UHT",
+    "variant_label": "descremada 1 litro",
     "image_url": "https://img.supermercadosrd.com/products/b94ff4cede11a8606fb6374b94a43a86.webp",
     "image_source": "https://supermercadosrd.com/productos/leche-entera-rica-listamilk/5559",
     "image_license": "Imagen de producto publicada por comercio minorista; verificar autorización para uso comercial."
@@ -2839,9 +2839,9 @@
     "detail_label": "Porción",
     "unit_label": "Envase / paquete / litro",
     "low_stock": 5,
-    "family_key": "sku-colmado-0177",
-    "family_name": "Leche evaporada lata pequeña",
-    "variant_label": "Envase / paquete / litro"
+    "family_key": "lacteo-leche-evaporada",
+    "family_name": "Leche evaporada",
+    "variant_label": "lata pequeña"
   },
   {
     "catalog_key": "colmado-0178",
@@ -2855,9 +2855,9 @@
     "detail_label": "Porción",
     "unit_label": "Envase / paquete / litro",
     "low_stock": 5,
-    "family_key": "sku-colmado-0178",
-    "family_name": "Leche evaporada lata grande",
-    "variant_label": "Envase / paquete / litro"
+    "family_key": "lacteo-leche-evaporada",
+    "family_name": "Leche evaporada",
+    "variant_label": "lata grande"
   },
   {
     "catalog_key": "colmado-0179",
@@ -2871,9 +2871,9 @@
     "detail_label": "Porción",
     "unit_label": "Envase / paquete / litro",
     "low_stock": 5,
-    "family_key": "sku-colmado-0179",
-    "family_name": "Leche en polvo Milex bolsa",
-    "variant_label": "Envase / paquete / litro"
+    "family_key": "lacteo-leche-en-polvo-milex",
+    "family_name": "Leche en polvo Milex",
+    "variant_label": "bolsa"
   },
   {
     "catalog_key": "colmado-0180",
@@ -2887,9 +2887,9 @@
     "detail_label": "Porción",
     "unit_label": "Envase / paquete / litro",
     "low_stock": 5,
-    "family_key": "sku-colmado-0180",
-    "family_name": "Leche en polvo Milex lata",
-    "variant_label": "Envase / paquete / litro"
+    "family_key": "lacteo-leche-en-polvo-milex",
+    "family_name": "Leche en polvo Milex",
+    "variant_label": "lata"
   },
   {
     "catalog_key": "colmado-0181",
@@ -2903,9 +2903,12 @@
     "detail_label": "Porción",
     "unit_label": "Envase / paquete / litro",
     "low_stock": 5,
-    "family_key": "sku-colmado-0181",
-    "family_name": "Leche en polvo Nido lata",
-    "variant_label": "Envase / paquete / litro"
+    "family_key": "lacteo-leche-en-polvo-nido",
+    "family_name": "Leche en polvo Nido",
+    "variant_label": "lata",
+    "image_url": "https://assets-sirenago.s3-us-west-1.amazonaws.com/product/large/00/00/1e/d5/dfc8d684e4877a46583646b62ddd8042.png",
+    "image_source": "https://supermercadosrd.com/productos/leche-nido-crecimiento-lata/5980",
+    "image_license": "Fotografía de producto publicada por fabricante o comercio; derechos de reutilización comercial no verificados."
   },
   {
     "catalog_key": "colmado-0182",
@@ -2919,9 +2922,9 @@
     "detail_label": "Porción",
     "unit_label": "Envase / paquete / litro",
     "low_stock": 5,
-    "family_key": "sku-colmado-0182",
-    "family_name": "Leche en polvo Nido bolsa",
-    "variant_label": "Envase / paquete / litro"
+    "family_key": "lacteo-leche-en-polvo-nido",
+    "family_name": "Leche en polvo Nido",
+    "variant_label": "bolsa"
   },
   {
     "catalog_key": "colmado-0183",
@@ -2935,9 +2938,9 @@
     "detail_label": "Porción",
     "unit_label": "Envase / paquete / litro",
     "low_stock": 5,
-    "family_key": "sku-colmado-0183",
-    "family_name": "Yogur natural vaso",
-    "variant_label": "Envase / paquete / litro"
+    "family_key": "lacteo-yogur",
+    "family_name": "Yogur",
+    "variant_label": "natural vaso"
   },
   {
     "catalog_key": "colmado-0184",
@@ -2951,9 +2954,9 @@
     "detail_label": "Porción",
     "unit_label": "Envase / paquete / litro",
     "low_stock": 5,
-    "family_key": "sku-colmado-0184",
-    "family_name": "Yogur de fresa vaso",
-    "variant_label": "Envase / paquete / litro"
+    "family_key": "lacteo-yogur",
+    "family_name": "Yogur",
+    "variant_label": "de fresa vaso"
   },
   {
     "catalog_key": "colmado-0185",
@@ -2967,9 +2970,9 @@
     "detail_label": "Porción",
     "unit_label": "Envase / paquete / litro",
     "low_stock": 5,
-    "family_key": "sku-colmado-0185",
-    "family_name": "Yogur bebible botella",
-    "variant_label": "Envase / paquete / litro"
+    "family_key": "lacteo-yogur",
+    "family_name": "Yogur",
+    "variant_label": "bebible botella"
   },
   {
     "catalog_key": "colmado-0186",
@@ -2983,9 +2986,9 @@
     "detail_label": "Porción",
     "unit_label": "Envase / paquete / litro",
     "low_stock": 5,
-    "family_key": "sku-colmado-0186",
-    "family_name": "Yogur familiar 1 litro",
-    "variant_label": "Envase / paquete / litro"
+    "family_key": "lacteo-yogur",
+    "family_name": "Yogur",
+    "variant_label": "familiar 1 litro"
   },
   {
     "catalog_key": "colmado-0187",
@@ -2999,9 +3002,9 @@
     "detail_label": "Porción",
     "unit_label": "Envase / paquete / litro",
     "low_stock": 5,
-    "family_key": "sku-colmado-0187",
-    "family_name": "Queso mozzarella paquete",
-    "variant_label": "Envase / paquete / litro"
+    "family_key": "lacteo-queso-mozzarella",
+    "family_name": "Queso mozzarella",
+    "variant_label": "paquete"
   },
   {
     "catalog_key": "colmado-0188",
@@ -3015,9 +3018,9 @@
     "detail_label": "Porción",
     "unit_label": "Envase / paquete / litro",
     "low_stock": 5,
-    "family_key": "sku-colmado-0188",
-    "family_name": "Queso amarillo rebanado paquete",
-    "variant_label": "Envase / paquete / litro"
+    "family_key": "lacteo-queso-amarillo",
+    "family_name": "Queso amarillo",
+    "variant_label": "rebanado paquete"
   },
   {
     "catalog_key": "colmado-0189",
@@ -3159,9 +3162,9 @@
     "detail_label": "Porción",
     "unit_label": "Envase / paquete / litro",
     "low_stock": 5,
-    "family_key": "sku-colmado-0197",
-    "family_name": "Leche condensada lata",
-    "variant_label": "Envase / paquete / litro"
+    "family_key": "lacteo-leche-condensada",
+    "family_name": "Leche condensada",
+    "variant_label": "lata"
   },
   {
     "catalog_key": "colmado-0198",
@@ -3175,9 +3178,9 @@
     "detail_label": "Porción",
     "unit_label": "Unidad / cartón",
     "low_stock": 5,
-    "family_key": "sku-colmado-0198",
-    "family_name": "Huevos unidad",
-    "variant_label": "Unidad / cartón"
+    "family_key": "lacteo-huevos",
+    "family_name": "Huevos",
+    "variant_label": "unidad"
   },
   {
     "catalog_key": "colmado-0199",
@@ -3191,9 +3194,9 @@
     "detail_label": "Porción",
     "unit_label": "Unidad / cartón",
     "low_stock": 5,
-    "family_key": "sku-colmado-0199",
-    "family_name": "Huevos media docena",
-    "variant_label": "Unidad / cartón"
+    "family_key": "lacteo-huevos",
+    "family_name": "Huevos",
+    "variant_label": "media docena"
   },
   {
     "catalog_key": "colmado-0200",
@@ -3207,9 +3210,9 @@
     "detail_label": "Porción",
     "unit_label": "Unidad / cartón",
     "low_stock": 5,
-    "family_key": "sku-colmado-0200",
-    "family_name": "Huevos cartón 12 unidades",
-    "variant_label": "Unidad / cartón"
+    "family_key": "lacteo-huevos",
+    "family_name": "Huevos",
+    "variant_label": "cartón 12 unidades"
   },
   {
     "catalog_key": "colmado-0201",
@@ -3223,9 +3226,9 @@
     "detail_label": "Porción",
     "unit_label": "Unidad / cartón",
     "low_stock": 5,
-    "family_key": "sku-colmado-0201",
-    "family_name": "Huevos cartón 30 unidades",
-    "variant_label": "Unidad / cartón"
+    "family_key": "lacteo-huevos",
+    "family_name": "Huevos",
+    "variant_label": "cartón 30 unidades"
   },
   {
     "catalog_key": "colmado-0202",
@@ -3239,9 +3242,9 @@
     "detail_label": "Porción",
     "unit_label": "Libra",
     "low_stock": 4,
-    "family_key": "sku-colmado-0202",
-    "family_name": "Queso blanco de freír al peso",
-    "variant_label": "Libra"
+    "family_key": "lacteo-queso-blanco",
+    "family_name": "Queso blanco",
+    "variant_label": "de freír al peso"
   },
   {
     "catalog_key": "colmado-0203",
@@ -3255,9 +3258,9 @@
     "detail_label": "Porción",
     "unit_label": "Libra",
     "low_stock": 4,
-    "family_key": "sku-colmado-0203",
-    "family_name": "Queso amarillo al peso",
-    "variant_label": "Libra"
+    "family_key": "lacteo-queso-amarillo",
+    "family_name": "Queso amarillo",
+    "variant_label": "al peso"
   },
   {
     "catalog_key": "colmado-0204",
@@ -3271,9 +3274,9 @@
     "detail_label": "Porción",
     "unit_label": "Libra",
     "low_stock": 4,
-    "family_key": "sku-colmado-0204",
-    "family_name": "Queso de hoja al peso",
-    "variant_label": "Libra"
+    "family_key": "lacteo-queso-de-hoja",
+    "family_name": "Queso de hoja",
+    "variant_label": "al peso"
   },
   {
     "catalog_key": "colmado-0205",
@@ -3287,9 +3290,9 @@
     "detail_label": "Porción",
     "unit_label": "Unidad / paquete",
     "low_stock": 5,
-    "family_key": "sku-colmado-0205",
-    "family_name": "Pan sobao unidad",
-    "variant_label": "Unidad / paquete"
+    "family_key": "pan-pan-sobao",
+    "family_name": "Pan sobao",
+    "variant_label": "unidad"
   },
   {
     "catalog_key": "colmado-0206",
@@ -3303,9 +3306,9 @@
     "detail_label": "Porción",
     "unit_label": "Unidad / paquete",
     "low_stock": 5,
-    "family_key": "sku-colmado-0206",
-    "family_name": "Pan de agua unidad",
-    "variant_label": "Unidad / paquete"
+    "family_key": "pan-pan-de-agua",
+    "family_name": "Pan de agua",
+    "variant_label": "unidad"
   },
   {
     "catalog_key": "colmado-0207",
@@ -3319,9 +3322,9 @@
     "detail_label": "Porción",
     "unit_label": "Unidad / paquete",
     "low_stock": 5,
-    "family_key": "sku-colmado-0207",
-    "family_name": "Pan de manteca unidad",
-    "variant_label": "Unidad / paquete"
+    "family_key": "pan-pan-de-manteca",
+    "family_name": "Pan de manteca",
+    "variant_label": "unidad"
   },
   {
     "catalog_key": "colmado-0208",
@@ -3335,9 +3338,9 @@
     "detail_label": "Porción",
     "unit_label": "Unidad / paquete",
     "low_stock": 5,
-    "family_key": "sku-colmado-0208",
-    "family_name": "Pan integral paquete",
-    "variant_label": "Unidad / paquete"
+    "family_key": "pan-pan-integral",
+    "family_name": "Pan integral",
+    "variant_label": "paquete"
   },
   {
     "catalog_key": "colmado-0209",
@@ -3351,9 +3354,9 @@
     "detail_label": "Porción",
     "unit_label": "Unidad / paquete",
     "low_stock": 5,
-    "family_key": "sku-colmado-0209",
-    "family_name": "Pan de sandwich blanco paquete",
-    "variant_label": "Unidad / paquete"
+    "family_key": "pan-pan-de-sandwich",
+    "family_name": "Pan de sandwich",
+    "variant_label": "blanco paquete"
   },
   {
     "catalog_key": "colmado-0210",
@@ -3367,9 +3370,9 @@
     "detail_label": "Porción",
     "unit_label": "Unidad / paquete",
     "low_stock": 5,
-    "family_key": "sku-colmado-0210",
-    "family_name": "Pan de sandwich integral paquete",
-    "variant_label": "Unidad / paquete"
+    "family_key": "pan-pan-de-sandwich",
+    "family_name": "Pan de sandwich",
+    "variant_label": "integral paquete"
   },
   {
     "catalog_key": "colmado-0211",
@@ -3383,9 +3386,9 @@
     "detail_label": "Porción",
     "unit_label": "Unidad / paquete",
     "low_stock": 5,
-    "family_key": "sku-colmado-0211",
-    "family_name": "Pan para hamburguesa paquete",
-    "variant_label": "Unidad / paquete"
+    "family_key": "pan-pan-para-hamburguesa",
+    "family_name": "Pan para hamburguesa",
+    "variant_label": "paquete"
   },
   {
     "catalog_key": "colmado-0212",
@@ -3399,9 +3402,9 @@
     "detail_label": "Porción",
     "unit_label": "Unidad / paquete",
     "low_stock": 5,
-    "family_key": "sku-colmado-0212",
-    "family_name": "Pan para hot dog paquete",
-    "variant_label": "Unidad / paquete"
+    "family_key": "pan-pan-para-hot-dog",
+    "family_name": "Pan para hot dog",
+    "variant_label": "paquete"
   },
   {
     "catalog_key": "colmado-0213",
@@ -3431,9 +3434,9 @@
     "detail_label": "Porción",
     "unit_label": "Unidad / paquete",
     "low_stock": 5,
-    "family_key": "sku-colmado-0214",
-    "family_name": "Galletas de soda paquete",
-    "variant_label": "Unidad / paquete"
+    "family_key": "pan-galletas-de-soda",
+    "family_name": "Galletas de soda",
+    "variant_label": "paquete"
   },
   {
     "catalog_key": "colmado-0215",
@@ -3623,9 +3626,9 @@
     "detail_label": "Porción",
     "unit_label": "Botella / lata / paquete",
     "low_stock": 5,
-    "family_key": "sku-colmado-0226",
-    "family_name": "Agua Planeta botella 16 oz",
-    "variant_label": "Botella / lata / paquete"
+    "family_key": "bebida-agua-planeta",
+    "family_name": "Agua Planeta",
+    "variant_label": "botella 16 oz"
   },
   {
     "catalog_key": "colmado-0227",
@@ -3639,9 +3642,9 @@
     "detail_label": "Porción",
     "unit_label": "Botella / lata / paquete",
     "low_stock": 5,
-    "family_key": "sku-colmado-0227",
-    "family_name": "Agua Planeta botella 20 oz",
-    "variant_label": "Botella / lata / paquete"
+    "family_key": "bebida-agua-planeta",
+    "family_name": "Agua Planeta",
+    "variant_label": "botella 20 oz"
   },
   {
     "catalog_key": "colmado-0228",
@@ -3655,9 +3658,9 @@
     "detail_label": "Porción",
     "unit_label": "Botella / lata / paquete",
     "low_stock": 5,
-    "family_key": "sku-colmado-0228",
-    "family_name": "Agua botella 500 ml",
-    "variant_label": "Botella / lata / paquete"
+    "family_key": "bebida-agua",
+    "family_name": "Agua",
+    "variant_label": "botella 500 ml"
   },
   {
     "catalog_key": "colmado-0229",
@@ -3671,9 +3674,9 @@
     "detail_label": "Porción",
     "unit_label": "Botella / lata / paquete",
     "low_stock": 5,
-    "family_key": "sku-colmado-0229",
-    "family_name": "Agua botella 1 litro",
-    "variant_label": "Botella / lata / paquete"
+    "family_key": "bebida-agua",
+    "family_name": "Agua",
+    "variant_label": "botella 1 litro"
   },
   {
     "catalog_key": "colmado-0230",
@@ -3687,9 +3690,9 @@
     "detail_label": "Porción",
     "unit_label": "Botella / lata / paquete",
     "low_stock": 5,
-    "family_key": "sku-colmado-0230",
-    "family_name": "Agua botella 1.5 litros",
-    "variant_label": "Botella / lata / paquete"
+    "family_key": "bebida-agua",
+    "family_name": "Agua",
+    "variant_label": "botella 1.5 litros"
   },
   {
     "catalog_key": "colmado-0231",
@@ -3703,9 +3706,9 @@
     "detail_label": "Porción",
     "unit_label": "Botella / lata / paquete",
     "low_stock": 5,
-    "family_key": "sku-colmado-0231",
-    "family_name": "Agua galón",
-    "variant_label": "Botella / lata / paquete"
+    "family_key": "bebida-agua",
+    "family_name": "Agua",
+    "variant_label": "galón"
   },
   {
     "catalog_key": "colmado-0232",
@@ -3719,9 +3722,9 @@
     "detail_label": "Porción",
     "unit_label": "Botella / lata / paquete",
     "low_stock": 5,
-    "family_key": "sku-colmado-0232",
-    "family_name": "Agua con gas botella",
-    "variant_label": "Botella / lata / paquete"
+    "family_key": "bebida-agua",
+    "family_name": "Agua",
+    "variant_label": "con gas botella"
   },
   {
     "catalog_key": "colmado-0233",
@@ -3735,9 +3738,9 @@
     "detail_label": "Porción",
     "unit_label": "Botella / lata / paquete",
     "low_stock": 5,
-    "family_key": "sku-colmado-0233",
-    "family_name": "Agua saborizada botella",
-    "variant_label": "Botella / lata / paquete"
+    "family_key": "bebida-agua",
+    "family_name": "Agua",
+    "variant_label": "saborizada botella"
   },
   {
     "catalog_key": "colmado-0234",
@@ -3751,9 +3754,9 @@
     "detail_label": "Porción",
     "unit_label": "Botella / lata / paquete",
     "low_stock": 5,
-    "family_key": "sku-colmado-0234",
-    "family_name": "Coca-Cola lata 12 oz",
-    "variant_label": "Botella / lata / paquete"
+    "family_key": "bebida-coca-cola",
+    "family_name": "Coca-Cola",
+    "variant_label": "lata 12 oz"
   },
   {
     "catalog_key": "colmado-0235",
@@ -3767,9 +3770,9 @@
     "detail_label": "Porción",
     "unit_label": "Botella / lata / paquete",
     "low_stock": 5,
-    "family_key": "sku-colmado-0235",
-    "family_name": "Coca-Cola botella 20 oz",
-    "variant_label": "Botella / lata / paquete"
+    "family_key": "bebida-coca-cola",
+    "family_name": "Coca-Cola",
+    "variant_label": "botella 20 oz"
   },
   {
     "catalog_key": "colmado-0236",
@@ -3783,9 +3786,9 @@
     "detail_label": "Porción",
     "unit_label": "Botella / lata / paquete",
     "low_stock": 5,
-    "family_key": "sku-colmado-0236",
-    "family_name": "Coca-Cola botella 1.25 litros",
-    "variant_label": "Botella / lata / paquete"
+    "family_key": "bebida-coca-cola",
+    "family_name": "Coca-Cola",
+    "variant_label": "botella 1.25 litros"
   },
   {
     "catalog_key": "colmado-0237",
@@ -3799,9 +3802,12 @@
     "detail_label": "Porción",
     "unit_label": "Botella / lata / paquete",
     "low_stock": 5,
-    "family_key": "sku-colmado-0237",
-    "family_name": "Coca-Cola botella 2 litros",
-    "variant_label": "Botella / lata / paquete"
+    "family_key": "bebida-coca-cola",
+    "family_name": "Coca-Cola",
+    "variant_label": "botella 2 litros",
+    "image_url": "https://d31f1ehqijlcua.cloudfront.net/n/b/6/a/8/b6a882951e8aa8e5e663697bff782abb6644003f_SoftDrinks_236961_04.jpg",
+    "image_source": "https://www.pricesmart.com/es-do/producto/coca-cola-refresco-6-unidades-2-l-236961/236961",
+    "image_license": "Fotografía de producto publicada por fabricante o comercio; derechos de reutilización comercial no verificados."
   },
   {
     "catalog_key": "colmado-0238",
@@ -3815,9 +3821,9 @@
     "detail_label": "Porción",
     "unit_label": "Botella / lata / paquete",
     "low_stock": 5,
-    "family_key": "sku-colmado-0238",
-    "family_name": "Coca-Cola botella 3 litros",
-    "variant_label": "Botella / lata / paquete"
+    "family_key": "bebida-coca-cola",
+    "family_name": "Coca-Cola",
+    "variant_label": "botella 3 litros"
   },
   {
     "catalog_key": "colmado-0239",
@@ -3831,9 +3837,9 @@
     "detail_label": "Porción",
     "unit_label": "Botella / lata / paquete",
     "low_stock": 5,
-    "family_key": "sku-colmado-0239",
-    "family_name": "Coca-Cola Zero lata 12 oz",
-    "variant_label": "Botella / lata / paquete"
+    "family_key": "bebida-coca-cola-zero",
+    "family_name": "Coca-Cola Zero",
+    "variant_label": "lata 12 oz"
   },
   {
     "catalog_key": "colmado-0240",
@@ -3847,9 +3853,9 @@
     "detail_label": "Porción",
     "unit_label": "Botella / lata / paquete",
     "low_stock": 5,
-    "family_key": "sku-colmado-0240",
-    "family_name": "Coca-Cola Zero botella 20 oz",
-    "variant_label": "Botella / lata / paquete"
+    "family_key": "bebida-coca-cola-zero",
+    "family_name": "Coca-Cola Zero",
+    "variant_label": "botella 20 oz"
   },
   {
     "catalog_key": "colmado-0241",
@@ -3863,9 +3869,9 @@
     "detail_label": "Porción",
     "unit_label": "Botella / lata / paquete",
     "low_stock": 5,
-    "family_key": "sku-colmado-0241",
-    "family_name": "Pepsi lata 12 oz",
-    "variant_label": "Botella / lata / paquete"
+    "family_key": "bebida-pepsi",
+    "family_name": "Pepsi",
+    "variant_label": "lata 12 oz"
   },
   {
     "catalog_key": "colmado-0242",
@@ -3879,9 +3885,9 @@
     "detail_label": "Porción",
     "unit_label": "Botella / lata / paquete",
     "low_stock": 5,
-    "family_key": "sku-colmado-0242",
-    "family_name": "Pepsi botella 20 oz",
-    "variant_label": "Botella / lata / paquete"
+    "family_key": "bebida-pepsi",
+    "family_name": "Pepsi",
+    "variant_label": "botella 20 oz"
   },
   {
     "catalog_key": "colmado-0243",
@@ -3895,9 +3901,12 @@
     "detail_label": "Porción",
     "unit_label": "Botella / lata / paquete",
     "low_stock": 5,
-    "family_key": "sku-colmado-0243",
-    "family_name": "Pepsi botella 2 litros",
-    "variant_label": "Botella / lata / paquete"
+    "family_key": "bebida-pepsi",
+    "family_name": "Pepsi",
+    "variant_label": "botella 2 litros",
+    "image_url": "https://gdu-multimedia.azurewebsites.net/api/gdu/multimedia/0e698b19-c2dc-4d04-b192-a026213329c3/content",
+    "image_source": "https://www.disco.com.uy/refresco-pepsi-2-l-590885/p",
+    "image_license": "Fotografía de producto publicada por fabricante o comercio; derechos de reutilización comercial no verificados."
   },
   {
     "catalog_key": "colmado-0244",
@@ -3911,9 +3920,9 @@
     "detail_label": "Porción",
     "unit_label": "Botella / lata / paquete",
     "low_stock": 5,
-    "family_key": "sku-colmado-0244",
-    "family_name": "Pepsi Black botella 20 oz",
-    "variant_label": "Botella / lata / paquete"
+    "family_key": "bebida-pepsi-black",
+    "family_name": "Pepsi Black",
+    "variant_label": "botella 20 oz"
   },
   {
     "catalog_key": "colmado-0245",
@@ -3927,12 +3936,9 @@
     "detail_label": "Porción",
     "unit_label": "Botella / lata / paquete",
     "low_stock": 5,
-    "family_key": "sku-colmado-0245",
-    "family_name": "Country Club merengue botella 20 oz",
-    "variant_label": "Botella / lata / paquete",
-    "image_url": "https://www.coca-cola.com/content/dam/onexp/do/es/brands/country-club/merengue.png",
-    "image_source": "https://www.coca-cola.com/do/es/brands/country-club",
-    "image_license": "Imagen oficial de fabricante; verificar autorización para uso comercial."
+    "family_key": "bebida-country-club-merengue",
+    "family_name": "Country Club Merengue",
+    "variant_label": "botella 20 oz"
   },
   {
     "catalog_key": "colmado-0246",
@@ -3946,9 +3952,9 @@
     "detail_label": "Porción",
     "unit_label": "Botella / lata / paquete",
     "low_stock": 5,
-    "family_key": "sku-colmado-0246",
-    "family_name": "Country Club frambuesa botella 20 oz",
-    "variant_label": "Botella / lata / paquete"
+    "family_key": "bebida-country-club-frambuesa",
+    "family_name": "Country Club Frambuesa",
+    "variant_label": "botella 20 oz"
   },
   {
     "catalog_key": "colmado-0247",
@@ -3962,9 +3968,9 @@
     "detail_label": "Porción",
     "unit_label": "Botella / lata / paquete",
     "low_stock": 5,
-    "family_key": "sku-colmado-0247",
-    "family_name": "Country Club uva botella 20 oz",
-    "variant_label": "Botella / lata / paquete"
+    "family_key": "bebida-country-club-uva",
+    "family_name": "Country Club Uva",
+    "variant_label": "botella 20 oz"
   },
   {
     "catalog_key": "colmado-0248",
@@ -3978,12 +3984,9 @@
     "detail_label": "Porción",
     "unit_label": "Botella / lata / paquete",
     "low_stock": 5,
-    "family_key": "sku-colmado-0248",
-    "family_name": "Country Club merengue botella 2 litros",
-    "variant_label": "Botella / lata / paquete",
-    "image_url": "https://www.coca-cola.com/content/dam/onexp/do/es/brands/country-club/merengue.png",
-    "image_source": "https://www.coca-cola.com/do/es/brands/country-club",
-    "image_license": "Imagen oficial de fabricante; verificar autorización para uso comercial."
+    "family_key": "bebida-country-club-merengue",
+    "family_name": "Country Club Merengue",
+    "variant_label": "botella 2 litros"
   },
   {
     "catalog_key": "colmado-0249",
@@ -3997,9 +4000,9 @@
     "detail_label": "Porción",
     "unit_label": "Botella / lata / paquete",
     "low_stock": 5,
-    "family_key": "sku-colmado-0249",
-    "family_name": "Country Club frambuesa botella 2 litros",
-    "variant_label": "Botella / lata / paquete"
+    "family_key": "bebida-country-club-frambuesa",
+    "family_name": "Country Club Frambuesa",
+    "variant_label": "botella 2 litros"
   },
   {
     "catalog_key": "colmado-0250",
@@ -4013,9 +4016,9 @@
     "detail_label": "Porción",
     "unit_label": "Botella / lata / paquete",
     "low_stock": 5,
-    "family_key": "sku-colmado-0250",
-    "family_name": "Country Club uva botella 2 litros",
-    "variant_label": "Botella / lata / paquete"
+    "family_key": "bebida-country-club-uva",
+    "family_name": "Country Club Uva",
+    "variant_label": "botella 2 litros"
   },
   {
     "catalog_key": "colmado-0251",
@@ -4029,9 +4032,9 @@
     "detail_label": "Porción",
     "unit_label": "Botella / lata / paquete",
     "low_stock": 5,
-    "family_key": "sku-colmado-0251",
-    "family_name": "Kola Real cola botella 2 litros",
-    "variant_label": "Botella / lata / paquete"
+    "family_key": "bebida-kola-real-cola",
+    "family_name": "Kola Real Cola",
+    "variant_label": "botella 2 litros"
   },
   {
     "catalog_key": "colmado-0252",
@@ -4045,9 +4048,9 @@
     "detail_label": "Porción",
     "unit_label": "Botella / lata / paquete",
     "low_stock": 5,
-    "family_key": "sku-colmado-0252",
-    "family_name": "Kola Real naranja botella 2 litros",
-    "variant_label": "Botella / lata / paquete"
+    "family_key": "bebida-kola-real-naranja",
+    "family_name": "Kola Real Naranja",
+    "variant_label": "botella 2 litros"
   },
   {
     "catalog_key": "colmado-0253",
@@ -4061,9 +4064,9 @@
     "detail_label": "Porción",
     "unit_label": "Botella / lata / paquete",
     "low_stock": 5,
-    "family_key": "sku-colmado-0253",
-    "family_name": "Fanta naranja botella 20 oz",
-    "variant_label": "Botella / lata / paquete"
+    "family_key": "bebida-fanta-naranja",
+    "family_name": "Fanta Naranja",
+    "variant_label": "botella 20 oz"
   },
   {
     "catalog_key": "colmado-0254",
@@ -4077,9 +4080,9 @@
     "detail_label": "Porción",
     "unit_label": "Botella / lata / paquete",
     "low_stock": 5,
-    "family_key": "sku-colmado-0254",
-    "family_name": "Fanta naranja botella 2 litros",
-    "variant_label": "Botella / lata / paquete"
+    "family_key": "bebida-fanta-naranja",
+    "family_name": "Fanta Naranja",
+    "variant_label": "botella 2 litros"
   },
   {
     "catalog_key": "colmado-0255",
@@ -4093,9 +4096,9 @@
     "detail_label": "Porción",
     "unit_label": "Botella / lata / paquete",
     "low_stock": 5,
-    "family_key": "sku-colmado-0255",
-    "family_name": "Sprite botella 20 oz",
-    "variant_label": "Botella / lata / paquete"
+    "family_key": "bebida-sprite",
+    "family_name": "Sprite",
+    "variant_label": "botella 20 oz"
   },
   {
     "catalog_key": "colmado-0256",
@@ -4109,9 +4112,9 @@
     "detail_label": "Porción",
     "unit_label": "Botella / lata / paquete",
     "low_stock": 5,
-    "family_key": "sku-colmado-0256",
-    "family_name": "Sprite botella 2 litros",
-    "variant_label": "Botella / lata / paquete"
+    "family_key": "bebida-sprite",
+    "family_name": "Sprite",
+    "variant_label": "botella 2 litros"
   },
   {
     "catalog_key": "colmado-0257",
@@ -4125,9 +4128,9 @@
     "detail_label": "Porción",
     "unit_label": "Botella / lata / paquete",
     "low_stock": 5,
-    "family_key": "sku-colmado-0257",
-    "family_name": "7UP botella 20 oz",
-    "variant_label": "Botella / lata / paquete"
+    "family_key": "bebida-7up",
+    "family_name": "7UP",
+    "variant_label": "botella 20 oz"
   },
   {
     "catalog_key": "colmado-0258",
@@ -4141,9 +4144,9 @@
     "detail_label": "Porción",
     "unit_label": "Botella / lata / paquete",
     "low_stock": 5,
-    "family_key": "sku-colmado-0258",
-    "family_name": "7UP botella 2 litros",
-    "variant_label": "Botella / lata / paquete"
+    "family_key": "bebida-7up",
+    "family_name": "7UP",
+    "variant_label": "botella 2 litros"
   },
   {
     "catalog_key": "colmado-0259",
@@ -4173,9 +4176,9 @@
     "detail_label": "Porción",
     "unit_label": "Botella / lata / paquete",
     "low_stock": 5,
-    "family_key": "sku-colmado-0260",
-    "family_name": "Malta India botella",
-    "variant_label": "Botella / lata / paquete"
+    "family_key": "bebida-malta-india",
+    "family_name": "Malta India",
+    "variant_label": "botella"
   },
   {
     "catalog_key": "colmado-0261",
@@ -4189,9 +4192,9 @@
     "detail_label": "Porción",
     "unit_label": "Botella / lata / paquete",
     "low_stock": 5,
-    "family_key": "sku-colmado-0261",
-    "family_name": "Malta India lata",
-    "variant_label": "Botella / lata / paquete"
+    "family_key": "bebida-malta-india",
+    "family_name": "Malta India",
+    "variant_label": "lata"
   },
   {
     "catalog_key": "colmado-0262",
@@ -4205,9 +4208,9 @@
     "detail_label": "Porción",
     "unit_label": "Botella / lata / paquete",
     "low_stock": 5,
-    "family_key": "sku-colmado-0262",
-    "family_name": "Malta Morena botella",
-    "variant_label": "Botella / lata / paquete"
+    "family_key": "bebida-malta-morena",
+    "family_name": "Malta Morena",
+    "variant_label": "botella"
   },
   {
     "catalog_key": "colmado-0263",
@@ -4221,9 +4224,9 @@
     "detail_label": "Porción",
     "unit_label": "Botella / lata / paquete",
     "low_stock": 5,
-    "family_key": "sku-colmado-0263",
-    "family_name": "Malta Morena lata",
-    "variant_label": "Botella / lata / paquete"
+    "family_key": "bebida-malta-morena",
+    "family_name": "Malta Morena",
+    "variant_label": "lata"
   },
   {
     "catalog_key": "colmado-0264",
@@ -4237,9 +4240,9 @@
     "detail_label": "Porción",
     "unit_label": "Botella / lata / paquete",
     "low_stock": 5,
-    "family_key": "sku-colmado-0264",
-    "family_name": "Jugo Rica naranja cajita",
-    "variant_label": "Botella / lata / paquete"
+    "family_key": "bebida-jugo-rica",
+    "family_name": "Jugo Rica",
+    "variant_label": "naranja cajita"
   },
   {
     "catalog_key": "colmado-0265",
@@ -4253,9 +4256,9 @@
     "detail_label": "Porción",
     "unit_label": "Botella / lata / paquete",
     "low_stock": 5,
-    "family_key": "sku-colmado-0265",
-    "family_name": "Jugo Rica manzana cajita",
-    "variant_label": "Botella / lata / paquete"
+    "family_key": "bebida-jugo-rica",
+    "family_name": "Jugo Rica",
+    "variant_label": "manzana cajita"
   },
   {
     "catalog_key": "colmado-0266",
@@ -4269,9 +4272,9 @@
     "detail_label": "Porción",
     "unit_label": "Botella / lata / paquete",
     "low_stock": 5,
-    "family_key": "sku-colmado-0266",
-    "family_name": "Jugo Rica pera cajita",
-    "variant_label": "Botella / lata / paquete"
+    "family_key": "bebida-jugo-rica",
+    "family_name": "Jugo Rica",
+    "variant_label": "pera cajita"
   },
   {
     "catalog_key": "colmado-0267",
@@ -4285,9 +4288,9 @@
     "detail_label": "Porción",
     "unit_label": "Botella / lata / paquete",
     "low_stock": 5,
-    "family_key": "sku-colmado-0267",
-    "family_name": "Jugo Rica botella 1 litro",
-    "variant_label": "Botella / lata / paquete"
+    "family_key": "bebida-jugo-rica",
+    "family_name": "Jugo Rica",
+    "variant_label": "botella 1 litro"
   },
   {
     "catalog_key": "colmado-0268",
@@ -4525,9 +4528,9 @@
     "detail_label": "Porción",
     "unit_label": "Botella / lata / paquete",
     "low_stock": 5,
-    "family_key": "sku-colmado-0282",
-    "family_name": "Agua de coco botella",
-    "variant_label": "Botella / lata / paquete"
+    "family_key": "bebida-agua",
+    "family_name": "Agua",
+    "variant_label": "de coco botella"
   },
   {
     "catalog_key": "colmado-0283",
@@ -4608,9 +4611,9 @@
     "family_key": "cerveza-presidente",
     "family_name": "Cerveza Presidente",
     "variant_label": "pequeña botella 8 oz",
-    "image_url": "https://www.cnd.com.do/sites/g/files/seuoyk1301/files/2022-11/brands-desktop1_3.png",
-    "image_source": "https://www.cnd.com.do/marcas/cervezas",
-    "image_license": "Imagen oficial de la marca; verificar autorización para uso comercial."
+    "image_url": "https://www.presidente.com.do/sites/g/files/seuoyk596/files/2025-12/PPresidente%20Botella%20Pequen%CC%83a%20Regular.png",
+    "image_source": "https://www.presidente.com.do/cerveza-presidente/cerveza-presidente-botella-peque%C3%B1a-regular",
+    "image_license": "Fotografía de producto publicada por fabricante o comercio; derechos de reutilización comercial no verificados."
   },
   {
     "catalog_key": "colmado-0288",
@@ -4627,9 +4630,9 @@
     "family_key": "cerveza-presidente",
     "family_name": "Cerveza Presidente",
     "variant_label": "mediana botella 12 oz",
-    "image_url": "https://www.cnd.com.do/sites/g/files/seuoyk1301/files/2022-11/brands-desktop1_3.png",
-    "image_source": "https://www.cnd.com.do/marcas/cervezas",
-    "image_license": "Imagen oficial de la marca; verificar autorización para uso comercial."
+    "image_url": "https://www.presidente.com.do/sites/g/files/seuoyk596/files/2025-12/PPresidente%20Botella%20Pequen%CC%83a%20Regular.png",
+    "image_source": "https://www.presidente.com.do/cerveza-presidente/cerveza-presidente-botella-peque%C3%B1a-regular",
+    "image_license": "Fotografía de producto publicada por fabricante o comercio; derechos de reutilización comercial no verificados."
   },
   {
     "catalog_key": "colmado-0289",
@@ -4645,10 +4648,7 @@
     "low_stock": 5,
     "family_key": "cerveza-presidente",
     "family_name": "Cerveza Presidente",
-    "variant_label": "regular lata 12 oz",
-    "image_url": "https://www.cnd.com.do/sites/g/files/seuoyk1301/files/2022-11/brands-desktop1_3.png",
-    "image_source": "https://www.cnd.com.do/marcas/cervezas",
-    "image_license": "Imagen oficial de la marca; verificar autorización para uso comercial."
+    "variant_label": "regular lata 12 oz"
   },
   {
     "catalog_key": "colmado-0290",
@@ -4664,10 +4664,7 @@
     "low_stock": 5,
     "family_key": "cerveza-presidente",
     "family_name": "Cerveza Presidente",
-    "variant_label": "Light lata 12 oz",
-    "image_url": "https://www.cnd.com.do/sites/g/files/seuoyk1301/files/2022-11/brands-desktop1_3.png",
-    "image_source": "https://www.cnd.com.do/marcas/cervezas",
-    "image_license": "Imagen oficial de la marca; verificar autorización para uso comercial."
+    "variant_label": "Light lata 12 oz"
   },
   {
     "catalog_key": "colmado-0291",
@@ -4683,10 +4680,7 @@
     "low_stock": 5,
     "family_key": "cerveza-presidente",
     "family_name": "Cerveza Presidente",
-    "variant_label": "grande botella 22 oz",
-    "image_url": "https://www.cnd.com.do/sites/g/files/seuoyk1301/files/2022-11/brands-desktop1_3.png",
-    "image_source": "https://www.cnd.com.do/marcas/cervezas",
-    "image_license": "Imagen oficial de la marca; verificar autorización para uso comercial."
+    "variant_label": "grande botella 22 oz"
   },
   {
     "catalog_key": "colmado-0292",
@@ -4703,9 +4697,9 @@
     "family_key": "cerveza-presidente",
     "family_name": "Cerveza Presidente",
     "variant_label": "Jumbo botella 1 litro",
-    "image_url": "https://www.cnd.com.do/sites/g/files/seuoyk1301/files/2022-11/brands-desktop1_3.png",
-    "image_source": "https://www.cnd.com.do/marcas/cervezas",
-    "image_license": "Imagen oficial de la marca; verificar autorización para uso comercial."
+    "image_url": "https://www.presidente.com.do/sites/g/files/seuoyk596/files/2025-12/PPresidente%20Botella%20Jumbo%20Regular.png",
+    "image_source": "https://www.presidente.com.do/cerveza-presidente/cerveza-presidente-botella-peque%C3%B1a-regular",
+    "image_license": "Fotografía de producto publicada por fabricante o comercio; derechos de reutilización comercial no verificados."
   },
   {
     "catalog_key": "colmado-0293",
@@ -4722,9 +4716,9 @@
     "family_key": "cerveza-presidente",
     "family_name": "Cerveza Presidente",
     "variant_label": "Light botella 22 oz",
-    "image_url": "https://www.cnd.com.do/sites/g/files/seuoyk1301/files/2022-11/brands-desktop1_3.png",
-    "image_source": "https://www.cnd.com.do/marcas/cervezas",
-    "image_license": "Imagen oficial de la marca; verificar autorización para uso comercial."
+    "image_url": "https://www.presidente.com.do/sites/g/files/seuoyk596/files/2022-05/Frame%2011531.png",
+    "image_source": "https://www.presidente.com.do/cerveza-presidente/cerveza-presidente-botella-peque%C3%B1a-regular",
+    "image_license": "Fotografía de producto publicada por fabricante o comercio; derechos de reutilización comercial no verificados."
   },
   {
     "catalog_key": "colmado-0294",
@@ -4741,9 +4735,9 @@
     "family_key": "cerveza-presidente",
     "family_name": "Cerveza Presidente",
     "variant_label": "Black botella 12 oz",
-    "image_url": "https://www.cnd.com.do/sites/g/files/seuoyk1301/files/2022-11/brands-desktop1_3.png",
-    "image_source": "https://www.cnd.com.do/marcas/cervezas",
-    "image_license": "Imagen oficial de la marca; verificar autorización para uso comercial."
+    "image_url": "https://www.presidente.com.do/sites/g/files/seuoyk596/files/2025-12/PPresidente%20Botella%20Pequen%CC%83a%20Regular.png",
+    "image_source": "https://www.presidente.com.do/cerveza-presidente/cerveza-presidente-botella-peque%C3%B1a-regular",
+    "image_license": "Fotografía de producto publicada por fabricante o comercio; derechos de reutilización comercial no verificados."
   },
   {
     "catalog_key": "colmado-0295",
@@ -4759,7 +4753,10 @@
     "low_stock": 5,
     "family_key": "cerveza-bohemia",
     "family_name": "Cerveza Bohemia",
-    "variant_label": "botella 12 oz"
+    "variant_label": "botella 12 oz",
+    "image_url": "https://storage.googleapis.com/cloudcom_product_catalog_images_prod/c47a2bf2-7c56-4368-b8e5-bc873ea4f579/big/74618903.jpg",
+    "image_source": "https://supermercadosrd.com/productos/cerveza-bohemia-especial/25554",
+    "image_license": "Fotografía de producto publicada por fabricante o comercio; derechos de reutilización comercial no verificados."
   },
   {
     "catalog_key": "colmado-0296",
@@ -4791,7 +4788,10 @@
     "low_stock": 5,
     "family_key": "cerveza-the-one",
     "family_name": "Cerveza The One",
-    "variant_label": "botella 12 oz"
+    "variant_label": "botella 12 oz",
+    "image_url": "https://cdn.almacen.do/2018/03/Cerveza-The-One-12-oz-Front-768x768.jpg",
+    "image_source": "https://almacen.do/producto/cerveza-the-one-12-oz/",
+    "image_license": "Fotografía de producto publicada por fabricante o comercio; derechos de reutilización comercial no verificados."
   },
   {
     "catalog_key": "colmado-0298",
@@ -4837,9 +4837,9 @@
     "detail_label": "Porción",
     "unit_label": "Botella / lata / paquete",
     "low_stock": 5,
-    "family_key": "cerveza-canita",
-    "family_name": "Cerveza Canita",
-    "variant_label": "Light lata 250 ml"
+    "family_key": "cerveza-canita-light",
+    "family_name": "Cerveza Cañita Light",
+    "variant_label": "Canita Light lata 250 ml"
   },
   {
     "catalog_key": "colmado-0301",
@@ -4853,7 +4853,7 @@
     "detail_label": "Porción",
     "unit_label": "Botella / lata / paquete",
     "low_stock": 5,
-    "family_key": "cerveza-rep-blica-5-0",
+    "family_key": "cerveza-republica-5-0",
     "family_name": "Cerveza República 5.0",
     "variant_label": "botella 12 oz"
   },
@@ -4949,9 +4949,9 @@
     "detail_label": "Porción",
     "unit_label": "Botella / lata / paquete",
     "low_stock": 5,
-    "family_key": "cerveza-coors",
-    "family_name": "Cerveza Coors",
-    "variant_label": "Light lata 12 oz"
+    "family_key": "cerveza-coors-light",
+    "family_name": "Cerveza Coors Light",
+    "variant_label": "lata 12 oz"
   },
   {
     "catalog_key": "colmado-0308",
@@ -4999,10 +4999,7 @@
     "low_stock": 5,
     "family_key": "cerveza-presidente",
     "family_name": "Cerveza Presidente",
-    "variant_label": "six pack",
-    "image_url": "https://www.cnd.com.do/sites/g/files/seuoyk1301/files/2022-11/brands-desktop1_3.png",
-    "image_source": "https://www.cnd.com.do/marcas/cervezas",
-    "image_license": "Imagen oficial de la marca; verificar autorización para uso comercial."
+    "variant_label": "six pack"
   },
   {
     "catalog_key": "colmado-0311",
@@ -5018,10 +5015,7 @@
     "low_stock": 5,
     "family_key": "cerveza-presidente",
     "family_name": "Cerveza Presidente",
-    "variant_label": "Light six pack",
-    "image_url": "https://www.cnd.com.do/sites/g/files/seuoyk1301/files/2022-11/brands-desktop1_3.png",
-    "image_source": "https://www.cnd.com.do/marcas/cervezas",
-    "image_license": "Imagen oficial de la marca; verificar autorización para uso comercial."
+    "variant_label": "Light six pack"
   },
   {
     "catalog_key": "colmado-0312",
@@ -5099,12 +5093,12 @@
     "detail_label": "Porción",
     "unit_label": "Botella / lata / paquete",
     "low_stock": 5,
-    "family_key": "cerveza-sin-alcohol-presidente-cero",
-    "family_name": "Cerveza sin alcohol Presidente Cero",
-    "variant_label": "botella 12 oz",
-    "image_url": "https://www.cnd.com.do/sites/g/files/seuoyk1301/files/2022-11/brands-desktop1_3.png",
-    "image_source": "https://www.cnd.com.do/marcas/cervezas",
-    "image_license": "Imagen oficial de la marca; verificar autorización para uso comercial."
+    "family_key": "cerveza-cerveza",
+    "family_name": "Cerveza Cerveza",
+    "variant_label": "sin alcohol Presidente Cero botella 12 oz",
+    "image_url": "https://www.presidente.com.do/sites/g/files/seuoyk596/files/2025-12/PPresidente%20Botella%20Pequen%CC%83a%20Regular.png",
+    "image_source": "https://www.presidente.com.do/cerveza-presidente/cerveza-presidente-botella-peque%C3%B1a-regular",
+    "image_license": "Fotografía de producto publicada por fabricante o comercio; derechos de reutilización comercial no verificados."
   },
   {
     "catalog_key": "colmado-0317",
@@ -6094,9 +6088,9 @@
     "detail_label": "Porción",
     "unit_label": "Unidad / paquete / botella",
     "low_stock": 5,
-    "family_key": "sku-colmado-0378",
-    "family_name": "Detergente en polvo bolsa pequeña",
-    "variant_label": "Unidad / paquete / botella"
+    "family_key": "limpieza-detergente-en-polvo",
+    "family_name": "Detergente en polvo",
+    "variant_label": "bolsa pequeña"
   },
   {
     "catalog_key": "colmado-0379",
@@ -6110,9 +6104,9 @@
     "detail_label": "Porción",
     "unit_label": "Unidad / paquete / botella",
     "low_stock": 5,
-    "family_key": "sku-colmado-0379",
-    "family_name": "Detergente en polvo bolsa mediana",
-    "variant_label": "Unidad / paquete / botella"
+    "family_key": "limpieza-detergente-en-polvo",
+    "family_name": "Detergente en polvo",
+    "variant_label": "bolsa mediana"
   },
   {
     "catalog_key": "colmado-0380",
@@ -6126,9 +6120,9 @@
     "detail_label": "Porción",
     "unit_label": "Unidad / paquete / botella",
     "low_stock": 5,
-    "family_key": "sku-colmado-0380",
-    "family_name": "Detergente en polvo bolsa grande",
-    "variant_label": "Unidad / paquete / botella"
+    "family_key": "limpieza-detergente-en-polvo",
+    "family_name": "Detergente en polvo",
+    "variant_label": "bolsa grande"
   },
   {
     "catalog_key": "colmado-0381",
@@ -6142,9 +6136,9 @@
     "detail_label": "Porción",
     "unit_label": "Unidad / paquete / botella",
     "low_stock": 5,
-    "family_key": "sku-colmado-0381",
-    "family_name": "Detergente líquido botella",
-    "variant_label": "Unidad / paquete / botella"
+    "family_key": "limpieza-detergente-liquido",
+    "family_name": "Detergente líquido",
+    "variant_label": "botella"
   },
   {
     "catalog_key": "colmado-0382",
@@ -6158,9 +6152,9 @@
     "detail_label": "Porción",
     "unit_label": "Unidad / paquete / botella",
     "low_stock": 5,
-    "family_key": "sku-colmado-0382",
-    "family_name": "Cloro botella pequeña",
-    "variant_label": "Unidad / paquete / botella"
+    "family_key": "limpieza-cloro",
+    "family_name": "Cloro",
+    "variant_label": "botella pequeña"
   },
   {
     "catalog_key": "colmado-0383",
@@ -6174,9 +6168,9 @@
     "detail_label": "Porción",
     "unit_label": "Unidad / paquete / botella",
     "low_stock": 5,
-    "family_key": "sku-colmado-0383",
-    "family_name": "Cloro botella grande",
-    "variant_label": "Unidad / paquete / botella"
+    "family_key": "limpieza-cloro",
+    "family_name": "Cloro",
+    "variant_label": "botella grande"
   },
   {
     "catalog_key": "colmado-0384",
@@ -6222,9 +6216,9 @@
     "detail_label": "Porción",
     "unit_label": "Unidad / paquete / botella",
     "low_stock": 5,
-    "family_key": "sku-colmado-0386",
-    "family_name": "Lavaplatos líquido botella",
-    "variant_label": "Unidad / paquete / botella"
+    "family_key": "limpieza-lavaplatos",
+    "family_name": "Lavaplatos",
+    "variant_label": "líquido botella"
   },
   {
     "catalog_key": "colmado-0387",
@@ -6238,9 +6232,9 @@
     "detail_label": "Porción",
     "unit_label": "Unidad / paquete / botella",
     "low_stock": 5,
-    "family_key": "sku-colmado-0387",
-    "family_name": "Lavaplatos en pasta pote",
-    "variant_label": "Unidad / paquete / botella"
+    "family_key": "limpieza-lavaplatos",
+    "family_name": "Lavaplatos",
+    "variant_label": "en pasta pote"
   },
   {
     "catalog_key": "colmado-0388",
@@ -6286,9 +6280,9 @@
     "detail_label": "Porción",
     "unit_label": "Unidad / paquete / botella",
     "low_stock": 5,
-    "family_key": "sku-colmado-0390",
-    "family_name": "Suavizante de ropa botella",
-    "variant_label": "Unidad / paquete / botella"
+    "family_key": "limpieza-suavizante-de-ropa",
+    "family_name": "Suavizante de ropa",
+    "variant_label": "botella"
   },
   {
     "catalog_key": "colmado-0391",
@@ -6382,9 +6376,9 @@
     "detail_label": "Porción",
     "unit_label": "Unidad / paquete / botella",
     "low_stock": 5,
-    "family_key": "sku-colmado-0396",
-    "family_name": "Papel higiénico rollo",
-    "variant_label": "Unidad / paquete / botella"
+    "family_key": "limpieza-papel-higienico",
+    "family_name": "Papel higiénico",
+    "variant_label": "rollo"
   },
   {
     "catalog_key": "colmado-0397",
@@ -6398,9 +6392,9 @@
     "detail_label": "Porción",
     "unit_label": "Unidad / paquete / botella",
     "low_stock": 5,
-    "family_key": "sku-colmado-0397",
-    "family_name": "Papel higiénico paquete 4 rollos",
-    "variant_label": "Unidad / paquete / botella"
+    "family_key": "limpieza-papel-higienico",
+    "family_name": "Papel higiénico",
+    "variant_label": "paquete 4 rollos"
   },
   {
     "catalog_key": "colmado-0398",
@@ -6414,9 +6408,9 @@
     "detail_label": "Porción",
     "unit_label": "Unidad / paquete / botella",
     "low_stock": 5,
-    "family_key": "sku-colmado-0398",
-    "family_name": "Papel toalla rollo",
-    "variant_label": "Unidad / paquete / botella"
+    "family_key": "limpieza-papel-toalla",
+    "family_name": "Papel toalla",
+    "variant_label": "rollo"
   },
   {
     "catalog_key": "colmado-0399",
@@ -6750,9 +6744,9 @@
     "detail_label": "Porción",
     "unit_label": "Unidad / paquete / envase",
     "low_stock": 5,
-    "family_key": "sku-colmado-0419",
-    "family_name": "Jabón de baño barra",
-    "variant_label": "Unidad / paquete / envase"
+    "family_key": "cuidado-jabon-de-bano",
+    "family_name": "Jabón de baño",
+    "variant_label": "barra"
   },
   {
     "catalog_key": "colmado-0420",
@@ -6766,9 +6760,9 @@
     "detail_label": "Porción",
     "unit_label": "Unidad / paquete / envase",
     "low_stock": 5,
-    "family_key": "sku-colmado-0420",
-    "family_name": "Jabón antibacterial barra",
-    "variant_label": "Unidad / paquete / envase"
+    "family_key": "cuidado-jabon-antibacterial",
+    "family_name": "Jabón antibacterial",
+    "variant_label": "barra"
   },
   {
     "catalog_key": "colmado-0421",
@@ -6846,9 +6840,9 @@
     "detail_label": "Porción",
     "unit_label": "Unidad / paquete / envase",
     "low_stock": 5,
-    "family_key": "sku-colmado-0425",
-    "family_name": "Pasta dental tubo pequeño",
-    "variant_label": "Unidad / paquete / envase"
+    "family_key": "cuidado-pasta-dental",
+    "family_name": "Pasta dental",
+    "variant_label": "tubo pequeño"
   },
   {
     "catalog_key": "colmado-0426",
@@ -6862,9 +6856,9 @@
     "detail_label": "Porción",
     "unit_label": "Unidad / paquete / envase",
     "low_stock": 5,
-    "family_key": "sku-colmado-0426",
-    "family_name": "Pasta dental tubo grande",
-    "variant_label": "Unidad / paquete / envase"
+    "family_key": "cuidado-pasta-dental",
+    "family_name": "Pasta dental",
+    "variant_label": "tubo grande"
   },
   {
     "catalog_key": "colmado-0427",
@@ -6910,9 +6904,9 @@
     "detail_label": "Porción",
     "unit_label": "Unidad / paquete / envase",
     "low_stock": 5,
-    "family_key": "sku-colmado-0429",
-    "family_name": "Desodorante roll-on",
-    "variant_label": "Unidad / paquete / envase"
+    "family_key": "cuidado-desodorante",
+    "family_name": "Desodorante",
+    "variant_label": "roll-on"
   },
   {
     "catalog_key": "colmado-0430",
@@ -6926,9 +6920,9 @@
     "detail_label": "Porción",
     "unit_label": "Unidad / paquete / envase",
     "low_stock": 5,
-    "family_key": "sku-colmado-0430",
-    "family_name": "Desodorante aerosol",
-    "variant_label": "Unidad / paquete / envase"
+    "family_key": "cuidado-desodorante",
+    "family_name": "Desodorante",
+    "variant_label": "aerosol"
   },
   {
     "catalog_key": "colmado-0431",
@@ -7022,9 +7016,9 @@
     "detail_label": "Porción",
     "unit_label": "Unidad / paquete / envase",
     "low_stock": 5,
-    "family_key": "sku-colmado-0436",
-    "family_name": "Toallas sanitarias paquete",
-    "variant_label": "Unidad / paquete / envase"
+    "family_key": "cuidado-toallas-sanitarias",
+    "family_name": "Toallas sanitarias",
+    "variant_label": "paquete"
   },
   {
     "catalog_key": "colmado-0437",
@@ -7118,9 +7112,9 @@
     "detail_label": "Porción",
     "unit_label": "Unidad / paquete / envase",
     "low_stock": 5,
-    "family_key": "sku-colmado-0442",
-    "family_name": "Pañales Pampers talla P",
-    "variant_label": "Unidad / paquete / envase"
+    "family_key": "cuidado-panales-pampers",
+    "family_name": "Pañales Pampers",
+    "variant_label": "talla P"
   },
   {
     "catalog_key": "colmado-0443",
@@ -7134,9 +7128,9 @@
     "detail_label": "Porción",
     "unit_label": "Unidad / paquete / envase",
     "low_stock": 5,
-    "family_key": "sku-colmado-0443",
-    "family_name": "Pañales Pampers talla M",
-    "variant_label": "Unidad / paquete / envase"
+    "family_key": "cuidado-panales-pampers",
+    "family_name": "Pañales Pampers",
+    "variant_label": "talla M"
   },
   {
     "catalog_key": "colmado-0444",
@@ -7150,9 +7144,9 @@
     "detail_label": "Porción",
     "unit_label": "Unidad / paquete / envase",
     "low_stock": 5,
-    "family_key": "sku-colmado-0444",
-    "family_name": "Pañales Pampers talla G",
-    "variant_label": "Unidad / paquete / envase"
+    "family_key": "cuidado-panales-pampers",
+    "family_name": "Pañales Pampers",
+    "variant_label": "talla G"
   },
   {
     "catalog_key": "colmado-0445",
@@ -7166,9 +7160,9 @@
     "detail_label": "Porción",
     "unit_label": "Unidad / paquete / envase",
     "low_stock": 5,
-    "family_key": "sku-colmado-0445",
-    "family_name": "Pañales Pampers talla XG",
-    "variant_label": "Unidad / paquete / envase"
+    "family_key": "cuidado-panales-pampers",
+    "family_name": "Pañales Pampers",
+    "variant_label": "talla XG"
   },
   {
     "catalog_key": "colmado-0446",
@@ -7182,9 +7176,9 @@
     "detail_label": "Porción",
     "unit_label": "Unidad / paquete / envase",
     "low_stock": 5,
-    "family_key": "sku-colmado-0446",
-    "family_name": "Pañales Huggies talla P",
-    "variant_label": "Unidad / paquete / envase"
+    "family_key": "cuidado-panales-huggies",
+    "family_name": "Pañales Huggies",
+    "variant_label": "talla P"
   },
   {
     "catalog_key": "colmado-0447",
@@ -7198,9 +7192,9 @@
     "detail_label": "Porción",
     "unit_label": "Unidad / paquete / envase",
     "low_stock": 5,
-    "family_key": "sku-colmado-0447",
-    "family_name": "Pañales Huggies talla M",
-    "variant_label": "Unidad / paquete / envase"
+    "family_key": "cuidado-panales-huggies",
+    "family_name": "Pañales Huggies",
+    "variant_label": "talla M"
   },
   {
     "catalog_key": "colmado-0448",
@@ -7214,9 +7208,9 @@
     "detail_label": "Porción",
     "unit_label": "Unidad / paquete / envase",
     "low_stock": 5,
-    "family_key": "sku-colmado-0448",
-    "family_name": "Pañales Huggies talla G",
-    "variant_label": "Unidad / paquete / envase"
+    "family_key": "cuidado-panales-huggies",
+    "family_name": "Pañales Huggies",
+    "variant_label": "talla G"
   },
   {
     "catalog_key": "colmado-0449",
@@ -7230,9 +7224,9 @@
     "detail_label": "Porción",
     "unit_label": "Unidad / paquete / envase",
     "low_stock": 5,
-    "family_key": "sku-colmado-0449",
-    "family_name": "Pañales Huggies talla XG",
-    "variant_label": "Unidad / paquete / envase"
+    "family_key": "cuidado-panales-huggies",
+    "family_name": "Pañales Huggies",
+    "variant_label": "talla XG"
   },
   {
     "catalog_key": "colmado-0450",
@@ -7262,9 +7256,9 @@
     "detail_label": "Porción",
     "unit_label": "Unidad / paquete / envase",
     "low_stock": 5,
-    "family_key": "sku-colmado-0451",
-    "family_name": "Champú para bebé botella",
-    "variant_label": "Unidad / paquete / envase"
+    "family_key": "cuidado-champu-para-bebe",
+    "family_name": "Champú para bebé",
+    "variant_label": "botella"
   },
   {
     "catalog_key": "colmado-0452",
@@ -8382,9 +8376,9 @@
     "detail_label": "Porción",
     "unit_label": "Lata / frasco / paquete",
     "low_stock": 5,
-    "family_key": "sku-colmado-0521",
-    "family_name": "Sardinas Líder en agua 125 g",
-    "variant_label": "Lata / frasco / paquete"
+    "family_key": "enlatado-sardinas",
+    "family_name": "Sardinas",
+    "variant_label": "Líder en agua 125 g"
   },
   {
     "catalog_key": "colmado-0522",
@@ -8398,9 +8392,9 @@
     "detail_label": "Porción",
     "unit_label": "Lata / frasco / paquete",
     "low_stock": 5,
-    "family_key": "sku-colmado-0522",
-    "family_name": "Sardinas Líder en tomate 215 g",
-    "variant_label": "Lata / frasco / paquete"
+    "family_key": "enlatado-sardinas",
+    "family_name": "Sardinas",
+    "variant_label": "Líder en tomate 215 g"
   },
   {
     "catalog_key": "colmado-0523",
@@ -8414,9 +8408,9 @@
     "detail_label": "Porción",
     "unit_label": "Lata / frasco / paquete",
     "low_stock": 5,
-    "family_key": "sku-colmado-0523",
-    "family_name": "Sardinas Líder con tomate y coco 425 g",
-    "variant_label": "Lata / frasco / paquete"
+    "family_key": "enlatado-sardinas",
+    "family_name": "Sardinas",
+    "variant_label": "Líder con tomate y coco 425 g"
   },
   {
     "catalog_key": "colmado-0524",
@@ -8750,9 +8744,9 @@
     "detail_label": "Porción",
     "unit_label": "Paquete / funda / unidad",
     "low_stock": 5,
-    "family_key": "sku-colmado-0546",
-    "family_name": "Pan de agua funda de 6 unidades",
-    "variant_label": "Paquete / funda / unidad"
+    "family_key": "pan-pan-de-agua",
+    "family_name": "Pan de agua",
+    "variant_label": "funda de 6 unidades"
   },
   {
     "catalog_key": "colmado-0547",
@@ -8766,9 +8760,9 @@
     "detail_label": "Porción",
     "unit_label": "Paquete / funda / unidad",
     "low_stock": 5,
-    "family_key": "sku-colmado-0547",
-    "family_name": "Pan sobao funda de 6 unidades",
-    "variant_label": "Paquete / funda / unidad"
+    "family_key": "pan-pan-sobao",
+    "family_name": "Pan sobao",
+    "variant_label": "funda de 6 unidades"
   },
   {
     "catalog_key": "colmado-0548",
@@ -8782,9 +8776,9 @@
     "detail_label": "Porción",
     "unit_label": "Paquete / funda / unidad",
     "low_stock": 5,
-    "family_key": "sku-colmado-0548",
-    "family_name": "Pan de manteca funda",
-    "variant_label": "Paquete / funda / unidad"
+    "family_key": "pan-pan-de-manteca",
+    "family_name": "Pan de manteca",
+    "variant_label": "funda"
   },
   {
     "catalog_key": "colmado-0549",
@@ -8798,9 +8792,9 @@
     "detail_label": "Porción",
     "unit_label": "Paquete / funda / unidad",
     "low_stock": 5,
-    "family_key": "sku-colmado-0549",
-    "family_name": "Pan de hamburguesa paquete 8 unidades",
-    "variant_label": "Paquete / funda / unidad"
+    "family_key": "pan-pan-para-hamburguesa",
+    "family_name": "Pan para hamburguesa",
+    "variant_label": "paquete 8 unidades"
   },
   {
     "catalog_key": "colmado-0550",
@@ -8814,9 +8808,9 @@
     "detail_label": "Porción",
     "unit_label": "Paquete / funda / unidad",
     "low_stock": 5,
-    "family_key": "sku-colmado-0550",
-    "family_name": "Pan de hot dog paquete 8 unidades",
-    "variant_label": "Paquete / funda / unidad"
+    "family_key": "pan-pan-para-hot-dog",
+    "family_name": "Pan para hot dog",
+    "variant_label": "paquete 8 unidades"
   },
   {
     "catalog_key": "colmado-0551",
@@ -8830,9 +8824,9 @@
     "detail_label": "Porción",
     "unit_label": "Paquete / funda / unidad",
     "low_stock": 5,
-    "family_key": "sku-colmado-0551",
-    "family_name": "Pan de sandwich mediano",
-    "variant_label": "Paquete / funda / unidad"
+    "family_key": "pan-pan-de-sandwich",
+    "family_name": "Pan de sandwich",
+    "variant_label": "mediano"
   },
   {
     "catalog_key": "colmado-0552",
@@ -8846,9 +8840,9 @@
     "detail_label": "Porción",
     "unit_label": "Paquete / funda / unidad",
     "low_stock": 5,
-    "family_key": "sku-colmado-0552",
-    "family_name": "Pan de sandwich grande",
-    "variant_label": "Paquete / funda / unidad"
+    "family_key": "pan-pan-de-sandwich",
+    "family_name": "Pan de sandwich",
+    "variant_label": "grande"
   },
   {
     "catalog_key": "colmado-0553",
@@ -9022,9 +9016,9 @@
     "detail_label": "Porción",
     "unit_label": "Botella / lata / caja",
     "low_stock": 5,
-    "family_key": "sku-colmado-0563",
-    "family_name": "Coca-Cola lata 16 oz",
-    "variant_label": "Botella / lata / caja"
+    "family_key": "bebida-coca-cola",
+    "family_name": "Coca-Cola",
+    "variant_label": "lata 16 oz"
   },
   {
     "catalog_key": "colmado-0564",
@@ -9038,9 +9032,9 @@
     "detail_label": "Porción",
     "unit_label": "Botella / lata / caja",
     "low_stock": 5,
-    "family_key": "sku-colmado-0564",
-    "family_name": "Coca-Cola botella 1 litro",
-    "variant_label": "Botella / lata / caja"
+    "family_key": "bebida-coca-cola",
+    "family_name": "Coca-Cola",
+    "variant_label": "botella 1 litro"
   },
   {
     "catalog_key": "colmado-0565",
@@ -9054,9 +9048,9 @@
     "detail_label": "Porción",
     "unit_label": "Botella / lata / caja",
     "low_stock": 5,
-    "family_key": "sku-colmado-0565",
-    "family_name": "Pepsi lata 16 oz",
-    "variant_label": "Botella / lata / caja"
+    "family_key": "bebida-pepsi",
+    "family_name": "Pepsi",
+    "variant_label": "lata 16 oz"
   },
   {
     "catalog_key": "colmado-0566",
@@ -9070,12 +9064,9 @@
     "detail_label": "Porción",
     "unit_label": "Botella / lata / caja",
     "low_stock": 5,
-    "family_key": "sku-colmado-0566",
-    "family_name": "Country Club merengue lata 12 oz",
-    "variant_label": "Botella / lata / caja",
-    "image_url": "https://www.coca-cola.com/content/dam/onexp/do/es/brands/country-club/merengue.png",
-    "image_source": "https://www.coca-cola.com/do/es/brands/country-club",
-    "image_license": "Imagen oficial de fabricante; verificar autorización para uso comercial."
+    "family_key": "bebida-country-club-merengue",
+    "family_name": "Country Club Merengue",
+    "variant_label": "lata 12 oz"
   },
   {
     "catalog_key": "colmado-0567",
@@ -9089,9 +9080,9 @@
     "detail_label": "Porción",
     "unit_label": "Botella / lata / caja",
     "low_stock": 5,
-    "family_key": "sku-colmado-0567",
-    "family_name": "Country Club frambuesa lata 12 oz",
-    "variant_label": "Botella / lata / caja"
+    "family_key": "bebida-country-club-frambuesa",
+    "family_name": "Country Club Frambuesa",
+    "variant_label": "lata 12 oz"
   },
   {
     "catalog_key": "colmado-0568",
@@ -9105,9 +9096,9 @@
     "detail_label": "Porción",
     "unit_label": "Botella / lata / caja",
     "low_stock": 5,
-    "family_key": "sku-colmado-0568",
-    "family_name": "Country Club uva lata 12 oz",
-    "variant_label": "Botella / lata / caja"
+    "family_key": "bebida-country-club-uva",
+    "family_name": "Country Club Uva",
+    "variant_label": "lata 12 oz"
   },
   {
     "catalog_key": "colmado-0569",
@@ -9121,9 +9112,9 @@
     "detail_label": "Porción",
     "unit_label": "Botella / lata / caja",
     "low_stock": 5,
-    "family_key": "sku-colmado-0569",
-    "family_name": "Country Club frambuesa botella 1 litro",
-    "variant_label": "Botella / lata / caja"
+    "family_key": "bebida-country-club-frambuesa",
+    "family_name": "Country Club Frambuesa",
+    "variant_label": "botella 1 litro"
   },
   {
     "catalog_key": "colmado-0570",
@@ -9137,9 +9128,9 @@
     "detail_label": "Porción",
     "unit_label": "Botella / lata / caja",
     "low_stock": 5,
-    "family_key": "sku-colmado-0570",
-    "family_name": "Country Club uva botella 1 litro",
-    "variant_label": "Botella / lata / caja"
+    "family_key": "bebida-country-club-uva",
+    "family_name": "Country Club Uva",
+    "variant_label": "botella 1 litro"
   },
   {
     "catalog_key": "colmado-0571",
@@ -9153,9 +9144,9 @@
     "detail_label": "Porción",
     "unit_label": "Botella / lata / caja",
     "low_stock": 5,
-    "family_key": "sku-colmado-0571",
-    "family_name": "7UP lata 12 oz",
-    "variant_label": "Botella / lata / caja"
+    "family_key": "bebida-7up",
+    "family_name": "7UP",
+    "variant_label": "lata 12 oz"
   },
   {
     "catalog_key": "colmado-0572",
@@ -9169,9 +9160,9 @@
     "detail_label": "Porción",
     "unit_label": "Botella / lata / caja",
     "low_stock": 5,
-    "family_key": "sku-colmado-0572",
-    "family_name": "Sprite lata 12 oz",
-    "variant_label": "Botella / lata / caja"
+    "family_key": "bebida-sprite",
+    "family_name": "Sprite",
+    "variant_label": "lata 12 oz"
   },
   {
     "catalog_key": "colmado-0573",
@@ -9185,9 +9176,9 @@
     "detail_label": "Porción",
     "unit_label": "Botella / lata / caja",
     "low_stock": 5,
-    "family_key": "sku-colmado-0573",
-    "family_name": "Fanta naranja lata 12 oz",
-    "variant_label": "Botella / lata / caja"
+    "family_key": "bebida-fanta-naranja",
+    "family_name": "Fanta Naranja",
+    "variant_label": "lata 12 oz"
   },
   {
     "catalog_key": "colmado-0574",
@@ -9201,9 +9192,9 @@
     "detail_label": "Porción",
     "unit_label": "Botella / lata / caja",
     "low_stock": 5,
-    "family_key": "sku-colmado-0574",
-    "family_name": "Jugo Rica naranja botella 16 oz",
-    "variant_label": "Botella / lata / caja"
+    "family_key": "bebida-jugo-rica",
+    "family_name": "Jugo Rica",
+    "variant_label": "naranja botella 16 oz"
   },
   {
     "catalog_key": "colmado-0575",
@@ -9217,9 +9208,9 @@
     "detail_label": "Porción",
     "unit_label": "Botella / lata / caja",
     "low_stock": 5,
-    "family_key": "sku-colmado-0575",
-    "family_name": "Jugo Rica pera botella 16 oz",
-    "variant_label": "Botella / lata / caja"
+    "family_key": "bebida-jugo-rica",
+    "family_name": "Jugo Rica",
+    "variant_label": "pera botella 16 oz"
   },
   {
     "catalog_key": "colmado-0576",
@@ -9233,9 +9224,9 @@
     "detail_label": "Porción",
     "unit_label": "Botella / lata / caja",
     "low_stock": 5,
-    "family_key": "sku-colmado-0576",
-    "family_name": "Jugo Rica manzana botella 16 oz",
-    "variant_label": "Botella / lata / caja"
+    "family_key": "bebida-jugo-rica",
+    "family_name": "Jugo Rica",
+    "variant_label": "manzana botella 16 oz"
   },
   {
     "catalog_key": "colmado-0577",
@@ -9249,9 +9240,9 @@
     "detail_label": "Porción",
     "unit_label": "Botella / lata / caja",
     "low_stock": 5,
-    "family_key": "sku-colmado-0577",
-    "family_name": "Jugo Rica néctar de melocotón cajita",
-    "variant_label": "Botella / lata / caja"
+    "family_key": "bebida-jugo-rica",
+    "family_name": "Jugo Rica",
+    "variant_label": "néctar de melocotón cajita"
   },
   {
     "catalog_key": "colmado-0578",
@@ -9265,9 +9256,9 @@
     "detail_label": "Porción",
     "unit_label": "Botella / lata / caja",
     "low_stock": 5,
-    "family_key": "sku-colmado-0578",
-    "family_name": "Jugo Rica néctar de pera cajita",
-    "variant_label": "Botella / lata / caja"
+    "family_key": "bebida-jugo-rica",
+    "family_name": "Jugo Rica",
+    "variant_label": "néctar de pera cajita"
   },
   {
     "catalog_key": "colmado-0579",
@@ -9329,9 +9320,9 @@
     "detail_label": "Porción",
     "unit_label": "Botella / lata / caja",
     "low_stock": 5,
-    "family_key": "sku-colmado-0582",
-    "family_name": "Agua Dasani botella 500 ml",
-    "variant_label": "Botella / lata / caja"
+    "family_key": "bebida-agua",
+    "family_name": "Agua",
+    "variant_label": "Dasani botella 500 ml"
   },
   {
     "catalog_key": "colmado-0583",
@@ -9345,9 +9336,9 @@
     "detail_label": "Porción",
     "unit_label": "Botella / lata / caja",
     "low_stock": 5,
-    "family_key": "sku-colmado-0583",
-    "family_name": "Agua Dasani botella 1 litro",
-    "variant_label": "Botella / lata / caja"
+    "family_key": "bebida-agua",
+    "family_name": "Agua",
+    "variant_label": "Dasani botella 1 litro"
   },
   {
     "catalog_key": "colmado-0584",
@@ -9361,9 +9352,9 @@
     "detail_label": "Porción",
     "unit_label": "Botella / lata / caja",
     "low_stock": 5,
-    "family_key": "sku-colmado-0584",
-    "family_name": "Agua Cool Heaven botella 500 ml",
-    "variant_label": "Botella / lata / caja"
+    "family_key": "bebida-agua",
+    "family_name": "Agua",
+    "variant_label": "Cool Heaven botella 500 ml"
   },
   {
     "catalog_key": "colmado-0585",
@@ -9377,9 +9368,9 @@
     "detail_label": "Porción",
     "unit_label": "Botella / lata / caja",
     "low_stock": 5,
-    "family_key": "sku-colmado-0585",
-    "family_name": "Agua Cool Heaven galón",
-    "variant_label": "Botella / lata / caja"
+    "family_key": "bebida-agua",
+    "family_name": "Agua",
+    "variant_label": "Cool Heaven galón"
   },
   {
     "catalog_key": "colmado-0586",
@@ -9475,10 +9466,7 @@
     "low_stock": 5,
     "family_key": "cerveza-presidente",
     "family_name": "Cerveza Presidente",
-    "variant_label": "regular lata 16 oz",
-    "image_url": "https://www.cnd.com.do/sites/g/files/seuoyk1301/files/2022-11/brands-desktop1_3.png",
-    "image_source": "https://www.cnd.com.do/marcas/cervezas",
-    "image_license": "Imagen oficial de la marca; verificar autorización para uso comercial."
+    "variant_label": "regular lata 16 oz"
   },
   {
     "catalog_key": "colmado-0592",
@@ -9494,10 +9482,7 @@
     "low_stock": 5,
     "family_key": "cerveza-presidente",
     "family_name": "Cerveza Presidente",
-    "variant_label": "Light lata 16 oz",
-    "image_url": "https://www.cnd.com.do/sites/g/files/seuoyk1301/files/2022-11/brands-desktop1_3.png",
-    "image_source": "https://www.cnd.com.do/marcas/cervezas",
-    "image_license": "Imagen oficial de la marca; verificar autorización para uso comercial."
+    "variant_label": "Light lata 16 oz"
   },
   {
     "catalog_key": "colmado-0593",
@@ -9514,9 +9499,9 @@
     "family_key": "cerveza-presidente",
     "family_name": "Cerveza Presidente",
     "variant_label": "regular botella 12 oz",
-    "image_url": "https://www.cnd.com.do/sites/g/files/seuoyk1301/files/2022-11/brands-desktop1_3.png",
-    "image_source": "https://www.cnd.com.do/marcas/cervezas",
-    "image_license": "Imagen oficial de la marca; verificar autorización para uso comercial."
+    "image_url": "https://www.presidente.com.do/sites/g/files/seuoyk596/files/2025-12/PPresidente%20Botella%20Pequen%CC%83a%20Regular.png",
+    "image_source": "https://www.presidente.com.do/cerveza-presidente/cerveza-presidente-botella-peque%C3%B1a-regular",
+    "image_license": "Fotografía de producto publicada por fabricante o comercio; derechos de reutilización comercial no verificados."
   },
   {
     "catalog_key": "colmado-0594",
@@ -9533,9 +9518,9 @@
     "family_key": "cerveza-presidente",
     "family_name": "Cerveza Presidente",
     "variant_label": "Light botella 12 oz",
-    "image_url": "https://www.cnd.com.do/sites/g/files/seuoyk1301/files/2022-11/brands-desktop1_3.png",
-    "image_source": "https://www.cnd.com.do/marcas/cervezas",
-    "image_license": "Imagen oficial de la marca; verificar autorización para uso comercial."
+    "image_url": "https://www.presidente.com.do/sites/g/files/seuoyk596/files/2022-05/Frame%2011531.png",
+    "image_source": "https://www.presidente.com.do/cerveza-presidente/cerveza-presidente-botella-peque%C3%B1a-regular",
+    "image_license": "Fotografía de producto publicada por fabricante o comercio; derechos de reutilización comercial no verificados."
   },
   {
     "catalog_key": "colmado-0595",
@@ -9552,9 +9537,9 @@
     "family_key": "cerveza-presidente",
     "family_name": "Cerveza Presidente",
     "variant_label": "Jumbo regular 1 litro",
-    "image_url": "https://www.cnd.com.do/sites/g/files/seuoyk1301/files/2022-11/brands-desktop1_3.png",
-    "image_source": "https://www.cnd.com.do/marcas/cervezas",
-    "image_license": "Imagen oficial de la marca; verificar autorización para uso comercial."
+    "image_url": "https://www.presidente.com.do/sites/g/files/seuoyk596/files/2025-12/PPresidente%20Botella%20Jumbo%20Regular.png",
+    "image_source": "https://www.presidente.com.do/cerveza-presidente/cerveza-presidente-botella-peque%C3%B1a-regular",
+    "image_license": "Fotografía de producto publicada por fabricante o comercio; derechos de reutilización comercial no verificados."
   },
   {
     "catalog_key": "colmado-0596",
@@ -9616,9 +9601,9 @@
     "detail_label": "Porción",
     "unit_label": "Botella / lata / paquete",
     "low_stock": 5,
-    "family_key": "cerveza-corona-extra-coronita-7-oz",
-    "family_name": "Cerveza Corona Extra Coronita 7 oz",
-    "variant_label": "Regular"
+    "family_key": "cerveza-corona",
+    "family_name": "Cerveza Corona",
+    "variant_label": "Extra Coronita 7 oz"
   },
   {
     "catalog_key": "colmado-0600",
@@ -9632,9 +9617,9 @@
     "detail_label": "Porción",
     "unit_label": "Botella / lata / paquete",
     "low_stock": 5,
-    "family_key": "cerveza-corona-cero",
-    "family_name": "Cerveza Corona Cero",
-    "variant_label": "sin alcohol lata 269 ml"
+    "family_key": "cerveza-corona",
+    "family_name": "Cerveza Corona",
+    "variant_label": "Cero sin alcohol lata 269 ml"
   },
   {
     "catalog_key": "colmado-0601",
@@ -9648,9 +9633,9 @@
     "detail_label": "Porción",
     "unit_label": "Botella / lata / paquete",
     "low_stock": 5,
-    "family_key": "cerveza-estrella-galicia",
-    "family_name": "Cerveza Estrella Galicia",
-    "variant_label": "sin alcohol 25 cl"
+    "family_key": "cerveza-cerveza",
+    "family_name": "Cerveza Cerveza",
+    "variant_label": "Estrella Galicia sin alcohol 25 cl"
   },
   {
     "catalog_key": "colmado-0602",
@@ -9664,9 +9649,9 @@
     "detail_label": "Porción",
     "unit_label": "Botella / lata / paquete",
     "low_stock": 5,
-    "family_key": "cerveza-coors",
-    "family_name": "Cerveza Coors",
-    "variant_label": "Light lata 16 oz"
+    "family_key": "cerveza-coors-light",
+    "family_name": "Cerveza Coors Light",
+    "variant_label": "lata 16 oz"
   },
   {
     "catalog_key": "colmado-0603",
@@ -9680,9 +9665,9 @@
     "detail_label": "Porción",
     "unit_label": "Botella / lata / paquete",
     "low_stock": 5,
-    "family_key": "cerveza-miller-genuine-draft",
-    "family_name": "Cerveza Miller Genuine Draft",
-    "variant_label": "lata 8 oz"
+    "family_key": "cerveza-miller",
+    "family_name": "Cerveza Miller",
+    "variant_label": "Genuine Draft lata 8 oz"
   },
   {
     "catalog_key": "colmado-0604",
@@ -9696,9 +9681,9 @@
     "detail_label": "Porción",
     "unit_label": "Botella / lata / paquete",
     "low_stock": 5,
-    "family_key": "cerveza-primavera",
-    "family_name": "Cerveza Primavera",
-    "variant_label": "six pack 12 oz"
+    "family_key": "cerveza-cerveza",
+    "family_name": "Cerveza Cerveza",
+    "variant_label": "Primavera six pack 12 oz"
   },
   {
     "catalog_key": "colmado-0605",
@@ -9714,10 +9699,7 @@
     "low_stock": 5,
     "family_key": "cerveza-presidente",
     "family_name": "Cerveza Presidente",
-    "variant_label": "lata 16 oz six pack",
-    "image_url": "https://www.cnd.com.do/sites/g/files/seuoyk1301/files/2022-11/brands-desktop1_3.png",
-    "image_source": "https://www.cnd.com.do/marcas/cervezas",
-    "image_license": "Imagen oficial de la marca; verificar autorización para uso comercial."
+    "variant_label": "lata 16 oz six pack"
   },
   {
     "catalog_key": "colmado-0606",
@@ -9733,10 +9715,7 @@
     "low_stock": 5,
     "family_key": "cerveza-presidente",
     "family_name": "Cerveza Presidente",
-    "variant_label": "regular 12 oz six pack",
-    "image_url": "https://www.cnd.com.do/sites/g/files/seuoyk1301/files/2022-11/brands-desktop1_3.png",
-    "image_source": "https://www.cnd.com.do/marcas/cervezas",
-    "image_license": "Imagen oficial de la marca; verificar autorización para uso comercial."
+    "variant_label": "regular 12 oz six pack"
   },
   {
     "catalog_key": "colmado-0607",
@@ -9752,10 +9731,7 @@
     "low_stock": 5,
     "family_key": "cerveza-presidente",
     "family_name": "Cerveza Presidente",
-    "variant_label": "Light 12 oz six pack",
-    "image_url": "https://www.cnd.com.do/sites/g/files/seuoyk1301/files/2022-11/brands-desktop1_3.png",
-    "image_source": "https://www.cnd.com.do/marcas/cervezas",
-    "image_license": "Imagen oficial de la marca; verificar autorización para uso comercial."
+    "variant_label": "Light 12 oz six pack"
   },
   {
     "catalog_key": "colmado-0608",
@@ -9769,9 +9745,9 @@
     "detail_label": "Porción",
     "unit_label": "Unidad / paquete / envase",
     "low_stock": 5,
-    "family_key": "sku-colmado-0608",
-    "family_name": "Toallas sanitarias paquete nocturno",
-    "variant_label": "Unidad / paquete / envase"
+    "family_key": "cuidado-toallas-sanitarias",
+    "family_name": "Toallas sanitarias",
+    "variant_label": "paquete nocturno"
   },
   {
     "catalog_key": "colmado-0609",
@@ -9785,9 +9761,9 @@
     "detail_label": "Porción",
     "unit_label": "Unidad / paquete / envase",
     "low_stock": 5,
-    "family_key": "sku-colmado-0609",
-    "family_name": "Pañales desechables talla RN",
-    "variant_label": "Unidad / paquete / envase"
+    "family_key": "cuidado-panales-desechables",
+    "family_name": "Pañales desechables",
+    "variant_label": "talla RN"
   },
   {
     "catalog_key": "colmado-0610",
@@ -9801,9 +9777,9 @@
     "detail_label": "Porción",
     "unit_label": "Unidad / paquete / envase",
     "low_stock": 5,
-    "family_key": "sku-colmado-0610",
-    "family_name": "Pañales desechables talla XXG",
-    "variant_label": "Unidad / paquete / envase"
+    "family_key": "cuidado-panales-desechables",
+    "family_name": "Pañales desechables",
+    "variant_label": "talla XXG"
   },
   {
     "catalog_key": "colmado-0611",
@@ -9961,9 +9937,9 @@
     "detail_label": "Porción",
     "unit_label": "Unidad / paquete / botella",
     "low_stock": 5,
-    "family_key": "sku-colmado-0620",
-    "family_name": "Detergente Ariel en polvo bolsa",
-    "variant_label": "Unidad / paquete / botella"
+    "family_key": "limpieza-detergente-ariel",
+    "family_name": "Detergente Ariel",
+    "variant_label": "en polvo bolsa"
   },
   {
     "catalog_key": "colmado-0621",
@@ -9977,9 +9953,9 @@
     "detail_label": "Porción",
     "unit_label": "Unidad / paquete / botella",
     "low_stock": 5,
-    "family_key": "sku-colmado-0621",
-    "family_name": "Detergente Fab en polvo bolsa",
-    "variant_label": "Unidad / paquete / botella"
+    "family_key": "limpieza-detergente-fab",
+    "family_name": "Detergente Fab",
+    "variant_label": "en polvo bolsa"
   },
   {
     "catalog_key": "colmado-0622",
@@ -9993,9 +9969,9 @@
     "detail_label": "Porción",
     "unit_label": "Unidad / paquete / botella",
     "low_stock": 5,
-    "family_key": "sku-colmado-0622",
-    "family_name": "Detergente Ace en polvo bolsa",
-    "variant_label": "Unidad / paquete / botella"
+    "family_key": "limpieza-detergente-ace",
+    "family_name": "Detergente Ace",
+    "variant_label": "en polvo bolsa"
   },
   {
     "catalog_key": "colmado-0623",
@@ -10025,9 +10001,9 @@
     "detail_label": "Porción",
     "unit_label": "Unidad / paquete / botella",
     "low_stock": 5,
-    "family_key": "sku-colmado-0624",
-    "family_name": "Cloro Nevax botella",
-    "variant_label": "Unidad / paquete / botella"
+    "family_key": "limpieza-cloro",
+    "family_name": "Cloro",
+    "variant_label": "Nevax botella"
   },
   {
     "catalog_key": "colmado-0625",
@@ -10041,9 +10017,9 @@
     "detail_label": "Porción",
     "unit_label": "Unidad / paquete / botella",
     "low_stock": 5,
-    "family_key": "sku-colmado-0625",
-    "family_name": "Cloro Líder botella",
-    "variant_label": "Unidad / paquete / botella"
+    "family_key": "limpieza-cloro",
+    "family_name": "Cloro",
+    "variant_label": "Líder botella"
   },
   {
     "catalog_key": "colmado-0626",
@@ -10185,9 +10161,9 @@
     "detail_label": "Porción",
     "unit_label": "Unidad / paquete / botella",
     "low_stock": 5,
-    "family_key": "sku-colmado-0634",
-    "family_name": "Papel higiénico paquete 12 rollos",
-    "variant_label": "Unidad / paquete / botella"
+    "family_key": "limpieza-papel-higienico",
+    "family_name": "Papel higiénico",
+    "variant_label": "paquete 12 rollos"
   },
   {
     "catalog_key": "colmado-0635",
@@ -10201,9 +10177,9 @@
     "detail_label": "Porción",
     "unit_label": "Unidad / paquete / botella",
     "low_stock": 5,
-    "family_key": "sku-colmado-0635",
-    "family_name": "Papel higiénico paquete 24 rollos",
-    "variant_label": "Unidad / paquete / botella"
+    "family_key": "limpieza-papel-higienico",
+    "family_name": "Papel higiénico",
+    "variant_label": "paquete 24 rollos"
   },
   {
     "catalog_key": "colmado-0636",
@@ -10217,9 +10193,9 @@
     "detail_label": "Porción",
     "unit_label": "Unidad / paquete / botella",
     "low_stock": 5,
-    "family_key": "sku-colmado-0636",
-    "family_name": "Papel toalla paquete 2 rollos",
-    "variant_label": "Unidad / paquete / botella"
+    "family_key": "limpieza-papel-toalla",
+    "family_name": "Papel toalla",
+    "variant_label": "paquete 2 rollos"
   },
   {
     "catalog_key": "colmado-0637",
@@ -10267,10 +10243,7 @@
     "low_stock": 1,
     "family_key": "cerveza-presidente",
     "family_name": "Cerveza Presidente",
-    "variant_label": "caja 24 botellas 12 oz",
-    "image_url": "https://www.cnd.com.do/sites/g/files/seuoyk1301/files/2022-11/brands-desktop1_3.png",
-    "image_source": "https://www.cnd.com.do/marcas/cervezas",
-    "image_license": "Imagen oficial de fabricante; verificar autorización para uso comercial."
+    "variant_label": "caja 24 botellas 12 oz"
   },
   {
     "catalog_key": "colmado-0654",
@@ -10287,9 +10260,9 @@
     "family_key": "cerveza-presidente",
     "family_name": "Cerveza Presidente",
     "variant_label": "Light caja 24 botellas 12 oz",
-    "image_url": "https://www.cnd.com.do/sites/g/files/seuoyk1301/files/2022-11/brands-desktop1_3.png",
-    "image_source": "https://www.cnd.com.do/marcas/cervezas",
-    "image_license": "Imagen oficial de fabricante; verificar autorización para uso comercial."
+    "image_url": "https://www.presidente.com.do/sites/g/files/seuoyk596/files/2022-05/Frame%2011531.png",
+    "image_source": "https://www.presidente.com.do/cerveza-presidente/cerveza-presidente-botella-peque%C3%B1a-regular",
+    "image_license": "Fotografía de producto publicada por fabricante o comercio; derechos de reutilización comercial no verificados."
   },
   {
     "catalog_key": "colmado-0655",
@@ -10306,9 +10279,9 @@
     "family_key": "cerveza-presidente",
     "family_name": "Cerveza Presidente",
     "variant_label": "Jumbo caja 12 botellas 1 litro",
-    "image_url": "https://www.cnd.com.do/sites/g/files/seuoyk1301/files/2022-11/brands-desktop1_3.png",
-    "image_source": "https://www.cnd.com.do/marcas/cervezas",
-    "image_license": "Imagen oficial de fabricante; verificar autorización para uso comercial."
+    "image_url": "https://www.presidente.com.do/sites/g/files/seuoyk596/files/2025-12/PPresidente%20Botella%20Jumbo%20Regular.png",
+    "image_source": "https://www.presidente.com.do/cerveza-presidente/cerveza-presidente-botella-peque%C3%B1a-regular",
+    "image_license": "Fotografía de producto publicada por fabricante o comercio; derechos de reutilización comercial no verificados."
   },
   {
     "catalog_key": "colmado-0656",
@@ -10338,9 +10311,9 @@
     "detail_label": "Porción",
     "unit_label": "Caja 24 botellas",
     "low_stock": 1,
-    "family_key": "cerveza-the",
-    "family_name": "Cerveza The",
-    "variant_label": "One caja 24 botellas 12 oz"
+    "family_key": "cerveza-the-one",
+    "family_name": "Cerveza The One",
+    "variant_label": "caja 24 botellas 12 oz"
   },
   {
     "catalog_key": "colmado-0642",
@@ -10356,7 +10329,7 @@
     "low_stock": 3,
     "family_key": "arroz-campos",
     "family_name": "Arroz Campos",
-    "variant_label": "Funda 1 lb"
+    "variant_label": "paquete 1 lb"
   },
   {
     "catalog_key": "colmado-0643",
@@ -10372,10 +10345,10 @@
     "low_stock": 3,
     "family_key": "arroz-campos",
     "family_name": "Arroz Campos",
-    "variant_label": "Funda 5 lb",
+    "variant_label": "paquete 5 lb",
     "image_url": "https://img.plazalama.com.do/d6546e92-0661-4c84-d43b-1d2d56f45900/base",
     "image_source": "https://plazalama.com.do/p/arroz-premium-grano-extra-largo-campos-fortificado-5-lb-7466555500151",
-    "image_license": "Imagen publicada por fabricante o comercio; verificar autorización para uso comercial."
+    "image_license": "Fotografía de producto publicada por fabricante o comercio; derechos de reutilización comercial no verificados."
   },
   {
     "catalog_key": "colmado-0644",
@@ -10391,7 +10364,7 @@
     "low_stock": 3,
     "family_key": "arroz-campos",
     "family_name": "Arroz Campos",
-    "variant_label": "Funda 10 lb"
+    "variant_label": "paquete 10 lb"
   },
   {
     "catalog_key": "colmado-0645",
@@ -10407,7 +10380,7 @@
     "low_stock": 3,
     "family_key": "arroz-campos",
     "family_name": "Arroz Campos",
-    "variant_label": "Funda 20 lb"
+    "variant_label": "paquete 20 lb"
   },
   {
     "catalog_key": "colmado-0646",
@@ -10423,7 +10396,7 @@
     "low_stock": 3,
     "family_key": "arroz-campos",
     "family_name": "Arroz Campos",
-    "variant_label": "Saco 30 lb"
+    "variant_label": "saco 30 lb"
   },
   {
     "catalog_key": "colmado-0647",
@@ -10439,7 +10412,7 @@
     "low_stock": 3,
     "family_key": "arroz-campos",
     "family_name": "Arroz Campos",
-    "variant_label": "Saco 50 lb"
+    "variant_label": "saco 50 lb"
   },
   {
     "catalog_key": "colmado-0648",
@@ -10455,7 +10428,7 @@
     "low_stock": 5,
     "family_key": "arroz-campos",
     "family_name": "Arroz Campos",
-    "variant_label": "A granel · por libra"
+    "variant_label": "a granel"
   },
   {
     "catalog_key": "colmado-0649",
@@ -10471,10 +10444,10 @@
     "low_stock": 3,
     "family_key": "arroz-la-garza",
     "family_name": "Arroz La Garza",
-    "variant_label": "Funda 10 lb",
-    "image_url": "https://storage.googleapis.com/cloudcom_product_catalog_images_prod/64b50bae-db7b-4a59-80b2-8261de9c578e/big/7460083780146.jpg",
-    "image_source": "https://supermercadosrd.com/productos/arroz-enriquecido-la-garza/17771",
-    "image_license": "Imagen publicada por fabricante o comercio; verificar autorización para uso comercial."
+    "variant_label": "paquete 10 lb",
+    "image_url": "https://wcshop.com.do/uploads/media_67c36c709338f.png",
+    "image_source": "https://wcshop.com.do/product-detail/arroz-mahatma-white-basmati-2-lb",
+    "image_license": "Fotografía de producto publicada por fabricante o comercio; derechos de reutilización comercial no verificados."
   },
   {
     "catalog_key": "colmado-0650",
@@ -10490,7 +10463,7 @@
     "low_stock": 3,
     "family_key": "arroz-la-garza",
     "family_name": "Arroz La Garza",
-    "variant_label": "Funda 20 lb",
+    "variant_label": "paquete 20 lb",
     "image_url": "https://gruporamos.vtexassets.com/arquivos/ids/167373/1-und-7460083780023.webp?v=639117243259330000",
     "image_source": "https://www.sirena.do/la-garza-arroz-premium-20-lb-1020320/p",
     "image_license": "Imagen publicada por fabricante o comercio; verificar autorización para uso comercial."
@@ -10509,7 +10482,7 @@
     "low_stock": 3,
     "family_key": "arroz-la-garza",
     "family_name": "Arroz La Garza",
-    "variant_label": "Saco 30 lb",
+    "variant_label": "saco 30 lb",
     "image_url": "https://gruporamos.vtexassets.com/arquivos/ids/165414-800-800?aspect=true&height=800&v=639105870481970000&width=800",
     "image_source": "https://www.sirena.do/la-garza-arroz-premium-30-lb-1020321/p",
     "image_license": "Imagen publicada por fabricante o comercio; verificar autorización para uso comercial."
@@ -10528,7 +10501,7 @@
     "low_stock": 5,
     "family_key": "arroz-la-garza",
     "family_name": "Arroz La Garza",
-    "variant_label": "A granel · por libra"
+    "variant_label": "a granel"
   },
   {
     "catalog_key": "colmado-0653",
@@ -10544,7 +10517,7 @@
     "low_stock": 3,
     "family_key": "arroz-bisono",
     "family_name": "Arroz Bisonó",
-    "variant_label": "Funda 5 lb",
+    "variant_label": "paquete 5 lb",
     "image_url": "https://assets-sirenago.s3-us-west-1.amazonaws.com/product/large/00/00/02/ea/14485f18a2532258e5a096194f05bf43.png",
     "image_source": "https://sirena.do/products/index/arroz-selecto-bisono-5-lbs",
     "image_license": "Imagen publicada por fabricante o comercio; verificar autorización para uso comercial."
@@ -10563,7 +10536,10 @@
     "low_stock": 3,
     "family_key": "arroz-bisono",
     "family_name": "Arroz Bisonó",
-    "variant_label": "Funda 10 lb"
+    "variant_label": "paquete 10 lb",
+    "image_url": "https://cdn.almacen.do/2021/07/Arroz-Bisono-Super-Selecto-10-lbs-Front-768x768.jpg",
+    "image_source": "https://almacen.do/producto/arroz-bisono-super-selecto-10-lbs/",
+    "image_license": "Fotografía de producto publicada por fabricante o comercio; derechos de reutilización comercial no verificados."
   },
   {
     "catalog_key": "colmado-0655",
@@ -10579,7 +10555,7 @@
     "low_stock": 3,
     "family_key": "arroz-bisono",
     "family_name": "Arroz Bisonó",
-    "variant_label": "Funda 20 lb"
+    "variant_label": "paquete 20 lb"
   },
   {
     "catalog_key": "colmado-0656",
@@ -10595,7 +10571,7 @@
     "low_stock": 3,
     "family_key": "arroz-bisono",
     "family_name": "Arroz Bisonó",
-    "variant_label": "Saco 50 lb"
+    "variant_label": "saco 50 lb"
   },
   {
     "catalog_key": "colmado-0657",
@@ -10611,7 +10587,7 @@
     "low_stock": 5,
     "family_key": "arroz-bisono",
     "family_name": "Arroz Bisonó",
-    "variant_label": "A granel · por libra"
+    "variant_label": "a granel"
   },
   {
     "catalog_key": "colmado-0658",
@@ -10627,7 +10603,7 @@
     "low_stock": 3,
     "family_key": "arroz-pimco",
     "family_name": "Arroz Pimco",
-    "variant_label": "Funda 5 lb"
+    "variant_label": "paquete 5 lb"
   },
   {
     "catalog_key": "colmado-0659",
@@ -10643,10 +10619,10 @@
     "low_stock": 3,
     "family_key": "arroz-pimco",
     "family_name": "Arroz Pimco",
-    "variant_label": "Funda 10 lb",
+    "variant_label": "paquete 10 lb",
     "image_url": "https://assets-sirenago.s3-us-west-1.amazonaws.com/product/large/00/00/00/cd/2c63d849fbf985ffcb6db56a1fac0d1c.png",
-    "image_source": "https://sirena.do/products/index/arroz-pimco-selecto-10-lbs",
-    "image_license": "Imagen publicada por fabricante o comercio; verificar autorización para uso comercial."
+    "image_source": "https://www.sirena.do/pimco-arroz-selecto-10-lb-1018587/p",
+    "image_license": "Fotografía de producto publicada por fabricante o comercio; derechos de reutilización comercial no verificados."
   },
   {
     "catalog_key": "colmado-0660",
@@ -10662,7 +10638,7 @@
     "low_stock": 3,
     "family_key": "arroz-pimco",
     "family_name": "Arroz Pimco",
-    "variant_label": "Funda 20 lb"
+    "variant_label": "paquete 20 lb"
   },
   {
     "catalog_key": "colmado-0661",
@@ -10678,7 +10654,7 @@
     "low_stock": 3,
     "family_key": "arroz-pimco",
     "family_name": "Arroz Pimco",
-    "variant_label": "Saco 30 lb"
+    "variant_label": "saco 30 lb"
   },
   {
     "catalog_key": "colmado-0662",
@@ -10694,6 +10670,6 @@
     "low_stock": 5,
     "family_key": "arroz-pimco",
     "family_name": "Arroz Pimco",
-    "variant_label": "A granel · por libra"
+    "variant_label": "a granel"
   }
 ]
