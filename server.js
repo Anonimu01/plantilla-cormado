@@ -433,7 +433,7 @@ app.get("/api/public/catalog",asyncRoute(async(req,res)=>{
   const includePreview=req.query.preview==="true";
   const productFilter=includePreview?"":"WHERE active=TRUE ";
   const [{rows},settings]=await Promise.all([
-    pool.query("SELECT id,name,category,sku,description,image_url,image_source,image_license,family_key,family_name,variant_label,modes,price_lb,price_detail,price_unit,detail_label,unit_label,stock,low_stock,offer_price,offer_start,offer_end,active FROM products "+productFilter+"ORDER BY category,family_name,variant_label,name"),
+    pool.query("SELECT id,name,category,sku,description,image_url,image_source,image_license,family_key,family_name,variant_label,modes,price_lb,price_detail,price_unit,detail_label,unit_label,amount_min,amount_increment,amount_base_unit,stock,low_stock,offer_price,offer_start,offer_end,active FROM products "+productFilter+"ORDER BY category,family_name,variant_label,name"),
     getSettings()
   ]);
   res.json({products:rows,settings:{businessName:settings.businessName,whatsapp:settings.whatsapp,phone:settings.phone,address:settings.address,deliveryFee:settings.deliveryFee,itbisEnabled:settings.itbisEnabled,itbisRate:settings.itbisRate,whatsappMessage:settings.whatsappMessage}});
