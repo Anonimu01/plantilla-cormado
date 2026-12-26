@@ -44,6 +44,14 @@ const put = (url,body) => api(url,{method:"PUT",body:JSON.stringify(body)});
 function showView(id) {
   if(id==="admin") $("#admin-view").hidden=false;
 }
+function applyBrandTheme(settings={}) {
+  const root=document.documentElement;
+  if(/^#[0-9a-f]{6}$/i.test(settings.brandColor||"")){
+    root.style.setProperty("--green",settings.brandColor);
+    root.style.setProperty("--green-2",settings.brandColor);
+  }
+  document.body.classList.toggle("theme-dark",settings.themeMode==="dark");
+}
 function adminImageSourceLabel(product) {
   const source=String(product.image_source||"");
   if(source.includes("openbeautyfacts.org"))return "Open Beauty Facts · CC BY-SA 4.0";
@@ -210,6 +218,7 @@ async function loadAdminSession() {
   state.user=data.user;state.areas=data.user.role==="admin"?data.areas:(data.user.areas||[]);
   const config=await api("/api/public/catalog");
   state.settings={...state.settings,...config.settings};
+  applyBrandTheme(state.settings);
   $("#user-name").textContent=state.user.name;$("#user-role").textContent=state.user.role==="admin"?"Administrador":"Empleado";
   $("#user-avatar").textContent=(state.user.name||"A").trim().charAt(0).toUpperCase();
   $("#admin-business-name").textContent=state.settings.businessName||"Mi Colmado";
@@ -471,6 +480,7 @@ async function renderEmployees(target) {
     <form id="employee-form"><div class="form-grid">
       <div class="field"><label>Nombre completo *</label><input name="name" required value="${esc(employee?.name||"")}"></div>
       <div class="field"><label>Usuario *</label><input name="username" required minlength="3" autocomplete="off" value="${esc(employee?.username||"")}" ${employee?"readonly":""}></div>
+      <div class="field"><label>Correo electrónico *</label><input name="email" type="email" required autocomplete="email" value="${esc(employee?.email||"")}" placeholder="empleado@correo.com"></div>
       <div class="field"><label>Teléfono</label><input name="phone" value="${esc(employee?.phone||"")}"></div>
       <div class="field"><label>${employee?"Nueva contraseña (opcional)":"Contraseña inicial *"}</label><input name="password" type="password" ${employee?"":"required"} minlength="8"></div>
       <div class="field"><label>PIN de acceso (opcional)</label><input name="pin" inputmode="numeric" minlength="4" maxlength="8" placeholder="Dejar vacío para conservarlo"></div>
@@ -478,7 +488,7 @@ async function renderEmployees(target) {
       <div class="field full"><label>Áreas autorizadas</label><div class="check-row">${Object.entries(AREA_INFO).filter(([k])=>k!=="empleados"&&k!=="configuracion").map(([k,[label]])=>`<label><input type="checkbox" name="area" value="${k}" ${employee?.areas?.includes(k)?"checked":""}>${label}</label>`).join("")}</div></div>
     </div><div class="form-actions"><button class="button button-primary" type="submit">${employee?"Guardar cambios":"Crear empleado"}</button></div></form></div>
     <div class="panel-card"><div class="panel-heading"><h3>Personal registrado</h3></div>
-    <div class="data-table-wrap"><table><thead><tr><th>Empleado</th><th>Usuario</th><th>Turno</th><th>Áreas</th><th>Estado</th><th>Acción</th></tr></thead><tbody>${state.employees.map(e=>`<tr><td class="table-title">${esc(e.name)}</td><td>${esc(e.username)}</td><td>${esc(e.shift||"—")}</td><td>${(e.areas||[]).map(a=>AREA_INFO[a]?.[0]||a).join(", ")||"Sin áreas"}</td><td>${e.active?statusPill("Activo"):statusPill("Inactivo")}</td><td>${e.role==="admin"?"—":`<div class="table-actions"><button class="mini-button" data-edit-employee="${e.id}">Editar</button><button class="mini-button" data-toggle-employee="${e.id}" data-active="${e.active}">${e.active?"Desactivar":"Activar"}</button></div>`}</td></tr>`).join("")}</tbody></table></div></div>`;
+    <div class="data-table-wrap"><table><thead><tr><th>Empleado</th><th>Correo / usuario</th><th>Acceso</th><th>Turno</th><th>Áreas</th><th>Estado</th><th>Acción</th></tr></thead><tbody>${state.employees.map(e=>`<tr><td class="table-title">${esc(e.name)}</td><td>${esc(e.email||"Sin correo")}<br><small>${esc(e.username)}</small></td><td><button type="button" class="mini-button" data-copy-employee-link>Copiar enlace</button></td><td>${esc(e.shift||"—")}</td><td>${(e.areas||[]).map(a=>AREA_INFO[a]?.[0]||a).join(", ")||"Sin áreas"}</td><td>${e.active?statusPill("Activo"):statusPill("Inactivo")}</td><td>${e.role==="admin"?"—":`<div class="table-actions"><button class="mini-button" data-edit-employee="${e.id}">Editar</button><button class="mini-button" data-toggle-employee="${e.id}" data-active="${e.active}">${e.active?"Desactivar":"Activar"}</button></div>`}</td></tr>`).join("")}</tbody></table></div></div>`;
 }
 async function exportClosings() {
   try {
@@ -513,6 +523,9 @@ async function renderSettings(target) {
       <div class="field"><label>WhatsApp de pedidos</label><input name="whatsapp" value="${esc(s.whatsapp||"")}" placeholder="18090000000"></div>
       <div class="field"><label>Tarifa de delivery (RD$)</label><input name="deliveryFee" type="number" min="0" step=".01" value="${num(s.deliveryFee)}"></div>
       <div class="field"><label>ITBIS (%)</label><input name="itbisRate" type="number" min="0" max="100" step=".01" value="${num(s.itbisRate)}"></div>
+      <div class="field"><label>Enlace corto del colmado</label><input name="businessSlug" required minlength="3" maxlength="60" value="${esc(s.businessSlug||"mi-colmado")}" placeholder="mi-colmado"><small class="inline-note">Acceso de empleados: /acceso/${esc(s.businessSlug||"mi-colmado")}</small></div>
+      <div class="field"><label>Color principal</label><input name="brandColor" type="color" value="${/^#[0-9a-f]{6}$/i.test(s.brandColor||"")?s.brandColor:"#123c2c"}"></div>
+      <div class="field"><label>Tema de la página</label><select name="themeMode"><option value="light" ${s.themeMode!=="dark"?"selected":""}>Claro</option><option value="dark" ${s.themeMode==="dark"?"selected":""}>Oscuro</option></select></div>
       <div class="field full"><label>Dirección</label><input name="address" value="${esc(s.address||"")}"></div>
       <div class="field full"><label>Mensaje inicial de WhatsApp</label><textarea name="whatsappMessage" rows="2">${esc(s.whatsappMessage||"")}</textarea></div>
       <div class="field full"><div class="check-row"><label><input type="checkbox" name="itbisEnabled" ${s.itbisEnabled?"checked":""}> Aplicar ITBIS a las ventas</label></div></div>
@@ -525,9 +538,10 @@ async function submitSettings(event) {
     const result=await put("/api/admin/settings",{
       businessName:fd.get("businessName"),rnc:fd.get("rnc"),phone:fd.get("phone"),whatsapp:fd.get("whatsapp"),
       deliveryFee:fd.get("deliveryFee"),itbisRate:fd.get("itbisRate"),address:fd.get("address"),
-      whatsappMessage:fd.get("whatsappMessage"),itbisEnabled:fd.get("itbisEnabled")==="on"
+      whatsappMessage:fd.get("whatsappMessage"),itbisEnabled:fd.get("itbisEnabled")==="on",
+      businessSlug:fd.get("businessSlug"),brandColor:fd.get("brandColor"),themeMode:fd.get("themeMode")
     });
-    state.settings={...state.settings,...result.settings};toast("Configuración actualizada.");
+    state.settings={...state.settings,...result.settings};applyBrandTheme(state.settings);toast("Configuración actualizada.");
   }catch(error){toast(error.message,true);}
 }
 async function submitInventory(event) {
@@ -539,7 +553,7 @@ async function submitInventory(event) {
 async function submitEmployee(event) {
   event.preventDefault();const form=event.currentTarget,fd=new FormData(form);
   const currentEmployee=state.employees.find(e=>Number(e.id)===Number(state.employeeEditId));
-  const body={name:fd.get('name'),username:fd.get('username'),phone:fd.get('phone'),password:fd.get('password'),pin:fd.get('pin'),shift:fd.get('shift'),active:currentEmployee?.active??true,areas:$$('input[name="area"]:checked',form).map(x=>x.value)};
+  const body={name:fd.get('name'),username:fd.get('username'),email:fd.get('email'),phone:fd.get('phone'),password:fd.get('password'),pin:fd.get('pin'),shift:fd.get('shift'),active:currentEmployee?.active??true,areas:$('input[name="area"]:checked',form).map(x=>x.value)};
   try {
     if(state.employeeEditId) await put('/api/admin/employees/'+state.employeeEditId,body);
     else await post('/api/admin/employees',body);
@@ -613,10 +627,11 @@ document.addEventListener("click",async event=>{
   if(target.id==="pos-add")return addPOSProduct();
   if(target.dataset.posRemove!==undefined){state.posItems.splice(Number(target.dataset.posRemove),1);return renderPOSLines();}
   if(target.id==="pos-save")return saveInvoice();
+  if(target.dataset.copyEmployeeLink!==undefined){const link=window.location.origin+"/acceso/"+(state.settings.businessSlug||"mi-colmado");try{await navigator.clipboard.writeText(link);toast("Enlace de acceso copiado: "+link);}catch{toast(link);}return;}
   if(target.dataset.editEmployee){state.employeeEditId=Number(target.dataset.editEmployee);return renderAdminView("empleados");}
   if(target.dataset.toggleEmployee){
     const employee=state.employees.find(e=>Number(e.id)===Number(target.dataset.toggleEmployee));
-    try{await put("/api/admin/employees/"+employee.id,{name:employee.name,phone:employee.phone,areas:employee.areas,shift:employee.shift,active:!employee.active});await renderAdminView("empleados");toast("Estado de empleado actualizado.");}
+    try{await put("/api/admin/employees/"+employee.id,{name:employee.name,email:employee.email,phone:employee.phone,areas:employee.areas,shift:employee.shift,active:!employee.active});await renderAdminView("empleados");toast("Estado de empleado actualizado.");}
     catch(error){toast(error.message,true);}return;
   }
 });

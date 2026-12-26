@@ -24,6 +24,14 @@ const fmt = (value) => new Intl.NumberFormat("es-DO",{style:"currency",currency:
 const num = (value) => Number.isFinite(Number(value)) ? Number(value) : 0;
 const esc = (value) => String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
 const dateTime = (value) => value ? new Date(value).toLocaleString("es-DO",{dateStyle:"short",timeStyle:"short"}) : "—";
+function applyBrandTheme(settings={}) {
+  const root=document.documentElement;
+  if(/^#[0-9a-f]{6}$/i.test(settings.brandColor||"")){
+    root.style.setProperty("--green",settings.brandColor);
+    root.style.setProperty("--green-2",settings.brandColor);
+  }
+  document.body.classList.toggle("theme-dark",settings.themeMode==="dark");
+}
 const toast = (message,error=false) => {
   const el=$("#toast");el.textContent=message;el.classList.toggle("error",error);el.classList.add("show");
   clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove("show"),3200);
@@ -69,6 +77,7 @@ async function loadCatalog() {
   const data=await api("/api/public/catalog?preview=true");
   state.products=data.products||[];
   state.settings={...state.settings,...data.settings};
+  applyBrandTheme(state.settings);
   $("#alcohol-legal-note").hidden=!state.products.some(product=>product.category==="Cervezas");
   $("#brand-name").textContent=state.settings.businessName||"Mi Colmado";
   $("#footer-name").textContent=state.settings.businessName||"Mi Colmado";
