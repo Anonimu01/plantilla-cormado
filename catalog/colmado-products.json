@@ -11522,5 +11522,62 @@
     "family_key": "habichuelas-la-famosa",
     "family_name": "Habichuelas La Famosa",
     "variant_label": "Six pack surtido · 15 oz"
+  },
+  {
+    "catalog_key": "colmado-0701",
+    "sku": "COL-0701",
+    "name": "Habichuelas rojas Victorina lata 15.5 oz",
+    "category": "Enlatados y Conservas",
+    "description": "Habichuelas rojas Victorina en lata de 15.5 onzas.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Lata 15.5 oz",
+    "low_stock": 2,
+    "image_url": "https://wcshop.com.do/uploads/media_67c3833a8a9fd.png",
+    "image_source": "https://wcshop.com.do/product-detail/habichuelas-jacomelo-la-sanjuanera-paq-400-gr",
+    "image_license": "Foto real de producto o empaque; verificar permisos de reutilización comercial.",
+    "family_key": "habichuelas-victorina",
+    "family_name": "Habichuelas Victorina",
+    "variant_label": "Lata 15.5 oz"
+  },
+  {
+    "catalog_key": "colmado-0702",
+    "sku": "COL-0702",
+    "name": "Pasta Princesa spaghetti 400 g",
+    "category": "Abarrotes y Granos",
+    "description": "Pasta Princesa tipo espagueti enriquecida con vitaminas, paquete de 400 gramos.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Paquete 400 g",
+    "low_stock": 2,
+    "image_url": "https://cdn.almacen.do/2020/10/Pasta-Princesa-Spaghetti-14.11-oz-Turn-600x600.jpg",
+    "image_source": "https://almacen.do/producto/pasta-princesa-spaghetti-14-11-oz/",
+    "image_license": "Foto real de producto o empaque; verificar permisos de reutilización comercial.",
+    "family_key": "pasta-princesa",
+    "family_name": "Pasta Princesa",
+    "variant_label": "Espagueti · paquete 400 g"
+  },
+  {
+    "catalog_key": "colmado-0703",
+    "sku": "COL-0703",
+    "name": "Yum Mix Tropical Yummies 100 g",
+    "category": "Snacks y Dulces",
+    "description": "Mezcla Yummies Yum Mix Tropical con platanitos, chicharrones y yuquitas.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Funda 100 g",
+    "low_stock": 2,
+    "image_url": "https://snack.yummiespromociones.com/SnacksyummiesAssets/yummimix-tropical-2.webp",
+    "image_source": "https://www.snacksyummies.com/es/marcas",
+    "image_license": "Foto real de producto o empaque; verificar permisos de reutilización comercial.",
+    "family_key": "yummies-yum-mix",
+    "family_name": "Yummies Yum Mix",
+    "variant_label": "Tropical · funda 100 g"
   }
 ]
