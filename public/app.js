@@ -109,14 +109,14 @@ function currentFamilyProduct(card) {
   return state.products.find(p=>Number(p.id)===id)||null;
 }
 function renderFamilyCard(family) {
-  const first=family.items[0];
+  const first=family.items.find(item=>item.image_url)||family.items[0];
   const variantOptions=family.items.map(item=>'<option value="'+item.id+'" '+(Number(item.id)===Number(first.id)?"selected":"")+'>'+esc(item.variant_label||item.unit_label||item.name)+'</option>').join("");
   const mode=first.modes?.[0]||"unit";
   const price=productPrice(first,mode);
   const available=first.active===true&&price>0&&num(first.stock)>0;
   const stockText=first.active!==true?"No disponible":num(first.stock)<=0?"Agotado":"Disponible · "+num(first.stock)+" "+(first.unit_label||"unidades");
   const imageSource=first.image_source?'<a class="image-source-link" href="'+esc(first.image_source)+'" target="_blank" rel="noopener noreferrer">Fuente de imagen</a>':"";
-  return '<article class="product-card family-card" data-family-key="'+esc(family.key)+'" data-default-product-id="'+first.id+'">'+
+  return '<article class="product-card family-card" data-family-key="'+esc(family.key)+'" data-default-product-id="'+first.id+'" tabindex="0" role="group">'+
     '<button type="button" class="family-photo-button" data-open-family="'+esc(family.key)+'" aria-label="Ver '+esc(family.name)+'"><div class="product-photo">'+imageMarkup(first)+'</div></button>'+
     '<div class="product-content"><span class="product-category">'+esc(family.category)+'</span><h3>'+esc(family.name)+'</h3>'+
     '<div class="variant-caption">'+esc(first.variant_label||first.unit_label||first.name)+'</div>'+
