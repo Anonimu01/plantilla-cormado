@@ -13,10 +13,7 @@
     "low_stock": 5,
     "family_key": "arroz-selecto",
     "family_name": "Arroz Selecto",
-    "variant_label": "a granel",
-    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Rice_Grains_.png",
-    "image_source": "https://commons.wikimedia.org/wiki/File:Rice_Grains_.png",
-    "image_license": "CC BY-SA 4.0; autor: Hpannu7; atribución: https://commons.wikimedia.org/wiki/File:Rice_Grains_.png; licencia: https://creativecommons.org/licenses/by-sa/4.0/"
+    "variant_label": "a granel"
   },
   {
     "catalog_key": "colmado-0002",
@@ -32,10 +29,7 @@
     "low_stock": 5,
     "family_key": "arroz-selecto",
     "family_name": "Arroz Selecto",
-    "variant_label": "súper selecto a granel",
-    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Rice_Grains_.png",
-    "image_source": "https://commons.wikimedia.org/wiki/File:Rice_Grains_.png",
-    "image_license": "CC BY-SA 4.0; autor: Hpannu7; atribución: https://commons.wikimedia.org/wiki/File:Rice_Grains_.png; licencia: https://creativecommons.org/licenses/by-sa/4.0/"
+    "variant_label": "súper selecto a granel"
   },
   {
     "catalog_key": "colmado-0003",
@@ -51,10 +45,7 @@
     "low_stock": 5,
     "family_key": "arroz-selecto",
     "family_name": "Arroz Selecto",
-    "variant_label": "premium a granel",
-    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Rice_Grains_.png",
-    "image_source": "https://commons.wikimedia.org/wiki/File:Rice_Grains_.png",
-    "image_license": "CC BY-SA 4.0; autor: Hpannu7; atribución: https://commons.wikimedia.org/wiki/File:Rice_Grains_.png; licencia: https://creativecommons.org/licenses/by-sa/4.0/"
+    "variant_label": "premium a granel"
   },
   {
     "catalog_key": "colmado-0004",
@@ -70,10 +61,7 @@
     "low_stock": 5,
     "family_key": "arroz-selecto",
     "family_name": "Arroz Selecto",
-    "variant_label": "integral a granel",
-    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Rice_Grains_.png",
-    "image_source": "https://commons.wikimedia.org/wiki/File:Rice_Grains_.png",
-    "image_license": "CC BY-SA 4.0; autor: Hpannu7; atribución: https://commons.wikimedia.org/wiki/File:Rice_Grains_.png; licencia: https://creativecommons.org/licenses/by-sa/4.0/"
+    "variant_label": "integral a granel"
   },
   {
     "catalog_key": "colmado-0005",
@@ -89,10 +77,7 @@
     "low_stock": 5,
     "family_key": "arroz-selecto",
     "family_name": "Arroz Selecto",
-    "variant_label": "parbolizado a granel",
-    "image_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Rice_Grains_.png",
-    "image_source": "https://commons.wikimedia.org/wiki/File:Rice_Grains_.png",
-    "image_license": "CC BY-SA 4.0; autor: Hpannu7; atribución: https://commons.wikimedia.org/wiki/File:Rice_Grains_.png; licencia: https://creativecommons.org/licenses/by-sa/4.0/"
+    "variant_label": "parbolizado a granel"
   },
   {
     "catalog_key": "colmado-0006",
