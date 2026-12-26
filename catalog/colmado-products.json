@@ -10083,14 +10083,14 @@
       "unit"
     ],
     "detail_label": "Porción",
-    "unit_label": "Unidad / paquete / botella",
+    "unit_label": "Bolsa 850 g",
     "low_stock": 5,
     "family_key": "limpieza-detergente-fab",
     "family_name": "Detergente Fab",
-    "variant_label": "Bolsa 1.8 kg",
-    "image_url": "https://assets-sirenago.s3-us-west-1.amazonaws.com/product/large/00/00/04/64/13fdbd3c118584a6a7589a30e2017aef.jpg",
-    "image_source": "https://supermercadosrd.com/productos/detergente-en-polvo-fab-total/27531",
-    "image_license": "Foto de producto publicada por fabricante o comercio; derechos de reutilización comercial no verificados."
+    "variant_label": "Fab Máximo Poder 6x · bolsa 850 g",
+    "image_url": "https://imagenproductos.blob.core.windows.net/fotoproductos-550px/148874.webp",
+    "image_source": "https://www.garrido.com.do/p/fab-detergente-en-polvo-c-suavizante-850-gr-148874",
+    "image_license": "Foto real de producto o empaque; verificar permisos de reutilización comercial."
   },
   {
     "catalog_key": "colmado-0622",
@@ -11579,5 +11579,62 @@
     "family_key": "yummies-yum-mix",
     "family_name": "Yummies Yum Mix",
     "variant_label": "Tropical · funda 100 g"
+  },
+  {
+    "catalog_key": "colmado-0704",
+    "sku": "COL-0704",
+    "name": "Pasta de tomate Victorina sobre 57 g",
+    "category": "Enlatados y Conservas",
+    "description": "Pasta de tomate Victorina doble concentrada en sobre individual de 57 gramos.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Sobre 57 g",
+    "low_stock": 2,
+    "image_url": "https://supermercadosnacional.com/media/catalog/product/2/0/2086471-1.jpg",
+    "image_source": "https://supermercadosrd.com/productos/pasta-de-tomate-victorina/12337",
+    "image_license": "Foto real de producto o empaque; verificar permisos de reutilización comercial.",
+    "family_key": "pasta-tomate-victorina",
+    "family_name": "Pasta de tomate Victorina",
+    "variant_label": "Sobre 57 g"
+  },
+  {
+    "catalog_key": "colmado-0705",
+    "sku": "COL-0705",
+    "name": "Pasta de tomate Victorina lata 227 g",
+    "category": "Enlatados y Conservas",
+    "description": "Pasta de tomate Victorina doble concentrada, lata de 227 gramos.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Lata 227 g",
+    "low_stock": 2,
+    "image_url": "https://wcshop.com.do/uploads/media_68652eba502c7.png",
+    "image_source": "https://wcshop.com.do/product-detail/pasta-de-tomate-victorina-8-oz",
+    "image_license": "Foto real de producto o empaque; verificar permisos de reutilización comercial.",
+    "family_key": "pasta-tomate-victorina",
+    "family_name": "Pasta de tomate Victorina",
+    "variant_label": "Lata 227 g"
+  },
+  {
+    "catalog_key": "colmado-0706",
+    "sku": "COL-0706",
+    "name": "Avena Quaker Nutremás molida 40 g",
+    "category": "Panadería y Desayuno",
+    "description": "Avena Quaker Nutremás molida en sobre individual de 40 gramos.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Sobre 40 g",
+    "low_stock": 2,
+    "image_url": "https://static.compreloadomicilio.com/supermercadoisaric/products/0211/604fb4a7a22b3734488410.webp",
+    "image_source": "https://compreloadomicilio.com/do/producto/desayunos-y-meriendas/avena-quaker-40g-9699",
+    "image_license": "Foto real de producto o empaque; verificar permisos de reutilización comercial.",
+    "family_key": "avena-quaker-nutremas",
+    "family_name": "Avena Quaker Nutremás",
+    "variant_label": "Molida · sobre 40 g"
   }
 ]
