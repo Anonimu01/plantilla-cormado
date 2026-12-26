@@ -43,6 +43,22 @@ const put = (url,body) => api(url,{method:"PUT",body:JSON.stringify(body)});
 function showView(id) {
   if(id==="admin") $("#admin-view").hidden=false;
 }
+function categoryFallbackImage(product) {
+  const pool=state.adminProducts.length?state.adminProducts:state.products;
+  const sameFamily=product.family_key&&pool.find(item=>item.family_key===product.family_key&&item.image_url);
+  const sameCategory=pool.find(item=>item.category===product.category&&item.image_url);
+  const anyPhoto=pool.find(item=>item.image_url);
+  return sameFamily?.image_url||sameCategory?.image_url||anyPhoto?.image_url||"";
+}
+function adminProductThumb(product,large=false) {
+  const exact=Boolean(product.image_url),image=product.image_url||categoryFallbackImage(product);
+  if(!image) return large?'<span class="product-placeholder">'+(CATEGORY_ICONS[product.category]||"🛍️")+'</span>':'<span class="product-admin-image product-placeholder">🛍️</span>';
+  const alt=esc(product.name)+(exact?'':' — imagen ilustrativa');
+  if(large) return exact
+    ? '<img src="'+esc(image)+'" alt="'+alt+'" loading="lazy" referrerpolicy="no-referrer">'
+    : '<div class="catalog-reference-photo"><img src="'+esc(image)+'" alt="'+alt+'" loading="lazy" referrerpolicy="no-referrer"><small>Imagen ilustrativa</small></div>';
+  return '<span class="admin-thumb-wrap"><img class="product-admin-image" src="'+esc(image)+'" alt="'+alt+'" title="'+(exact?'Foto del producto':'Imagen ilustrativa por categoría')+'" loading="lazy" referrerpolicy="no-referrer">'+(exact?'':'<small>Referencia</small>')+'</span>';
+}
 function activeOffer(product) {
   if(product.offer_price===null||product.offer_price===undefined) return false;
   const now=Date.now();
@@ -86,7 +102,7 @@ function renderCatalog() {
   $("#product-grid").innerHTML=filtered.map(product=>{
     const mode=(product.modes||["unit"])[0],price=productPrice(product,mode),offer=activeOffer(product);
     const out=num(product.stock)<=0;
-    const image=product.image_url?`<img src="${esc(product.image_url)}" alt="${esc(product.name)}" loading="lazy">`:`<span class="product-placeholder">${CATEGORY_ICONS[product.category]||"🛍️"}</span>`;
+    const image=adminProductThumb(product,true);
     return `<article class="product-card" data-product-id="${product.id}">
       <div class="product-photo">${image}${offer?'<span class="product-badge">OFERTA</span>':""}</div>
       <div class="product-content">
@@ -247,7 +263,7 @@ async function renderProducts(target) {
     const stockLabel=mode==="lb"?"Libras disponibles":"Unidades disponibles";
     const step=mode==="lb"?"0.001":"1";
     return `<tr data-catalog-setup-row data-catalog-search="${esc((item.name+" "+item.category).toLowerCase())}">
-      <td><strong class="table-title">${esc(item.name)}</strong><br><small>${esc(item.category)}</small></td>
+      <td><div class="catalog-setup-product">${adminProductThumb(item)}<span><strong class="table-title">${esc(item.name)}</strong><br><small>${esc(item.category)}</small></span></div></td>
       <td>${mode==="lb"?"Por libra":mode==="detail"?"Al detalle":esc(item.unit_label||"Unidad")}</td>
       <td><label class="catalog-quick-field"><span>${priceLabel}</span><input data-catalog-price type="number" min="0.01" step="0.01" value="${num(item[field])>0?num(item[field]):""}" placeholder="Coloca el precio"></label></td>
       <td><label class="catalog-quick-field"><span>${stockLabel}</span><input data-catalog-stock type="number" min="0.001" step="${step}" value="${num(item.stock)>0?num(item.stock):""}" placeholder="Cantidad"></label></td>
@@ -262,7 +278,7 @@ async function renderProducts(target) {
   const listedProducts=state.adminProducts.filter(item=>!item.catalog_key||item.active);
   const productTableRows=listedProducts.map(item=>{
     const stock=num(item.stock),status=!item.active?(item.catalog_key?"Pendiente":"Inactivo"):stock<=0?"Agotado":stock<=num(item.low_stock)?"Por agotarse":"Disponible";
-    return `<tr><td><div style="display:flex;align-items:center;gap:9px">${item.image_url?`<img class="product-admin-image" src="${esc(item.image_url)}" alt="">`:'<span class="product-admin-image" style="display:grid;place-items:center">🛍️</span>'}<span class="table-title">${esc(item.name)}</span></div></td><td>${esc(item.category)}</td><td>${(item.modes||[]).map(m=>`<span class="mode-tag">${m==="lb"?"Libra":m==="detail"?"Detalle":"Unidad"} ${fmt(productPrice(item,m))}</span>`).join("")}</td><td>${stock} ${stock<=num(item.low_stock)?'<span class="status-pill warning">Bajo</span>':""}</td><td>${statusPill(status)}</td><td><div class="table-actions"><button class="mini-button" data-edit-product="${item.id}">Editar</button>${item.active?`<button class="mini-button" data-disable-product="${item.id}">Desactivar</button>`:""}</div></td></tr>`;
+    return `<tr><td><div style="display:flex;align-items:center;gap:9px">${adminProductThumb(item)}<span class="table-title">${esc(item.name)}</span></div></td><td>${esc(item.category)}</td><td>${(item.modes||[]).map(m=>`<span class="mode-tag">${m==="lb"?"Libra":m==="detail"?"Detalle":"Unidad"} ${fmt(productPrice(item,m))}</span>`).join("")}</td><td>${stock} ${stock<=num(item.low_stock)?'<span class="status-pill warning">Bajo</span>':""}</td><td>${statusPill(status)}</td><td><div class="table-actions"><button class="mini-button" data-edit-product="${item.id}">Editar</button>${item.active?`<button class="mini-button" data-disable-product="${item.id}">Desactivar</button>`:""}</div></td></tr>`;
   }).join("");
   target.innerHTML=pageIntro("Productos e inventario","Catálogo preparado para colmados dominicanos: configura precios y cantidades reales.")+
     setupPanel+
@@ -272,7 +288,7 @@ async function renderProducts(target) {
       <div class="field"><label>Categoría *</label><select name="category" required>${CATEGORIES.map(c=>`<option ${p?.category===c?"selected":""}>${esc(c)}</option>`).join("")}</select></div>
       <div class="field"><label>Código / SKU</label><input name="sku" value="${esc(p?.sku||"")}"></div>
       <div class="field full"><label>Descripción</label><input name="description" value="${esc(p?.description||"")}" placeholder="Información breve para el cliente"></div>
-      <div class="field full"><label>Imagen del producto (archivo o URL)</label><input name="image_file" type="file" accept="image/*"><input name="image_url" value="${esc(p?.image_url?.startsWith("data:")?"":p?.image_url||"")}" placeholder="https://... (opcional)"><small class="inline-note">Para guardar una imagen, selecciona un archivo JPG, PNG o WebP de hasta 700 KB.</small></div>
+      <div class="field full"><label>Imagen del producto (archivo o URL)</label><input name="image_file" type="file" accept="image/*"><input name="image_url" value="${esc(p?.image_url?.startsWith("data:")?"":p?.image_url||"")}" placeholder="https://... (opcional)"><small class="inline-note">Para guardar la foto exacta, selecciona un archivo JPG, PNG o WebP de hasta 700 KB o pega una URL. Los productos sin foto propia muestran una imagen ilustrativa de su categoría.</small></div>
       <div class="field full"><label>Modalidades de venta</label><div class="check-row">
         <label><input type="checkbox" name="mode" value="lb" ${selectedModes.includes("lb")?"checked":""}> Por libra</label>
         <label><input type="checkbox" name="mode" value="detail" ${selectedModes.includes("detail")?"checked":""}> Al detalle / porción</label>
