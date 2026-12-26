@@ -18858,5 +18858,617 @@
     "detail_label": "Al detalle / fracción",
     "unit_label": "Vaso grande",
     "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0919",
+    "sku": "COL-0919",
+    "name": "Fósforos caja pequeña",
+    "category": "Ferretería y Misceláneos",
+    "description": "Producto de venta habitual en colmados y comercios dominicanos. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0919",
+    "family_name": "Fósforos caja pequeña",
+    "variant_label": "Caja",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Caja",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0920",
+    "sku": "COL-0920",
+    "name": "Encendedor desechable",
+    "category": "Ferretería y Misceláneos",
+    "description": "Producto de venta habitual en colmados y comercios dominicanos. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0920",
+    "family_name": "Encendedor desechable",
+    "variant_label": "Unidad",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0921",
+    "sku": "COL-0921",
+    "name": "Encendedor para estufa",
+    "category": "Ferretería y Misceláneos",
+    "description": "Producto de venta habitual en colmados y comercios dominicanos. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0921",
+    "family_name": "Encendedor para estufa",
+    "variant_label": "Unidad",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0922",
+    "sku": "COL-0922",
+    "name": "Carbón vegetal funda pequeña",
+    "category": "Limpieza y Hogar",
+    "description": "Producto de venta habitual en colmados y comercios dominicanos. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0922",
+    "family_name": "Carbón vegetal funda pequeña",
+    "variant_label": "Funda",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Funda",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0923",
+    "sku": "COL-0923",
+    "name": "Carbón vegetal funda grande",
+    "category": "Limpieza y Hogar",
+    "description": "Producto de venta habitual en colmados y comercios dominicanos. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0923",
+    "family_name": "Carbón vegetal funda grande",
+    "variant_label": "Funda",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Funda",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0924",
+    "sku": "COL-0924",
+    "name": "Abrelatas manual",
+    "category": "Ferretería y Misceláneos",
+    "description": "Producto de venta habitual en colmados y comercios dominicanos. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0924",
+    "family_name": "Abrelatas manual",
+    "variant_label": "Unidad",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0925",
+    "sku": "COL-0925",
+    "name": "Colador plástico",
+    "category": "Ferretería y Misceláneos",
+    "description": "Producto de venta habitual en colmados y comercios dominicanos. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0925",
+    "family_name": "Colador plástico",
+    "variant_label": "Unidad",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0926",
+    "sku": "COL-0926",
+    "name": "Cubo plástico",
+    "category": "Ferretería y Misceláneos",
+    "description": "Producto de venta habitual en colmados y comercios dominicanos. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0926",
+    "family_name": "Cubo plástico",
+    "variant_label": "Unidad",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0927",
+    "sku": "COL-0927",
+    "name": "Escoba doméstica",
+    "category": "Limpieza y Hogar",
+    "description": "Producto de venta habitual en colmados y comercios dominicanos. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0927",
+    "family_name": "Escoba doméstica",
+    "variant_label": "Unidad",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0928",
+    "sku": "COL-0928",
+    "name": "Recogedor de basura",
+    "category": "Limpieza y Hogar",
+    "description": "Producto de venta habitual en colmados y comercios dominicanos. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0928",
+    "family_name": "Recogedor de basura",
+    "variant_label": "Unidad",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0929",
+    "sku": "COL-0929",
+    "name": "Guantes domésticos de limpieza",
+    "category": "Limpieza y Hogar",
+    "description": "Producto de venta habitual en colmados y comercios dominicanos. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0929",
+    "family_name": "Guantes domésticos de limpieza",
+    "variant_label": "Par",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Par",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0930",
+    "sku": "COL-0930",
+    "name": "Paño de cocina multiuso",
+    "category": "Limpieza y Hogar",
+    "description": "Producto de venta habitual en colmados y comercios dominicanos. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0930",
+    "family_name": "Paño de cocina multiuso",
+    "variant_label": "Unidad",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0931",
+    "sku": "COL-0931",
+    "name": "Ambientador en aerosol",
+    "category": "Limpieza y Hogar",
+    "description": "Producto de venta habitual en colmados y comercios dominicanos. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0931",
+    "family_name": "Ambientador en aerosol",
+    "variant_label": "Lata",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Lata",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0932",
+    "sku": "COL-0932",
+    "name": "Repelente de mosquitos",
+    "category": "Limpieza y Hogar",
+    "description": "Producto de venta habitual en colmados y comercios dominicanos. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0932",
+    "family_name": "Repelente de mosquitos",
+    "variant_label": "Unidad",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0933",
+    "sku": "COL-0933",
+    "name": "Curitas adhesivas caja",
+    "category": "Cuidado Personal y Bebé",
+    "description": "Producto de venta habitual en colmados y comercios dominicanos. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0933",
+    "family_name": "Curitas adhesivas caja",
+    "variant_label": "Caja",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Caja",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0934",
+    "sku": "COL-0934",
+    "name": "Agua oxigenada frasco",
+    "category": "Cuidado Personal y Bebé",
+    "description": "Producto de venta habitual en colmados y comercios dominicanos. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0934",
+    "family_name": "Agua oxigenada frasco",
+    "variant_label": "Frasco",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Frasco",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0935",
+    "sku": "COL-0935",
+    "name": "Alcoholado frasco",
+    "category": "Cuidado Personal y Bebé",
+    "description": "Producto de venta habitual en colmados y comercios dominicanos. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0935",
+    "family_name": "Alcoholado frasco",
+    "variant_label": "Frasco",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Frasco",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0936",
+    "sku": "COL-0936",
+    "name": "Acetona removedor de esmalte",
+    "category": "Cuidado Personal y Bebé",
+    "description": "Producto de venta habitual en colmados y comercios dominicanos. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0936",
+    "family_name": "Acetona removedor de esmalte",
+    "variant_label": "Frasco",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Frasco",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0937",
+    "sku": "COL-0937",
+    "name": "Atún desmenuzado en aceite lata",
+    "category": "Enlatados y Conservas",
+    "description": "Producto de venta habitual en colmados y comercios dominicanos. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0937",
+    "family_name": "Atún desmenuzado en aceite lata",
+    "variant_label": "Lata",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Lata",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0938",
+    "sku": "COL-0938",
+    "name": "Atún desmenuzado en agua lata",
+    "category": "Enlatados y Conservas",
+    "description": "Producto de venta habitual en colmados y comercios dominicanos. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0938",
+    "family_name": "Atún desmenuzado en agua lata",
+    "variant_label": "Lata",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Lata",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0939",
+    "sku": "COL-0939",
+    "name": "Arenque ahumado en salsa de tomate lata",
+    "category": "Enlatados y Conservas",
+    "description": "Producto de venta habitual en colmados y comercios dominicanos. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0939",
+    "family_name": "Arenque ahumado en salsa de tomate lata",
+    "variant_label": "Lata",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Lata",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0940",
+    "sku": "COL-0940",
+    "name": "Arenque ahumado en salsa de mostaza lata",
+    "category": "Enlatados y Conservas",
+    "description": "Producto de venta habitual en colmados y comercios dominicanos. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0940",
+    "family_name": "Arenque ahumado en salsa de mostaza lata",
+    "variant_label": "Lata",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Lata",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0941",
+    "sku": "COL-0941",
+    "name": "Harina de maíz blanca paquete",
+    "category": "Abarrotes y Granos",
+    "description": "Producto de venta habitual en colmados y comercios dominicanos. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0941",
+    "family_name": "Harina de maíz blanca paquete",
+    "variant_label": "Paquete",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0942",
+    "sku": "COL-0942",
+    "name": "Harina de maíz amarilla paquete",
+    "category": "Abarrotes y Granos",
+    "description": "Producto de venta habitual en colmados y comercios dominicanos. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0942",
+    "family_name": "Harina de maíz amarilla paquete",
+    "variant_label": "Paquete",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0943",
+    "sku": "COL-0943",
+    "name": "Gelatina en polvo sobre",
+    "category": "Abarrotes y Granos",
+    "description": "Producto de venta habitual en colmados y comercios dominicanos. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0943",
+    "family_name": "Gelatina en polvo sobre",
+    "variant_label": "Sobre",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Sobre",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0944",
+    "sku": "COL-0944",
+    "name": "Flan en polvo sobre",
+    "category": "Abarrotes y Granos",
+    "description": "Producto de venta habitual en colmados y comercios dominicanos. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0944",
+    "family_name": "Flan en polvo sobre",
+    "variant_label": "Sobre",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Sobre",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0945",
+    "sku": "COL-0945",
+    "name": "Maíz dulce en lata",
+    "category": "Enlatados y Conservas",
+    "description": "Producto de venta habitual en colmados y comercios dominicanos. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0945",
+    "family_name": "Maíz dulce en lata",
+    "variant_label": "Lata",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Lata",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0946",
+    "sku": "COL-0946",
+    "name": "Guandules verdes en lata",
+    "category": "Enlatados y Conservas",
+    "description": "Producto de venta habitual en colmados y comercios dominicanos. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0946",
+    "family_name": "Guandules verdes en lata",
+    "variant_label": "Lata",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Lata",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0947",
+    "sku": "COL-0947",
+    "name": "Garbanzos en lata",
+    "category": "Enlatados y Conservas",
+    "description": "Producto de venta habitual en colmados y comercios dominicanos. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0947",
+    "family_name": "Garbanzos en lata",
+    "variant_label": "Lata",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Lata",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0948",
+    "sku": "COL-0948",
+    "name": "Mezcla para pancakes paquete",
+    "category": "Abarrotes y Granos",
+    "description": "Producto de venta habitual en colmados y comercios dominicanos. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0948",
+    "family_name": "Mezcla para pancakes paquete",
+    "variant_label": "Paquete",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0949",
+    "sku": "COL-0949",
+    "name": "Leche condensada lata pequeña",
+    "category": "Lácteos y Huevos",
+    "description": "Producto de venta habitual en colmados y comercios dominicanos. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0949",
+    "family_name": "Leche condensada lata pequeña",
+    "variant_label": "Lata",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Lata",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0950",
+    "sku": "COL-0950",
+    "name": "Té de manzanilla caja",
+    "category": "Abarrotes y Granos",
+    "description": "Producto de venta habitual en colmados y comercios dominicanos. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0950",
+    "family_name": "Té de manzanilla caja",
+    "variant_label": "Caja",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Caja",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0951",
+    "sku": "COL-0951",
+    "name": "Té de jengibre caja",
+    "category": "Abarrotes y Granos",
+    "description": "Producto de venta habitual en colmados y comercios dominicanos. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0951",
+    "family_name": "Té de jengibre caja",
+    "variant_label": "Caja",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Caja",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0952",
+    "sku": "COL-0952",
+    "name": "Té de canela caja",
+    "category": "Abarrotes y Granos",
+    "description": "Producto de venta habitual en colmados y comercios dominicanos. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0952",
+    "family_name": "Té de canela caja",
+    "variant_label": "Caja",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Caja",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0953",
+    "sku": "COL-0953",
+    "name": "Fideos cabello de ángel paquete",
+    "category": "Abarrotes y Granos",
+    "description": "Producto de venta habitual en colmados y comercios dominicanos. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0953",
+    "family_name": "Fideos cabello de ángel paquete",
+    "variant_label": "Paquete",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0954",
+    "sku": "COL-0954",
+    "name": "Sardinas en salsa de tomate lata",
+    "category": "Enlatados y Conservas",
+    "description": "Producto de venta habitual en colmados y comercios dominicanos. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0954",
+    "family_name": "Sardinas en salsa de tomate lata",
+    "variant_label": "Lata",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Lata",
+    "low_stock": 5
   }
 ]
