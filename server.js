@@ -512,7 +512,7 @@ app.post("/api/register",asyncRoute(async(req,res)=>{
   const ownerName=clean(req.body.ownerName,100),username=clean(req.body.username,40).toLowerCase().normalize("NFC");
   const email=clean(req.body.email,254).toLowerCase(),password=String(req.body.password||""),logoUrl=String(req.body.logoUrl||"");
   if(businessName.length<2||!/^[a-z0-9-]{3,60}$/.test(slug))throw fail(400,"Indica un nombre de colmado que permita crear un enlace válido.");
-  if(ownerName.length<2||!/^[\p{L}0-9_.-]{3,40}$/u.test(username)||!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)||password.length<10)throw fail(400,"Completa los datos del administrador y usa una contraseña de al menos 10 caracteres.");
+  if(ownerName.length<2||!/^[\p{L}0-9_.-]{3,40}$/u.test(username)||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||password.length<10)throw fail(400,"Completa los datos del administrador y usa una contraseña de al menos 10 caracteres.");
   if(logoUrl&&(!/^data:image\/(png|jpeg|webp);base64,/.test(logoUrl)||logoUrl.length>1000000))throw fail(400,"El logo debe ser PNG, JPG o WebP y no superar aproximadamente 700 KB.");
   const client=await pool.connect();let business,user;
   try{
