@@ -590,8 +590,13 @@ document.addEventListener("change",async event=>{
     if(product){$("#pos-mode").innerHTML=(product.modes||[]).map(mode=>`<option value="${mode}">${esc(modeLabel(product,mode))}</option>`).join("");}
   }
   if(event.target.matches("[data-pos-qty]")) {
-    const index=Number(event.target.dataset.posQty),qty=num(event.target.value);
-    if(qty>0)state.posItems[index].qty=qty;renderPOSLines();
+    const index=Number(event.target.dataset.posQty),item=state.posItems[index],value=num(event.target.value);
+    if(item&&value>0){
+      if(item.mode==="amount"){item.amount=Math.round(value*100)/100;item.qty=Math.round((item.amount/productPrice(item.product,"lb"))*1000)/1000;}
+      else item.qty=value;
+      if(item.qty>num(item.product.stock)){toast("La cantidad supera la existencia disponible.",true);return;}
+    }
+    renderPOSLines();
   }
   if(event.target.matches("#pos-payment")) {
     $("#pos-cash").disabled=event.target.value!=="Efectivo";
