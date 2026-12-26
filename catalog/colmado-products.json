@@ -2341,11 +2341,10 @@
     "category": "Frutas, Víveres y Vegetales",
     "description": "Víveres, frutas y vegetales frescos; existencia registrada por libra.",
     "modes": [
-      "lb",
-      "unit"
+      "lb"
     ],
     "detail_label": "Porción",
-    "unit_label": "Unidad",
+    "unit_label": "Libra",
     "low_stock": 5,
     "family_key": "sku-colmado-0143",
     "family_name": "Ají cubanela",
@@ -2358,11 +2357,10 @@
     "category": "Frutas, Víveres y Vegetales",
     "description": "Víveres, frutas y vegetales frescos; existencia registrada por libra.",
     "modes": [
-      "lb",
-      "unit"
+      "lb"
     ],
     "detail_label": "Porción",
-    "unit_label": "Unidad",
+    "unit_label": "Libra",
     "low_stock": 5,
     "family_key": "sku-colmado-0144",
     "family_name": "Ají morrón verde",
@@ -2375,11 +2373,10 @@
     "category": "Frutas, Víveres y Vegetales",
     "description": "Víveres, frutas y vegetales frescos; existencia registrada por libra.",
     "modes": [
-      "lb",
-      "unit"
+      "lb"
     ],
     "detail_label": "Porción",
-    "unit_label": "Unidad",
+    "unit_label": "Libra",
     "low_stock": 5,
     "family_key": "sku-colmado-0145",
     "family_name": "Ají morrón rojo",
