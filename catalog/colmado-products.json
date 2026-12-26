@@ -1791,7 +1791,7 @@
     "variant_label": "Paquete 1 lb",
     "image_url": "https://assets-sirenago.s3-us-west-1.amazonaws.com/product/large/00/00/14/1a/fe86c1d31940e3e339f714cb51b78e29.png",
     "image_source": "https://www.sirena.do/products/index/combo-induveca-salami-super-especial-1lbjamonada-1-lb",
-    "image_license": "Foto de producto publicada por fabricante o comercio; derechos de reutilización comercial no verificados."
+    "image_license": "Foto real de empaque publicada por fabricante o comercio; verificar permisos de reutilización comercial."
   },
   {
     "catalog_key": "colmado-0112",
@@ -11310,5 +11310,81 @@
     "family_key": "huevos-don-papito",
     "family_name": "Huevos Don Papito",
     "variant_label": "Bandeja 20 huevos"
+  },
+  {
+    "catalog_key": "colmado-0690",
+    "sku": "COL-0690",
+    "name": "Galletas Hatuey Soda Crackers cubo 24 paquetes",
+    "category": "Panadería y Desayuno",
+    "description": "Galletas Hatuey Soda Crackers en cubo plástico con 24 paquetes individuales.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Cubo 24 paquetes",
+    "low_stock": 2,
+    "image_url": "https://gruporamos.vtexassets.com/arquivos/ids/167800/1-und-7467581601492.jpg?v=639118851251170000",
+    "image_source": "https://www.sirena.do/hatuey-galleta-soda-cubo-24-un-1779143/p",
+    "image_license": "Foto real de empaque publicada por fabricante o comercio; verificar permisos de reutilización comercial.",
+    "family_key": "galletas-hatuey-soda",
+    "family_name": "Galletas Hatuey Soda",
+    "variant_label": "Cubo 24 paquetes"
+  },
+  {
+    "catalog_key": "colmado-0691",
+    "sku": "COL-0691",
+    "name": "Sardinas Paco Fish en salsa de tomate 425 g",
+    "category": "Enlatados y Conservas",
+    "description": "Sardinas Paco Fish en salsa de tomate, lata de 425 gramos.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Lata 425 g",
+    "low_stock": 2,
+    "image_url": "https://gruporamos.vteximg.com.br/arquivos/ids/157517/1-und-7533880005818.jpg?v=639070303142870000",
+    "image_source": "https://supermercadosrd.com/productos/sardina-en-salsa-de-tomate-paco-fish/15184",
+    "image_license": "Foto real de empaque publicada por fabricante o comercio; verificar permisos de reutilización comercial.",
+    "family_key": "sardinas-paco-fish",
+    "family_name": "Sardinas Paco Fish",
+    "variant_label": "Salsa de tomate · lata 425 g"
+  },
+  {
+    "catalog_key": "colmado-0692",
+    "sku": "COL-0692",
+    "name": "Sardinas Paco Fish en salsa picante 425 g",
+    "category": "Enlatados y Conservas",
+    "description": "Sardinas Paco Fish en salsa de tomate picante, lata de 425 gramos.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Lata 425 g",
+    "low_stock": 2,
+    "image_url": "https://storage.googleapis.com/cloudcom_product_catalog_images_prod/64b50bae-db7b-4a59-80b2-8261de9c578e/big/A00102174_254482.jpg",
+    "image_source": "https://supermercadosrd.com/productos/sardinas-paco-fish-en-salsa-de-tomate-picante/19835",
+    "image_license": "Foto real de empaque publicada por fabricante o comercio; verificar permisos de reutilización comercial.",
+    "family_key": "sardinas-paco-fish",
+    "family_name": "Sardinas Paco Fish",
+    "variant_label": "Salsa picante · lata 425 g"
+  },
+  {
+    "catalog_key": "colmado-0693",
+    "sku": "COL-0693",
+    "name": "Pasta Princesa surtida paquete 5.29 lb",
+    "category": "Abarrotes y Granos",
+    "description": "Paquete surtido de pastas Princesa en varias formas, presentación total aproximada de 5.29 libras.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Paquete surtido 5.29 lb",
+    "low_stock": 2,
+    "image_url": "https://d31f1ehqijlcua.cloudfront.net/n/9/5/8/6/9586a3b9430aec7c9cd4edc20367f687bfb2d55c_Pasta_267045_01.jpg",
+    "image_source": "https://supermercadosrd.com/productos/princesa-pasta-variada/36818",
+    "image_license": "Foto real de empaque publicada por fabricante o comercio; verificar permisos de reutilización comercial.",
+    "family_key": "pasta-princesa",
+    "family_name": "Pasta Princesa",
+    "variant_label": "Paquete surtido 5.29 lb"
   }
 ]
