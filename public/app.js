@@ -181,7 +181,7 @@ function renderProductDetail(family,productId,quantityValue) {
   state.selectedProduct=product;
   state.selectedFamilyKey=family.key;
   const variants=family.items.map(item=>'<option value="'+item.id+'" '+(Number(item.id)===Number(product.id)?"selected":"")+'>'+esc(item.variant_label||item.unit_label||item.name)+'</option>').join("");
-  const modes=(product.modes||["unit"]).map(mode=>'<option value="'+esc(mode)+'">'+esc(modeLabel(product,mode))+' · '+fmt(productPrice(product,mode))+'</option>').join("");
+  const modes=(product.modes||["unit"]).map(mode=>'<option value="'+esc(mode)+'">'+esc(modeLabel(product,mode))+" · "+(mode==="amount"?fmt(productPrice(product,"lb"))+" por libra":fmt(productPrice(product,mode)))+"</option>").join("");
   const photo=product.image_url?'<img src="'+esc(product.image_url)+'" alt="'+esc(product.name)+'" referrerpolicy="no-referrer">':'<div class="catalog-image-missing detail-missing"><span>'+(CATEGORY_ICONS[product.category]||"🛍️")+'</span><small>Foto por incorporar</small></div>';
   const source=product.image_source?'<a class="image-source-link" href="'+esc(product.image_source)+'" target="_blank" rel="noopener noreferrer">Ver fuente de imagen</a>':"";
   const mode=product.modes?.[0]||"unit";
