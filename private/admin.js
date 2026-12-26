@@ -71,6 +71,15 @@ function productPrice(product,mode) {
 function modeLabel(product,mode) {
   return mode==="lb"?"Por libra":mode==="detail"?(product.detail_label||"Porción"):(product.unit_label||"Unidad");
 }
+function stockUnitLabel(product) {
+  return (product?.modes||[]).includes("lb")?"lb":(product?.unit_label||"unidades");
+}
+function applyQuantityInput(input,mode) {
+  if(!input)return;
+  const whole=mode==="unit",step=whole?"1":"0.01";
+  input.min=step;input.step=step;
+  if(whole&&(!Number.isInteger(Number(input.value))||Number(input.value)<1))input.value="1";
+}
 function publicModes(product) {
   return (product.modes||["unit"]).map(mode=>`<option value="${esc(mode)}">${esc(modeLabel(product,mode))} · ${fmt(productPrice(product,mode))}</option>`).join("");
 }
@@ -124,6 +133,7 @@ function addToCart(productId,mode,qty) {
   if(!product||num(product.stock)<=0) return toast("Este producto está agotado.",true);
   const amount=num(qty);
   if(amount<=0||amount>num(product.stock)) return toast("Revisa la cantidad disponible.",true);
+  if(mode==="unit"&&!Number.isInteger(amount)) return toast("Los productos por unidad requieren cantidades enteras.",true);
   const existing=state.cart.find(item=>cartItemKey(item)===`${product.id}:${mode}`);
   const nextQty=(existing?.qty||0)+amount;
   if(nextQty>num(product.stock)) return toast("No hay suficiente existencia para esa cantidad.",true);
@@ -255,18 +265,19 @@ async function renderProducts(target) {
   const data=await api("/api/admin/products");state.adminProducts=data.products;
   const p=state.adminProducts.find(x=>Number(x.id)===Number(state.productEditId));
   const selectedModes=p?.modes||["unit"];
+  const primaryMode=selectedModes[0]||"unit";
   const templateProducts=state.adminProducts.filter(item=>item.catalog_key&&(!item.active||num(item.stock)<=num(item.low_stock)));
   const templateRows=templateProducts.map(item=>{
     const mode=(item.modes||["unit"])[0];
     const field=mode==="lb"?"price_lb":mode==="detail"?"price_detail":"price_unit";
     const priceLabel=mode==="lb"?"Precio por libra RD$":mode==="detail"?"Precio al detalle RD$":"Precio por unidad RD$";
-    const stockLabel=mode==="lb"?"Libras disponibles":"Unidades disponibles";
-    const step=mode==="lb"?"0.001":"1";
+    const stockLabel=mode==="lb"?"Existencia en lb":"Existencia ("+(item.unit_label||"unidades")+")";
+    const step=mode==="lb"?"0.01":"1";
     return `<tr data-catalog-setup-row data-catalog-search="${esc((item.name+" "+item.category).toLowerCase())}">
       <td><div class="catalog-setup-product">${adminProductThumb(item)}<span><strong class="table-title">${esc(item.name)}</strong><br><small>${esc(item.category)}</small></span></div></td>
       <td>${mode==="lb"?"Por libra":mode==="detail"?"Al detalle":esc(item.unit_label||"Unidad")}</td>
       <td><label class="catalog-quick-field"><span>${priceLabel}</span><input data-catalog-price type="number" min="0.01" step="0.01" value="${num(item[field])>0?num(item[field]):""}" placeholder="Coloca el precio"></label></td>
-      <td><label class="catalog-quick-field"><span>${stockLabel}</span><input data-catalog-stock type="number" min="0.001" step="${step}" value="${num(item.stock)>0?num(item.stock):""}" placeholder="Cantidad"></label></td>
+      <td><label class="catalog-quick-field"><span>${stockLabel}</span><input data-catalog-stock type="number" min="0" step="${step}" value="${num(item.stock)>0?num(item.stock):""}" placeholder="Cantidad"></label></td>
       <td><button class="button button-small button-primary" type="button" data-publish-product="${item.id}">${item.active?"Actualizar":"Publicar"}</button></td>
     </tr>`;
   }).join("");
@@ -278,7 +289,7 @@ async function renderProducts(target) {
   const listedProducts=state.adminProducts.filter(item=>!item.catalog_key||item.active);
   const productTableRows=listedProducts.map(item=>{
     const stock=num(item.stock),status=!item.active?(item.catalog_key?"Pendiente":"Inactivo"):stock<=0?"Agotado":stock<=num(item.low_stock)?"Por agotarse":"Disponible";
-    return `<tr><td><div style="display:flex;align-items:center;gap:9px">${adminProductThumb(item)}<span class="table-title">${esc(item.name)}</span></div></td><td>${esc(item.category)}</td><td>${(item.modes||[]).map(m=>`<span class="mode-tag">${m==="lb"?"Libra":m==="detail"?"Detalle":"Unidad"} ${fmt(productPrice(item,m))}</span>`).join("")}</td><td>${stock} ${stock<=num(item.low_stock)?'<span class="status-pill warning">Bajo</span>':""}</td><td>${statusPill(status)}</td><td><div class="table-actions"><button class="mini-button" data-edit-product="${item.id}">Editar</button>${item.active?`<button class="mini-button" data-disable-product="${item.id}">Desactivar</button>`:""}</div></td></tr>`;
+    return `<tr><td><div style="display:flex;align-items:center;gap:9px">${adminProductThumb(item)}<span class="table-title">${esc(item.name)}</span></div></td><td>${esc(item.category)}</td><td>${(item.modes||[]).map(m=>`<span class="mode-tag">${m==="lb"?"Libra":m==="detail"?"Detalle":"Unidad"} ${fmt(productPrice(item,m))}</span>`).join("")}</td><td>${stock} ${esc(stockUnitLabel(item))} ${stock<=num(item.low_stock)?'<span class="status-pill warning">Bajo</span>':""}</td><td>${statusPill(status)}</td><td><div class="table-actions"><button class="mini-button" data-edit-product="${item.id}">Editar</button>${item.active?`<button class="mini-button" data-disable-product="${item.id}">Desactivar</button>`:""}</div></td></tr>`;
   }).join("");
   target.innerHTML=pageIntro("Productos e inventario","Catálogo preparado para colmados dominicanos: configura precios y cantidades reales.")+
     setupPanel+
@@ -302,7 +313,7 @@ async function renderProducts(target) {
       ${priceInput("cost_unit","Costo de compra por unidad (RD$)",p?.cost_unit||0)}
       <div class="field"><label>Nombre del detalle</label><input name="detail_label" value="${esc(p?.detail_label||"Porción")}"></div>
       <div class="field"><label>Nombre de unidad</label><input name="unit_label" value="${esc(p?.unit_label||"Unidad")}"></div>
-      ${priceInput("stock","Existencia actual",p?.stock||0)}
+      <div class="field"><label>Existencia actual (${esc(stockUnitLabel(p||{modes:selectedModes,unit_label:"Unidad"}))})</label><input name="stock" type="number" min="0" step="${primaryMode==="lb"?"0.01":"1"}" value="${esc(p?.stock||0)}"></div>
       ${priceInput("low_stock","Avisar cuando queden",p?.low_stock??5)}
       ${priceInput("offer_price","Precio de oferta (opcional)",p?.offer_price??"")}
       <div class="field"><label>Inicio de oferta</label><input name="offer_start" type="datetime-local" value="${p?.offer_start?new Date(p.offer_start).toISOString().slice(0,16):""}"></div>
@@ -344,7 +355,7 @@ async function renderPOS(target) {
   target.innerHTML=pageIntro("Caja y facturación interna","Registra ventas presenciales o por teléfono. Cada venta descuenta inventario.")+
     `<div class="pos-layout"><div class="panel-card"><div class="panel-heading"><h3>Agregar productos a la venta</h3></div>
       <div class="form-stack"><label>Producto<select id="pos-product"><option value="">Selecciona un producto</option>${state.adminProducts.map(p=>`<option value="${p.id}">${esc(p.name)} · Stock ${num(p.stock)}</option>`).join("")}</select></label>
-      <div class="form-two"><label>Modalidad<select id="pos-mode"><option value="unit">Unidad</option><option value="lb">Libra</option><option value="detail">Detalle</option></select></label><label>Cantidad<input id="pos-qty" type="number" min=".01" step=".01" value="1"></label></div>
+      <div class="form-two"><label>Modalidad<select id="pos-mode"><option value="unit">Unidad</option><option value="lb">Libra</option><option value="detail">Detalle</option></select></label><label>Cantidad<input id="pos-qty" type="number" min="1" step="1" value="1"></label></div>
       <button class="button button-primary" type="button" id="pos-add">Agregar a la factura +</button></div>
       <div class="panel-heading" style="margin-top:25px"><h3>Productos de la factura</h3></div><div id="pos-lines" class="pos-list"></div>
     </div>
@@ -367,7 +378,7 @@ function currentPosTotals() {
 }
 function renderPOSLines() {
   const holder=$("#pos-lines");if(!holder)return;
-  holder.innerHTML=state.posItems.length?state.posItems.map((item,index)=>`<div class="pos-row"><div class="pos-row-main"><strong>${esc(item.name)}</strong><small>${esc(modeLabel(item.product,item.mode))} · ${fmt(item.unitPrice)} c/u</small></div><input aria-label="Cantidad" data-pos-qty="${index}" type="number" min=".01" step=".01" value="${item.qty}"><strong>${fmt(item.qty*item.unitPrice)}</strong><button class="pos-remove" data-pos-remove="${index}" type="button">×</button></div>`).join(""):'<div class="empty-state">Añade productos para comenzar la factura.</div>';
+  holder.innerHTML=state.posItems.length?state.posItems.map((item,index)=>`<div class="pos-row"><div class="pos-row-main"><strong>${esc(item.name)}</strong><small>${esc(modeLabel(item.product,item.mode))} · ${fmt(item.unitPrice)} c/u</small></div><input aria-label="Cantidad" data-pos-qty="${index}" type="number" min="${item.mode==="unit"?"1":"0.01"}" step="${item.mode==="unit"?"1":"0.01"}" value="${item.qty}"><strong>${fmt(item.qty*item.unitPrice)}</strong><button class="pos-remove" data-pos-remove="${index}" type="button">×</button></div>`).join(""):'<div class="empty-state">Añade productos para comenzar la factura.</div>';
   const t=currentPosTotals();
   $("#pos-total-preview").innerHTML=`<div class="total-line"><span>Subtotal</span><strong>${fmt(t.subtotal)}</strong></div><div class="total-line"><span>Descuento</span><strong>− ${fmt(t.discount)}</strong></div><div class="total-line"><span>ITBIS</span><strong>${fmt(t.itbis)}</strong></div><div class="total-line grand"><span>Total</span><strong>${fmt(t.total)}</strong></div>`;
   $("#pos-save").disabled=!state.posItems.length;
@@ -381,6 +392,7 @@ function addPOSProduct() {
   const mode=$("#pos-mode").value;if(!(product.modes||[]).includes(mode)) return toast("Ese producto no tiene esa modalidad de venta.",true);
   const qty=num($("#pos-qty").value),price=productPrice(product,mode);
   if(qty<=0||qty>num(product.stock)) return toast("Cantidad fuera de la existencia disponible.",true);
+   if(mode==="unit"&&!Number.isInteger(qty)) return toast("Los productos por unidad requieren cantidades enteras.",true);
   const existing=state.posItems.find(i=>i.productId===id&&i.mode===mode);
   if(existing){existing.qty+=qty;if(existing.qty>num(product.stock))return toast("No hay existencia suficiente.",true);}
   else state.posItems.push({productId:id,product,name:product.name,mode,qty,unitPrice:price});
@@ -433,7 +445,7 @@ async function renderInventory(target) {
   const history=await api("/api/admin/inventory/counts");
   target.innerHTML=pageIntro("Pasar inventario","Cuenta las existencias físicas y registra diferencias, mermas o ajustes.")+
     `<div class="panel-card"><div class="panel-heading"><div><h3>Conteo físico rápido</h3><p>El conteo guardado actualiza las existencias del sistema.</p></div></div>
-    <form id="inventory-form"><div class="data-table-wrap"><table><thead><tr><th>Producto</th><th>Stock sistema</th><th>Conteo real</th><th>Motivo / ajuste</th></tr></thead><tbody>${state.adminProducts.map(p=>`<tr><td class="table-title">${esc(p.name)}</td><td>${num(p.stock)}</td><td><input class="mini-select" style="width:95px" name="count_${p.id}" type="number" min="0" step=".001" value="${num(p.stock)}"></td><td><select class="mini-select" name="reason_${p.id}"><option>Conteo físico</option><option>Merma</option><option>Daño</option><option>Robo</option><option>Ajuste</option></select></td></tr>`).join("")}</tbody></table></div>
+    <form id="inventory-form"><div class="data-table-wrap"><table><thead><tr><th>Producto</th><th>Stock sistema</th><th>Conteo real</th><th>Motivo / ajuste</th></tr></thead><tbody>${state.adminProducts.map(p=>`<tr><td class="table-title">${esc(p.name)}</td><td>${num(p.stock)} ${esc(stockUnitLabel(p))}</td><td><input class="mini-select" style="width:95px" name="count_${p.id}" type="number" min="0" step="${(p.modes||[]).length===1&&p.modes[0]==="unit"?"1":"0.01"}" value="${num(p.stock)}"></td><td><select class="mini-select" name="reason_${p.id}"><option>Conteo físico</option><option>Merma</option><option>Daño</option><option>Robo</option><option>Ajuste</option></select></td></tr>`).join("")}</tbody></table></div>
     <div class="field" style="margin-top:14px"><label>Notas de la toma</label><input name="notes" placeholder="Ej. Inventario de cierre del turno"></div><div class="form-actions"><button class="button button-primary" type="submit">Guardar toma de inventario</button></div></form></div>
     <div class="panel-card"><div class="panel-heading"><h3>Historial de tomas</h3></div>${history.counts.length?history.counts.map(c=>`<div class="cart-item"><div><strong>Toma #${c.id}</strong><small>${dateTime(c.created_at)} · ${(c.items||[]).length} productos · ${esc(c.notes)}</small><small>${(c.items||[]).filter(i=>i.difference!==0).slice(0,4).map(i=>`${esc(i.name)}: ${i.difference>0?"+":""}${i.difference}`).join(" · ")}</small></div></div>`).join(""):'<div class="empty-state">Todavía no se han guardado tomas de inventario.</div>'}</div>`;
 }
@@ -588,6 +600,7 @@ document.addEventListener("click",async event=>{
 document.addEventListener("change",async event=>{
   if(event.target.matches(".catalog-mode")) {
     const card=event.target.closest(".product-card"),product=state.products.find(p=>Number(p.id)===Number(card.dataset.productId));
+    applyQuantityInput($(".catalog-qty",card),event.target.value);
     const price=productPrice(product,event.target.value),line=$(".price-current",card);
     line.textContent=fmt(price);
   }
@@ -600,11 +613,14 @@ document.addEventListener("change",async event=>{
     return;
   }
   if(event.target.matches("#pos-product")) {
+  if(event.target.matches("#pos-mode")) applyQuantityInput($("#pos-qty"),event.target.value);
     const product=state.adminProducts.find(p=>Number(p.id)===Number(event.target.value));
-    if(product){$("#pos-mode").innerHTML=(product.modes||[]).map(mode=>`<option value="${mode}">${esc(modeLabel(product,mode))}</option>`).join("");}
+    if(product){$("#pos-mode").innerHTML=(product.modes||[]).map(mode=>`<option value="${mode}">${esc(modeLabel(product,mode))}</option>`).join("");applyQuantityInput($("#pos-qty"),$("#pos-mode").value||"unit");}
   }
   if(event.target.matches("[data-pos-qty]")) {
     const index=Number(event.target.dataset.posQty),qty=num(event.target.value);
+    const item=state.posItems[index];
+    if(item?.mode==="unit"&&!Number.isInteger(qty)){toast("Los productos por unidad requieren cantidades enteras.",true);return renderPOSLines();}
     if(qty>0)state.posItems[index].qty=qty;renderPOSLines();
   }
   if(event.target.matches("#pos-payment")) {
