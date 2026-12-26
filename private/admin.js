@@ -51,8 +51,11 @@ function applyBrandTheme(settings={}) {
     root.style.setProperty("--green-2",settings.brandColor);
   }
   if(/^#[0-9a-f]{6}$/i.test(settings.accentColor||""))root.style.setProperty("--gold",settings.accentColor);
-  root.dataset.theme=settings.themeMode==="dark"?"dark":"light";
-  document.body.classList.toggle("theme-dark",settings.themeMode==="dark");
+  const dark=settings.themeMode==="dark";
+  root.dataset.theme=dark?"dark":"light";
+  root.classList.toggle("theme-dark",dark);
+  document.body.classList.toggle("theme-dark",dark);
+  root.style.colorScheme=dark?"dark":"light";
 }
 function adminImageSourceLabel(product) {
   const source=String(product.image_source||"");
