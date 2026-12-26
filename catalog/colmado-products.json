@@ -7232,7 +7232,10 @@
     "low_stock": 5,
     "family_key": "cuidado-panales-pampers",
     "family_name": "Pañales Pampers",
-    "variant_label": "talla M"
+    "variant_label": "Talla M · paquete 62 pañales",
+    "image_url": "https://walmartsv.vtexassets.com/arquivos/ids/581770/73062_01.jpg?v=638660398858300000",
+    "image_source": "https://www.maxidespensa.com.sv/pampers-confortsec-med-62pads-3it/p",
+    "image_license": "Foto real de producto o empaque; verificar permisos de reutilización comercial."
   },
   {
     "catalog_key": "colmado-0444",
@@ -7296,7 +7299,10 @@
     "low_stock": 5,
     "family_key": "cuidado-panales-huggies",
     "family_name": "Pañales Huggies",
-    "variant_label": "talla M"
+    "variant_label": "Talla M · paquete 126 pañales",
+    "image_url": "https://d31f1ehqijlcua.cloudfront.net/n/4/6/4/6/46468bf3bf1891f9e95ddd59c68944aa9bdbfe2e_Diaperss_547959_01.jpg",
+    "image_source": "https://www.pricesmart.com/es-do/producto/huggies-ultraconfort-panales-para-bebe-talla-m-126-unidades-547959/547959",
+    "image_license": "Foto real de producto o empaque; verificar permisos de reutilización comercial."
   },
   {
     "catalog_key": "colmado-0448",
@@ -11457,14 +11463,14 @@
       "unit"
     ],
     "detail_label": "Porción",
-    "unit_label": "Pote 1 lb",
+    "unit_label": "Pote 16 oz / 1 lb",
     "low_stock": 2,
-    "image_url": "https://colmado.com.do/547-medium_default/mantequilla-rica-la-vaquita-1-lb.jpg",
-    "image_source": "https://colmado.com.do/mantequillas/543-mantequilla-rica-la-vaquita-1-lb.html",
-    "image_license": "Foto real de empaque publicada por fabricante o comercio; verificar permisos de reutilización comercial.",
+    "image_url": "https://supermercadosnacional.com/media/catalog/product/2/0/2052602-1.jpg",
+    "image_source": "https://supermercadosrd.com/productos/mantequilla-sosua/6677",
+    "image_license": "Foto real de producto o empaque; verificar permisos de reutilización comercial.",
     "family_key": "mantequilla-rica-la-vaquita",
     "family_name": "Mantequilla Rica La Vaquita",
-    "variant_label": "Pote 1 lb"
+    "variant_label": "Pote 16 oz / 1 lb"
   },
   {
     "catalog_key": "colmado-0698",
@@ -11769,5 +11775,43 @@
     "family_key": "snacks-soldanza",
     "family_name": "Snacks Soldanza",
     "variant_label": "Yuquitas originales · funda 135 g"
+  },
+  {
+    "catalog_key": "colmado-0714",
+    "sku": "COL-0714",
+    "name": "Leche Rica La Vaquita 2% 1 litro",
+    "category": "Lácteos y Huevos",
+    "description": "Leche Rica La Vaquita con 2% de grasa, cartón de un litro.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Cartón 1 litro · 2% grasa",
+    "low_stock": 2,
+    "image_url": "https://img.plazalama.com.do/f833c81c-ce36-4212-fbdc-a9a4daf75b00/base",
+    "image_source": "https://plazalama.com.do/p/leche-la-vaquita-2-grasa-1-lt-7460111171106",
+    "image_license": "Foto real de producto o empaque; verificar permisos de reutilización comercial.",
+    "family_key": "leche-rica-la-vaquita",
+    "family_name": "Leche Rica La Vaquita",
+    "variant_label": "2% grasa · cartón 1 litro"
+  },
+  {
+    "catalog_key": "colmado-0715",
+    "sku": "COL-0715",
+    "name": "Leche evaporada Rica cartón 250 ml",
+    "category": "Lácteos y Huevos",
+    "description": "Leche evaporada Rica enriquecida con vitaminas A y D, cartón de 250 ml.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Cartón 250 ml",
+    "low_stock": 2,
+    "image_url": "https://assets-sirenago.s3-us-west-1.amazonaws.com/product/large/00/00/03/00/3495efc7aafe16f94ae8396aea9d8954.png",
+    "image_source": "https://supermercadosrd.com/productos/leche-evaporada-rica/6027",
+    "image_license": "Foto real de producto o empaque; verificar permisos de reutilización comercial.",
+    "family_key": "leche-evaporada-rica",
+    "family_name": "Leche evaporada Rica",
+    "variant_label": "Cartón 250 ml"
   }
 ]
