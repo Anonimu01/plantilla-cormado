@@ -354,7 +354,7 @@ async function renderPOS(target) {
   state.adminProducts=products.products.filter(p=>p.active&&num(p.stock)>0);state.invoices=history.invoices;
   target.innerHTML=pageIntro("Caja y facturación interna","Registra ventas presenciales o por teléfono. Cada venta descuenta inventario.")+
     `<div class="pos-layout"><div class="panel-card"><div class="panel-heading"><h3>Agregar productos a la venta</h3></div>
-      <div class="form-stack"><label>Producto<select id="pos-product"><option value="">Selecciona un producto</option>${state.adminProducts.map(p=>`<option value="${p.id}">${esc(p.name)} · Stock ${num(p.stock)}</option>`).join("")}</select></label>
+      <div class="form-stack"><label>Producto<select id="pos-product"><option value="">Selecciona un producto</option>${state.adminProducts.map(p=>`<option value="${p.id}">${esc(p.name)} · Stock ${num(p.stock)} ${esc(stockUnitLabel(p))}</option>`).join("")}</select></label>
       <div class="form-two"><label>Modalidad<select id="pos-mode"><option value="unit">Unidad</option><option value="lb">Libra</option><option value="detail">Detalle</option></select></label><label>Cantidad<input id="pos-qty" type="number" min="1" step="1" value="1"></label></div>
       <button class="button button-primary" type="button" id="pos-add">Agregar a la factura +</button></div>
       <div class="panel-heading" style="margin-top:25px"><h3>Productos de la factura</h3></div><div id="pos-lines" class="pos-list"></div>
@@ -613,10 +613,10 @@ document.addEventListener("change",async event=>{
     return;
   }
   if(event.target.matches("#pos-product")) {
-  if(event.target.matches("#pos-mode")) applyQuantityInput($("#pos-qty"),event.target.value);
     const product=state.adminProducts.find(p=>Number(p.id)===Number(event.target.value));
     if(product){$("#pos-mode").innerHTML=(product.modes||[]).map(mode=>`<option value="${mode}">${esc(modeLabel(product,mode))}</option>`).join("");applyQuantityInput($("#pos-qty"),$("#pos-mode").value||"unit");}
   }
+  if(event.target.matches("#pos-mode")) applyQuantityInput($("#pos-qty"),event.target.value);
   if(event.target.matches("[data-pos-qty]")) {
     const index=Number(event.target.dataset.posQty),qty=num(event.target.value);
     const item=state.posItems[index];
