@@ -807,6 +807,7 @@ async function ensureTenantRuntimeRole() {
   const membership=await pool.query("SELECT pg_has_role(current_user,$1,'MEMBER') AS member",[DATABASE_RUNTIME_ROLE]);
   if(!membership.rows[0]?.member)await pool.query("GRANT "+DATABASE_RUNTIME_ROLE+" TO CURRENT_USER");
   await pool.query("GRANT USAGE ON SCHEMA public TO "+DATABASE_RUNTIME_ROLE);
+  await pool.query("GRANT SELECT,UPDATE ON businesses TO "+DATABASE_RUNTIME_ROLE);
   await pool.query("GRANT SELECT,INSERT,UPDATE,DELETE ON users,products,orders,invoices,inventory_counts,cash_closings,business_settings TO "+DATABASE_RUNTIME_ROLE);
   await pool.query("GRANT USAGE,SELECT ON ALL SEQUENCES IN SCHEMA public TO "+DATABASE_RUNTIME_ROLE);
 }
