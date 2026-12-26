@@ -2147,7 +2147,10 @@
     "low_stock": 5,
     "family_key": "sku-colmado-0131",
     "family_name": "Yame",
-    "variant_label": "Libra"
+    "variant_label": "Libra",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/e/e1/YAM_0.jpg",
+    "image_source": "https://commons.wikimedia.org/wiki/File:YAM_0.jpg",
+    "image_license": "CC BY-SA 4.0; autor: Amuzujoe; fuente: https://commons.wikimedia.org/wiki/File:YAM_0.jpg; licencia: https://creativecommons.org/licenses/by-sa/4.0/"
   },
   {
     "catalog_key": "colmado-0132",
@@ -2689,7 +2692,10 @@
     "low_stock": 5,
     "family_key": "sku-colmado-0160",
     "family_name": "Verdura para sazón",
-    "variant_label": "Libra"
+    "variant_label": "Libra",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Fresh_aromatic_ingredients.jpg",
+    "image_source": "https://commons.wikimedia.org/wiki/File:Fresh_aromatic_ingredients.jpg",
+    "image_license": "CC BY-SA 4.0; autor: Afternoon Archer; fuente: https://commons.wikimedia.org/wiki/File:Fresh_aromatic_ingredients.jpg; licencia: https://creativecommons.org/licenses/by-sa/4.0/"
   },
   {
     "catalog_key": "colmado-0161",
