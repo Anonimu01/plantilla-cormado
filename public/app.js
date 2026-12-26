@@ -40,17 +40,17 @@ function activeOffer(product) {
   return (!product.offer_start||new Date(product.offer_start).getTime()<=now)&&(!product.offer_end||new Date(product.offer_end).getTime()>=now);
 }
 function productPrice(product,mode) {
-  const field=mode==="lb"?"price_lb":mode==="detail"?"price_detail":"price_unit";
+  const field=mode==="lb"||mode==="amount"?"price_lb":mode==="detail"?"price_detail":"price_unit";
   return activeOffer(product)?num(product.offer_price):num(product[field]);
 }
 function modeLabel(product,mode) {
-  return mode==="lb"?"Por libra":mode==="detail"?(product.detail_label||"Porción"):(product.unit_label||"Unidad");
+  return mode==="lb"?"Por libra":mode==="amount"?"Por monto (RD$)":mode==="detail"?(product.detail_label||"Porción"):(product.unit_label||"Unidad");
 }
 function quantityOptions(mode,stock,selected=1) {
-  const candidates=mode==="lb"?[0.25,0.5,1,1.5,2,3,5,10]:mode==="detail"?[1,2,3,5,10,20]:[1,2,3,4,5,6,12];
-  const values=candidates.filter(value=>value<=num(stock));
-  if(selected>0&&selected<=num(stock)&&!values.includes(num(selected)))values.push(num(selected));
-  if(!values.length&&num(stock)>0)values.push(num(stock));
+  const candidates=mode==="amount"?[10,20,50,100,200]:mode==="lb"?[0.25,0.5,1,1.5,2,3,5,10]:mode==="detail"?[1,2,3,5,10,20]:[1,2,3,4,5,6,12];
+  const values=mode==="amount"?candidates:candidates.filter(value=>value<=num(stock));
+  if(selected>0&&(mode==="amount"||selected<=num(stock))&&!values.includes(num(selected)))values.push(num(selected));
+  if(!values.length&&num(stock)>0&&mode!=="amount")values.push(num(stock));
   values.sort((a,b)=>a-b);
   return values.map(value=>'<option value="'+value+'" '+(num(value)===num(selected)?"selected":"")+'>'+value+(mode==="lb"?(value===1?" libra":" libras"):"")+'</option>').join("");
 }
@@ -216,8 +216,9 @@ function addToCart(productId,mode,qty) {
   const product=state.products.find(p=>Number(p.id)===Number(productId));
   if(!product||product.active!==true||productPrice(product,mode)<=0) return toast("Este producto todavía no está disponible.",true);
   if(num(product.stock)<=0) return toast("Este producto está agotado.",true);
-  const amount=num(qty);
-  if(amount<=0||amount>num(product.stock)) return toast("Revisa la cantidad disponible.",true);
+  const requested=num(qty);
+  const amount=mode==="amount"?Math.round((requested/productPrice(product,"lb"))*1000)/1000:requested;
+  if(requested<=0||amount>num(product.stock)) return toast("Revisa el monto o la cantidad disponible.",true);
   const existing=state.cart.find(item=>cartItemKey(item)===String(product.id)+":"+mode);
   const nextQty=(existing?.qty||0)+amount;
   if(nextQty>num(product.stock)) return toast("No hay suficiente existencia para esa cantidad.",true);
@@ -226,19 +227,19 @@ function addToCart(productId,mode,qty) {
     productId:product.id,name:product.name,familyName:product.family_name||product.name,
     variantLabel:product.variant_label||product.unit_label,image_url:product.image_url||"",
     imageSource:product.image_source||"",mode,
-    label:mode==="lb"?"lb":mode==="detail"?product.detail_label:product.unit_label,
-    qty:amount,unitPrice:productPrice(product,mode)
+    label:mode==="lb"||mode==="amount"?"lb":mode==="detail"?product.detail_label:product.unit_label,
+    qty:amount,amount:mode==="amount"?Math.round(requested*100)/100:null,unitPrice:productPrice(product,mode)
   });
   renderCartCount();
   toast("Producto agregado al carrito.");
 }
 function cartTotals() {
-  const subtotal=state.cart.reduce((sum,item)=>sum+item.qty*item.unitPrice,0);
+  const subtotal=state.cart.reduce((sum,item)=>sum+(item.mode==="amount"?num(item.amount):item.qty*item.unitPrice),0);
   const itbis=state.settings.itbisEnabled?subtotal*num(state.settings.itbisRate)/100:0;
   const delivery=num(state.settings.deliveryFee);
   return {subtotal,itbis,delivery,total:subtotal+itbis+delivery};
 }
-function renderCartCount() {$("#cart-count").textContent=state.cart.reduce((sum,item)=>sum+item.qty,0);}
+function renderCartCount() {$("#cart-count").textContent=state.cart.reduce((sum,item)=>sum+(item.mode==="amount"?num(item.amount):item.qty),0);}
 function openModal(id) {$("#"+id).hidden=false;document.body.style.overflow="hidden";}
 function closeModal(id) {$("#"+id).hidden=true;document.body.style.overflow="";}
 function renderCart() {
@@ -267,7 +268,7 @@ async function sendOrder(event) {
       address:form.get("address"),sector:form.get("sector"),note:form.get("note"),
       paymentMethod:form.get("paymentMethod"),
       ageConfirmed:$("#age-confirmed").checked,
-      items:state.cart.map(item=>({productId:item.productId,mode:item.mode,qty:item.qty}))
+      items:state.cart.map(item=>({productId:item.productId,mode:item.mode,qty:item.qty,amount:item.amount}))
     };
     const result=await post("/api/public/orders",body);
     state.cart=[];renderCartCount();renderCart();closeModal("cart-modal");
