@@ -11044,9 +11044,9 @@
     "image_url": "https://img.plazalama.com.do/cdn-cgi/imagedelivery/sGmYOLqUIPM1LW64nOGaRw/8afb7abf-105c-40e8-3d15-f02da405ce00/base",
     "image_source": "https://supermercadosrd.com/productos/soldanza-platanitos/19691",
     "image_license": "Foto real publicada por fabricante o comercio; verificar permisos de reutilización comercial.",
-    "family_key": "snack-platanitos-soldanza",
-    "family_name": "Snack Platanitos Soldanza",
-    "variant_label": "Saladitos · funda 71 g"
+    "family_key": "snacks-soldanza",
+    "family_name": "Snacks Soldanza",
+    "variant_label": "Platanitos saladitos · funda 71 g"
   },
   {
     "catalog_key": "colmado-0676",
@@ -11633,8 +11633,8 @@
     "image_url": "https://static.compreloadomicilio.com/supermercadoisaric/products/0211/604fb4a7a22b3734488410.webp",
     "image_source": "https://compreloadomicilio.com/do/producto/desayunos-y-meriendas/avena-quaker-40g-9699",
     "image_license": "Foto real de producto o empaque; verificar permisos de reutilización comercial.",
-    "family_key": "avena-quaker-nutremas",
-    "family_name": "Avena Quaker Nutremás",
+    "family_key": "avena-quaker",
+    "family_name": "Avena Quaker",
     "variant_label": "Molida · sobre 40 g"
   },
   {
@@ -11674,5 +11674,100 @@
     "family_key": "salsa-condimentada-la-famosa",
     "family_name": "Salsa condimentada La Famosa",
     "variant_label": "Lata 227 g"
+  },
+  {
+    "catalog_key": "colmado-0709",
+    "sku": "COL-0709",
+    "name": "Avena Quaker Nutremás instantánea 618 g",
+    "category": "Panadería y Desayuno",
+    "description": "Avena Quaker instantánea Nutremás, bolsa de 618 gramos.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Bolsa 618 g",
+    "low_stock": 2,
+    "image_url": "https://assets-sirenago.s3-us-west-1.amazonaws.com/product/large/00/00/04/78/edde3914f43b473e4ccd726628c18b2c.jpg",
+    "image_source": "https://sirena.do/products/index/avena-quaker-nutremas-618-gr",
+    "image_license": "Foto real del producto o empaque; verificar permisos de reutilización comercial.",
+    "family_key": "avena-quaker",
+    "family_name": "Avena Quaker",
+    "variant_label": "Instantánea Nutremás · bolsa 618 g"
+  },
+  {
+    "catalog_key": "colmado-0710",
+    "sku": "COL-0710",
+    "name": "Harina de maíz Mazorca 14 oz",
+    "category": "Abarrotes y Granos",
+    "description": "Harina de maíz Mazorca fortificada, funda de 14 onzas.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Funda 14 oz",
+    "low_stock": 2,
+    "image_url": "https://cdn.almacen.do/2020/12/Harina-De-MaiCC81z-Mazorca_-14-oz-Front.jpg",
+    "image_source": "https://almacen.do/producto/harina-de-maiz-mazorca-14-oz/",
+    "image_license": "Foto real del producto o empaque; verificar permisos de reutilización comercial.",
+    "family_key": "harina-maiz-mazorca",
+    "family_name": "Harina de maíz Mazorca",
+    "variant_label": "Funda 14 oz"
+  },
+  {
+    "catalog_key": "colmado-0711",
+    "sku": "COL-0711",
+    "name": "Ketchup Baldom squeeze 15 oz",
+    "category": "Enlatados y Conservas",
+    "description": "Ketchup de tomate Baldom en botella squeeze de 15 onzas (430 g).",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella 15 oz / 430 g",
+    "low_stock": 2,
+    "image_url": "https://supermercadosnacional.com/media/catalog/product/2/1/2150004-1.jpg",
+    "image_source": "https://supermercadosrd.com/productos/ketchup-baldom/16067",
+    "image_license": "Foto real del producto o empaque; verificar permisos de reutilización comercial.",
+    "family_key": "ketchup-baldom",
+    "family_name": "Ketchup Baldom",
+    "variant_label": "Squeeze 15 oz"
+  },
+  {
+    "catalog_key": "colmado-0712",
+    "sku": "COL-0712",
+    "name": "Maduritos Soldanza 160 g",
+    "category": "Snacks y Dulces",
+    "description": "Chips de plátano maduro Soldanza, funda de 160 gramos.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Funda 160 g",
+    "low_stock": 2,
+    "image_url": "https://assets-sirenago.s3-us-west-1.amazonaws.com/product/large/00/00/aa/cc/14f83288fdbc942b1ef93162994c0946.jpg",
+    "image_source": "https://supermercadosrd.com/productos/maduritos-soldanza/34934",
+    "image_license": "Foto real del producto o empaque; verificar permisos de reutilización comercial.",
+    "family_key": "snacks-soldanza",
+    "family_name": "Snacks Soldanza",
+    "variant_label": "Maduritos · funda 160 g"
+  },
+  {
+    "catalog_key": "colmado-0713",
+    "sku": "COL-0713",
+    "name": "Yuquitas Originales Soldanza 135 g",
+    "category": "Snacks y Dulces",
+    "description": "Hojuelas de yuca Soldanza sabor original, funda de 135 gramos.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Funda 135 g",
+    "low_stock": 2,
+    "image_url": "https://walmartcr.vtexassets.com/arquivos/ids/507883/Yuquitas-Soldanza-Chips-135gr-1-26792.jpg?v=638416006181500000",
+    "image_source": "https://www.masxmenos.cr/yuquitas-soldanza-chips-135gr-4/p",
+    "image_license": "Foto real del producto o empaque; verificar permisos de reutilización comercial.",
+    "family_key": "snacks-soldanza",
+    "family_name": "Snacks Soldanza",
+    "variant_label": "Yuquitas originales · funda 135 g"
   }
 ]
