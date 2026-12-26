@@ -495,6 +495,26 @@ app.patch("/api/admin/products/:id/quick-setup",authenticate,requireArea("produc
   const {rows:updated}=await pool.query("UPDATE products SET "+priceField+"=$1,stock=$2,active=TRUE,updated_at=NOW() WHERE id=$3 RETURNING *",[price,stock,id]);
   res.json({product:updated[0]});
 }));
+app.patch("/api/admin/products/:id/availability",authenticate,requireArea("productos"),asyncRoute(async(req,res)=>{
+  const id=Number(req.params.id),active=req.body.active;
+  if(typeof active!=="boolean") throw fail(400,"Indica si el producto estará activo o inactivo.");
+  const {rows}=await pool.query("SELECT * FROM products WHERE id=$1",[id]);
+  const product=rows[0];
+  if(!product) throw fail(404,"Producto no encontrado.");
+  if(active){
+    const modes=Array.isArray(product.modes)?product.modes:[];
+    if(!modes.length) throw fail(400,"Activa al menos una modalidad de venta antes de publicar.");
+    const missing=modes.some(mode=>{
+      const field=mode==="lb"?"price_lb":mode==="detail"?"price_detail":"price_unit";
+      return n(product[field])<=0;
+    });
+    if(missing) throw fail(400,"Configura un precio para cada modalidad de venta antes de activar el producto.");
+    if(n(product.stock)<=0) throw fail(400,"Registra una existencia mayor que cero antes de activar el producto.");
+    if(modes.includes("unit")&&!Number.isInteger(n(product.stock))) throw fail(400,"La existencia de este producto debe ser un número entero.");
+  }
+  const {rows:updated}=await pool.query("UPDATE products SET active=$1,updated_at=NOW() WHERE id=$2 RETURNING id,name,active",[active,id]);
+  res.json({product:updated[0]});
+}));
 app.delete("/api/admin/products/:id",authenticate,requireArea("productos"),asyncRoute(async(req,res)=>{
   const {rowCount}=await pool.query("UPDATE products SET active=FALSE,updated_at=NOW() WHERE id=$1",[Number(req.params.id)]);
   if(!rowCount) throw fail(404,"Producto no encontrado.");res.json({ok:true});
