@@ -221,3 +221,9 @@ html:not(.theme-dark),html:not(.theme-dark) body{color-scheme:light}
 html.theme-dark .public-header,html.theme-dark .public-footer,html.theme-dark .catalog-section,html.theme-dark .admin-shell,html.theme-dark .admin-main,html.theme-dark .admin-content{background-color:var(--paper);color:var(--ink)}
 html.theme-dark .product-card,html.theme-dark .panel-card,html.theme-dark .stat-card,html.theme-dark .admin-topbar,html.theme-dark .sidebar,html.theme-dark .modal,html.theme-dark .auth-card{background:var(--white);color:var(--ink);border-color:var(--line)}
 html.theme-dark input,html.theme-dark select,html.theme-dark textarea{background:#142019;color:var(--ink);border-color:#405448}
+
+/* Los colores personalizados elegidos por cada negocio se aplican mediante variables CSS. */
+html:not(.theme-dark) body,html:not(.theme-dark) .catalog-section{background:var(--paper);color:var(--ink)}
+html:not(.theme-dark) .product-card,html:not(.theme-dark) .family-card,html:not(.theme-dark) .search-box,html:not(.theme-dark) .category-chip,html:not(.theme-dark) .panel-card,html:not(.theme-dark) .stat-card{background:var(--white);color:var(--ink)}
+html.theme-dark .public-header,html.theme-dark .public-footer{background:var(--white);color:var(--ink)}
+html.theme-dark .product-card,html.theme-dark .family-card,html.theme-dark .search-box,html.theme-dark .category-chip,html.theme-dark .panel-card,html.theme-dark .stat-card{background:var(--white);color:var(--ink)}
