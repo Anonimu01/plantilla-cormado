@@ -14,8 +14,8 @@ async function prepareLogin(){
   try{
     const status=await api("/api/setup/status");
     const setup=Boolean(status.needsSetup);
-    $("#auth-title").textContent=setup?"Crear administrador principal":"Acceso administrativo";
-    $("#auth-description").textContent=setup?"Esta será la cuenta principal con control total del sistema.":"Ingresa con tus credenciales para administrar el colmado.";
+    $("#auth-title").textContent=setup?"Crear administrador del colmado":"Acceso administrativo";
+    $("#auth-description").textContent=setup?"Esta cuenta administrará únicamente este colmado.":"Ingresa con tus credenciales para administrar tu colmado.";
     $("#auth-name-wrap").hidden=!setup;
     $("#auth-name-wrap").querySelector("input").required=setup;
     $("#setup-hint").hidden=!setup;
