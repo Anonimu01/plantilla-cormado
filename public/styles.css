@@ -152,3 +152,28 @@ h1,h2,h3,h4,strong{font-family:Manrope,sans-serif}h1,h2,h3,p{margin-top:0}h1{let
     grid-template-columns: minmax(0, 1fr) !important;
   }
 }
+
+
+/* Catálogo público: mantener visibles los productos en pantallas móviles. */
+@media (max-width: 760px) {
+  #public-view .catalog-section #product-grid.product-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    width: 100%;
+    min-height: 1px;
+    align-items: stretch;
+  }
+  #public-view .catalog-section #product-grid.product-grid > .family-card {
+    display: flex !important;
+    visibility: visible !important;
+    min-width: 0;
+    width: 100%;
+  }
+}
+@media (max-width: 360px) {
+  #public-view .catalog-section #product-grid.product-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
