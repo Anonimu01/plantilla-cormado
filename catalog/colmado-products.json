@@ -832,7 +832,10 @@
     "low_stock": 5,
     "family_key": "enlatado-sardinas",
     "family_name": "Sardinas",
-    "variant_label": "Líder en salsa de tomate 15 oz"
+    "variant_label": "Lata 15 oz",
+    "image_url": "https://supermercadosnacional.com/media/catalog/product/2/1/2102452-1.jpg",
+    "image_source": "https://supermercadosrd.com/productos/sardina-en-salsa-de-tomate-lider/15090",
+    "image_license": "Foto real publicada por fabricante o comercio; verificar permisos de reutilización comercial."
   },
   {
     "catalog_key": "colmado-0053",
@@ -1280,7 +1283,10 @@
     "low_stock": 5,
     "family_key": "sku-colmado-0080",
     "family_name": "Mayonesa Baldom frasco",
-    "variant_label": "Lata / frasco / botella"
+    "variant_label": "Frasco 16 oz",
+    "image_url": "https://assets-sirenago.s3-us-west-1.amazonaws.com/product/large/00/00/01/53/a6832a3508e3e1710affe0f0586aab32.png",
+    "image_source": "https://sirena.do/products/index/mayonesa-baldom-16-oz",
+    "image_license": "Foto real publicada por fabricante o comercio; verificar permisos de reutilización comercial."
   },
   {
     "catalog_key": "colmado-0081",
@@ -1913,7 +1919,10 @@
     "low_stock": 5,
     "family_key": "sku-colmado-0119",
     "family_name": "Queso de hoja",
-    "variant_label": "Libra"
+    "variant_label": "La Ricura · 12 oz",
+    "image_url": "https://quesoslaricura.com/wp-content/uploads/468-1.jpg",
+    "image_source": "https://quesoslaricura.com/en/product/queso-de-hoja-dominicano-12-oz/",
+    "image_license": "Foto real publicada por fabricante o comercio; verificar permisos de reutilización comercial."
   },
   {
     "catalog_key": "colmado-0120",
@@ -3831,7 +3840,10 @@
     "low_stock": 5,
     "family_key": "bebida-coca-cola",
     "family_name": "Coca-Cola",
-    "variant_label": "lata 12 oz"
+    "variant_label": "Lata 12 oz",
+    "image_url": "https://img.plazalama.com.do/cdn-cgi/imagedelivery/sGmYOLqUIPM1LW64nOGaRw/dad6f3ec-adce-4196-a472-0595dcde1b00/base",
+    "image_source": "https://plazalama.com.do/p/refresco-coca-cola-lata-355ml-49000006346",
+    "image_license": "Foto real publicada por fabricante o comercio; verificar permisos de reutilización comercial."
   },
   {
     "catalog_key": "colmado-0235",
@@ -11087,5 +11099,62 @@
     "family_key": "pollo-ariztia-congelado",
     "family_name": "Pollo Ariztia Congelado",
     "variant_label": "Bolsa 1 kg"
+  },
+  {
+    "catalog_key": "colmado-0680",
+    "sku": "COL-0680",
+    "name": "Leche evaporada Carnation Clavel 13 oz",
+    "category": "Lácteos y Huevos",
+    "description": "Leche evaporada Carnation Clavel, lata de 13 onzas.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Lata 13 oz",
+    "low_stock": 2,
+    "image_url": "https://elsabormarket.com/cdn/shop/files/HMX1226995M-1.webp?v=1774564822&width=1000",
+    "image_source": "https://elsabormarket.com/products/carnation-clavel-evaporated-milk-13-oz",
+    "image_license": "Foto real publicada por fabricante o comercio; verificar permisos de reutilización comercial.",
+    "family_key": "leche-evaporada-carnation",
+    "family_name": "Leche Evaporada Carnation",
+    "variant_label": "Lata 13 oz"
+  },
+  {
+    "catalog_key": "colmado-0681",
+    "sku": "COL-0681",
+    "name": "Queso de hoja La Ricura dominicano 12 oz",
+    "category": "Lácteos y Huevos",
+    "description": "Queso de hoja dominicano La Ricura, paquete de 12 onzas.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Paquete 12 oz",
+    "low_stock": 2,
+    "image_url": "https://quesoslaricura.com/wp-content/uploads/468-1.jpg",
+    "image_source": "https://quesoslaricura.com/en/product/queso-de-hoja-dominicano-12-oz/",
+    "image_license": "Foto real publicada por fabricante o comercio; verificar permisos de reutilización comercial.",
+    "family_key": "queso-hoja-la-ricura",
+    "family_name": "Queso Hoja La Ricura",
+    "variant_label": "Paquete 12 oz"
+  },
+  {
+    "catalog_key": "colmado-0682",
+    "sku": "COL-0682",
+    "name": "Huevos grandes Wala cartón 30 unidades",
+    "category": "Lácteos y Huevos",
+    "description": "Cartón de 30 huevos blancos grandes Wala.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Cartón 30 huevos",
+    "low_stock": 2,
+    "image_url": "https://gruporamos.vteximg.com.br/arquivos/ids/170527/1-und-2100003302601.webp?v=639132588036600000",
+    "image_source": "https://www.sirena.do/wala-huevos-grandes-30-1-e-2124648/p",
+    "image_license": "Foto real publicada por fabricante o comercio; verificar permisos de reutilización comercial.",
+    "family_key": "huevos-wala-grandes",
+    "family_name": "Huevos Wala Grandes",
+    "variant_label": "Cartón 30 unidades"
   }
 ]
