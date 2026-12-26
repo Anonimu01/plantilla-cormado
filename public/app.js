@@ -141,6 +141,7 @@ async function loadCatalog() {
   document.title=(state.settings.businessName||"Mi Colmado")+" | Catálogo";
   renderCategories();
   renderCatalog();
+  await refreshCustomerSession();
   for(const card of $$(".family-card")){
     const previous=previousControls.get(card.dataset.familyKey);
     if(!previous)continue;
