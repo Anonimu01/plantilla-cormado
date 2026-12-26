@@ -496,4 +496,4 @@ loadCatalog().catch(error=>{
 });
 setInterval(()=>{
   if(document.visibilityState==="visible") loadCatalog().catch(()=>{});
-},15000);
+},5000);
