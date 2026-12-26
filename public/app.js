@@ -106,6 +106,8 @@ function applyBrandTheme(settings={}) {
     root.style.setProperty("--green",settings.brandColor);
     root.style.setProperty("--green-2",settings.brandColor);
   }
+  if(/^#[0-9a-f]{6}$/i.test(settings.accentColor||""))root.style.setProperty("--gold",settings.accentColor);
+  root.dataset.theme=settings.themeMode==="dark"?"dark":"light";
   document.body.classList.toggle("theme-dark",settings.themeMode==="dark");
 }
 const toast = (message,error=false) => {
