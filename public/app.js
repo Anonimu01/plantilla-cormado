@@ -55,7 +55,7 @@ function quantityOptions(mode,stock,selected=1) {
   return values.map(value=>'<option value="'+value+'" '+(num(value)===num(selected)?"selected":"")+'>'+value+(mode==="lb"?(value===1?" libra":" libras"):"")+'</option>').join("");
 }
 function publicModes(product) {
-  return (product.modes||["unit"]).map(mode=>`<option value="${esc(mode)}">${esc(modeLabel(product,mode))} · ${fmt(productPrice(product,mode))}</option>`).join("");
+  return (product.modes||["unit"]).map(mode=>`<option value="${esc(mode)}">${esc(modeLabel(product,mode))} · ${mode==="amount"?fmt(productPrice(product,"lb"))+" por libra":fmt(productPrice(product,mode))}</option>`).join("");
 }
 async function loadCatalog() {
   const previousControls=new Map($$(".family-card").map(card=>[
