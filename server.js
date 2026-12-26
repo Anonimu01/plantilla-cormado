@@ -668,13 +668,13 @@ app.put("/api/admin/employees/:id",authenticate,requireArea("empleados"),asyncRo
   const id=Number(req.params.id);if(id===Number(req.user.id)&&req.body.active===false) throw fail(400,"No puedes desactivar tu propio usuario.");
   const areas=Array.isArray(req.body.areas)?req.body.areas.filter(a=>AREAS.includes(a)):[];
   const email=clean(req.body.email,254).toLowerCase();
-  if(!/^\S+@\S+\.\S+$/.test(email)) throw fail(400,"Indica un correo electrónico válido.");
+  if(email&&!/^\S+@\S+\.\S+$/.test(email)) throw fail(400,"Indica un correo electrónico válido.");
   const password=String(req.body.password||""),pin=String(req.body.pin||"");
   if(password&&password.length<8) throw fail(400,"La nueva contraseña debe tener al menos 8 caracteres.");
   if(pin&&(pin.length<4||pin.length>8||!Array.from(pin).every(ch=>ch>="0"&&ch<="9"))) throw fail(400,"El PIN debe contener entre 4 y 8 dígitos.");
   const passwordHash=password?await bcrypt.hash(password,12):null;
   const pinHash=pin?await bcrypt.hash(pin,10):null;
-  const {rows}=await pool.query("UPDATE users SET email=$1,name=$2,phone=$3,areas=$4::jsonb,shift=$5,active=$6,password_hash=COALESCE($7,password_hash),pin_hash=COALESCE($8,pin_hash) WHERE id=$9 AND role<>'admin' RETURNING id,username,email,name,phone,role,areas,shift,active",
+  const {rows}=await pool.query("UPDATE users SET email=COALESCE(NULLIF($1,''),email),name=$2,phone=$3,areas=$4::jsonb,shift=$5,active=$6,password_hash=COALESCE($7,password_hash),pin_hash=COALESCE($8,pin_hash) WHERE id=$9 AND role<>'admin' RETURNING id,username,email,name,phone,role,areas,shift,active",
     [email,clean(req.body.name,100),clean(req.body.phone,40),JSON.stringify(areas),clean(req.body.shift,60),req.body.active!==false,passwordHash,pinHash,id]);
   if(!rows[0]) throw fail(404,"Empleado no encontrado o no editable.");res.json({employee:rows[0]});
 }));
