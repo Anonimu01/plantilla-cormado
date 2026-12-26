@@ -303,6 +303,18 @@ document.addEventListener("change",event=>{
 document.addEventListener("input",event=>{
   if(event.target.id==="product-search"){state.search=event.target.value;renderCatalog();}
 });
+document.addEventListener("error",event=>{
+  const img=event.target;
+  if(!(img instanceof HTMLImageElement)||!img.matches(".product-photo img,.detail-photo img,.cart-item-main img"))return;
+  const fallback=document.createElement("div");
+  fallback.className="catalog-image-missing";
+  const symbol=document.createElement("span");
+  symbol.textContent="📦";
+  const caption=document.createElement("small");
+  caption.textContent="Foto no disponible";
+  fallback.append(symbol,caption);
+  img.replaceWith(fallback);
+},true);
 document.addEventListener("submit",event=>{
   if(event.target.id==="checkout-form")return sendOrder(event);
 });
