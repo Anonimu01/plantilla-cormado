@@ -2063,7 +2063,10 @@
     "low_stock": 5,
     "family_key": "sku-colmado-0128",
     "family_name": "Yuca",
-    "variant_label": "Libra"
+    "variant_label": "Por libra",
+    "image_url": "https://www.provecaex.com/inicio/387-large_default/yucafrescaxkg.jpg",
+    "image_source": "https://www.provecaex.com/inicio/21501-yucafrescaxkg-23052.html",
+    "image_license": "Foto real publicada por fabricante o comercio; verificar permisos de reutilización comercial."
   },
   {
     "catalog_key": "colmado-0129",
@@ -2146,7 +2149,10 @@
     "low_stock": 5,
     "family_key": "sku-colmado-0133",
     "family_name": "Papa",
-    "variant_label": "Libra"
+    "variant_label": "Por libra",
+    "image_url": "https://carnesselecta.com/cdn/shop/products/PAPABLANCA_1024x1024.jpg?v=1660077938",
+    "image_source": "https://carnesselecta.com/products/papa-blanca",
+    "image_license": "Foto real publicada por fabricante o comercio; verificar permisos de reutilización comercial."
   },
   {
     "catalog_key": "colmado-0134",
@@ -2293,7 +2299,10 @@
     "low_stock": 5,
     "family_key": "sku-colmado-0142",
     "family_name": "Tomate de ensalada",
-    "variant_label": "Libra"
+    "variant_label": "Por libra",
+    "image_url": "https://green.com.do/wp-content/uploads/2017/03/cuantas-calorias-tiene-un-tomate-2.jpg",
+    "image_source": "https://green.com.do/producto/tomate-ensalada-lb/",
+    "image_license": "Foto real publicada por fabricante o comercio; verificar permisos de reutilización comercial."
   },
   {
     "catalog_key": "colmado-0143",
@@ -2357,7 +2366,10 @@
     "low_stock": 5,
     "family_key": "sku-colmado-0146",
     "family_name": "Zanahoria",
-    "variant_label": "Libra"
+    "variant_label": "Por libra",
+    "image_url": "https://mercadito24.com/cdn/shop/products/zanahoria.jpg?v=1617857649",
+    "image_source": "https://mercadito24.com/products/zanahoria",
+    "image_license": "Foto real publicada por fabricante o comercio; verificar permisos de reutilización comercial."
   },
   {
     "catalog_key": "colmado-0147",
@@ -6406,7 +6418,10 @@
     "low_stock": 5,
     "family_key": "limpieza-papel-higienico",
     "family_name": "Papel higiénico",
-    "variant_label": "paquete 4 rollos"
+    "variant_label": "Paquete 4 rollos",
+    "image_url": "https://supermercadosnacional.com/media/catalog/product/2/0/2020986-1.jpg",
+    "image_source": "https://supermercadosrd.com/productos/papel-higienico-sencillo-lider/28041",
+    "image_license": "Foto real publicada por fabricante o comercio; verificar permisos de reutilización comercial."
   },
   {
     "catalog_key": "colmado-0398",
@@ -10897,5 +10912,43 @@
     "family_key": "arroz-wala",
     "family_name": "Arroz Wala",
     "variant_label": "Funda 20 lb"
+  },
+  {
+    "catalog_key": "colmado-0673",
+    "sku": "COL-0673",
+    "name": "Helados BON vainilla 1 galón",
+    "category": "Congelados y Helados",
+    "description": "Helado BON sabor vainilla, pote de un galón.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Pote 1 galón",
+    "low_stock": 2,
+    "image_url": "https://d31f1ehqijlcua.cloudfront.net/n/3/8/6/8/386868600df682d7698ca480791616d30a4a610d_CookiesDesserts_430185_01.jpg",
+    "image_source": "https://supermercadosrd.com/productos/helados-bon-helado-de-vainilla/19372",
+    "image_license": "Foto real publicada por fabricante o comercio; verificar permisos de reutilización comercial.",
+    "family_key": "helados-bon-vainilla",
+    "family_name": "Helados BON vainilla",
+    "variant_label": "Pote 1 galón"
+  },
+  {
+    "catalog_key": "colmado-0674",
+    "sku": "COL-0674",
+    "name": "Papel higiénico Líder paquete 4 rollos",
+    "category": "Limpieza y Hogar",
+    "description": "Papel higiénico sencillo Líder, paquete de cuatro rollos.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Paquete 4 rollos",
+    "low_stock": 2,
+    "image_url": "https://supermercadosnacional.com/media/catalog/product/2/0/2020986-1.jpg",
+    "image_source": "https://supermercadosrd.com/productos/papel-higienico-sencillo-lider/28041",
+    "image_license": "Foto real publicada por fabricante o comercio; verificar permisos de reutilización comercial.",
+    "family_key": "papel-higienico-lider",
+    "family_name": "Papel higiénico Líder",
+    "variant_label": "Paquete 4 rollos"
   }
 ]
