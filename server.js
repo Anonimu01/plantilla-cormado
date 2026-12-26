@@ -55,7 +55,8 @@ const AREAS = ["dashboard","productos","caja","pedidos","inventario","empleados"
 const DEFAULT_SETTINGS = {
   businessName: "Mi Colmado", rnc: "", phone: "", whatsapp: "", address: "",
   deliveryFee: 0, itbisEnabled: false, itbisRate: 18,
-  whatsappMessage: "Hola, quiero realizar este pedido:", currency: "DOP"
+  whatsappMessage: "Hola, quiero realizar este pedido:", currency: "DOP",
+  businessSlug: "mi-colmado", brandColor: "#123c2c", themeMode: "light"
 };
 const n = (v) => Number.isFinite(Number(v)) ? Number(v) : 0;
 const money = (v) => Math.round((n(v) + Number.EPSILON) * 100) / 100;
@@ -125,6 +126,8 @@ async function initDatabase() {
     );
     CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value JSONB NOT NULL);
   `);
+  await pool.query("ALTER TABLE users ADD COLUMN IF NOT EXISTS email TEXT");
+  await pool.query("CREATE UNIQUE INDEX IF NOT EXISTS users_email_unique_idx ON users(LOWER(email)) WHERE email IS NOT NULL AND email <> ''");
   await pool.query("ALTER TABLE products ADD COLUMN IF NOT EXISTS catalog_key TEXT");
   await pool.query("ALTER TABLE products ADD COLUMN IF NOT EXISTS family_key TEXT");
   await pool.query("ALTER TABLE products ADD COLUMN IF NOT EXISTS family_name TEXT NOT NULL DEFAULT ''");
@@ -354,11 +357,16 @@ function readSession(token) {
 const authenticate = asyncRoute(async(req,res,next)=>{
   const userId=readSession(req.cookies.colmado_session);
   if (!userId) throw fail(401,"Inicia sesión para continuar.");
-  const {rows}=await pool.query("SELECT id,username,name,phone,role,areas,shift,active FROM users WHERE id=$1",[userId]);
+  const {rows}=await pool.query("SELECT id,username,email,name,phone,role,areas,shift,active FROM users WHERE id=$1",[userId]);
   if (!rows[0] || !rows[0].active) throw fail(401,"La sesión no está activa.");
   req.user=rows[0]; next();
 });
 app.get("/admin", (req,res)=>res.sendFile(path.join(__dirname,"private","login.html")));
+app.get("/acceso/:slug",asyncRoute(async(req,res)=>{
+  const settings=await getSettings();
+  if(clean(req.params.slug,60)!==settings.businessSlug) throw fail(404,"El enlace de acceso no corresponde a este colmado.");
+  res.sendFile(path.join(__dirname,"private","login.html"));
+}));
 app.get("/admin/login.js", (req,res)=>res.sendFile(path.join(__dirname,"private","login.js")));
 app.get("/admin/panel", authenticate, (req,res)=>res.sendFile(path.join(__dirname,"private","admin.html")));
 app.get("/admin/panel.js", authenticate, (req,res)=>res.sendFile(path.join(__dirname,"private","admin.js")));
@@ -436,7 +444,7 @@ app.get("/api/public/catalog",asyncRoute(async(req,res)=>{
     pool.query("SELECT id,name,category,sku,description,image_url,image_source,image_license,family_key,family_name,variant_label,modes,price_lb,price_detail,price_unit,detail_label,unit_label,amount_min,amount_increment,amount_base_unit,stock,low_stock,offer_price,offer_start,offer_end,active FROM products "+productFilter+"ORDER BY category,family_name,variant_label,name"),
     getSettings()
   ]);
-  res.json({products:rows,settings:{businessName:settings.businessName,whatsapp:settings.whatsapp,phone:settings.phone,address:settings.address,deliveryFee:settings.deliveryFee,itbisEnabled:settings.itbisEnabled,itbisRate:settings.itbisRate,whatsappMessage:settings.whatsappMessage}});
+  res.json({products:rows,settings:{businessName:settings.businessName,whatsapp:settings.whatsapp,phone:settings.phone,address:settings.address,deliveryFee:settings.deliveryFee,itbisEnabled:settings.itbisEnabled,itbisRate:settings.itbisRate,whatsappMessage:settings.whatsappMessage,businessSlug:settings.businessSlug,brandColor:settings.brandColor,themeMode:settings.themeMode}});
 }));
 app.get("/api/setup/status",asyncRoute(async(req,res)=>{
   const {rows}=await pool.query("SELECT COUNT(*)::int AS count FROM users");res.json({needsSetup:rows[0].count===0});
@@ -462,8 +470,9 @@ app.post("/api/setup",asyncRoute(async(req,res)=>{
   } finally {client.release();}
 }));
 app.post("/api/login",asyncRoute(async(req,res)=>{
-  const username=clean(req.body.username,40).toLowerCase(), password=String(req.body.password||""), pin=String(req.body.pin||"");
-  const {rows}=await pool.query("SELECT * FROM users WHERE username=$1 AND active=TRUE",[username]);const user=rows[0];
+  const login=clean(req.body.email||req.body.username,254).toLowerCase(), password=String(req.body.password||""), pin=String(req.body.pin||"");
+  if(req.body.businessSlug){const settings=await getSettings();if(clean(req.body.businessSlug,60)!==settings.businessSlug) throw fail(404,"Enlace de acceso no válido.");}
+  const {rows}=await pool.query("SELECT * FROM users WHERE (LOWER(username)=$1 OR LOWER(COALESCE(email,''))=$1) AND active=TRUE LIMIT 1",[login]);const user=rows[0];
   const validPassword=!!(user&&password&&await bcrypt.compare(password,user.password_hash));
   const validPin=!!(user&&pin&&user.pin_hash&&await bcrypt.compare(pin,user.pin_hash));
   if(!user||(!validPassword&&!validPin)) throw fail(401,"Usuario o contraseña incorrectos.");
@@ -643,39 +652,44 @@ app.post("/api/admin/inventory/counts",authenticate,requireArea("inventario"),as
 app.get("/api/admin/inventory/counts",authenticate,requireArea("inventario"),asyncRoute(async(req,res)=>{const {rows}=await pool.query("SELECT * FROM inventory_counts ORDER BY created_at DESC LIMIT 100");res.json({counts:rows});}));
 
 app.get("/api/admin/employees",authenticate,requireArea("empleados"),asyncRoute(async(req,res)=>{
-  const {rows}=await pool.query("SELECT id,username,name,phone,role,areas,shift,active,created_at FROM users ORDER BY name");res.json({employees:rows});
+  const {rows}=await pool.query("SELECT id,username,email,name,phone,role,areas,shift,active,created_at FROM users ORDER BY name");res.json({employees:rows});
 }));
 app.post("/api/admin/employees",authenticate,requireArea("empleados"),asyncRoute(async(req,res)=>{
-  const username=clean(req.body.username,40).toLowerCase(),name=clean(req.body.name,100),password=String(req.body.password||""),pin=String(req.body.pin||"");
+  const username=clean(req.body.username,40).toLowerCase(),email=clean(req.body.email,254).toLowerCase(),name=clean(req.body.name,100),password=String(req.body.password||""),pin=String(req.body.pin||"");
   const areas=Array.isArray(req.body.areas)?req.body.areas.filter(a=>AREAS.includes(a)):[];
-  if(!/^[a-z0-9_.-]{3,40}$/.test(username)||name.length<2||password.length<8) throw fail(400,"Usuario inválido, nombre requerido y contraseña de al menos 8 caracteres.");
+  if(!/^[a-z0-9_.-]{3,40}$/.test(username)||!/^\S+@\S+\.\S+$/.test(email)||name.length<2||password.length<8) throw fail(400,"Indica nombre, usuario válido, correo válido y contraseña de al menos 8 caracteres.");
   if(pin&&(pin.length<4||pin.length>8||!Array.from(pin).every(ch=>ch>="0"&&ch<="9"))) throw fail(400,"El PIN debe contener entre 4 y 8 dígitos.");
   const hash=await bcrypt.hash(password,12),pinHash=pin?await bcrypt.hash(pin,10):null;
-  const {rows}=await pool.query("INSERT INTO users(username,name,phone,role,password_hash,pin_hash,areas,shift) VALUES($1,$2,$3,'employee',$4,$5,$6::jsonb,$7) RETURNING id,username,name,phone,role,areas,shift,active",
-    [username,name,clean(req.body.phone,40),hash,pinHash,JSON.stringify(areas),clean(req.body.shift,60)]);
+  const {rows}=await pool.query("INSERT INTO users(username,email,name,phone,role,password_hash,pin_hash,areas,shift) VALUES($1,$2,$3,$4,'employee',$5,$6,$7::jsonb,$8) RETURNING id,username,email,name,phone,role,areas,shift,active",
+    [username,email,name,clean(req.body.phone,40),hash,pinHash,JSON.stringify(areas),clean(req.body.shift,60)]);
   res.status(201).json({employee:rows[0]});
 }));
 app.put("/api/admin/employees/:id",authenticate,requireArea("empleados"),asyncRoute(async(req,res)=>{
   const id=Number(req.params.id);if(id===Number(req.user.id)&&req.body.active===false) throw fail(400,"No puedes desactivar tu propio usuario.");
   const areas=Array.isArray(req.body.areas)?req.body.areas.filter(a=>AREAS.includes(a)):[];
+  const email=clean(req.body.email,254).toLowerCase();
+  if(!/^\S+@\S+\.\S+$/.test(email)) throw fail(400,"Indica un correo electrónico válido.");
   const password=String(req.body.password||""),pin=String(req.body.pin||"");
   if(password&&password.length<8) throw fail(400,"La nueva contraseña debe tener al menos 8 caracteres.");
   if(pin&&(pin.length<4||pin.length>8||!Array.from(pin).every(ch=>ch>="0"&&ch<="9"))) throw fail(400,"El PIN debe contener entre 4 y 8 dígitos.");
   const passwordHash=password?await bcrypt.hash(password,12):null;
   const pinHash=pin?await bcrypt.hash(pin,10):null;
-  const {rows}=await pool.query("UPDATE users SET name=$1,phone=$2,areas=$3::jsonb,shift=$4,active=$5,password_hash=COALESCE($6,password_hash),pin_hash=COALESCE($7,pin_hash) WHERE id=$8 AND role<>'admin' RETURNING id,username,name,phone,role,areas,shift,active",
-    [clean(req.body.name,100),clean(req.body.phone,40),JSON.stringify(areas),clean(req.body.shift,60),req.body.active!==false,passwordHash,pinHash,id]);
+  const {rows}=await pool.query("UPDATE users SET email=$1,name=$2,phone=$3,areas=$4::jsonb,shift=$5,active=$6,password_hash=COALESCE($7,password_hash),pin_hash=COALESCE($8,pin_hash) WHERE id=$9 AND role<>'admin' RETURNING id,username,email,name,phone,role,areas,shift,active",
+    [email,clean(req.body.name,100),clean(req.body.phone,40),JSON.stringify(areas),clean(req.body.shift,60),req.body.active!==false,passwordHash,pinHash,id]);
   if(!rows[0]) throw fail(404,"Empleado no encontrado o no editable.");res.json({employee:rows[0]});
 }));
 
 app.get("/api/admin/settings",authenticate,requireArea("configuracion"),asyncRoute(async(req,res)=>res.json({settings:await getSettings()})));
 app.put("/api/admin/settings",authenticate,requireArea("configuracion"),asyncRoute(async(req,res)=>{
-  const allowed=["businessName","rnc","phone","whatsapp","address","deliveryFee","itbisEnabled","itbisRate","whatsappMessage"],values={};
+  const allowed=["businessName","rnc","phone","whatsapp","address","deliveryFee","itbisEnabled","itbisRate","whatsappMessage","businessSlug","brandColor","themeMode"],values={};
   for(const key of allowed) if(Object.prototype.hasOwnProperty.call(req.body,key)) values[key]=req.body[key];
   if(values.deliveryFee!==undefined) values.deliveryFee=Math.max(0,money(values.deliveryFee));
   if(values.itbisRate!==undefined) values.itbisRate=Math.min(100,Math.max(0,n(values.itbisRate)));
   if(values.businessName!==undefined) values.businessName=clean(values.businessName,120);
   if(values.whatsapp!==undefined) values.whatsapp=clean(values.whatsapp,30);
+  if(values.businessSlug!==undefined){values.businessSlug=clean(values.businessSlug,60).toLowerCase().replace(/[^a-z0-9-]/g,"-").replace(/-+/g,"-").replace(/^-|-$/g,"");if(values.businessSlug.length<3) throw fail(400,"El enlace corto debe tener al menos 3 caracteres.");}
+  if(values.brandColor!==undefined&&!/^#[0-9a-fA-F]{6}$/.test(values.brandColor)) throw fail(400,"El color debe ser hexadecimal, por ejemplo #123c2c.");
+  if(values.themeMode!==undefined&&!["light","dark"].includes(values.themeMode)) throw fail(400,"Selecciona un tema válido.");
   for(const [key,value] of Object.entries(values)) await pool.query("INSERT INTO settings(key,value) VALUES($1,$2::jsonb) ON CONFLICT(key) DO UPDATE SET value=EXCLUDED.value",[key,JSON.stringify(value)]);
   res.json({settings:await getSettings()});
 }));
