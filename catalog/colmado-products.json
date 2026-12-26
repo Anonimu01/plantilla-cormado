@@ -637,10 +637,10 @@
     "low_stock": 5,
     "family_key": "arroz-la-garza",
     "family_name": "Arroz La Garza",
-    "variant_label": "paquete 5 lb",
-    "image_url": "https://supermercadosnacional.com/media/catalog/product/2/0/2010980-1.jpg",
-    "image_source": "https://supermercadosrd.com/productos/arroz-enriquecido-la-garza/17777",
-    "image_license": "Imagen de producto publicada por comercio minorista; verificar autorización para uso comercial."
+    "variant_label": "Paquete 5 lb",
+    "image_url": "https://wcshop.com.do/uploads/media_67faa4224fc02.png",
+    "image_source": "https://wcshop.com.do/product-detail/arroz-la-garza-premium-5-lbs",
+    "image_license": "Foto real de empaque publicada por fabricante o comercio; verificar permisos de reutilización comercial."
   },
   {
     "catalog_key": "colmado-0041",
@@ -10521,7 +10521,10 @@
     "low_stock": 3,
     "family_key": "arroz-campos",
     "family_name": "Arroz Campos",
-    "variant_label": "paquete 20 lb"
+    "variant_label": "Paquete 20 lb",
+    "image_url": "https://img.plazalama.com.do/bc4e1531-5aa9-4636-dd2a-a41e3ec3df00/base",
+    "image_source": "https://plazalama.com.do/p/arroz-campos-grano-extra-largo-20-lb-7466555001139",
+    "image_license": "Foto real de empaque publicada por fabricante o comercio; verificar permisos de reutilización comercial."
   },
   {
     "catalog_key": "colmado-0646",
@@ -10696,7 +10699,10 @@
     "low_stock": 3,
     "family_key": "arroz-bisono",
     "family_name": "Arroz Bisonó",
-    "variant_label": "paquete 20 lb"
+    "variant_label": "Paquete 20 lb",
+    "image_url": "https://assets-sirenago.s3-us-west-1.amazonaws.com/product/large/00/00/12/62/21512de6966e3e82221c704ef48e2857.png",
+    "image_source": "https://sirena.do/products/index/arroz-bisono-super-selecto-saco-20-lb",
+    "image_license": "Foto real de empaque publicada por fabricante o comercio; verificar permisos de reutilización comercial."
   },
   {
     "catalog_key": "colmado-0656",
@@ -10744,7 +10750,10 @@
     "low_stock": 3,
     "family_key": "arroz-pimco",
     "family_name": "Arroz Pimco",
-    "variant_label": "paquete 5 lb"
+    "variant_label": "Paquete 5 lb",
+    "image_url": "https://supermercadosnacional.com/media/catalog/product/2/0/2011327-1.jpg",
+    "image_source": "https://supermercadosrd.com/productos/arroz-selecto-pimco/17842",
+    "image_license": "Foto real de empaque publicada por fabricante o comercio; verificar permisos de reutilización comercial."
   },
   {
     "catalog_key": "colmado-0659",
