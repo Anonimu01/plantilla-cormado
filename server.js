@@ -368,7 +368,9 @@ async function findBusinessBySlug(slug) {
 }
 const bindPublicBusiness=(paramName="slug")=>asyncRoute(async(req,res,next)=>{
   const business=await findBusinessBySlug(req.params[paramName]);
-  if(!business||!business.active||!business.published)throw fail(404,"Este catálogo no está publicado o el enlace no existe.");
+  const session=readSession(req.cookies.colmado_session);
+  const ownPreview=session?.businessId===Number(business?.id);
+  if(!business||!business.active||(!business.published&&!ownPreview))throw fail(404,"Este catálogo no está publicado o el enlace no existe.");
   req.business=business;
   tenantContext.run({businessId:Number(business.id)},()=>next());
 });
@@ -466,7 +468,7 @@ app.get("/api/health",asyncRoute(async(req,res)=>{await pool.query("SELECT 1");r
 async function sendPublicCatalog(req,res) {
   const session=readSession(req.cookies.colmado_session);
   const currentBusinessId=Number(req.business?.id||req.businessId||tenantContext.getStore()?.businessId||0);
-  const includePreview=req.query.preview==="true" && session?.businessId===currentBusinessId;
+  const includePreview=session?.businessId===currentBusinessId;
   const catalogSettings=await getSettings();
   if(!includePreview && catalogSettings.catalogPublished===false)throw fail(404,"Este catálogo todavía no está publicado.");
   const productFilter=includePreview?"":"WHERE active=TRUE ";
