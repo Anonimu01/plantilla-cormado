@@ -550,7 +550,12 @@ async function submitSettings(event) {
       whatsappMessage:fd.get("whatsappMessage"),itbisEnabled:fd.get("itbisEnabled")==="on",
       businessSlug:fd.get("businessSlug"),brandColor:fd.get("brandColor"),themeMode:fd.get("themeMode")
     });
-    state.settings={...state.settings,...result.settings};applyBrandTheme(state.settings);toast("Configuración actualizada.");
+    state.settings={...state.settings,...result.settings};applyBrandTheme(state.settings);
+    const adminLogo=$("#admin-business-logo"),adminMark=$("#admin-brand-mark");
+    if(adminLogo){adminLogo.hidden=!state.settings.logoUrl;adminLogo.src=state.settings.logoUrl||"";}
+    if(adminMark)adminMark.hidden=Boolean(state.settings.logoUrl);
+    await renderAdminView("configuracion");
+    toast("Configuración actualizada.");
   }catch(error){toast(error.message,true);}
 }
 async function submitInventory(event) {
@@ -688,6 +693,11 @@ document.addEventListener("change",async event=>{
   }
 });
 document.addEventListener("input",event=>{
+  if(event.target.matches('#settings-form input[name="businessName"]')){
+    const slugInput=$('#settings-form input[name="businessSlug"]');
+    if(slugInput&&!slugInput.dataset.manual)slugInput.value=String(event.target.value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,60);
+  }
+  if(event.target.matches('#settings-form input[name="businessSlug"]'))event.target.dataset.manual="true";
   if(event.target.id==="product-search"){state.search=event.target.value;renderCatalog();}
   if(event.target.id==="catalog-template-search"){
     const term=event.target.value.trim().toLowerCase();
