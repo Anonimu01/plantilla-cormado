@@ -481,7 +481,7 @@ async function sendPublicCatalog(req,res) {
     pool.query("SELECT id,name,category,sku,description,image_url,image_source,image_license,family_key,family_name,variant_label,modes,price_lb,price_detail,price_unit,detail_label,unit_label,amount_min,amount_increment,amount_base_unit,stock,low_stock,offer_price,offer_start,offer_end,active FROM products "+productFilter+"ORDER BY category,family_name,variant_label,name"),
     getSettings()
   ]);
-  res.json({products:rows,settings:{businessName:settings.businessName,logoUrl:settings.logoUrl,whatsapp:settings.whatsapp,phone:settings.phone,address:settings.address,deliveryFee:settings.deliveryFee,itbisEnabled:settings.itbisEnabled,itbisRate:settings.itbisRate,whatsappMessage:settings.whatsappMessage,businessSlug:settings.businessSlug,brandColor:settings.brandColor,themeMode:settings.themeMode}});
+  res.json({products:rows,settings:{businessName:req.business?.name||settings.businessName,logoUrl:req.business?.logo_url||settings.logoUrl,whatsapp:settings.whatsapp,phone:settings.phone,address:settings.address,deliveryFee:settings.deliveryFee,itbisEnabled:settings.itbisEnabled,itbisRate:settings.itbisRate,whatsappMessage:settings.whatsappMessage,businessSlug:req.business?.slug||settings.businessSlug,brandColor:settings.brandColor,themeMode:settings.themeMode}});
 }
 app.get("/api/public/catalog/:slug",bindPublicBusiness("slug"),asyncRoute(sendPublicCatalog));
 app.get("/api/public/catalog",authenticate,asyncRoute(sendPublicCatalog));
