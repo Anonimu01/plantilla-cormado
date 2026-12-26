@@ -365,7 +365,8 @@ async function customerLogout(){
 }
 async function sendOrder(event) {
   event.preventDefault();
-  if(!state.cart.length) return toast("Agrega productos antes de enviar.",true);\n  if(!customerProfile){openModal("customer-auth-modal");return toast("Inicia sesión o crea tu cuenta en este colmado.",true);}
+  if(!state.cart.length) return toast("Agrega productos antes de enviar.",true);
+  if(!customerProfile){openModal("customer-auth-modal");return toast("Inicia sesión o crea tu cuenta en este colmado.",true);}
   const containsAlcohol=state.cart.some(item=>state.products.find(product=>Number(product.id)===Number(item.productId))?.category==="Cervezas");
   if(containsAlcohol&&!$("#age-confirmed").checked) return toast("Debes confirmar que tienes 18 años o más para solicitar cerveza.",true);
   const popup=window.open("about:blank","_blank");
@@ -393,7 +394,11 @@ document.addEventListener("click",event=>{
   const productCard=event.target.closest(".product-card");
   if(productCard&&!event.target.closest("button,select,input,a")){const selected=currentFamilyProduct(productCard);if(selected)openProduct(selected.id);return;}
   if(!target)return;
-  if(target.id==="cart-open")return startCheckout();\n  if(target.id==="customer-account-open"){openModal("customer-auth-modal");return;}\n  if(target.id==="customer-login")return customerLogin(false);\n  if(target.id==="customer-register")return customerLogin(true);\n  if(target.id==="customer-logout")return customerLogout();
+  if(target.id==="cart-open")return startCheckout();
+  if(target.id==="customer-account-open"){openModal("customer-auth-modal");return;}
+  if(target.id==="customer-login")return customerLogin(false);
+  if(target.id==="customer-register")return customerLogin(true);
+  if(target.id==="customer-logout")return customerLogout();
   if(target.dataset.category){state.category=target.dataset.category;renderCategories();renderCatalog();return;}
   if(target.dataset.openFamily){const card=target.closest(".family-card"),selected=card&&currentFamilyProduct(card);if(selected)openProduct(selected.id);return;}
   if(target.id==="detail-add"){const p=state.products.find(item=>Number(item.id)===Number($("#detail-variant").value));if(p)addToCart(p.id,$("#detail-mode").value,$("#detail-qty").value);closeModal("product-detail-modal");return;}
