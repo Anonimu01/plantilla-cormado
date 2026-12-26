@@ -13557,8 +13557,8 @@
     "migration_v1_previous_detail_label": "Porción"
   },
   {
-    "catalog_key": "colmado-0653",
-    "sku": "COL-0653",
+    "catalog_key": "colmado-0721",
+    "sku": "COL-0721",
     "name": "Cerveza Presidente caja 24 botellas 12 oz",
     "category": "Cervezas",
     "description": "Caja de 24 unidades de Presidente. Presentación temporal de demostración.",
@@ -13575,11 +13575,13 @@
       "unit"
     ],
     "migration_v1_previous_unit_label": "Funda 5 lb",
-    "migration_v1_previous_detail_label": "Porción"
+    "migration_v1_previous_detail_label": "Porción",
+    "migration_v1_previous_sku": "COL-0653",
+    "migration_v1_previous_catalog_key": "colmado-0653"
   },
   {
-    "catalog_key": "colmado-0654",
-    "sku": "COL-0654",
+    "catalog_key": "colmado-0722",
+    "sku": "COL-0722",
     "name": "Cerveza Presidente Light caja 24 botellas 12 oz",
     "category": "Cervezas",
     "description": "Caja de 24 unidades de Presidente. Presentación temporal de demostración.",
@@ -13596,11 +13598,13 @@
       "unit"
     ],
     "migration_v1_previous_unit_label": "Funda 10 lb",
-    "migration_v1_previous_detail_label": "Porción"
+    "migration_v1_previous_detail_label": "Porción",
+    "migration_v1_previous_sku": "COL-0654",
+    "migration_v1_previous_catalog_key": "colmado-0654"
   },
   {
-    "catalog_key": "colmado-0655",
-    "sku": "COL-0655",
+    "catalog_key": "colmado-0723",
+    "sku": "COL-0723",
     "name": "Cerveza Presidente Jumbo caja 12 botellas 1 litro",
     "category": "Cervezas",
     "description": "Caja de 24 unidades de Presidente. Presentación temporal de demostración.",
@@ -13617,11 +13621,13 @@
       "unit"
     ],
     "migration_v1_previous_unit_label": "Funda 20 lb",
-    "migration_v1_previous_detail_label": "Porción"
+    "migration_v1_previous_detail_label": "Porción",
+    "migration_v1_previous_sku": "COL-0655",
+    "migration_v1_previous_catalog_key": "colmado-0655"
   },
   {
-    "catalog_key": "colmado-0656",
-    "sku": "COL-0656",
+    "catalog_key": "colmado-0724",
+    "sku": "COL-0724",
     "name": "Cerveza Bohemia caja 24 botellas 12 oz",
     "category": "Cervezas",
     "description": "Caja de 24 unidades de Bohemia. Presentación temporal de demostración.",
@@ -13638,11 +13644,13 @@
       "unit"
     ],
     "migration_v1_previous_unit_label": "Saco 50 lb",
-    "migration_v1_previous_detail_label": "Porción"
+    "migration_v1_previous_detail_label": "Porción",
+    "migration_v1_previous_sku": "COL-0656",
+    "migration_v1_previous_catalog_key": "colmado-0656"
   },
   {
-    "catalog_key": "colmado-0657",
-    "sku": "COL-0657",
+    "catalog_key": "colmado-0725",
+    "sku": "COL-0725",
     "name": "Cerveza The One caja 24 botellas 12 oz",
     "category": "Cervezas",
     "description": "Caja de 24 unidades de The. Presentación temporal de demostración.",
@@ -13659,7 +13667,9 @@
       "lb"
     ],
     "migration_v1_previous_unit_label": "A granel · por libra",
-    "migration_v1_previous_detail_label": "Porción"
+    "migration_v1_previous_detail_label": "Porción",
+    "migration_v1_previous_sku": "COL-0657",
+    "migration_v1_previous_catalog_key": "colmado-0657"
   },
   {
     "catalog_key": "colmado-0642",
@@ -13908,8 +13918,8 @@
     "migration_v1_previous_detail_label": "Porción"
   },
   {
-    "catalog_key": "colmado-0653",
-    "sku": "COL-0653",
+    "catalog_key": "colmado-0716",
+    "sku": "COL-0716",
     "name": "Arroz Bisonó paquete 5 lb",
     "category": "Abarrotes y Granos",
     "description": "Arroz Bisonó, presentación funda 5 lb.",
@@ -13917,7 +13927,7 @@
       "unit"
     ],
     "detail_label": "Porción",
-    "unit_label": "Caja (24 botellas)",
+    "unit_label": "Paquete (5 lb)",
     "low_stock": 3,
     "family_key": "arroz-bisono",
     "family_name": "Arroz Bisonó",
@@ -13929,11 +13939,13 @@
       "unit"
     ],
     "migration_v1_previous_unit_label": "Funda 5 lb",
-    "migration_v1_previous_detail_label": "Porción"
+    "migration_v1_previous_detail_label": "Porción",
+    "migration_v1_previous_sku": "COL-0653",
+    "migration_v1_previous_catalog_key": "colmado-0653"
   },
   {
-    "catalog_key": "colmado-0654",
-    "sku": "COL-0654",
+    "catalog_key": "colmado-0717",
+    "sku": "COL-0717",
     "name": "Arroz Bisonó paquete 10 lb",
     "category": "Abarrotes y Granos",
     "description": "Arroz Bisonó, presentación funda 10 lb.",
@@ -13941,7 +13953,7 @@
       "unit"
     ],
     "detail_label": "Porción",
-    "unit_label": "Caja (24 botellas)",
+    "unit_label": "Paquete (10 lb)",
     "low_stock": 3,
     "family_key": "arroz-bisono",
     "family_name": "Arroz Bisonó",
@@ -13953,11 +13965,13 @@
       "unit"
     ],
     "migration_v1_previous_unit_label": "Funda 10 lb",
-    "migration_v1_previous_detail_label": "Porción"
+    "migration_v1_previous_detail_label": "Porción",
+    "migration_v1_previous_sku": "COL-0654",
+    "migration_v1_previous_catalog_key": "colmado-0654"
   },
   {
-    "catalog_key": "colmado-0655",
-    "sku": "COL-0655",
+    "catalog_key": "colmado-0718",
+    "sku": "COL-0718",
     "name": "Arroz Bisonó paquete 20 lb",
     "category": "Abarrotes y Granos",
     "description": "Arroz Bisonó, presentación funda 20 lb.",
@@ -13965,7 +13979,7 @@
       "unit"
     ],
     "detail_label": "Porción",
-    "unit_label": "Caja (12 botellas)",
+    "unit_label": "Paquete (20 lb)",
     "low_stock": 3,
     "family_key": "arroz-bisono",
     "family_name": "Arroz Bisonó",
@@ -13977,11 +13991,13 @@
       "unit"
     ],
     "migration_v1_previous_unit_label": "Funda 20 lb",
-    "migration_v1_previous_detail_label": "Porción"
+    "migration_v1_previous_detail_label": "Porción",
+    "migration_v1_previous_sku": "COL-0655",
+    "migration_v1_previous_catalog_key": "colmado-0655"
   },
   {
-    "catalog_key": "colmado-0656",
-    "sku": "COL-0656",
+    "catalog_key": "colmado-0719",
+    "sku": "COL-0719",
     "name": "Arroz Bisonó saco 50 lb",
     "category": "Abarrotes y Granos",
     "description": "Arroz Bisonó, presentación saco 50 lb.",
@@ -13989,7 +14005,7 @@
       "unit"
     ],
     "detail_label": "Porción",
-    "unit_label": "Caja (24 botellas)",
+    "unit_label": "Saco (50 lb)",
     "low_stock": 3,
     "family_key": "arroz-bisono",
     "family_name": "Arroz Bisonó",
@@ -13998,11 +14014,13 @@
       "unit"
     ],
     "migration_v1_previous_unit_label": "Saco 50 lb",
-    "migration_v1_previous_detail_label": "Porción"
+    "migration_v1_previous_detail_label": "Porción",
+    "migration_v1_previous_sku": "COL-0656",
+    "migration_v1_previous_catalog_key": "colmado-0656"
   },
   {
-    "catalog_key": "colmado-0657",
-    "sku": "COL-0657",
+    "catalog_key": "colmado-0720",
+    "sku": "COL-0720",
     "name": "Arroz Bisonó a granel",
     "category": "Abarrotes y Granos",
     "description": "Arroz Bisonó, presentación a granel · por libra.",
@@ -14010,7 +14028,7 @@
       "lb"
     ],
     "detail_label": "Porción",
-    "unit_label": "Caja (24 botellas)",
+    "unit_label": "Libra",
     "low_stock": 5,
     "family_key": "arroz-bisono",
     "family_name": "Arroz Bisonó",
@@ -14019,7 +14037,9 @@
       "lb"
     ],
     "migration_v1_previous_unit_label": "A granel · por libra",
-    "migration_v1_previous_detail_label": "Porción"
+    "migration_v1_previous_detail_label": "Porción",
+    "migration_v1_previous_sku": "COL-0657",
+    "migration_v1_previous_catalog_key": "colmado-0657"
   },
   {
     "catalog_key": "colmado-0658",
