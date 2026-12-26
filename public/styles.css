@@ -104,3 +104,11 @@ h1,h2,h3,h4,strong{font-family:Manrope,sans-serif}h1,h2,h3,p{margin-top:0}h1{let
 @media(max-width:620px){.detail-photo .catalog-reference-photo{min-height:190px}}
 
 .image-license-caption{display:block;margin-top:5px;text-align:center;font-size:9px;line-height:1.35;color:var(--muted)}.admin-product-photo{display:flex;flex-direction:column;align-items:center;gap:5px}.admin-product-photo img{max-width:100%;max-height:220px;object-fit:contain}.product-placeholder small{display:block;margin-top:5px;font-size:8px;text-align:center}
+
+/* Interruptor de disponibilidad por producto */
+.availability-switch{display:inline-flex;align-items:center;gap:8px;position:relative;border:1px solid var(--border);border-radius:999px;padding:6px 10px;background:var(--surface-2);color:var(--muted);font:inherit;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
+.availability-switch::before{content:"";width:28px;height:16px;border-radius:999px;background:#9ca3af;display:block;transition:background .18s ease}
+.availability-switch-knob{position:absolute;left:12px;width:12px;height:12px;border-radius:50%;background:white;transition:transform .18s ease}
+.availability-switch.is-on{color:var(--success,#16834a);border-color:rgba(22,131,74,.35)}
+.availability-switch.is-on::before{background:#22a06b}
+.availability-switch.is-on .availability-switch-knob{transform:translateX(12px)}
