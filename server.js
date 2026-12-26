@@ -479,7 +479,8 @@ async function sendPublicCatalog(req,res) {
   if(!currentBusinessId)throw fail(404,"No se pudo identificar el colmado de este enlace.");
   const catalogSettings=await getSettings(pool,currentBusinessId);
   if(!includePreview && catalogSettings.catalogPublished===false)throw fail(404,"Este catálogo todavía no está publicado.");
-  const productFilter=includePreview?"":" AND active=TRUE";
+  // El catálogo público también muestra productos inactivos como no disponibles; nunca se habilitan para compra por este cambio.
+  const productFilter="";
   const [{rows},settings]=await Promise.all([
     pool.query("SELECT id,name,category,sku,description,image_url,image_source,image_license,family_key,family_name,variant_label,modes,price_lb,price_detail,price_unit,detail_label,unit_label,amount_min,amount_increment,amount_base_unit,stock,low_stock,offer_price,offer_start,offer_end,active FROM products WHERE business_id=$1"+productFilter+" ORDER BY category,family_name,variant_label,name",[currentBusinessId]),
     getSettings(pool,currentBusinessId)
