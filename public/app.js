@@ -107,6 +107,9 @@ function applyBrandTheme(settings={}) {
     root.style.setProperty("--green-2",settings.brandColor);
   }
   if(/^#[0-9a-f]{6}$/i.test(settings.accentColor||""))root.style.setProperty("--gold",settings.accentColor);
+  if(/^#[0-9a-f]{6}$/i.test(settings.backgroundColor||""))root.style.setProperty("--paper",settings.backgroundColor);
+  if(/^#[0-9a-f]{6}$/i.test(settings.surfaceColor||""))root.style.setProperty("--white",settings.surfaceColor);
+  if(/^#[0-9a-f]{6}$/i.test(settings.textColor||""))root.style.setProperty("--ink",settings.textColor);
   const dark=settings.themeMode==="dark";
   root.dataset.theme=dark?"dark":"light";
   root.classList.toggle("theme-dark",dark);
