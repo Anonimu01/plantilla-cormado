@@ -100,9 +100,20 @@ function getCatalogFamilies() {
     return group;
   }).sort((a,b)=>a.category.localeCompare(b.category,"es")||a.name.localeCompare(b.name,"es"));
 }
+function categoryFallbackImage(product) {
+  const sameFamily=product.family_key&&state.products.find(item=>item.family_key===product.family_key&&item.image_url);
+  const sameCategory=state.products.find(item=>item.category===product.category&&item.image_url);
+  const anyPhoto=state.products.find(item=>item.image_url);
+  return sameFamily?.image_url||sameCategory?.image_url||anyPhoto?.image_url||"";
+}
 function imageMarkup(product) {
-  if(product.image_url) return '<img src="'+esc(product.image_url)+'" alt="'+esc(product.name)+'" loading="lazy" referrerpolicy="no-referrer">';
-  return '<div class="catalog-image-missing"><span>'+(CATEGORY_ICONS[product.category]||"🛍️")+'</span><small>Foto por incorporar</small></div>';
+  const exact=Boolean(product.image_url);
+  const image=product.image_url||categoryFallbackImage(product);
+  if(image) {
+    const tag='<img src="'+esc(image)+'" alt="'+esc(product.name)+(exact?'':' — imagen ilustrativa')+'" loading="lazy" referrerpolicy="no-referrer">';
+    return exact?tag:'<div class="catalog-reference-photo">'+tag+'<small>Imagen ilustrativa</small></div>';
+  }
+  return '<div class="catalog-image-missing"><span>'+(CATEGORY_ICONS[product.category]||"🛍️")+'</span><small>Imagen de referencia</small></div>';
 }
 function currentFamilyProduct(card) {
   const id=Number($(".family-variant",card)?.value||card.dataset.defaultProductId);
@@ -174,7 +185,7 @@ function renderProductDetail(family,productId,quantityValue) {
   state.selectedFamilyKey=family.key;
   const variants=family.items.map(item=>'<option value="'+item.id+'" '+(Number(item.id)===Number(product.id)?"selected":"")+'>'+esc(item.variant_label||item.unit_label||item.name)+'</option>').join("");
   const modes=(product.modes||["unit"]).map(mode=>'<option value="'+esc(mode)+'">'+esc(modeLabel(product,mode))+' · '+fmt(productPrice(product,mode))+'</option>').join("");
-  const photo=product.image_url?'<img src="'+esc(product.image_url)+'" alt="'+esc(product.name)+'" referrerpolicy="no-referrer">':'<div class="catalog-image-missing detail-missing"><span>'+(CATEGORY_ICONS[product.category]||"🛍️")+'</span><small>Foto por incorporar</small></div>';
+  const photo=imageMarkup(product);
   const source=product.image_source?'<a class="image-source-link" href="'+esc(product.image_source)+'" target="_blank" rel="noopener noreferrer">Ver fuente de imagen</a>':"";
   const mode=product.modes?.[0]||"unit";
   const price=productPrice(product,mode);
@@ -216,7 +227,7 @@ function addToCart(productId,mode,qty) {
   if(existing) existing.qty=nextQty;
   else state.cart.push({
     productId:product.id,name:product.name,familyName:product.family_name||product.name,
-    variantLabel:product.variant_label||product.unit_label,image_url:product.image_url||"",
+    variantLabel:product.variant_label||product.unit_label,image_url:product.image_url||categoryFallbackImage(product),image_is_reference:!product.image_url,
     imageSource:product.image_source||"",mode,
     label:mode==="lb"?"lb":mode==="detail"?product.detail_label:product.unit_label,
     qty:amount,unitPrice:productPrice(product,mode)
@@ -234,7 +245,7 @@ function renderCartCount() {$("#cart-count").textContent=state.cart.reduce((sum,
 function openModal(id) {$("#"+id).hidden=false;document.body.style.overflow="hidden";}
 function closeModal(id) {$("#"+id).hidden=true;document.body.style.overflow="";}
 function renderCart() {
-  $("#cart-items").innerHTML=state.cart.length?state.cart.map((item,index)=>`<div class="cart-item"><div class="cart-item-main">${item.image_url?`<img src="${esc(item.image_url)}" alt="${esc(item.name)}">`:`<span class="cart-item-placeholder">🛍️</span>`}<span><strong>${esc(item.familyName||item.name)}</strong><small>${esc(item.variantLabel||item.name)} · ${item.qty} ${esc(item.label)} × ${fmt(item.unitPrice)} c/u</small></span></div><div><strong>${fmt(item.qty*item.unitPrice)}</strong><br><button type="button" data-remove-cart="${index}">Quitar</button></div></div>`).join(""):'<div class="empty-state"><strong>Tu carrito está vacío</strong>Agrega productos del catálogo para continuar.</div>';
+  $("#cart-items").innerHTML=state.cart.length?state.cart.map((item,index)=>`<div class="cart-item"><div class="cart-item-main">${item.image_url?`<img src="${esc(item.image_url)}" alt="${esc(item.name)}">`:`<span class="cart-item-placeholder">🛍️</span>`}<span><strong>${esc(item.familyName||item.name)}</strong><small>${esc(item.variantLabel||item.name)} · ${item.qty} ${esc(item.label)} × ${fmt(item.unitPrice)} c/u</small>${item.image_is_reference?'<small class="image-reference-note">Imagen ilustrativa</small>':""}</span></div><div><strong>${fmt(item.qty*item.unitPrice)}</strong><br><button type="button" data-remove-cart="${index}">Quitar</button></div></div>`).join(""):'<div class="empty-state"><strong>Tu carrito está vacío</strong>Agrega productos del catálogo para continuar.</div>';
   const containsAlcohol=state.cart.some(item=>state.products.find(product=>Number(product.id)===Number(item.productId))?.category==="Cervezas");
   const ageWrap=$("#age-verification-wrap"),ageCheck=$("#age-confirmed");
   ageWrap.hidden=!containsAlcohol;ageCheck.required=containsAlcohol;
