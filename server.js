@@ -298,7 +298,7 @@ async function quoteItems(db,rawItems,lock=false) {
     if (!Array.isArray(p.modes)||!p.modes.includes(mode)) throw fail(400,"Modalidad no válida para "+p.name+".");
     const field=mode==="lb"||mode==="amount"?"price_lb":mode==="detail"?"price_detail":"price_unit";
     const base=n(p[field]); if(base<=0) throw fail(400,"Falta configurar el precio de "+p.name+".");
-    const qty=mode==="amount"?money(requestedAmount/base):requestedQty;
+    const qty=mode==="amount"?Math.round((requestedAmount/base)*1000)/1000:requestedQty;
     if(qty<=0) throw fail(400,"El monto no representa una cantidad válida de "+p.name+".");
     const costField=mode==="lb"||mode==="amount"?"cost_lb":mode==="detail"?"cost_detail":"cost_unit";
     const now=Date.now();
