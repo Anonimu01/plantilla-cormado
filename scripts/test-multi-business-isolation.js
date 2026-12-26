@@ -53,6 +53,14 @@ async function register(slug,label) {
   assert.ok(productsA.data.products.length>=900,"tenant A receives the catalog base");
   assert.equal(productsA.data.products.length,productsB.data.products.length,"both tenants receive independent catalog copies");
 
+  const referenceFields=["catalog_key","name","category","image_url","image_source","image_license","modes","price_lb","price_detail","price_unit","stock","low_stock","active"];
+  const projectCatalog=products=>products.filter(item=>item.catalog_key).map(item=>{
+    const copy={};for(const key of referenceFields)copy[key]=item[key];
+    return copy;
+  }).sort((a,b)=>String(a.catalog_key).localeCompare(String(b.catalog_key)));
+  assert.deepEqual(projectCatalog(productsA.data.products),projectCatalog(productsB.data.products),
+    "each colmado must receive the base catalog with its original statuses, demo stock, prices, modes, and images");
+
   const productBody=(name,sku)=>({
     name,category:"Abarrotes y Granos",sku,description:"Artículo de prueba de aislamiento",
     image_url:"",modes:["unit"],price_unit:50,price_lb:0,price_detail:0,
@@ -72,15 +80,26 @@ async function register(slug,label) {
   assert.ok(bProducts.some(p=>p.id===idB));
   assert.ok(!bProducts.some(p=>p.id===idA),"tenant B must not see tenant A products");
 
+  await call("/api/admin/products/"+idA+"/availability",{method:"PATCH",cookie:cookieA,body:{active:false}});
+  assert.equal((await call("/api/admin/products",{cookie:cookieA})).data.products.find(p=>p.id===idA).active,false,
+    "tenant A can deactivate its own product with the existing control");
+  await call("/api/admin/products/"+idA+"/availability",{method:"PATCH",cookie:cookieA,body:{active:true}});
+  assert.equal((await call("/api/admin/products",{cookie:cookieA})).data.products.find(p=>p.id===idA).active,true,
+    "tenant A can reactivate its own product with the existing control");
+
   await call("/api/admin/products/"+idB,{method:"DELETE",cookie:cookieA,expected:404});
   assert.equal((await call("/api/admin/products",{cookie:cookieB})).data.products.find(p=>p.id===idB).active,true,
     "tenant A must not deactivate tenant B product");
 
-  await call("/api/admin/settings",{method:"PUT",cookie:cookieA,body:{businessName:"Colmado A actualizado",catalogPublished:true}});
+  await call("/api/admin/settings",{method:"PUT",cookie:cookieA,body:{
+    businessName:"Colmado A actualizado",catalogPublished:true,logoUrl:"data:image/png;base64,aGVsbG8="
+  }});
   const settingsA=(await call("/api/admin/settings",{cookie:cookieA})).data.settings;
   const settingsB=(await call("/api/admin/settings",{cookie:cookieB})).data.settings;
   assert.equal(settingsA.businessName,"Colmado A actualizado");
   assert.equal(settingsB.businessName,"Colmado de prueba B","business settings must remain independent");
+  assert.ok(settingsA.logoUrl.startsWith("data:image/png;base64,"),"the owner can save the colmado logo");
+  assert.equal(settingsB.logoUrl||"","", "the logo must not leak to another colmado");
 
   await call("/api/admin/invoices",{method:"POST",cookie:cookieA,expected:201,body:{
     customerName:"Prueba A",discount:0,paymentMethod:"Efectivo",cashReceived:100,
