@@ -18,8 +18,30 @@ const CATEGORY_ICONS = {
 const state = {
   products:[],
   settings:{businessName:"Mi Colmado",deliveryFee:0,itbisEnabled:false,itbisRate:18},
-  category:"Todos",search:"",cart:[],selectedProduct:null,selectedFamilyKey:null,businessSlug:""
+  category:"Todos",search:"",cart:[],selectedProduct:null,selectedFamilyKey:null,businessSlug:"",cartLoadedForSlug:""
 };
+function cartStorageKey(slug=state.businessSlug) {return "colmado_cart:"+String(slug||"").toLowerCase();}
+function saveCart() {
+  if(!state.businessSlug)return;
+  try {localStorage.setItem(cartStorageKey(),JSON.stringify(state.cart));} catch {}
+}
+function restoreCart(slug) {
+  if(state.cartLoadedForSlug===slug)return;
+  state.cart=[];
+  try {
+    const saved=JSON.parse(localStorage.getItem(cartStorageKey(slug))||"[]");
+    if(Array.isArray(saved))state.cart=saved.filter(item=>{
+      const product=state.products.find(p=>Number(p.id)===Number(item.productId));
+      return !!(product&&product.active===true&&(product.modes||[]).includes(item.mode)&&num(item.qty)>0);
+    }).map(item=>{
+      const product=state.products.find(p=>Number(p.id)===Number(item.productId));
+      return {...item,name:product.name,familyName:product.family_name||product.name,variantLabel:product.variant_label||product.unit_label,image_url:product.image_url||"",imageSource:product.image_source||"",unitPrice:productPrice(product,item.mode)};
+    });
+  } catch {state.cart=[];}
+  state.cartLoadedForSlug=slug;
+  saveCart();
+  renderCartCount();
+}
 const fmt = (value) => new Intl.NumberFormat("es-DO",{style:"currency",currency:"DOP",minimumFractionDigits:2}).format(Number(value)||0);
 const num = (value) => Number.isFinite(Number(value)) ? Number(value) : 0;
 const esc = (value) => String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
@@ -81,6 +103,7 @@ async function loadCatalog() {
   const data=await api("/api/public/catalog/"+encodeURIComponent(businessSlug));
   state.products=data.products||[];
   state.settings={...state.settings,...data.settings};
+  restoreCart(businessSlug);
   applyBrandTheme(state.settings);
   $("#alcohol-legal-note").hidden=!state.products.some(product=>product.category==="Cervezas");
   $("#brand-name").textContent=state.settings.businessName||"Mi Colmado";
@@ -274,6 +297,7 @@ function addToCart(productId,mode,qty) {
     label:mode==="amount"?"lb":mode==="lb"?"lb":mode==="detail"?product.detail_label:product.unit_label,
     qty:mode==="amount"?stockQty:amount,unitPrice:productPrice(product,mode)
   });
+  saveCart();
   renderCartCount();
   toast("Producto agregado al carrito.");
 }
@@ -315,7 +339,7 @@ async function sendOrder(event) {
       items:state.cart.map(item=>({productId:item.productId,mode:item.mode,qty:item.qty}))
     };
     const result=await post("/api/public/orders/"+encodeURIComponent(state.businessSlug),body);
-    state.cart=[];renderCartCount();renderCart();closeModal("cart-modal");
+    state.cart=[];saveCart();renderCartCount();renderCart();closeModal("cart-modal");
     toast("Pedido #"+result.order.id+" registrado en el sistema.");
     if(result.whatsappUrl&&popup) popup.location=result.whatsappUrl;
     else {if(popup)popup.close();toast("Pedido guardado. El colmado debe configurar su WhatsApp para enviar el mensaje.",true);}
@@ -335,7 +359,7 @@ document.addEventListener("click",event=>{
     const card=target.closest(".product-card");
     addToCart(target.dataset.addProduct,$(".catalog-mode",card).value,$(".catalog-qty",card).value);return;
   }
-  if(target.dataset.removeCart!==undefined){state.cart.splice(Number(target.dataset.removeCart),1);renderCartCount();renderCart();return;}
+  if(target.dataset.removeCart!==undefined){state.cart.splice(Number(target.dataset.removeCart),1);saveCart();renderCartCount();renderCart();return;}
   if(target.dataset.closeModal){closeModal(target.dataset.closeModal);return;}
 });
 document.addEventListener("change",event=>{
