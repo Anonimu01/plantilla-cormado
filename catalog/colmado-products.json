@@ -1515,7 +1515,10 @@
     "low_stock": 5,
     "family_key": "sku-colmado-0093",
     "family_name": "Muslos de pollo",
-    "variant_label": "Libra"
+    "variant_label": "Libra",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/74/Chicken_drumsticks_and_legs.jpg",
+    "image_source": "https://commons.wikimedia.org/wiki/File:Chicken_drumsticks_and_legs.jpg",
+    "image_license": "CC0 1.0; autor: Harald the Bard; fuente: https://commons.wikimedia.org/wiki/File:Chicken_drumsticks_and_legs.jpg; licencia: https://creativecommons.org/publicdomain/zero/1.0/"
   },
   {
     "catalog_key": "colmado-0094",
@@ -1547,7 +1550,10 @@
     "low_stock": 5,
     "family_key": "sku-colmado-0095",
     "family_name": "Alas de pollo",
-    "variant_label": "Libra"
+    "variant_label": "Libra",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/8c/Raw_chicken_wings.jpg",
+    "image_source": "https://commons.wikimedia.org/wiki/File:Raw_chicken_wings.jpg",
+    "image_license": "CC BY-SA 3.0; autor: ProjectManhattan; fuente: https://commons.wikimedia.org/wiki/File:Raw_chicken_wings.jpg; licencia: https://creativecommons.org/licenses/by-sa/3.0/"
   },
   {
     "catalog_key": "colmado-0096",
@@ -1636,7 +1642,10 @@
     "low_stock": 5,
     "family_key": "sku-colmado-0100",
     "family_name": "Costilla de res",
-    "variant_label": "Libra"
+    "variant_label": "Libra",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Bone-in_chuck_short_ribs.jpg",
+    "image_source": "https://commons.wikimedia.org/wiki/File:Bone-in_chuck_short_ribs.jpg",
+    "image_license": "CC BY-SA 2.0; autor: Tim Evanson; fuente: https://commons.wikimedia.org/wiki/File:Bone-in_chuck_short_ribs.jpg; licencia: https://creativecommons.org/licenses/by-sa/2.0/"
   },
   {
     "catalog_key": "colmado-0101",
@@ -1652,7 +1661,10 @@
     "low_stock": 5,
     "family_key": "sku-colmado-0101",
     "family_name": "Hígado de res",
-    "variant_label": "Libra"
+    "variant_label": "Libra",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/67/Beef%2BLiver.jpg",
+    "image_source": "https://commons.wikimedia.org/wiki/File:Beef%2BLiver.jpg",
+    "image_license": "CC0 1.0; autor: Unknown; source clawsnpaws.com; fuente: https://commons.wikimedia.org/wiki/File:Beef%2BLiver.jpg; licencia: https://creativecommons.org/publicdomain/zero/1.0/"
   },
   {
     "catalog_key": "colmado-0102",
@@ -1668,7 +1680,10 @@
     "low_stock": 5,
     "family_key": "sku-colmado-0102",
     "family_name": "Chuleta de cerdo",
-    "variant_label": "Libra"
+    "variant_label": "Libra",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Close-up_of_raw_pork_chops_on_a_wooden_cutting_board_with_fresh_herbs_ready_for_cooking.jpg/3840px-Close-up_of_raw_pork_chops_on_a_wooden_cutting_board_with_fresh_herbs_ready_for_cooking.jpg",
+    "image_source": "https://commons.wikimedia.org/wiki/File:Close-up_of_raw_pork_chops_on_a_wooden_cutting_board_with_fresh_herbs_ready_for_cooking.jpg",
+    "image_license": "CC BY 2.0; autor: Shixart1985; fuente: https://commons.wikimedia.org/wiki/File:Close-up_of_raw_pork_chops_on_a_wooden_cutting_board_with_fresh_herbs_ready_for_cooking.jpg; licencia: https://creativecommons.org/licenses/by/2.0/"
   },
   {
     "catalog_key": "colmado-0103",
@@ -1703,7 +1718,10 @@
     "low_stock": 5,
     "family_key": "sku-colmado-0104",
     "family_name": "Carne de cerdo para guisar",
-    "variant_label": "Libra"
+    "variant_label": "Libra",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/b/b5/Pork_meat_in_Cienfuegos.jpg",
+    "image_source": "https://commons.wikimedia.org/wiki/File:Pork_meat_in_Cienfuegos.jpg",
+    "image_license": "CC0 1.0; autor: Dudva; fuente: https://commons.wikimedia.org/wiki/File:Pork_meat_in_Cienfuegos.jpg; licencia: https://creativecommons.org/publicdomain/zero/1.0/"
   },
   {
     "catalog_key": "colmado-0105",
@@ -1719,7 +1737,10 @@
     "low_stock": 5,
     "family_key": "carne-longaniza",
     "family_name": "Longaniza",
-    "variant_label": "fresca"
+    "variant_label": "fresca",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/d9/Lucban_Longganisa.jpg",
+    "image_source": "https://commons.wikimedia.org/wiki/File:Lucban_Longganisa.jpg",
+    "image_license": "CC BY-SA 4.0; autor: EMMAN A. FORONDA; fuente: https://commons.wikimedia.org/wiki/File:Lucban_Longganisa.jpg; licencia: https://creativecommons.org/licenses/by-sa/4.0/"
   },
   {
     "catalog_key": "colmado-0106",
@@ -1735,7 +1756,10 @@
     "low_stock": 5,
     "family_key": "sku-colmado-0106",
     "family_name": "Chorizo parrillero",
-    "variant_label": "Libra"
+    "variant_label": "Libra",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/4/42/ChorizoDeMacao.jpg",
+    "image_source": "https://commons.wikimedia.org/wiki/File:ChorizoDeMacao.jpg",
+    "image_license": "CC0 1.0; autor: Markoolio97; fuente: https://commons.wikimedia.org/wiki/File:ChorizoDeMacao.jpg; licencia: https://creativecommons.org/publicdomain/zero/1.0/"
   },
   {
     "catalog_key": "colmado-0107",
