@@ -102,3 +102,5 @@ h1,h2,h3,h4,strong{font-family:Manrope,sans-serif}h1,h2,h3,p{margin-top:0}h1{let
 .catalog-setup-product>span:last-child{min-width:0}
 .image-reference-note{color:#788276!important;font-size:9px!important;font-style:italic}
 @media(max-width:620px){.detail-photo .catalog-reference-photo{min-height:190px}}
+
+.image-license-caption{display:block;margin-top:5px;text-align:center;font-size:9px;line-height:1.35;color:var(--muted)}.admin-product-photo{display:flex;flex-direction:column;align-items:center;gap:5px}.admin-product-photo img{max-width:100%;max-height:220px;object-fit:contain}.product-placeholder small{display:block;margin-top:5px;font-size:8px;text-align:center}
