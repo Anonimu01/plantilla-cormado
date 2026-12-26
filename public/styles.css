@@ -129,3 +129,26 @@ h1,h2,h3,h4,strong{font-family:Manrope,sans-serif}h1,h2,h3,p{margin-top:0}h1{let
 .register-card .form-stack{gap:13px}
 .register-card .form-two{align-items:start}
 @media(max-width:680px){.register-card{padding:24px}.register-card .form-two{grid-template-columns:1fr}.admin-brand-logo,.brand-logo{width:36px;height:36px}}
+
+
+/* Refuerzo de visualizacion del catalogo publico en telefonos */
+@media (max-width: 760px) {
+  #public-view #product-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    align-items: stretch;
+    width: 100%;
+    min-height: 1px;
+    gap: 10px;
+  }
+  #public-view #product-grid > .family-card {
+    display: flex !important;
+    min-width: 0;
+    width: 100%;
+  }
+}
+@media (max-width: 360px) {
+  #public-view #product-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
