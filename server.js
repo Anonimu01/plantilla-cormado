@@ -163,14 +163,12 @@ async function initDatabase() {
     CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value JSONB NOT NULL);
   `);
   await pool.query("ALTER TABLE users ADD COLUMN IF NOT EXISTS email TEXT");
-  await pool.query("CREATE UNIQUE INDEX IF NOT EXISTS users_email_unique_idx ON users(LOWER(email)) WHERE email IS NOT NULL AND email <> ''");
   await pool.query("ALTER TABLE products ADD COLUMN IF NOT EXISTS catalog_key TEXT");
   await pool.query("ALTER TABLE products ADD COLUMN IF NOT EXISTS family_key TEXT");
   await pool.query("ALTER TABLE products ADD COLUMN IF NOT EXISTS family_name TEXT NOT NULL DEFAULT ''");
   await pool.query("ALTER TABLE products ADD COLUMN IF NOT EXISTS variant_label TEXT NOT NULL DEFAULT ''");
   await pool.query("ALTER TABLE products ADD COLUMN IF NOT EXISTS image_source TEXT NOT NULL DEFAULT ''");
   await pool.query("ALTER TABLE products ADD COLUMN IF NOT EXISTS image_license TEXT NOT NULL DEFAULT ''");
-  await pool.query("CREATE UNIQUE INDEX IF NOT EXISTS products_catalog_key_idx ON products(catalog_key) WHERE catalog_key IS NOT NULL");
   await pool.query("ALTER TABLE products ADD COLUMN IF NOT EXISTS cost_price NUMERIC(12,2) NOT NULL DEFAULT 0");
   await pool.query("ALTER TABLE products ADD COLUMN IF NOT EXISTS cost_lb NUMERIC(12,2) NOT NULL DEFAULT 0");
   await pool.query("ALTER TABLE products ADD COLUMN IF NOT EXISTS cost_detail NUMERIC(12,2) NOT NULL DEFAULT 0");
