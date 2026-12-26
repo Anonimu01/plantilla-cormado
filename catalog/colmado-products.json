@@ -10950,5 +10950,100 @@
     "family_key": "papel-higienico-lider",
     "family_name": "Papel higiénico Líder",
     "variant_label": "Paquete 4 rollos"
+  },
+  {
+    "catalog_key": "colmado-0675",
+    "sku": "COL-0675",
+    "name": "Platanitos Soldanza saladitos 71 g",
+    "category": "Snacks y Dulces",
+    "description": "Hojuelas de plátano Soldanza ligeramente saladas, funda de 71 gramos.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Funda 71 g",
+    "low_stock": 2,
+    "image_url": "https://img.plazalama.com.do/cdn-cgi/imagedelivery/sGmYOLqUIPM1LW64nOGaRw/8afb7abf-105c-40e8-3d15-f02da405ce00/base",
+    "image_source": "https://supermercadosrd.com/productos/soldanza-platanitos/19691",
+    "image_license": "Foto real publicada por fabricante o comercio; verificar permisos de reutilización comercial.",
+    "family_key": "snack-platanitos-soldanza",
+    "family_name": "Snack Platanitos Soldanza",
+    "variant_label": "Saladitos · funda 71 g"
+  },
+  {
+    "catalog_key": "colmado-0676",
+    "sku": "COL-0676",
+    "name": "Galletas Guarina de leche 45 g",
+    "category": "Panadería y Desayuno",
+    "description": "Galletas dulces Guarina sabor leche, paquete individual de 45 gramos.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Paquete 45 g",
+    "low_stock": 2,
+    "image_url": "https://i5.walmartimages.com/seo/4-Set-Guarina-Galletas-YPF5-nbsp-Dulces-Ideal-con-Leche-Sweet-Crackers-Contains-Wheat-Milk-and-Soy-45g-1-4-Ounce_295972a0-55d8-4606-b198-5c9ffa036adf.5b67f033b3e207cf77f8af727686e5ea.jpeg",
+    "image_source": "https://business.walmart.com/ip/4-Set-Guarina-Galletas-YPF5-nbsp-Dulces-Ideal-con-Leche-Sweet-Crackers-Contains-Wheat-Milk-and-Soy-45g-1-4-Ounce/14755108925",
+    "image_license": "Foto real publicada por fabricante o comercio; verificar permisos de reutilización comercial.",
+    "family_key": "galletas-guarina-leche",
+    "family_name": "Galletas Guarina Leche",
+    "variant_label": "Paquete 45 g"
+  },
+  {
+    "catalog_key": "colmado-0677",
+    "sku": "COL-0677",
+    "name": "Jabón antibacterial Protex Balance Saludable 90 g",
+    "category": "Cuidado Personal y Bebé",
+    "description": "Jabón en barra antibacterial Protex Balance Saludable, contenido de 90 gramos.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Barra 90 g",
+    "low_stock": 2,
+    "image_url": "https://io.convertiez.com.br/m/drogariaveracruz/shop/products/images/17182/big/sabonete-em-barra-protex-balance-saudavel-90g_12427.png",
+    "image_source": "https://www.drogariaveracruz.com.br/sabonete-em-barra-protex-balance-saudavel-90g/p",
+    "image_license": "Foto real publicada por fabricante o comercio; verificar permisos de reutilización comercial.",
+    "family_key": "jabon-protex-balance",
+    "family_name": "Jabon Protex Balance",
+    "variant_label": "Barra 90 g"
+  },
+  {
+    "catalog_key": "colmado-0678",
+    "sku": "COL-0678",
+    "name": "Desodorante Nivea Fresh Natural roll-on 50 ml",
+    "category": "Cuidado Personal y Bebé",
+    "description": "Desodorante antitranspirante Nivea Fresh Natural roll-on, envase de 50 ml.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Roll-on 50 ml",
+    "low_stock": 2,
+    "image_url": "https://drogariasp.vteximg.com.br/arquivos/ids/581263-1000-1000/208396---desodorante-nivea-roll-on-feminino-fresh-50ml.jpg?v=637838141035570000",
+    "image_source": "https://www.drogariasaopaulo.com.br/desodorante-nivea-feminino-fresh-roll-on-50ml-/p",
+    "image_license": "Foto real publicada por fabricante o comercio; verificar permisos de reutilización comercial.",
+    "family_key": "desodorante-nivea-fresh",
+    "family_name": "Desodorante Nivea Fresh",
+    "variant_label": "Roll-on 50 ml"
+  },
+  {
+    "catalog_key": "colmado-0679",
+    "sku": "COL-0679",
+    "name": "Pechuga de pollo congelada Ariztía 1 kg",
+    "category": "Congelados y Helados",
+    "description": "Pechuga de pollo Ariztía sin piel y deshuesada, bolsa de 1 kilogramo.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Bolsa 1 kg",
+    "low_stock": 2,
+    "image_url": "https://hebmx.vtexassets.com/arquivos/ids/779871/medias-pechugas-bolsa-d.jpg?v=638521836994170000",
+    "image_source": "https://www.heb.com.mx/ariztia-medias-pechugas-bolsa-d-pollo-s-h-y-s-1-pz-264896/p",
+    "image_license": "Foto real publicada por fabricante o comercio; verificar permisos de reutilización comercial.",
+    "family_key": "pollo-ariztia-congelado",
+    "family_name": "Pollo Ariztia Congelado",
+    "variant_label": "Bolsa 1 kg"
   }
 ]
