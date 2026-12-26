@@ -170,6 +170,30 @@ async function initDatabase() {
     CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value JSONB NOT NULL);
   `);
   await pool.query("ALTER TABLE users ADD COLUMN IF NOT EXISTS email TEXT");
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS customers (
+      id BIGSERIAL PRIMARY KEY,
+      business_id BIGINT NOT NULL REFERENCES businesses(id) ON DELETE CASCADE,
+      name TEXT NOT NULL,
+      email TEXT NOT NULL,
+      phone TEXT NOT NULL,
+      password_hash TEXT NOT NULL,
+      address TEXT NOT NULL DEFAULT '',
+      sector TEXT NOT NULL DEFAULT '',
+      active BOOLEAN NOT NULL DEFAULT TRUE,
+      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+      updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
+    CREATE UNIQUE INDEX IF NOT EXISTS customers_business_email_unique_idx ON customers(business_id,lower(email));
+    CREATE INDEX IF NOT EXISTS customers_business_idx ON customers(business_id);
+    ALTER TABLE customers ENABLE ROW LEVEL SECURITY;
+    ALTER TABLE customers FORCE ROW LEVEL SECURITY;
+    DROP POLICY IF EXISTS tenant_isolation ON customers;
+    CREATE POLICY tenant_isolation ON customers
+      USING (business_id=NULLIF(current_setting('app.business_id',true),'')::bigint)
+      WITH CHECK (business_id=NULLIF(current_setting('app.business_id',true),'')::bigint);
+  `);
+
   await pool.query("ALTER TABLE products ADD COLUMN IF NOT EXISTS catalog_key TEXT");
   await pool.query("ALTER TABLE products ADD COLUMN IF NOT EXISTS family_key TEXT");
   await pool.query("ALTER TABLE products ADD COLUMN IF NOT EXISTS family_name TEXT NOT NULL DEFAULT ''");
@@ -658,8 +682,52 @@ app.patch("/api/admin/orders/:id",authenticate,requireArea("pedidos"),asyncRoute
   } catch(error) {await client.query("ROLLBACK");throw error;} finally {client.release();}
 }));
 
+
+app.post("/api/public/customers/register/:slug",bindPublicBusiness("slug"),asyncRoute(async(req,res)=>{
+  const name=clean(req.body.name,100),email=clean(req.body.email,254).toLowerCase(),phone=clean(req.body.phone,40),password=String(req.body.password||"");
+  if(name.length<2||!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)||phone.length<7||password.length<10)throw fail(400,"Completa nombre, correo y teléfono. La contraseña debe tener al menos 10 caracteres.");
+  const hash=await bcrypt.hash(password,12);
+  try {
+    const {rows}=await pool.query("INSERT INTO customers(business_id,name,email,phone,password_hash) VALUES($1,$2,$3,$4,$5) RETURNING id,name,email,phone,address,sector",[req.business.id,name,email,phone,hash]);
+    res.cookie("colmado_customer",signSession(req.business.id,rows[0].id,Date.now()+30*24*60*60*1000),{...cookieOptions,maxAge:30*24*60*60*1000});
+    res.status(201).json({customer:rows[0]});
+  } catch(error) {if(error.code==="23505")throw fail(409,"Ya existe una cuenta con ese correo en este colmado.");throw error;}
+}));
+app.post("/api/public/customers/login/:slug",bindPublicBusiness("slug"),asyncRoute(async(req,res)=>{
+  const email=clean(req.body.email,254).toLowerCase(),password=String(req.body.password||"");
+  const {rows}=await pool.query("SELECT id,name,email,phone,address,sector,password_hash,active FROM customers WHERE business_id=$1 AND lower(email)=lower($2) LIMIT 1",[req.business.id,email]);
+  const customer=rows[0];
+  if(!customer||!customer.active||!await bcrypt.compare(password,customer.password_hash))throw fail(401,"Correo o contraseña incorrectos.");
+  res.cookie("colmado_customer",signSession(req.business.id,customer.id,Date.now()+30*24*60*60*1000),{...cookieOptions,maxAge:30*24*60*60*1000});
+  const {password_hash,...profile}=customer;res.json({customer:profile});
+}));
+app.get("/api/public/customers/me/:slug",bindPublicBusiness("slug"),asyncRoute(async(req,res)=>{
+  const session=readSession(req.cookies.colmado_customer);
+  if(!session||session.businessId!==Number(req.business.id))throw fail(401,"Inicia sesión como cliente para continuar.");
+  const {rows}=await pool.query("SELECT id,name,email,phone,address,sector FROM customers WHERE id=$1 AND business_id=$2 AND active=TRUE",[session.userId,req.business.id]);
+  if(!rows[0])throw fail(401,"La sesión de cliente no está activa.");
+  res.json({customer:rows[0]});
+}));
+app.patch("/api/public/customers/me/:slug",bindPublicBusiness("slug"),asyncRoute(async(req,res)=>{
+  const session=readSession(req.cookies.colmado_customer);
+  if(!session||session.businessId!==Number(req.business.id))throw fail(401,"Inicia sesión como cliente para continuar.");
+  const name=clean(req.body.name,100),phone=clean(req.body.phone,40),address=clean(req.body.address,250),sector=clean(req.body.sector,100);
+  if(name.length<2||phone.length<7)throw fail(400,"Completa nombre y teléfono.");
+  const {rows}=await pool.query("UPDATE customers SET name=$1,phone=$2,address=$3,sector=$4,updated_at=NOW() WHERE id=$5 AND business_id=$6 RETURNING id,name,email,phone,address,sector",[name,phone,address,sector,session.userId,req.business.id]);
+  if(!rows[0])throw fail(401,"La sesión de cliente no está activa.");
+  res.json({customer:rows[0]});
+}));
+app.post("/api/public/customers/logout/:slug",bindPublicBusiness("slug"),asyncRoute(async(req,res)=>{
+  res.clearCookie("colmado_customer",{httpOnly:true,secure:isProduction,sameSite:"lax",path:"/"});
+  res.json({ok:true});
+}));
 app.post("/api/public/orders/:slug",bindPublicBusiness("slug"),asyncRoute(async(req,res)=>{
-  const name=clean(req.body.customerName,100),phone=clean(req.body.customerPhone,40),address=clean(req.body.address,250);
+  const customerSession=readSession(req.cookies.colmado_customer);
+  if(!customerSession||customerSession.businessId!==Number(req.business.id))throw fail(401,"Inicia sesión en este colmado para realizar tu pedido.");
+  const customerResult=await pool.query("SELECT id,name,email,phone FROM customers WHERE id=$1 AND business_id=$2 AND active=TRUE",[customerSession.userId,req.business.id]);
+  if(!customerResult.rows[0])throw fail(401,"La sesión de cliente no está activa.");
+  req.customer=customerResult.rows[0];
+  const name=clean(req.customer.name,100),phone=clean(req.customer.phone,40),address=clean(req.body.address,250);
   const sector=clean(req.body.sector,100),note=clean(req.body.note,500),payment=clean(req.body.paymentMethod||"Efectivo",30);
   if(name.length<2||phone.length<7||address.length<5) throw fail(400,"Completa nombre, teléfono y dirección.");
   if(!["Efectivo","Transferencia","Tarjeta","Fiado"].includes(payment)) throw fail(400,"Método de pago no válido.");
@@ -808,7 +876,7 @@ async function ensureTenantRuntimeRole() {
   if(!membership.rows[0]?.member)await pool.query("GRANT "+DATABASE_RUNTIME_ROLE+" TO CURRENT_USER");
   await pool.query("GRANT USAGE ON SCHEMA public TO "+DATABASE_RUNTIME_ROLE);
   await pool.query("GRANT SELECT,UPDATE ON businesses TO "+DATABASE_RUNTIME_ROLE);
-  await pool.query("GRANT SELECT,INSERT,UPDATE,DELETE ON users,products,orders,invoices,inventory_counts,cash_closings,business_settings TO "+DATABASE_RUNTIME_ROLE);
+  await pool.query("GRANT SELECT,INSERT,UPDATE,DELETE ON users,products,orders,invoices,inventory_counts,cash_closings,business_settings,customers TO "+DATABASE_RUNTIME_ROLE);
   await pool.query("GRANT USAGE,SELECT ON ALL SEQUENCES IN SCHEMA public TO "+DATABASE_RUNTIME_ROLE);
 }
 
