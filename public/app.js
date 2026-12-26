@@ -24,7 +24,9 @@ let customerProfile=null;
 async function refreshCustomerSession(){
   try{
     const result=await api("/api/public/customers/me/"+encodeURIComponent(state.businessSlug));
-    customerProfile=result.customer;renderCustomerSession();return customerProfile;
+    customerProfile=result.customer;renderCustomerSession();
+    try{await restoreCustomerCart();}catch(error){cartSyncReady=true;toast("No se pudo recuperar el carrito de tu cuenta: "+error.message,true);}
+    return customerProfile;
   }catch{customerProfile=null;renderCustomerSession();return null;}
 }
 function renderCustomerSession(){
@@ -43,9 +45,32 @@ function renderCustomerSession(){
 }
 
 function cartStorageKey(slug=state.businessSlug) {return "colmado_cart:"+String(slug||"").toLowerCase();}
+let cartSyncTimer=null,cartSyncReady=false,cartSyncInFlight=false;
 function saveCart() {
   if(!state.businessSlug)return;
   try {localStorage.setItem(cartStorageKey(),JSON.stringify(state.cart));} catch {}
+  if(customerProfile&&cartSyncReady){
+    clearTimeout(cartSyncTimer);
+    cartSyncTimer=setTimeout(syncCartToServer,250);
+  }
+}
+async function syncCartToServer(){
+  if(!customerProfile||!state.businessSlug)return;
+  try{
+    await api("/api/public/customers/cart/"+encodeURIComponent(state.businessSlug),{method:"PUT",body:JSON.stringify({items:state.cart.map(({productId,mode,qty})=>({productId,mode,qty}))})});
+  }catch(error){toast("No se pudo sincronizar el carrito: "+error.message,true);}
+}
+async function restoreCustomerCart(){
+  cartSyncReady=false;
+  const result=await api("/api/public/customers/cart/"+encodeURIComponent(state.businessSlug));
+  const saved=Array.isArray(result.items)?result.items:[];
+  state.cart=saved.flatMap(item=>{
+    const product=state.products.find(p=>Number(p.id)===Number(item.productId));
+    if(!product||product.active!==true||!(product.modes||[]).includes(item.mode)||num(item.qty)<=0)return [];
+    return [{productId:product.id,name:product.name,familyName:product.family_name||product.name,variantLabel:product.variant_label||product.unit_label,image_url:product.image_url||"",image_is_reference:false,imageSource:product.image_source||"",mode:item.mode,label:item.mode==="amount"||item.mode==="lb"?"lb":item.mode==="detail"?product.detail_label:product.unit_label,qty:num(item.qty),unitPrice:productPrice(product,item.mode)}];
+  });
+  try{localStorage.setItem(cartStorageKey(),JSON.stringify(state.cart));}catch{}
+  renderCartCount();renderCart();cartSyncReady=true;
 }
 function restoreCart(slug) {
   if(state.cartLoadedForSlug===slug)return;
@@ -356,11 +381,13 @@ async function customerLogin(register){
   }
   try{
     const result=await post("/api/public/customers/"+endpoint+"/"+encodeURIComponent(state.businessSlug),body);
-    customerProfile=result.customer;renderCustomerSession();closeModal("customer-auth-modal");toast(register?"Cuenta creada correctamente.":"Sesión iniciada correctamente.");
+    customerProfile=result.customer;renderCustomerSession();
+    try{await restoreCustomerCart();}catch(error){cartSyncReady=true;toast("No se pudo recuperar el carrito: "+error.message,true);}
+    closeModal("customer-auth-modal");toast(register?"Cuenta creada correctamente.":"Sesión iniciada correctamente.");
   }catch(error){toast(error.message,true);}
 }
 async function customerLogout(){
-  try{await post("/api/public/customers/logout/"+encodeURIComponent(state.businessSlug),{});customerProfile=null;renderCustomerSession();toast("Sesión cerrada.");}
+  try{await post("/api/public/customers/logout/"+encodeURIComponent(state.businessSlug),{});customerProfile=null;cartSyncReady=false;renderCustomerSession();toast("Sesión cerrada.");}
   catch(error){toast(error.message,true);}
 }
 async function sendOrder(event) {
