@@ -170,29 +170,7 @@ async function initDatabase() {
     CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value JSONB NOT NULL);
   `);
   await pool.query("ALTER TABLE users ADD COLUMN IF NOT EXISTS email TEXT");
-  await pool.query(`
-    CREATE TABLE IF NOT EXISTS customers (
-      id BIGSERIAL PRIMARY KEY,
-      business_id BIGINT NOT NULL REFERENCES businesses(id) ON DELETE CASCADE,
-      name TEXT NOT NULL,
-      email TEXT NOT NULL,
-      phone TEXT NOT NULL,
-      password_hash TEXT NOT NULL,
-      address TEXT NOT NULL DEFAULT '',
-      sector TEXT NOT NULL DEFAULT '',
-      active BOOLEAN NOT NULL DEFAULT TRUE,
-      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-      updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
-    );
-    CREATE UNIQUE INDEX IF NOT EXISTS customers_business_email_unique_idx ON customers(business_id,lower(email));
-    CREATE INDEX IF NOT EXISTS customers_business_idx ON customers(business_id);
-    ALTER TABLE customers ENABLE ROW LEVEL SECURITY;
-    ALTER TABLE customers FORCE ROW LEVEL SECURITY;
-    DROP POLICY IF EXISTS tenant_isolation ON customers;
-    CREATE POLICY tenant_isolation ON customers
-      USING (business_id=NULLIF(current_setting('app.business_id',true),'')::bigint)
-      WITH CHECK (business_id=NULLIF(current_setting('app.business_id',true),'')::bigint);
-  `);
+
 
   await pool.query("ALTER TABLE products ADD COLUMN IF NOT EXISTS catalog_key TEXT");
   await pool.query("ALTER TABLE products ADD COLUMN IF NOT EXISTS family_key TEXT");
@@ -886,6 +864,29 @@ async function startServer() {
   const migrationPath=path.join(__dirname,"migrations","001-multi-business-foundation.sql");
   if(!fs.existsSync(migrationPath))throw new Error("Falta la migración multi-colmado 001.");
   await pool.query(fs.readFileSync(migrationPath,"utf8"));
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS customers (
+      id BIGSERIAL PRIMARY KEY,
+      business_id BIGINT NOT NULL REFERENCES businesses(id) ON DELETE CASCADE,
+      name TEXT NOT NULL,
+      email TEXT NOT NULL,
+      phone TEXT NOT NULL,
+      password_hash TEXT NOT NULL,
+      address TEXT NOT NULL DEFAULT '',
+      sector TEXT NOT NULL DEFAULT '',
+      active BOOLEAN NOT NULL DEFAULT TRUE,
+      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+      updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
+    CREATE UNIQUE INDEX IF NOT EXISTS customers_business_email_unique_idx ON customers(business_id,lower(email));
+    CREATE INDEX IF NOT EXISTS customers_business_idx ON customers(business_id);
+    ALTER TABLE customers ENABLE ROW LEVEL SECURITY;
+    ALTER TABLE customers FORCE ROW LEVEL SECURITY;
+    DROP POLICY IF EXISTS tenant_isolation ON customers;
+    CREATE POLICY tenant_isolation ON customers
+      USING (business_id=NULLIF(current_setting('app.business_id',true),'')::bigint)
+      WITH CHECK (business_id=NULLIF(current_setting('app.business_id',true),'')::bigint);
+  `);
   await ensureTenantRuntimeRole();
   app.listen(PORT,"0.0.0.0",()=>console.log("Sistema de colmados activo en puerto "+PORT));
 }
