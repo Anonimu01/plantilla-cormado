@@ -54,13 +54,22 @@
 
   <div id="customer-auth-modal" class="modal-backdrop" hidden>
     <section class="modal" role="dialog" aria-modal="true" aria-labelledby="customer-auth-title">
-      <div class="modal-heading"><div><span class="eyebrow">CLIENTES</span><h2 id="customer-auth-title">Mi cuenta del colmado</h2></div><button class="icon-button" data-close-modal="customer-auth-modal" aria-label="Cerrar">×</button></div>
+      <div class="modal-heading"><div><span class="eyebrow">CLIENTES</span><h2 id="customer-auth-title">Iniciar sesión</h2></div><button class="icon-button" data-close-modal="customer-auth-modal" aria-label="Cerrar">×</button></div>
       <div id="customer-auth-fields" class="form-stack">
-        <label>Nombre<input id="customer-register-name" autocomplete="name" placeholder="Tu nombre completo"></label>
-        <label>Correo electrónico<input id="customer-auth-email" type="email" autocomplete="email" required placeholder="tu@correo.com"></label>
-        <label>Teléfono<input id="customer-register-phone" autocomplete="tel" placeholder="809 000 0000"></label>
-        <label>Contraseña<input id="customer-auth-password" type="password" autocomplete="current-password" minlength="10" required placeholder="Mínimo 10 caracteres"></label>
-        <div class="form-two"><button id="customer-login" class="button button-dark" type="button">Iniciar sesión</button><button id="customer-register" class="button button-primary" type="button">Crear cuenta</button></div>
+        <div id="customer-login-panel" class="form-stack">
+          <label>Correo electrónico o nombre completo<input id="customer-login-identifier" autocomplete="username" placeholder="Tu correo o nombre completo"></label>
+          <label>Contraseña<input id="customer-auth-password" type="password" autocomplete="current-password" required placeholder="Tu contraseña"></label>
+          <button id="customer-login" class="button button-dark" type="button">Iniciar sesión</button>
+          <p class="form-hint">¿Todavía no tienes cuenta? <button id="customer-register" class="text-button" type="button">Crear cuenta</button></p>
+        </div>
+        <div id="customer-register-panel" class="form-stack" hidden>
+          <label>Nombre completo<input id="customer-register-name" autocomplete="name" placeholder="Tu nombre completo"></label>
+          <label>Correo electrónico<input id="customer-register-email" type="email" autocomplete="email" placeholder="tu@correo.com"></label>
+          <label>Teléfono<input id="customer-register-phone" autocomplete="tel" placeholder="809 000 0000"></label>
+          <label>Contraseña<input id="customer-register-password" type="password" autocomplete="new-password" minlength="10" placeholder="Mínimo 10 caracteres"></label>
+          <button id="customer-create-account" class="button button-primary" type="button">Crear cuenta</button>
+          <p class="form-hint">¿Ya tienes una cuenta? <button id="customer-back-login" class="text-button" type="button">Iniciar sesión</button></p>
+        </div>
         <p class="form-hint">La cuenta pertenece únicamente a este colmado. Para comprar en otro, necesitarás registrarte allí.</p>
       </div>
       <div id="customer-auth-profile" class="form-stack" hidden><strong id="customer-profile-name"></strong><span id="customer-profile-email"></span><button id="customer-logout" class="button button-light" type="button">Cerrar sesión</button></div>
@@ -88,6 +97,6 @@
   </div>
 
   
-  <script src="/app.js?v=20261226-authgate" defer></script>
+  <script src="/app.js?v=20261226-loginseparate" defer></script>
 </body>
 </html>
