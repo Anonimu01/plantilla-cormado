@@ -11636,5 +11636,43 @@
     "family_key": "avena-quaker-nutremas",
     "family_name": "Avena Quaker Nutremás",
     "variant_label": "Molida · sobre 40 g"
+  },
+  {
+    "catalog_key": "colmado-0707",
+    "sku": "COL-0707",
+    "name": "Detergente Líder en polvo bolsa 400 g",
+    "category": "Limpieza y Hogar",
+    "description": "Detergente Líder en polvo con agente limpiador, bolsa de 400 gramos.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Bolsa 400 g",
+    "low_stock": 2,
+    "image_url": "https://supermercadosnacional.com/media/catalog/product/2/0/2021004-1.jpg",
+    "image_source": "https://supermercadosrd.com/productos/detergente-en-polvo-ariel/52666",
+    "image_license": "Foto real de producto o empaque; verificar permisos de reutilización comercial.",
+    "family_key": "detergente-lider",
+    "family_name": "Detergente Líder",
+    "variant_label": "Bolsa 400 g"
+  },
+  {
+    "catalog_key": "colmado-0708",
+    "sku": "COL-0708",
+    "name": "Salsa condimentada La Famosa lata 227 g",
+    "category": "Enlatados y Conservas",
+    "description": "Salsa condimentada La Famosa, lata de 227 gramos (8 onzas).",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Lata 227 g / 8 oz",
+    "low_stock": 2,
+    "image_url": "https://gruporamos.vteximg.com.br/arquivos/ids/167708/1-und-760593040318.jpg?v=639118848528700000",
+    "image_source": "https://supermercadosrd.com/productos/pasta-de-tomate-condimentada-la-famosa/16427",
+    "image_license": "Foto real de producto o empaque; verificar permisos de reutilización comercial.",
+    "family_key": "salsa-condimentada-la-famosa",
+    "family_name": "Salsa condimentada La Famosa",
+    "variant_label": "Lata 227 g"
   }
 ]
