@@ -49,6 +49,7 @@ function applyBrandTheme(settings={}) {
   if(/^#[0-9a-f]{6}$/i.test(settings.brandColor||"")){
     root.style.setProperty("--green",settings.brandColor);
     root.style.setProperty("--green-2",settings.brandColor);
+    root.style.setProperty("--green-3",`color-mix(in srgb, ${settings.brandColor} 11%, white)`);
   }
   if(/^#[0-9a-f]{6}$/i.test(settings.accentColor||""))root.style.setProperty("--gold",settings.accentColor);
   const dark=settings.themeMode==="dark";
