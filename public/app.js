@@ -4,13 +4,15 @@ const CATEGORIES = [
   "Abarrotes y Granos","Enlatados y Conservas","Carnes y Embutidos",
   "Frutas, Víveres y Vegetales","Lácteos y Huevos","Panadería y Desayuno",
   "Bebidas y Refrescos","Cervezas","Snacks y Dulces","Congelados y Helados",
-  "Limpieza y Hogar","Cuidado Personal y Bebé","Ofertas y Combos"
+  "Limpieza y Hogar","Cuidado Personal y Bebé","Papelería y Útiles",
+  "Desechables y Accesorios","Mascotas","Ferretería y Misceláneos","Ofertas y Combos"
 ];
 const CATEGORY_ICONS = {
   "Abarrotes y Granos":"🌾","Enlatados y Conservas":"🥫","Carnes y Embutidos":"🥩",
   "Frutas, Víveres y Vegetales":"🥑","Lácteos y Huevos":"🥛","Panadería y Desayuno":"🥖",
   "Bebidas y Refrescos":"🥤","Cervezas":"🍺","Snacks y Dulces":"🍪",
   "Congelados y Helados":"🧊","Limpieza y Hogar":"🧼","Cuidado Personal y Bebé":"🧴",
+  "Papelería y Útiles":"📚","Desechables y Accesorios":"🥤","Mascotas":"🐾","Ferretería y Misceláneos":"🔧",
   "Ofertas y Combos":"🧺"
 };
 const state = {
