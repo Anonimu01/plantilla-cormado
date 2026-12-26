@@ -516,7 +516,7 @@ async function renderClosing(target) {
 async function renderSettings(target) {
   const data=await api("/api/admin/settings");state.settings={...state.settings,...data.settings};const s=state.settings;
   target.innerHTML=pageIntro("Configuración general","Datos del colmado y valores que utiliza el catálogo público.")+
-    `<div class="panel-card"><div class="panel-heading"><h3>Datos del negocio</h3></div><form id="settings-form"><div class="form-grid">
+    `<div class="panel-card"><div class="panel-heading"><h3>Datos del negocio</h3></div><div class="form-actions"><button class="button button-primary" type="button" id="publish-catalog">${s.catalogPublished===false?"Publicar catálogo":"Catálogo publicado · Despublicar"}</button><a class="button button-outline" href="/catalogo" target="_blank" rel="noopener">Abrir catálogo ↗</a></div><p class="inline-note">${s.catalogPublished===false?"El catálogo está oculto para clientes. Publícalo cuando esté listo.":"El catálogo está visible para clientes."}</p><form id="settings-form"><div class="form-grid">
       <div class="field"><label>Nombre del colmado</label><input name="businessName" value="${esc(s.businessName)}" required></div>
       <div class="field"><label>RNC (opcional)</label><input name="rnc" value="${esc(s.rnc||"")}"></div>
       <div class="field"><label>Teléfono</label><input name="phone" value="${esc(s.phone||"")}"></div>
@@ -573,7 +573,7 @@ async function logout() {
   try {await post("/api/logout",{});}catch{}
   state.user=null;window.location.replace("/admin");
 }
-function goPublic() {window.location.href="/";}
+function goPublic() {window.location.href="/catalogo";}
 async function init() {
   try {await loadAdminSession();}
   catch {window.location.replace("/admin");}
@@ -586,6 +586,11 @@ document.addEventListener("click",async event=>{
   if(target.id==="auth-back") return goPublic();
   if(target.id==="logout-button") return logout();
   if(target.id==="go-store"||target.id==="admin-brand") return goPublic();
+  if(target.id==="publish-catalog"){
+    target.disabled=true;
+    try{const published=state.settings.catalogPublished===false;const result=await put("/api/admin/settings",{catalogPublished:published});state.settings={...state.settings,...result.settings};toast(published?"Catálogo publicado para los clientes.":"Catálogo despublicado.");await renderAdminView("configuracion");}
+    catch(error){target.disabled=false;toast(error.message,true);}return;
+  }
   if(target.dataset.category){state.category=target.dataset.category;renderCategories();renderCatalog();return;}
   if(target.dataset.addProduct){
     const card=target.closest(".product-card");
