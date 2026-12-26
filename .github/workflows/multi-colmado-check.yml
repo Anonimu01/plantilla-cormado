@@ -1,0 +1,68 @@
+name: Multi-colmado integration checks
+
+on:
+  push:
+    branches:
+      - feature/multi-colmado-hosting-neutral
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-and-isolate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Check JavaScript syntax
+        run: |
+          node --check server.js
+          node --check public/app.js
+          node --check private/admin.js
+          node --check private/login.js
+          node --check private/register.js
+          node --check scripts/test-multi-business-isolation.js
+      - name: Start application with persistent local PostgreSQL engine
+        env:
+          PORT: 3100
+          NODE_ENV: test
+          USE_REMOTE_DATABASE: "false"
+          SESSION_SECRET: ci-only-secret-that-is-long-enough-for-testing
+        run: |
+          node server.js > /tmp/colmado-server.log 2>&1 &
+          echo $! > /tmp/colmado-server.pid
+          for attempt in $(seq 1 120); do
+            if curl --silent --fail http://127.0.0.1:3100/api/health > /tmp/colmado-health.json; then
+              cat /tmp/colmado-health.json
+              exit 0
+            fi
+            if ! kill -0 "$(cat /tmp/colmado-server.pid)" 2>/dev/null; then
+              cat /tmp/colmado-server.log
+              exit 1
+            fi
+            sleep 2
+          done
+          cat /tmp/colmado-server.log
+          echo "Application did not become healthy in time."
+          exit 1
+      - name: Verify tenant isolation with two registered colmados
+        env:
+          TEST_BASE_URL: http://127.0.0.1:3100
+        run: node scripts/test-multi-business-isolation.js
+      - name: Stop application
+        if: always()
+        run: |
+          if [ -f /tmp/colmado-server.pid ]; then
+            kill "$(cat /tmp/colmado-server.pid)" 2>/dev/null || true
+          fi
