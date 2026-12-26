@@ -292,7 +292,7 @@ async function renderProducts(target) {
   const listedProducts=state.adminProducts.filter(item=>!item.catalog_key||item.active);
   const productTableRows=listedProducts.map(item=>{
     const stock=num(item.stock),status=!item.active?(item.catalog_key?"Pendiente":"Inactivo"):stock<=0?"Agotado":stock<=num(item.low_stock)?"Por agotarse":"Disponible";
-    return `<tr><td><div style="display:flex;align-items:center;gap:9px">${adminProductThumb(item)}<span class="table-title">${esc(item.name)}</span></div></td><td>${esc(item.category)}</td><td>${(item.modes||[]).map(m=>`<span class="mode-tag">${m==="lb"?"Libra":m==="detail"?"Detalle":"Unidad"} ${fmt(productPrice(item,m))}</span>`).join("")}</td><td>${stock} ${esc(stockUnitLabel(item))} ${stock<=num(item.low_stock)?'<span class="status-pill warning">Bajo</span>':""}</td><td>${statusPill(status)}</td><td><div class="table-actions"><button class="mini-button" data-edit-product="${item.id}">Editar</button>${item.active?`<button class="mini-button" data-disable-product="${item.id}">Desactivar</button>`:""}</div></td></tr>`;
+    return `<tr><td><div style="display:flex;align-items:center;gap:9px">${adminProductThumb(item)}<span class="table-title">${esc(item.name)}</span></div></td><td>${esc(item.category)}</td><td>${(item.modes||[]).map(m=>`<span class="mode-tag">${m==="lb"?"Libra":m==="detail"?"Detalle":"Unidad"} ${fmt(productPrice(item,m))}</span>`).join("")}</td><td>${stock} ${esc(stockUnitLabel(item))} ${stock<=num(item.low_stock)?'<span class="status-pill warning">Bajo</span>':""}</td><td>${statusPill(status)}</td><td><div class="table-actions"><button type="button" class="availability-switch ${item.active?"is-on":""}" role="switch" aria-checked="${item.active?"true":"false"}" data-toggle-product="${item.id}" data-active="${item.active?"true":"false"}"><span class="availability-switch-knob"></span><span>${item.active?"Activo":"Inactivo"}</span></button><button class="mini-button" data-edit-product="${item.id}">Editar</button></div></td></tr>`;
   }).join("");
   target.innerHTML=pageIntro("Productos e inventario","Catálogo preparado para colmados dominicanos: configura precios y cantidades reales.")+
     setupPanel+
@@ -585,6 +585,15 @@ document.addEventListener("click",async event=>{
   }
   if(target.dataset.editProduct){state.productEditId=Number(target.dataset.editProduct);return renderAdminView("productos");}
   if(target.dataset.cancelEdit!==undefined){state.productEditId=null;return renderAdminView("productos");}
+  if(target.dataset.toggleProduct){
+    const nextActive=target.dataset.active!=="true";
+    try{
+      await api("/api/admin/products/"+target.dataset.toggleProduct+"/availability",{method:"PATCH",body:JSON.stringify({active:nextActive})});
+      await renderAdminView("productos");
+      toast(nextActive?"Producto activo y visible en el catálogo.":"Producto inactivo y oculto del catálogo.");
+    }catch(error){toast(error.message,true);}
+    return;
+  }
   if(target.dataset.disableProduct){
     if(!confirm("¿Desactivar este producto del catálogo?"))return;
     try{await api("/api/admin/products/"+target.dataset.disableProduct,{method:"DELETE"});await renderAdminView("productos");toast("Producto desactivado.");}catch(error){toast(error.message,true);}return;
