@@ -1776,7 +1776,10 @@
     "low_stock": 5,
     "family_key": "sku-colmado-0111",
     "family_name": "Salami Induveca Súper Especial",
-    "variant_label": "Libra"
+    "variant_label": "Libra",
+    "image_url": "https://media.v2.siweb.es/uploaded_thumb_medium/7b9cf46d56cd0eaba58217f92df8b7c9/image_042.jpg",
+    "image_source": "https://mivaquitalatina.es/D/product/salami-especial-dominicano-induveca/",
+    "image_license": "Foto de producto publicada por fabricante o comercio; derechos de reutilización comercial no verificados."
   },
   {
     "catalog_key": "colmado-0112",
@@ -2803,10 +2806,7 @@
     "low_stock": 5,
     "family_key": "lacteo-leche-rica-uht",
     "family_name": "Leche Rica UHT",
-    "variant_label": "semidescremada 1 litro",
-    "image_url": "https://img.supermercadosrd.com/products/b94ff4cede11a8606fb6374b94a43a86.webp",
-    "image_source": "https://supermercadosrd.com/productos/leche-entera-rica-listamilk/5559",
-    "image_license": "Imagen de producto publicada por comercio minorista; verificar autorización para uso comercial."
+    "variant_label": "semidescremada 1 litro"
   },
   {
     "catalog_key": "colmado-0176",
@@ -2822,10 +2822,7 @@
     "low_stock": 5,
     "family_key": "lacteo-leche-rica-uht",
     "family_name": "Leche Rica UHT",
-    "variant_label": "descremada 1 litro",
-    "image_url": "https://img.supermercadosrd.com/products/b94ff4cede11a8606fb6374b94a43a86.webp",
-    "image_source": "https://supermercadosrd.com/productos/leche-entera-rica-listamilk/5559",
-    "image_license": "Imagen de producto publicada por comercio minorista; verificar autorización para uso comercial."
+    "variant_label": "descremada 1 litro"
   },
   {
     "catalog_key": "colmado-0177",
@@ -2873,7 +2870,10 @@
     "low_stock": 5,
     "family_key": "lacteo-leche-en-polvo-milex",
     "family_name": "Leche en polvo Milex",
-    "variant_label": "bolsa"
+    "variant_label": "Funda 125 g",
+    "image_url": "https://storage.googleapis.com/cloudcom_product_catalog_images_prod/64b50bae-db7b-4a59-80b2-8261de9c578e/big/5714561780121.jpg",
+    "image_source": "https://supermercadosrd.com/productos/leche-en-polvo-clasica-milex/5667",
+    "image_license": "Foto de producto publicada por fabricante o comercio; derechos de reutilización comercial no verificados."
   },
   {
     "catalog_key": "colmado-0180",
@@ -4610,10 +4610,7 @@
     "low_stock": 5,
     "family_key": "cerveza-presidente",
     "family_name": "Cerveza Presidente",
-    "variant_label": "pequeña botella 8 oz",
-    "image_url": "https://www.presidente.com.do/sites/g/files/seuoyk596/files/2025-12/PPresidente%20Botella%20Pequen%CC%83a%20Regular.png",
-    "image_source": "https://www.presidente.com.do/cerveza-presidente/cerveza-presidente-botella-peque%C3%B1a-regular",
-    "image_license": "Fotografía de producto publicada por fabricante o comercio; derechos de reutilización comercial no verificados."
+    "variant_label": "pequeña botella 8 oz"
   },
   {
     "catalog_key": "colmado-0288",
@@ -4648,7 +4645,10 @@
     "low_stock": 5,
     "family_key": "cerveza-presidente",
     "family_name": "Cerveza Presidente",
-    "variant_label": "regular lata 12 oz"
+    "variant_label": "regular lata 12 oz",
+    "image_url": "https://gruporamos.vtexassets.com/arquivos/ids/169364-800-800?aspect=true&height=800&v=639121731100930000&width=800",
+    "image_source": "https://www.sirena.do/presidente-cerveza-lata-12-oz-1024316/p",
+    "image_license": "Foto de producto publicada por fabricante o comercio; derechos de reutilización comercial no verificados."
   },
   {
     "catalog_key": "colmado-0290",
@@ -4699,7 +4699,7 @@
     "variant_label": "Jumbo botella 1 litro",
     "image_url": "https://www.presidente.com.do/sites/g/files/seuoyk596/files/2025-12/PPresidente%20Botella%20Jumbo%20Regular.png",
     "image_source": "https://www.presidente.com.do/cerveza-presidente/cerveza-presidente-botella-peque%C3%B1a-regular",
-    "image_license": "Fotografía de producto publicada por fabricante o comercio; derechos de reutilización comercial no verificados."
+    "image_license": "Foto de producto publicada por fabricante o comercio; derechos de reutilización comercial no verificados."
   },
   {
     "catalog_key": "colmado-0293",
@@ -4715,10 +4715,7 @@
     "low_stock": 5,
     "family_key": "cerveza-presidente",
     "family_name": "Cerveza Presidente",
-    "variant_label": "Light botella 22 oz",
-    "image_url": "https://www.presidente.com.do/sites/g/files/seuoyk596/files/2022-05/Frame%2011531.png",
-    "image_source": "https://www.presidente.com.do/cerveza-presidente/cerveza-presidente-botella-peque%C3%B1a-regular",
-    "image_license": "Fotografía de producto publicada por fabricante o comercio; derechos de reutilización comercial no verificados."
+    "variant_label": "Light botella 22 oz"
   },
   {
     "catalog_key": "colmado-0294",
@@ -4734,10 +4731,7 @@
     "low_stock": 5,
     "family_key": "cerveza-presidente",
     "family_name": "Cerveza Presidente",
-    "variant_label": "Black botella 12 oz",
-    "image_url": "https://www.presidente.com.do/sites/g/files/seuoyk596/files/2025-12/PPresidente%20Botella%20Pequen%CC%83a%20Regular.png",
-    "image_source": "https://www.presidente.com.do/cerveza-presidente/cerveza-presidente-botella-peque%C3%B1a-regular",
-    "image_license": "Fotografía de producto publicada por fabricante o comercio; derechos de reutilización comercial no verificados."
+    "variant_label": "Black botella 12 oz"
   },
   {
     "catalog_key": "colmado-0295",
@@ -5095,10 +5089,7 @@
     "low_stock": 5,
     "family_key": "cerveza-cerveza",
     "family_name": "Cerveza Cerveza",
-    "variant_label": "sin alcohol Presidente Cero botella 12 oz",
-    "image_url": "https://www.presidente.com.do/sites/g/files/seuoyk596/files/2025-12/PPresidente%20Botella%20Pequen%CC%83a%20Regular.png",
-    "image_source": "https://www.presidente.com.do/cerveza-presidente/cerveza-presidente-botella-peque%C3%B1a-regular",
-    "image_license": "Fotografía de producto publicada por fabricante o comercio; derechos de reutilización comercial no verificados."
+    "variant_label": "sin alcohol Presidente Cero botella 12 oz"
   },
   {
     "catalog_key": "colmado-0317",
@@ -7114,7 +7105,10 @@
     "low_stock": 5,
     "family_key": "cuidado-panales-pampers",
     "family_name": "Pañales Pampers",
-    "variant_label": "talla P"
+    "variant_label": "Talla P · paquete 44 unidades",
+    "image_url": "https://gruporamos.vteximg.com.br/arquivos/ids/156407/1-und-037000862086.jpg?v=639064479345300000",
+    "image_source": "https://supermercadosrd.com/productos/panales-etapa-1-pampers-baby-dry/39603",
+    "image_license": "Foto de producto publicada por fabricante o comercio; derechos de reutilización comercial no verificados."
   },
   {
     "catalog_key": "colmado-0443",
@@ -7226,7 +7220,10 @@
     "low_stock": 5,
     "family_key": "cuidado-panales-huggies",
     "family_name": "Pañales Huggies",
-    "variant_label": "talla XG"
+    "variant_label": "Talla XG · paquete 27 unidades",
+    "image_url": "https://supermercadosnacional.com/media/catalog/product/2/1/2178236-1__1726246048.jpg",
+    "image_source": "https://supermercadosrd.com/productos/panal-huggies-active-sec-pants-talla-xg/39744",
+    "image_license": "Foto de producto publicada por fabricante o comercio; derechos de reutilización comercial no verificados."
   },
   {
     "catalog_key": "colmado-0450",
@@ -9466,7 +9463,10 @@
     "low_stock": 5,
     "family_key": "cerveza-presidente",
     "family_name": "Cerveza Presidente",
-    "variant_label": "regular lata 16 oz"
+    "variant_label": "regular lata 16 oz",
+    "image_url": "https://vocatus.com.do/web/image/product.template/15241/image_1024?unique=7f76b2d",
+    "image_source": "https://vocatus.com.do/shop/presidente-regular-lata-500ml-bebidas-original-oferta-precio-tienda-envio-republica-dominicana-15241",
+    "image_license": "Foto de producto publicada por fabricante o comercio; derechos de reutilización comercial no verificados."
   },
   {
     "catalog_key": "colmado-0592",
@@ -9501,7 +9501,7 @@
     "variant_label": "regular botella 12 oz",
     "image_url": "https://www.presidente.com.do/sites/g/files/seuoyk596/files/2025-12/PPresidente%20Botella%20Pequen%CC%83a%20Regular.png",
     "image_source": "https://www.presidente.com.do/cerveza-presidente/cerveza-presidente-botella-peque%C3%B1a-regular",
-    "image_license": "Fotografía de producto publicada por fabricante o comercio; derechos de reutilización comercial no verificados."
+    "image_license": "Foto de producto publicada por fabricante o comercio; derechos de reutilización comercial no verificados."
   },
   {
     "catalog_key": "colmado-0594",
@@ -9520,7 +9520,7 @@
     "variant_label": "Light botella 12 oz",
     "image_url": "https://www.presidente.com.do/sites/g/files/seuoyk596/files/2022-05/Frame%2011531.png",
     "image_source": "https://www.presidente.com.do/cerveza-presidente/cerveza-presidente-botella-peque%C3%B1a-regular",
-    "image_license": "Fotografía de producto publicada por fabricante o comercio; derechos de reutilización comercial no verificados."
+    "image_license": "Foto de producto publicada por fabricante o comercio; derechos de reutilización comercial no verificados."
   },
   {
     "catalog_key": "colmado-0595",
@@ -9539,7 +9539,7 @@
     "variant_label": "Jumbo regular 1 litro",
     "image_url": "https://www.presidente.com.do/sites/g/files/seuoyk596/files/2025-12/PPresidente%20Botella%20Jumbo%20Regular.png",
     "image_source": "https://www.presidente.com.do/cerveza-presidente/cerveza-presidente-botella-peque%C3%B1a-regular",
-    "image_license": "Fotografía de producto publicada por fabricante o comercio; derechos de reutilización comercial no verificados."
+    "image_license": "Foto de producto publicada por fabricante o comercio; derechos de reutilización comercial no verificados."
   },
   {
     "catalog_key": "colmado-0596",
@@ -9939,7 +9939,10 @@
     "low_stock": 5,
     "family_key": "limpieza-detergente-ariel",
     "family_name": "Detergente Ariel",
-    "variant_label": "en polvo bolsa"
+    "variant_label": "Bolsa 800 g",
+    "image_url": "https://supermercadosnacional.com/media/catalog/product/2/1/2151073-1.jpg",
+    "image_source": "https://supermercadosrd.com/productos/detergente-en-polvo-aroma-original-ariel/28376",
+    "image_license": "Foto de producto publicada por fabricante o comercio; derechos de reutilización comercial no verificados."
   },
   {
     "catalog_key": "colmado-0621",
@@ -9955,7 +9958,10 @@
     "low_stock": 5,
     "family_key": "limpieza-detergente-fab",
     "family_name": "Detergente Fab",
-    "variant_label": "en polvo bolsa"
+    "variant_label": "Bolsa 1.8 kg",
+    "image_url": "https://assets-sirenago.s3-us-west-1.amazonaws.com/product/large/00/00/04/64/13fdbd3c118584a6a7589a30e2017aef.jpg",
+    "image_source": "https://supermercadosrd.com/productos/detergente-en-polvo-fab-total/27531",
+    "image_license": "Foto de producto publicada por fabricante o comercio; derechos de reutilización comercial no verificados."
   },
   {
     "catalog_key": "colmado-0622",
@@ -10259,10 +10265,7 @@
     "low_stock": 1,
     "family_key": "cerveza-presidente",
     "family_name": "Cerveza Presidente",
-    "variant_label": "Light caja 24 botellas 12 oz",
-    "image_url": "https://www.presidente.com.do/sites/g/files/seuoyk596/files/2022-05/Frame%2011531.png",
-    "image_source": "https://www.presidente.com.do/cerveza-presidente/cerveza-presidente-botella-peque%C3%B1a-regular",
-    "image_license": "Fotografía de producto publicada por fabricante o comercio; derechos de reutilización comercial no verificados."
+    "variant_label": "Light caja 24 botellas 12 oz"
   },
   {
     "catalog_key": "colmado-0655",
@@ -10278,10 +10281,7 @@
     "low_stock": 1,
     "family_key": "cerveza-presidente",
     "family_name": "Cerveza Presidente",
-    "variant_label": "Jumbo caja 12 botellas 1 litro",
-    "image_url": "https://www.presidente.com.do/sites/g/files/seuoyk596/files/2025-12/PPresidente%20Botella%20Jumbo%20Regular.png",
-    "image_source": "https://www.presidente.com.do/cerveza-presidente/cerveza-presidente-botella-peque%C3%B1a-regular",
-    "image_license": "Fotografía de producto publicada por fabricante o comercio; derechos de reutilización comercial no verificados."
+    "variant_label": "Jumbo caja 12 botellas 1 litro"
   },
   {
     "catalog_key": "colmado-0656",
@@ -10446,8 +10446,8 @@
     "family_name": "Arroz La Garza",
     "variant_label": "paquete 10 lb",
     "image_url": "https://wcshop.com.do/uploads/media_67c36c709338f.png",
-    "image_source": "https://wcshop.com.do/product-detail/arroz-mahatma-white-basmati-2-lb",
-    "image_license": "Fotografía de producto publicada por fabricante o comercio; derechos de reutilización comercial no verificados."
+    "image_source": "https://www.sirena.do/la-garza-arroz-premium-10-lb-1023821/p",
+    "image_license": "Foto de producto publicada por fabricante o comercio; derechos de reutilización comercial no verificados."
   },
   {
     "catalog_key": "colmado-0650",
@@ -10671,5 +10671,24 @@
     "family_key": "arroz-pimco",
     "family_name": "Arroz Pimco",
     "variant_label": "a granel"
+  },
+  {
+    "catalog_key": "colmado-0663",
+    "sku": "COL-0663",
+    "name": "Sardinas Líder en salsa de tomate 215 g",
+    "category": "Enlatados y Conservas",
+    "description": "Lata de sardinas Líder en salsa de tomate, presentación 215 g.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Lata 215 g",
+    "low_stock": 3,
+    "family_key": "enlatado-sardinas-lider",
+    "family_name": "Sardinas Líder",
+    "variant_label": "Salsa de tomate · lata 215 g",
+    "image_url": "https://jumbo.com.do/media/catalog/product/2/2/2227864-1.jpg",
+    "image_source": "https://supermercadosrd.com/productos/sardinas-en-salsa-de-tomate-lider/15421",
+    "image_license": "Foto de producto publicada por fabricante o comercio; derechos de reutilización comercial no verificados."
   }
 ]
