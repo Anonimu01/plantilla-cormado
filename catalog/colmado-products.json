@@ -11386,5 +11386,100 @@
     "family_key": "pasta-princesa",
     "family_name": "Pasta Princesa",
     "variant_label": "Paquete surtido 5.29 lb"
+  },
+  {
+    "catalog_key": "colmado-0694",
+    "sku": "COL-0694",
+    "name": "Guandules verdes La Famosa 15 oz",
+    "category": "Enlatados y Conservas",
+    "description": "Guandules verdes La Famosa en lata de 15 onzas.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Lata 15 oz",
+    "low_stock": 2,
+    "image_url": "https://cdn.almacen.do/2020/03/Guandules-Verdes-La-Famosa-15-oz-Front-768x768.jpg",
+    "image_source": "https://almacen.do/producto/guandules-verdes-la-famosa-15-oz/",
+    "image_license": "Foto real de empaque publicada por fabricante o comercio; verificar permisos de reutilización comercial.",
+    "family_key": "guandules-la-famosa",
+    "family_name": "Guandules La Famosa",
+    "variant_label": "Lata 15 oz"
+  },
+  {
+    "catalog_key": "colmado-0695",
+    "sku": "COL-0695",
+    "name": "Maíz dulce La Famosa lata 105.5 oz",
+    "category": "Enlatados y Conservas",
+    "description": "Maíz dulce La Famosa, lata institucional de 105.5 onzas.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Lata 105.5 oz",
+    "low_stock": 2,
+    "image_url": "https://supermix.com.do/cdn/shop/files/la-famosa-maiz-dulce-1055-oz-9040871.jpg?v=1771415957",
+    "image_source": "https://supermix.com.do/products/la-famosa-maiz-dulce-105-5-oz",
+    "image_license": "Foto real de empaque publicada por fabricante o comercio; verificar permisos de reutilización comercial.",
+    "family_key": "maiz-dulce-la-famosa",
+    "family_name": "Maiz Dulce La Famosa",
+    "variant_label": "Lata 105.5 oz"
+  },
+  {
+    "catalog_key": "colmado-0696",
+    "sku": "COL-0696",
+    "name": "Leche Rica La Vaquita entera 1 litro",
+    "category": "Lácteos y Huevos",
+    "description": "Leche Rica La Vaquita entera, cartón de un litro.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Cartón 1 litro",
+    "low_stock": 2,
+    "image_url": "https://supermercadosnacional.com/media/catalog/product/2/0/2002057-1.jpg",
+    "image_source": "https://supermercadosrd.com/productos/leche-la-vaquita/5666",
+    "image_license": "Foto real de empaque publicada por fabricante o comercio; verificar permisos de reutilización comercial.",
+    "family_key": "leche-rica-la-vaquita",
+    "family_name": "Leche Rica La Vaquita",
+    "variant_label": "Cartón 1 litro"
+  },
+  {
+    "catalog_key": "colmado-0697",
+    "sku": "COL-0697",
+    "name": "Mantequilla Rica La Vaquita 1 lb",
+    "category": "Lácteos y Huevos",
+    "description": "Mantequilla Rica La Vaquita, pote de una libra.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Pote 1 lb",
+    "low_stock": 2,
+    "image_url": "https://colmado.com.do/547-medium_default/mantequilla-rica-la-vaquita-1-lb.jpg",
+    "image_source": "https://colmado.com.do/mantequillas/543-mantequilla-rica-la-vaquita-1-lb.html",
+    "image_license": "Foto real de empaque publicada por fabricante o comercio; verificar permisos de reutilización comercial.",
+    "family_key": "mantequilla-rica-la-vaquita",
+    "family_name": "Mantequilla Rica La Vaquita",
+    "variant_label": "Pote 1 lb"
+  },
+  {
+    "catalog_key": "colmado-0698",
+    "sku": "COL-0698",
+    "name": "Galletas Guarina Saladitas paquete 288 g",
+    "category": "Panadería y Desayuno",
+    "description": "Galletas saladas Guarina Saladitas, paquete de 12 sobres con 24 gramos cada uno.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Paquete 288 g · 12 sobres",
+    "low_stock": 2,
+    "image_url": "https://img06.weeecdn.com/product/image/916/549/1833F16F88ADF303.png%21c750x0.jpeg",
+    "image_source": "https://www.masgusto.com/en/grocery-near-me/latino-supermarket-in-usa/dominican-store",
+    "image_license": "Foto real de empaque publicada por fabricante o comercio; verificar permisos de reutilización comercial.",
+    "family_key": "galletas-guarina-saladitas",
+    "family_name": "Galletas Guarina Saladitas",
+    "variant_label": "Paquete 288 g · 12 sobres"
   }
 ]
