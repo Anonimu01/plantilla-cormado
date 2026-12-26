@@ -263,6 +263,25 @@ async function seedCatalogTemplates() {
     detailV3Values
   );
   await pool.query("UPDATE products SET catalog_unit_config_version=3 WHERE catalog_key IS NOT NULL AND COALESCE(catalog_unit_config_version,0)<3");
+
+  // Migración v4: habilita venta por importe en productos vendidos por libra.
+  // Solo actualiza la modalidad si el negocio conserva la configuración anterior.
+  const amountTemplates=templates.filter(item=>Array.isArray(item.migration_v4_previous_modes));
+  const amountColumns=["catalog_key","previous_modes","modes"];
+  const amountValues=[];
+  const amountTuples=amountTemplates.map((item,index)=>{
+    const offset=index*amountColumns.length;
+    amountValues.push(item.catalog_key,JSON.stringify(item.migration_v4_previous_modes),JSON.stringify(item.modes));
+    return "("+amountColumns.map((column,i)=>"$"+(offset+i+1)+(column==="previous_modes"||column==="modes"?"::jsonb":"")).join(",")+")";
+  });
+  if(amountTemplates.length) await pool.query(
+    "UPDATE products AS product SET modes=seeded.modes::jsonb,amount_min=10,amount_increment=5,amount_base_unit='lb',catalog_unit_config_version=4,updated_at=NOW() "+
+    "FROM (VALUES "+amountTuples.join(",")+") AS seeded("+amountColumns.join(",")+") "+
+    "WHERE product.catalog_key=seeded.catalog_key AND COALESCE(product.catalog_unit_config_version,0)<4 AND product.modes=seeded.previous_modes::jsonb",
+    amountValues
+  );
+  await pool.query("UPDATE products SET catalog_unit_config_version=4 WHERE catalog_key IS NOT NULL AND COALESCE(catalog_unit_config_version,0)<4");
+
   // Valores temporales de demostración: solo se aplican a plantillas aún no activadas.
   // Los productos configurados manualmente por el colmadero no se sobrescriben.
   await pool.query(`
@@ -379,7 +398,7 @@ async function quoteItems(db,rawItems,lock=false) {
     if (!Array.isArray(p.modes)||!p.modes.includes(mode)) throw fail(400,"Modalidad no válida para "+p.name+".");
     const field=mode==="lb"?"price_lb":mode==="detail"?"price_detail":"price_unit";
     const base=n(p[field]); if(base<=0) throw fail(400,"Falta configurar el precio de "+p.name+".");
-    const costField=mode==="lb"?"cost_lb":mode==="detail"?"cost_detail":"cost_unit";
+    const costField=mode==="lb"||mode==="amount"?"cost_lb":mode==="detail"?"cost_detail":"cost_unit";
     const now=Date.now();
     const offer=p.offer_price!=null&&(!p.offer_start||new Date(p.offer_start).getTime()<=now)&&(!p.offer_end||new Date(p.offer_end).getTime()>=now);
     const unitPrice=money(offer?p.offer_price:base);
