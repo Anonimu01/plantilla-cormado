@@ -1776,9 +1776,9 @@
     "low_stock": 5,
     "family_key": "sku-colmado-0111",
     "family_name": "Salami Induveca Súper Especial",
-    "variant_label": "Libra",
-    "image_url": "https://media.v2.siweb.es/uploaded_thumb_medium/7b9cf46d56cd0eaba58217f92df8b7c9/image_042.jpg",
-    "image_source": "https://mivaquitalatina.es/D/product/salami-especial-dominicano-induveca/",
+    "variant_label": "Paquete 1 lb",
+    "image_url": "https://assets-sirenago.s3-us-west-1.amazonaws.com/product/large/00/00/14/1a/fe86c1d31940e3e339f714cb51b78e29.png",
+    "image_source": "https://www.sirena.do/products/index/combo-induveca-salami-super-especial-1lbjamonada-1-lb",
     "image_license": "Foto de producto publicada por fabricante o comercio; derechos de reutilización comercial no verificados."
   },
   {
@@ -10465,9 +10465,9 @@
     "low_stock": 3,
     "family_key": "arroz-la-garza",
     "family_name": "Arroz La Garza",
-    "variant_label": "paquete 10 lb",
-    "image_url": "https://wcshop.com.do/uploads/media_67c36c709338f.png",
-    "image_source": "https://www.sirena.do/la-garza-arroz-premium-10-lb-1023821/p",
+    "variant_label": "Funda 10 lb",
+    "image_url": "https://supermercadosnacional.com/media/catalog/product/2/0/2010981-1.jpg",
+    "image_source": "https://supermercadosrd.com/grupos/arroz",
     "image_license": "Foto de producto publicada por fabricante o comercio; derechos de reutilización comercial no verificados."
   },
   {
@@ -10724,7 +10724,7 @@
     "detail_label": "Porción",
     "unit_label": "Lata 15 oz",
     "low_stock": 3,
-    "image_url": "https://cdn.almacen.do/2020/03/Habichuelas-Rojas-La-Famosa-15-oz-Front.jpg",
+    "image_url": "https://cdn.almacen.do/2020/03/Habichuelas-Rojas-La-Famosa-15-oz-Front-768x768.jpg",
     "image_source": "https://almacen.do/producto/habichuelas-rojas-la-famosa-15-oz/",
     "image_license": "Foto de producto publicada por fabricante o comercio; derechos de reutilización comercial no verificados.",
     "family_key": "enlatado-habichuelas-la-famosa",
@@ -10748,7 +10748,7 @@
     "image_license": "Foto de producto publicada por fabricante o comercio; derechos de reutilización comercial no verificados.",
     "family_key": "enlatado-atun-calvo",
     "family_name": "Atún Calvo",
-    "variant_label": "Lomos en agua · lata 170 g"
+    "variant_label": "Lata 170 g"
   },
   {
     "catalog_key": "colmado-0666",
@@ -10785,7 +10785,7 @@
     "image_source": "https://supermercadosrd.com/productos/guandules-verdes-con-coco-la-famosa/15261",
     "family_key": "guandules-la-famosa",
     "family_name": "Guandules La Famosa",
-    "variant_label": "Con coco · lata 15 oz",
+    "variant_label": "Lata 15 oz",
     "image_license": "Foto de producto publicada por fabricante o comercio; derechos de reutilización comercial no verificados."
   },
   {
@@ -10804,7 +10804,7 @@
     "image_source": "https://almacen.do/producto/malta-india/",
     "family_key": "malta-india",
     "family_name": "Malta India",
-    "variant_label": "Six pack · 6 botellas de 12 oz",
+    "variant_label": "Six pack · 6 botellas",
     "image_license": "Foto de producto publicada por fabricante o comercio; derechos de reutilización comercial no verificados."
   },
   {
@@ -10825,5 +10825,56 @@
     "family_name": "Country Club Naranja",
     "variant_label": "Botella 2 litros",
     "image_license": "Foto de producto publicada por fabricante o comercio; derechos de reutilización comercial no verificados."
+  },
+  {
+    "catalog_key": "colmado-0670",
+    "sku": "COL-0670",
+    "name": "Arroz Wala paquete 5 lb",
+    "category": "Abarrotes y Granos",
+    "description": "Arroz Wala premium, presentación de 5 libras.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Funda 5 lb",
+    "low_stock": 3,
+    "family_key": "arroz-wala",
+    "family_name": "Arroz Wala",
+    "variant_label": "Funda 5 lb"
+  },
+  {
+    "catalog_key": "colmado-0671",
+    "sku": "COL-0671",
+    "name": "Arroz Wala paquete 10 lb",
+    "category": "Abarrotes y Granos",
+    "description": "Arroz Wala premium, presentación de 10 libras.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Funda 10 lb",
+    "low_stock": 3,
+    "family_key": "arroz-wala",
+    "family_name": "Arroz Wala",
+    "variant_label": "Funda 10 lb",
+    "image_url": "https://gruporamos.vtexassets.com/arquivos/ids/155580/1-und-2100003227041.webp?v=639044649028130000",
+    "image_source": "https://www.sirena.do/wala-arroz-premium-10-lb-2090757/p",
+    "image_license": "Foto de producto publicada por fabricante o comercio; derechos de reutilización comercial no verificados."
+  },
+  {
+    "catalog_key": "colmado-0672",
+    "sku": "COL-0672",
+    "name": "Arroz Wala paquete 20 lb",
+    "category": "Abarrotes y Granos",
+    "description": "Arroz Wala premium, presentación de 20 libras.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Funda 20 lb",
+    "low_stock": 3,
+    "family_key": "arroz-wala",
+    "family_name": "Arroz Wala",
+    "variant_label": "Funda 20 lb"
   }
 ]
