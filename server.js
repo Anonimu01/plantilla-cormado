@@ -373,7 +373,7 @@ const bindPublicBusiness=(paramName="slug")=>asyncRoute(async(req,res,next)=>{
   tenantContext.run({businessId:Number(business.id)},()=>next());
 });
 const bindSetupBusiness=asyncRoute(async(req,res,next)=>{
-  const slug=clean(req.query.businessSlug||req.body.businessSlug,60);
+  const slug=clean(req.query.businessSlug||req.body?.businessSlug,60);
   const business=slug?await findBusinessBySlug(slug):(await pool.query("SELECT id,name,slug,published,active,logo_url FROM businesses WHERE is_default=TRUE ORDER BY id LIMIT 1")).rows[0];
   if(!business||!business.active)throw fail(404,"No se encontró el colmado para este acceso.");
   req.business=business;tenantContext.run({businessId:Number(business.id)},()=>next());
@@ -464,7 +464,9 @@ function calculateTotals(items,settings,deliveryFee=0,discount=0) {
 
 app.get("/api/health",asyncRoute(async(req,res)=>{await pool.query("SELECT 1");res.json({ok:true,database:"connected"});}));
 async function sendPublicCatalog(req,res) {
-  const includePreview=req.query.preview==="true" && Boolean(req.cookies.colmado_session);
+  const session=readSession(req.cookies.colmado_session);
+  const currentBusinessId=Number(req.business?.id||req.businessId||tenantContext.getStore()?.businessId||0);
+  const includePreview=req.query.preview==="true" && session?.businessId===currentBusinessId;
   const catalogSettings=await getSettings();
   if(!includePreview && catalogSettings.catalogPublished===false)throw fail(404,"Este catálogo todavía no está publicado.");
   const productFilter=includePreview?"":"WHERE active=TRUE ";
