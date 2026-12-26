@@ -536,7 +536,10 @@ async function renderSettings(target) {
       <div class="field"><label>Enlace corto del colmado</label><input name="businessSlug" required minlength="3" maxlength="60" value="${esc(s.businessSlug||"mi-colmado")}" placeholder="mi-colmado"><small class="inline-note">Acceso de empleados: /acceso/${esc(s.businessSlug||"mi-colmado")}</small></div>
       <div class="field"><label>Color principal</label><input name="brandColor" type="color" value="${/^#[0-9a-f]{6}$/i.test(s.brandColor||"")?s.brandColor:"#123c2c"}"></div>
       <div class="field"><label>Color secundario</label><input name="accentColor" type="color" value="${/^#[0-9a-f]{6}$/i.test(s.accentColor||"")?s.accentColor:"#e6ae48"}"></div>
-      <div class="field"><label>Tema de la página</label><select name="themeMode"><option value="light" ${s.themeMode!=="dark"?"selected":""}>Claro</option><option value="dark" ${s.themeMode==="dark"?"selected":""}>Oscuro</option></select></div>
+      <div class="field"><label>Color de fondo</label><input name="backgroundColor" type="color" value="${/^#[0-9a-f]{6}$/i.test(s.backgroundColor||"")?s.backgroundColor:"#f7f8f5"}"></div>
+      <div class="field"><label>Color de tarjetas</label><input name="surfaceColor" type="color" value="${/^#[0-9a-f]{6}$/i.test(s.surfaceColor||"")?s.surfaceColor:"#ffffff"}"></div>
+      <div class="field"><label>Color del texto</label><input name="textColor" type="color" value="${/^#[0-9a-f]{6}$/i.test(s.textColor||"")?s.textColor:"#17241e"}"></div>
+      <div class="field"><label>Tema claro u oscuro</label><select name="themeMode"><option value="light" ${s.themeMode!=="dark"?"selected":""}>Claro</option><option value="dark" ${s.themeMode==="dark"?"selected":""}>Oscuro</option></select></div>
       <div class="field full"><label>Dirección</label><input name="address" value="${esc(s.address||"")}"></div>
       <div class="field full"><label>Mensaje inicial de WhatsApp</label><textarea name="whatsappMessage" rows="2">${esc(s.whatsappMessage||"")}</textarea></div>
       <div class="field full"><div class="check-row"><label><input type="checkbox" name="itbisEnabled" ${s.itbisEnabled?"checked":""}> Aplicar ITBIS a las ventas</label></div></div>
@@ -554,7 +557,7 @@ async function submitSettings(event) {
       businessName:fd.get("businessName"),rnc:fd.get("rnc"),phone:fd.get("phone"),whatsapp:fd.get("whatsapp"),
       deliveryFee:fd.get("deliveryFee"),itbisRate:fd.get("itbisRate"),address:fd.get("address"),
       whatsappMessage:fd.get("whatsappMessage"),itbisEnabled:fd.get("itbisEnabled")==="on",
-      businessSlug:fd.get("businessSlug"),brandColor:fd.get("brandColor"),accentColor:fd.get("accentColor"),themeMode:fd.get("themeMode")
+      businessSlug:fd.get("businessSlug"),brandColor:fd.get("brandColor"),accentColor:fd.get("accentColor"),backgroundColor:fd.get("backgroundColor"),surfaceColor:fd.get("surfaceColor"),textColor:fd.get("textColor"),themeMode:fd.get("themeMode")
     });
     state.settings={...state.settings,...result.settings};applyBrandTheme(state.settings);
     const adminLogo=$("#admin-business-logo"),adminMark=$("#admin-brand-mark");
