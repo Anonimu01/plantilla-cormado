@@ -1456,7 +1456,10 @@
     "low_stock": 5,
     "family_key": "sku-colmado-0091",
     "family_name": "Pollo entero fresco",
-    "variant_label": "Libra"
+    "variant_label": "Por libra",
+    "image_url": "https://a1.soysuper.com/1f781800d333626d566513cd8d6dcf3e.1500.0.0.0.wmark.c0456d7f.jpg",
+    "image_source": "https://soysuper.com/p/pollo-entero-halal-unidad-peso-aprox-1-7-kg-seleccion-de-dia-1-7-kg",
+    "image_license": "Foto de producto publicada por supermercado o comercio; derechos de reutilización comercial no verificados."
   },
   {
     "catalog_key": "colmado-0092",
@@ -1472,7 +1475,10 @@
     "low_stock": 5,
     "family_key": "sku-colmado-0092",
     "family_name": "Pechuga de pollo",
-    "variant_label": "Libra"
+    "variant_label": "Por libra",
+    "image_url": "https://cdn-bm.aktiosdigitalservices.com/tol/bm/media/product/img/700x700/A80728_00.jpg?t=20251122040006",
+    "image_source": "https://www.online.superamara.com/es/p/pechuga-pollo-entera-bandeja-900g---12-kg-aprox/80728",
+    "image_license": "Foto de producto publicada por supermercado o comercio; derechos de reutilización comercial no verificados."
   },
   {
     "catalog_key": "colmado-0093",
@@ -1987,7 +1993,10 @@
     "low_stock": 5,
     "family_key": "sku-colmado-0124",
     "family_name": "Plátano verde",
-    "variant_label": "Libra"
+    "variant_label": "Por libra",
+    "image_url": "https://carulla.vtexassets.com/arquivos/ids/24609100/PLATANO-VERDE-UNIDAD-SEL-CARUL-1617145_a.jpg?v=639082481684630000",
+    "image_source": "https://www.sirena.do/platano-verde-und-1606537/p",
+    "image_license": "Foto de producto publicada por supermercado o comercio; derechos de reutilización comercial no verificados."
   },
   {
     "catalog_key": "colmado-0125",
@@ -2003,7 +2012,10 @@
     "low_stock": 5,
     "family_key": "sku-colmado-0125",
     "family_name": "Plátano maduro",
-    "variant_label": "Libra"
+    "variant_label": "Por libra",
+    "image_url": "https://hiperabasto.mx/cdn/shop/files/PlatanoMachoComercial.png?v=1750212525&width=1500",
+    "image_source": "https://hiperabasto.mx/products/platano-macho-comercial",
+    "image_license": "Foto de producto publicada por supermercado o comercio; derechos de reutilización comercial no verificados."
   },
   {
     "catalog_key": "colmado-0126",
@@ -2067,7 +2079,10 @@
     "low_stock": 5,
     "family_key": "sku-colmado-0129",
     "family_name": "Yautía blanca",
-    "variant_label": "Libra"
+    "variant_label": "Por libra",
+    "image_url": "https://cdn.almacen.do/2023/08/Yautia-Coco-1-lb-Front.jpg",
+    "image_source": "https://almacen.do/producto/yautia-blanca-1-lb/",
+    "image_license": "Foto de producto publicada por supermercado o comercio; derechos de reutilización comercial no verificados."
   },
   {
     "catalog_key": "colmado-0130",
@@ -2211,7 +2226,10 @@
     "low_stock": 5,
     "family_key": "sku-colmado-0138",
     "family_name": "Cebolla roja",
-    "variant_label": "Libra"
+    "variant_label": "Por libra",
+    "image_url": "https://m.media-amazon.com/images/I/71AM8cSg%2B7L._FMwebp__SR600%2C600_.jpg",
+    "image_source": "https://www.wholefoodsmarket.com/grocery/product/fresh-produce-brands-may-vary-red-onion-1-each-b000p6l436",
+    "image_license": "Foto de producto publicada por supermercado o comercio; derechos de reutilización comercial no verificados."
   },
   {
     "catalog_key": "colmado-0139",
@@ -2675,7 +2693,10 @@
     "low_stock": 5,
     "family_key": "fruta-aguacate",
     "family_name": "Aguacate",
-    "variant_label": "unidad"
+    "variant_label": "Unidad",
+    "image_url": "https://gruporamos.vtexassets.com/arquivos/ids/161885-800-800?aspect=true&height=800&v=639096165535930000&width=800",
+    "image_source": "https://www.sirena.do/aguacate-35-maduro-und-1016591/p",
+    "image_license": "Foto de producto publicada por supermercado o comercio; derechos de reutilización comercial no verificados."
   },
   {
     "catalog_key": "colmado-0168",
