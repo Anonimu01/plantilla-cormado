@@ -386,7 +386,7 @@ function currentPosTotals() {
 }
 function renderPOSLines() {
   const holder=$("#pos-lines");if(!holder)return;
-  holder.innerHTML=state.posItems.length?state.posItems.map((item,index)=>`<div class="pos-row"><div class="pos-row-main"><strong>${esc(item.name)}</strong><small>${esc(modeLabel(item.product,item.mode))} · ${fmt(item.unitPrice)} c/u</small></div><input aria-label="Cantidad" data-pos-qty="${index}" type="number" min="${item.mode==="unit"?"1":"0.01"}" step="${item.mode==="unit"?"1":"0.01"}" value="${item.qty}"><strong>${fmt(item.qty*item.unitPrice)}</strong><button class="pos-remove" data-pos-remove="${index}" type="button">×</button></div>`).join(""):'<div class="empty-state">Añade productos para comenzar la factura.</div>';
+  holder.innerHTML=state.posItems.length?state.posItems.map((item,index)=>`<div class="pos-row"><div class="pos-row-main"><strong>${esc(item.name)}</strong><small>${esc(modeLabel(item.product,item.mode))} · ${fmt(item.unitPrice)} c/u</small></div><input aria-label="Cantidad" data-pos-qty="${index}" type="number" min="${item.mode==="unit"?"1":"0.01"}" step="${item.mode==="unit"?"1":"0.01"}" value="${item.enteredAmount??item.qty}"><strong>${fmt(item.enteredAmount??item.qty*item.unitPrice)}</strong><button class="pos-remove" data-pos-remove="${index}" type="button">×</button></div>`).join(""):'<div class="empty-state">Añade productos para comenzar la factura.</div>';
   const t=currentPosTotals();
   $("#pos-total-preview").innerHTML=`<div class="total-line"><span>Subtotal</span><strong>${fmt(t.subtotal)}</strong></div><div class="total-line"><span>Descuento</span><strong>− ${fmt(t.discount)}</strong></div><div class="total-line"><span>ITBIS</span><strong>${fmt(t.itbis)}</strong></div><div class="total-line grand"><span>Total</span><strong>${fmt(t.total)}</strong></div>`;
   $("#pos-save").disabled=!state.posItems.length;
@@ -644,7 +644,14 @@ document.addEventListener("change",async event=>{
     const index=Number(event.target.dataset.posQty),qty=num(event.target.value);
     const item=state.posItems[index];
     if(item?.mode==="unit"&&!Number.isInteger(qty)){toast("Los productos por unidad requieren cantidades enteras.",true);return renderPOSLines();}
-    if(qty>0)state.posItems[index].qty=qty;renderPOSLines();
+    if(item?.mode==="amount"){
+      const minimum=num(item.product.amount_min)||10,increment=num(item.product.amount_increment)||5,steps=(qty-minimum)/increment;
+      if(qty<minimum||Math.abs(steps-Math.round(steps))>0.000001){toast("Revisa el importe mínimo y sus incrementos.",true);return renderPOSLines();}
+      const weight=qty/num(item.product.price_lb);
+      if(weight>num(item.product.stock)){toast("No hay existencia suficiente para ese importe.",true);return renderPOSLines();}
+      item.enteredAmount=qty;item.qty=weight;
+    } else if(qty>0) item.qty=qty;
+    renderPOSLines();
   }
   if(event.target.matches("#pos-payment")) {
     $("#pos-cash").disabled=event.target.value!=="Efectivo";
