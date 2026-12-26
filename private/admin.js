@@ -544,8 +544,8 @@ async function renderSettings(target) {
       <div class="field"><label>Tarifa de delivery (RD$)</label><input name="deliveryFee" type="number" min="0" step=".01" value="${num(s.deliveryFee)}"></div>
       <div class="field"><label>ITBIS (%)</label><input name="itbisRate" type="number" min="0" max="100" step=".01" value="${num(s.itbisRate)}"></div>
       <div class="field"><label>Enlace corto del colmado</label><input name="businessSlug" required minlength="3" maxlength="60" value="${esc(s.businessSlug||"mi-colmado")}" placeholder="mi-colmado"><small class="inline-note">Acceso de empleados: /acceso/${esc(s.businessSlug||"mi-colmado")}</small></div>
-      <div class="field"><label>Color principal</label><input name="brandColor" type="color" value="${/^#[0-9a-f]{6}$/i.test(s.brandColor||"")?s.brandColor:"#123c2c"}"></div>
-      <div class="field"><label>Color secundario</label><input name="accentColor" type="color" value="${/^#[0-9a-f]{6}$/i.test(s.accentColor||"")?s.accentColor:"#e6ae48"}"></div>
+      <div class="field full"><label>Color principal del catálogo</label><input name="brandColor" type="color" value="${/^#[0-9a-f]{6}$/i.test(s.brandColor||"")?s.brandColor:"#123c2c"}"><small class="inline-note">Este color reemplaza el verde en botones, encabezados y detalles. Elige un tono o toca una muestra:</small><div class="brand-color-palette">${["#123c2c","#1565c0","#d32f2f","#7b1fa2","#111111","#ef6c00","#00897b","#c2185b","#5d4037","#607d8b","#fbc02d","#43a047"].map(color=>`<button type="button" class="brand-color-swatch" data-color-target="brandColor" data-color="${color}" style="--swatch:${color}" aria-label="Elegir color ${color}" title="${color}"></button>`).join("")}</div></div>
+      <div class="field full"><label>Color secundario</label><input name="accentColor" type="color" value="${/^#[0-9a-f]{6}$/i.test(s.accentColor||"")?s.accentColor:"#e6ae48"}"><small class="inline-note">Color para acentos y elementos complementarios.</small><div class="brand-color-palette">${["#e6ae48","#ffffff","#90caf9","#ff8a80","#ce93d8","#80cbc4","#ffcc80","#f48fb1"].map(color=>`<button type="button" class="brand-color-swatch" data-color-target="accentColor" data-color="${color}" style="--swatch:${color}" aria-label="Elegir color secundario ${color}" title="${color}"></button>`).join("")}</div></div>
       <div class="field"><label>Color de fondo</label><input name="backgroundColor" type="color" value="${/^#[0-9a-f]{6}$/i.test(s.backgroundColor||"")?s.backgroundColor:"#f7f8f5"}"></div>
       <div class="field"><label>Color de tarjetas</label><input name="surfaceColor" type="color" value="${/^#[0-9a-f]{6}$/i.test(s.surfaceColor||"")?s.surfaceColor:"#ffffff"}"></div>
       <div class="field"><label>Color del texto</label><input name="textColor" type="color" value="${/^#[0-9a-f]{6}$/i.test(s.textColor||"")?s.textColor:"#17241e"}"></div>
@@ -614,6 +614,11 @@ async function init() {
 
 document.addEventListener("click",async event=>{
   const target=event.target.closest("button");if(!target)return;
+  if(target.matches(".brand-color-swatch")){
+    const form=$("#settings-form"),input=form?.elements[target.dataset.colorTarget];
+    if(input){input.value=target.dataset.color;applyBrandTheme({...state.settings,[target.dataset.colorTarget]:target.dataset.color});form.querySelectorAll(".brand-color-swatch").forEach(button=>button.classList.toggle("selected",button===target));}
+    return;
+  }
   if(target.id==="admin-open") return openAuth();
   if(target.id==="cart-open") return startCheckout();
   if(target.id==="auth-back") return goPublic();
