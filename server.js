@@ -823,7 +823,7 @@ app.put("/api/admin/employees/:id",authenticate,requireArea("empleados"),asyncRo
 
 app.get("/api/admin/settings",authenticate,requireArea("configuracion"),asyncRoute(async(req,res)=>res.json({settings:await getSettings()})));
 app.put("/api/admin/settings",authenticate,requireArea("configuracion"),asyncRoute(async(req,res)=>{
-  const allowed=["businessName","rnc","phone","whatsapp","address","deliveryFee","itbisEnabled","itbisRate","whatsappMessage","businessSlug","brandColor","themeMode","catalogPublished","logoUrl"],values={};
+  const allowed=["businessName","rnc","phone","whatsapp","address","deliveryFee","itbisEnabled","itbisRate","whatsappMessage","businessSlug","brandColor","accentColor","themeMode","catalogPublished","logoUrl"],values={};
   for(const key of allowed) if(Object.prototype.hasOwnProperty.call(req.body,key)) values[key]=req.body[key];
   if(values.deliveryFee!==undefined) values.deliveryFee=Math.max(0,money(values.deliveryFee));
   if(values.itbisRate!==undefined) values.itbisRate=Math.min(100,Math.max(0,n(values.itbisRate)));
@@ -832,6 +832,7 @@ app.put("/api/admin/settings",authenticate,requireArea("configuracion"),asyncRou
   if(values.businessName!==undefined) values.businessName=clean(values.businessName,120);
   if(values.businessSlug!==undefined){values.businessSlug=clean(values.businessSlug,60).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9-]/g,"-").replace(/-+/g,"-").replace(/^-|-$/g,"");if(values.businessSlug.length<3)throw fail(400,"El enlace corto debe tener al menos 3 caracteres.");}
   if(values.brandColor!==undefined&&!/^#[0-9a-fA-F]{6}$/.test(values.brandColor))throw fail(400,"El color debe ser hexadecimal, por ejemplo #123c2c.");
+  if(values.accentColor!==undefined&&!/^#[0-9a-fA-F]{6}$/.test(values.accentColor))throw fail(400,"El color secundario debe ser hexadecimal.");
   if(values.themeMode!==undefined&&!["light","dark"].includes(values.themeMode))throw fail(400,"Selecciona un tema válido.");
   if(values.logoUrl!==undefined&&values.logoUrl!==""&&(!/^data:image\/(png|jpeg|webp);base64,/.test(values.logoUrl)||values.logoUrl.length>1000000))throw fail(400,"El logo debe ser PNG, JPG o WebP y no superar aproximadamente 700 KB.");
   const businessId=Number(req.businessId||tenantContext.getStore()?.businessId);
