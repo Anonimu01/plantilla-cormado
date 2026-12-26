@@ -126,6 +126,18 @@ async function initDatabase() {
     );
     CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value JSONB NOT NULL);
   `);
+  // Fail closed if the multi-business schema has been installed before tenant-aware
+  // authentication and queries are deployed. The legacy server must never run against
+  // tenant-scoped tables: its global queries could expose or modify another business.
+  const tenantSchema = await pool.query(
+    "SELECT 1 FROM information_schema.tables WHERE table_schema='public' AND table_name='businesses' LIMIT 1"
+  );
+  if (tenantSchema.rows.length) {
+    throw new Error(
+      "La base de datos ya tiene el esquema multi-colmado, pero este servidor aún no aplica aislamiento por negocio. " +
+      "Inicio bloqueado para proteger los datos. No elimines ni reviertas la migración manualmente."
+    );
+  }
   await pool.query("ALTER TABLE users ADD COLUMN IF NOT EXISTS email TEXT");
   await pool.query("CREATE UNIQUE INDEX IF NOT EXISTS users_email_unique_idx ON users(LOWER(email)) WHERE email IS NOT NULL AND email <> ''");
   await pool.query("ALTER TABLE products ADD COLUMN IF NOT EXISTS catalog_key TEXT");
