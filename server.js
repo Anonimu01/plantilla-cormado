@@ -1,5 +1,7 @@
 require("dotenv").config();
 const crypto = require("crypto");
+const { AsyncLocalStorage } = require("async_hooks");
+const tenantContext = new AsyncLocalStorage();
 const fs = require("fs");
 const path = require("path");
 const express = require("express");
@@ -18,6 +20,38 @@ if (isProduction && !process.env.SESSION_SECRET) throw new Error("Configura SESS
 let pool;
 let localDatabase;
 
+function makeTenantAwarePool(rawPool) {
+  async function applyContext(client) {
+    const context = tenantContext.getStore();
+    const businessId = context?.businessId ? String(context.businessId) : "";
+    await client.query("SELECT set_config('app.business_id',$1,false), set_config('app.is_platform_admin',$2,false)",[businessId,businessId?"false":"true"]);
+  }
+  return {
+    async query(...args) {
+      const client=await rawPool.connect();
+      try { await applyContext(client); return await client.query(...args); }
+      finally {
+        try { await client.query("SELECT set_config('app.business_id','',false), set_config('app.is_platform_admin','true',false)"); } catch {}
+        client.release();
+      }
+    },
+    async connect() {
+      const client=await rawPool.connect();
+      await applyContext(client);
+      const release=client.release.bind(client);
+      let released=false;
+      client.release=(error)=>{
+        if(released)return;
+        released=true;
+        client.query("SELECT set_config('app.business_id','',false), set_config('app.is_platform_admin','true',false)")
+          .then(()=>release(error)).catch(()=>release(error));
+      };
+      return client;
+    },
+    end:(...args)=>rawPool.end(...args)
+  };
+}
+
 async function configureDatabase() {
   if (useRemoteDatabase) {
     if (!process.env.DATABASE_URL) {
@@ -28,6 +62,7 @@ async function configureDatabase() {
       ssl: process.env.PGSSL === "true" ? { rejectUnauthorized: false } : undefined,
       max: 10, idleTimeoutMillis: 30000, connectionTimeoutMillis: 10000
     });
+    pool = makeTenantAwarePool(pool);
     console.log("Conexión PostgreSQL remota seleccionada.");
     return;
   }
@@ -43,6 +78,7 @@ async function configureDatabase() {
     idleTimeoutMillis: 30000,
     connectionTimeoutMillis: 10000
   });
+  pool = makeTenantAwarePool(pool);
   console.log("Base PostgreSQL local activada. Los datos se guardan en data/colmado.");
 }
 
@@ -56,7 +92,7 @@ const DEFAULT_SETTINGS = {
   businessName: "Mi Colmado", rnc: "", phone: "", whatsapp: "", address: "",
   deliveryFee: 0, itbisEnabled: false, itbisRate: 18,
   whatsappMessage: "Hola, quiero realizar este pedido:", currency: "DOP",
-  businessSlug: "mi-colmado", brandColor: "#123c2c", themeMode: "light", catalogPublished: true
+  businessSlug: "mi-colmado", brandColor: "#123c2c", themeMode: "light", catalogPublished: true, logoUrl: ""
 };
 const n = (v) => Number.isFinite(Number(v)) ? Number(v) : 0;
 const money = (v) => Math.round((n(v) + Number.EPSILON) * 100) / 100;
@@ -126,18 +162,6 @@ async function initDatabase() {
     );
     CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value JSONB NOT NULL);
   `);
-  // Fail closed if the multi-business schema has been installed before tenant-aware
-  // authentication and queries are deployed. The legacy server must never run against
-  // tenant-scoped tables: its global queries could expose or modify another business.
-  const tenantSchema = await pool.query(
-    "SELECT 1 FROM information_schema.tables WHERE table_schema='public' AND table_name='businesses' LIMIT 1"
-  );
-  if (tenantSchema.rows.length) {
-    throw new Error(
-      "La base de datos ya tiene el esquema multi-colmado, pero este servidor aún no aplica aislamiento por negocio. " +
-      "Inicio bloqueado para proteger los datos. No elimines ni reviertas la migración manualmente."
-    );
-  }
   await pool.query("ALTER TABLE users ADD COLUMN IF NOT EXISTS email TEXT");
   await pool.query("CREATE UNIQUE INDEX IF NOT EXISTS users_email_unique_idx ON users(LOWER(email)) WHERE email IS NOT NULL AND email <> ''");
   await pool.query("ALTER TABLE products ADD COLUMN IF NOT EXISTS catalog_key TEXT");
@@ -167,7 +191,8 @@ async function initDatabase() {
   for (const [key,value] of Object.entries(DEFAULT_SETTINGS)) {
     await pool.query("INSERT INTO settings(key,value) VALUES($1,$2::jsonb) ON CONFLICT(key) DO NOTHING",[key,JSON.stringify(value)]);
   }
-  await seedCatalogTemplates();
+  const tenantSchema = await pool.query("SELECT 1 FROM information_schema.tables WHERE table_schema='public' AND table_name='businesses' LIMIT 1");
+  if (!tenantSchema.rows.length) await seedCatalogTemplates();
 }
 
 async function seedCatalogTemplates() {
@@ -300,50 +325,77 @@ async function seedCatalogTemplates() {
   );
   await pool.query("UPDATE products SET catalog_unit_config_version=4 WHERE catalog_key IS NOT NULL AND COALESCE(catalog_unit_config_version,0)<4");
 
-  // Las plantillas nuevas son referencias de catálogo, no inventario real.
-  // No asignar precios, existencias ni activar productos automáticamente: cada negocio
-  // debe configurar sus propios valores antes de publicar.
-  console.log("Catálogo base cargado: "+templates.length+" plantillas; precios y existencias quedan sin configurar.");
+  console.log("Catálogo base disponible: "+templates.length+" productos de referencia.");
 }
 async function getSettings(db=pool) {
-  const {rows} = await db.query("SELECT key,value FROM settings");
-  return {...DEFAULT_SETTINGS,...Object.fromEntries(rows.map(r=>[r.key,r.value]))};
+  const businessId=tenantContext.getStore()?.businessId;
+  const result=businessId
+    ? await db.query("SELECT key,value FROM business_settings WHERE business_id=$1",[businessId])
+    : await db.query("SELECT key,value FROM settings");
+  return {...DEFAULT_SETTINGS,...Object.fromEntries(result.rows.map(r=>[r.key,r.value]))};
 }
-function signSession(userId,expiresAt) {
-  const payload = String(userId)+"."+String(expiresAt);
-  const signature = crypto.createHmac("sha256",SESSION_SECRET).update(payload).digest("hex");
+function signSession(businessId,userId,expiresAt) {
+  const payload=String(businessId)+"."+String(userId)+"."+String(expiresAt);
+  const signature=crypto.createHmac("sha256",SESSION_SECRET).update(payload).digest("hex");
   return payload+"."+signature;
 }
 function readSession(token) {
-  if (!token) return null;
-  const parts = String(token).split(".");
-  if (parts.length!==3) return null;
-  const [userId,expiry,signature] = parts;
-  const payload = userId+"."+expiry;
-  const expected = crypto.createHmac("sha256",SESSION_SECRET).update(payload).digest("hex");
-  if (!/^\d+$/.test(userId) || !/^\d+$/.test(expiry) || Number(expiry)<Date.now()) return null;
-  const a=Buffer.from(signature), b=Buffer.from(expected);
-  if (a.length!==b.length || !crypto.timingSafeEqual(a,b)) return null;
-  return Number(userId);
+  if(!token)return null;
+  const parts=String(token).split(".");
+  if(parts.length!==4)return null;
+  const [businessId,userId,expiry,signature]=parts;
+  const payload=businessId+"."+userId+"."+expiry;
+  const expected=crypto.createHmac("sha256",SESSION_SECRET).update(payload).digest("hex");
+  if(!/^\d+$/.test(businessId)||!/^\d+$/.test(userId)||!/^\d+$/.test(expiry)||Number(expiry)<Date.now())return null;
+  const a=Buffer.from(signature),b=Buffer.from(expected);
+  if(a.length!==b.length||!crypto.timingSafeEqual(a,b))return null;
+  return {businessId:Number(businessId),userId:Number(userId)};
 }
-const authenticate = asyncRoute(async(req,res,next)=>{
-  const userId=readSession(req.cookies.colmado_session);
-  if (!userId) throw fail(401,"Inicia sesión para continuar.");
-  const {rows}=await pool.query("SELECT id,username,email,name,phone,role,areas,shift,active FROM users WHERE id=$1",[userId]);
-  if (!rows[0] || !rows[0].active) throw fail(401,"La sesión no está activa.");
-  req.user=rows[0]; next();
+const authenticate=(req,res,next)=>{
+  const session=readSession(req.cookies.colmado_session);
+  if(!session)return next(fail(401,"Inicia sesión para continuar."));
+  tenantContext.run({businessId:session.businessId},async()=>{
+    try{
+      const {rows}=await pool.query("SELECT id,business_id,username,email,name,phone,role,areas,shift,active FROM users WHERE id=$1 AND business_id=$2",[session.userId,session.businessId]);
+      if(!rows[0]||!rows[0].active)return next(fail(401,"La sesión no está activa."));
+      req.businessId=session.businessId;req.user=rows[0];next();
+    }catch(error){next(error);}
+  });
+};
+async function findBusinessBySlug(slug) {
+  const {rows}=await pool.query("SELECT id,name,slug,published,active,logo_url FROM businesses WHERE slug=$1 LIMIT 1",[clean(slug,60)]);
+  return rows[0]||null;
+}
+const bindPublicBusiness=(paramName="slug")=>asyncRoute(async(req,res,next)=>{
+  const business=await findBusinessBySlug(req.params[paramName]);
+  if(!business||!business.active||!business.published)throw fail(404,"Este catálogo no está publicado o el enlace no existe.");
+  req.business=business;
+  tenantContext.run({businessId:Number(business.id)},()=>next());
+});
+const bindSetupBusiness=asyncRoute(async(req,res,next)=>{
+  const slug=clean(req.query.businessSlug||req.body.businessSlug,60);
+  const business=slug?await findBusinessBySlug(slug):(await pool.query("SELECT id,name,slug,published,active,logo_url FROM businesses WHERE is_default=TRUE ORDER BY id LIMIT 1")).rows[0];
+  if(!business||!business.active)throw fail(404,"No se encontró el colmado para este acceso.");
+  req.business=business;tenantContext.run({businessId:Number(business.id)},()=>next());
 });
 app.get("/",(req,res)=>res.redirect("/admin"));
-app.get("/catalogo",(req,res)=>res.sendFile(path.join(__dirname,"public","index.html")));
-app.get("/admin", (req,res)=>res.sendFile(path.join(__dirname,"private","login.html")));
+app.get("/catalogo",asyncRoute(async(req,res)=>{
+  const {rows}=await pool.query("SELECT slug FROM businesses WHERE is_default=TRUE ORDER BY id LIMIT 1");
+  if(!rows[0])throw fail(404,"No hay un catálogo registrado.");
+  res.redirect("/catalogo/"+encodeURIComponent(rows[0].slug));
+}));
+app.get("/catalogo/:slug",(req,res)=>res.sendFile(path.join(__dirname,"public","index.html")));
+app.get("/registro",(req,res)=>res.sendFile(path.join(__dirname,"private","register.html")));
+app.get("/registro/registro.js",(req,res)=>res.sendFile(path.join(__dirname,"private","register.js")));
+app.get("/admin",(req,res)=>res.sendFile(path.join(__dirname,"private","login.html")));
 app.get("/acceso/:slug",asyncRoute(async(req,res)=>{
-  const settings=await getSettings();
-  if(clean(req.params.slug,60)!==settings.businessSlug) throw fail(404,"El enlace de acceso no corresponde a este colmado.");
+  const business=await findBusinessBySlug(req.params.slug);
+  if(!business||!business.active)throw fail(404,"El enlace de acceso no corresponde a un colmado activo.");
   res.sendFile(path.join(__dirname,"private","login.html"));
 }));
-app.get("/admin/login.js", (req,res)=>res.sendFile(path.join(__dirname,"private","login.js")));
-app.get("/admin/panel", authenticate, (req,res)=>res.sendFile(path.join(__dirname,"private","admin.html")));
-app.get("/admin/panel.js", authenticate, (req,res)=>res.sendFile(path.join(__dirname,"private","admin.js")));
+app.get("/admin/login.js",(req,res)=>res.sendFile(path.join(__dirname,"private","login.js")));
+app.get("/admin/panel",authenticate,(req,res)=>res.sendFile(path.join(__dirname,"private","admin.html")));
+app.get("/admin/panel.js",authenticate,(req,res)=>res.sendFile(path.join(__dirname,"private","admin.js")));
 
 function requireArea(area) {
   return (req,res,next)=>{
@@ -411,48 +463,87 @@ function calculateTotals(items,settings,deliveryFee=0,discount=0) {
 }
 
 app.get("/api/health",asyncRoute(async(req,res)=>{await pool.query("SELECT 1");res.json({ok:true,database:"connected"});}));
-app.get("/api/public/catalog",asyncRoute(async(req,res)=>{
-  const includePreview=req.query.preview==="true";
+async function sendPublicCatalog(req,res) {
+  const includePreview=req.query.preview==="true" && Boolean(req.cookies.colmado_session);
   const catalogSettings=await getSettings();
-  if(!includePreview && catalogSettings.catalogPublished===false) throw fail(404,"Este catálogo todavía no está publicado.");
+  if(!includePreview && catalogSettings.catalogPublished===false)throw fail(404,"Este catálogo todavía no está publicado.");
   const productFilter=includePreview?"":"WHERE active=TRUE ";
   const [{rows},settings]=await Promise.all([
     pool.query("SELECT id,name,category,sku,description,image_url,image_source,image_license,family_key,family_name,variant_label,modes,price_lb,price_detail,price_unit,detail_label,unit_label,amount_min,amount_increment,amount_base_unit,stock,low_stock,offer_price,offer_start,offer_end,active FROM products "+productFilter+"ORDER BY category,family_name,variant_label,name"),
     getSettings()
   ]);
-  res.json({products:rows,settings:{businessName:settings.businessName,whatsapp:settings.whatsapp,phone:settings.phone,address:settings.address,deliveryFee:settings.deliveryFee,itbisEnabled:settings.itbisEnabled,itbisRate:settings.itbisRate,whatsappMessage:settings.whatsappMessage,businessSlug:settings.businessSlug,brandColor:settings.brandColor,themeMode:settings.themeMode}});
+  res.json({products:rows,settings:{businessName:settings.businessName,logoUrl:settings.logoUrl,whatsapp:settings.whatsapp,phone:settings.phone,address:settings.address,deliveryFee:settings.deliveryFee,itbisEnabled:settings.itbisEnabled,itbisRate:settings.itbisRate,whatsappMessage:settings.whatsappMessage,businessSlug:settings.businessSlug,brandColor:settings.brandColor,themeMode:settings.themeMode}});
+}
+app.get("/api/public/catalog/:slug",bindPublicBusiness("slug"),asyncRoute(sendPublicCatalog));
+app.get("/api/public/catalog",authenticate,asyncRoute(sendPublicCatalog));
+app.get("/api/setup/status",bindSetupBusiness,asyncRoute(async(req,res)=>{
+  const {rows}=await pool.query("SELECT COUNT(*)::int AS count FROM users");
+  res.json({needsSetup:rows[0].count===0,businessSlug:req.business.slug,businessName:req.business.name});
 }));
-app.get("/api/setup/status",asyncRoute(async(req,res)=>{
-  const {rows}=await pool.query("SELECT COUNT(*)::int AS count FROM users");res.json({needsSetup:rows[0].count===0});
-}));
-app.post("/api/setup",asyncRoute(async(req,res)=>{
+app.post("/api/setup",bindSetupBusiness,asyncRoute(async(req,res)=>{
   const username=clean(req.body.username,40).toLowerCase(),name=clean(req.body.name,100),password=String(req.body.password||"");
-  if(!/^[a-z0-9_.-]{3,40}$/.test(username)||name.length<2||password.length<10) throw fail(400,"Usa un nombre, usuario válido y contraseña de al menos 10 caracteres.");
+  if(!/^[a-z0-9_.-]{3,40}$/.test(username)||name.length<2||password.length<10)throw fail(400,"Usa un nombre, usuario válido y contraseña de al menos 10 caracteres.");
   const client=await pool.connect();
   try {
     await client.query("BEGIN");
-    await client.query("SELECT pg_advisory_xact_lock(73192741)");
+    await client.query("SELECT pg_advisory_xact_lock($1)",[Number(req.business.id)]);
     const {rows}=await client.query("SELECT COUNT(*)::int AS count FROM users");
-    if(rows[0].count!==0) throw fail(403,"La configuración inicial ya fue completada.");
+    if(rows[0].count!==0)throw fail(403,"La configuración inicial ya fue completada.");
     const hash=await bcrypt.hash(password,12);
     const created=await client.query("INSERT INTO users(username,name,role,password_hash,areas) VALUES($1,$2,'admin',$3,$4::jsonb) RETURNING id",[username,name,hash,JSON.stringify(AREAS)]);
     await client.query("COMMIT");
-    const expiry=Date.now()+cookieOptions.maxAge;
-    res.cookie("colmado_session",signSession(created.rows[0].id,expiry),cookieOptions);
+    res.cookie("colmado_session",signSession(req.business.id,created.rows[0].id,Date.now()+cookieOptions.maxAge),cookieOptions);
     res.status(201).json({ok:true});
-  } catch(error) {
-    await client.query("ROLLBACK");
-    throw error;
-  } finally {client.release();}
+  } catch(error) {await client.query("ROLLBACK");throw error;}
+  finally {client.release();}
+}));
+app.post("/api/register",asyncRoute(async(req,res)=>{
+  const businessName=clean(req.body.businessName,120);
+  const slug=clean(req.body.businessSlug||businessName.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""),60);
+  const ownerName=clean(req.body.ownerName,100),username=clean(req.body.username,40).toLowerCase();
+  const email=clean(req.body.email,254).toLowerCase(),password=String(req.body.password||""),logoUrl=String(req.body.logoUrl||"");
+  if(businessName.length<2||!/^[a-z0-9-]{3,60}$/.test(slug))throw fail(400,"Indica un nombre de colmado que permita crear un enlace válido.");
+  if(ownerName.length<2||!/^[a-z0-9_.-]{3,40}$/.test(username)||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||password.length<10)throw fail(400,"Completa los datos del administrador y usa una contraseña de al menos 10 caracteres.");
+  if(logoUrl&&(!/^data:image\/(png|jpeg|webp);base64,/.test(logoUrl)||logoUrl.length>1000000))throw fail(400,"El logo debe ser PNG, JPG o WebP y no superar aproximadamente 700 KB.");
+  const client=await pool.connect();let business,user;
+  try{
+    await client.query("BEGIN");
+    if((await client.query("SELECT id FROM businesses WHERE slug=$1",[slug])).rows.length)throw fail(409,"Ese enlace ya está utilizado. Cambia el nombre corto del colmado.");
+    const base=await client.query("SELECT id FROM businesses WHERE is_default=TRUE ORDER BY id LIMIT 1");
+    if(!base.rows[0])throw fail(500,"No se encontró el catálogo base del sistema.");
+    const created=await client.query("INSERT INTO businesses(name,slug,published,active,logo_url) VALUES($1,$2,FALSE,TRUE,$3) RETURNING id,name,slug",[businessName,slug,logoUrl]);
+    business=created.rows[0];
+    await client.query("INSERT INTO business_settings(business_id,key,value) SELECT $1,key,value FROM business_settings WHERE business_id=$2 ON CONFLICT(business_id,key) DO NOTHING",[business.id,base.rows[0].id]);
+    const initial={businessName,businessSlug:slug,catalogPublished:false,logoUrl,brandColor:"#123c2c",themeMode:"light"};
+    for(const [key,value] of Object.entries(initial))await client.query("INSERT INTO business_settings(business_id,key,value) VALUES($1,$2,$3::jsonb) ON CONFLICT(business_id,key) DO UPDATE SET value=EXCLUDED.value",[business.id,key,JSON.stringify(value)]);
+    await client.query(
+      "INSERT INTO products(business_id,catalog_key,catalog_unit_config_version,family_key,family_name,image_source,image_license,name,category,sku,description,image_url,modes,price_lb,price_detail,price_unit,cost_price,cost_lb,cost_detail,cost_unit,detail_label,unit_label,stock,low_stock,offer_price,offer_start,offer_end,active,availability_managed,amount_min,amount_increment,amount_base_unit,variant_label,created_at,updated_at) "+
+      "SELECT $1,catalog_key,catalog_unit_config_version,family_key,family_name,image_source,image_license,name,category,sku,description,image_url,modes,price_lb,price_detail,price_unit,cost_price,cost_lb,cost_detail,cost_unit,detail_label,unit_label,stock,low_stock,offer_price,offer_start,offer_end,active,availability_managed,amount_min,amount_increment,amount_base_unit,variant_label,NOW(),NOW() FROM products WHERE business_id=$2",
+      [business.id,base.rows[0].id]
+    );
+    const hash=await bcrypt.hash(password,12);
+    const owner=await client.query("INSERT INTO users(business_id,username,email,name,role,password_hash,areas) VALUES($1,$2,$3,$4,'admin',$5,$6::jsonb) RETURNING id",[business.id,username,email,ownerName,hash,JSON.stringify(AREAS)]);
+    user=owner.rows[0];await client.query("COMMIT");
+  }catch(error){await client.query("ROLLBACK");throw error;}
+  finally{client.release();}
+  res.cookie("colmado_session",signSession(business.id,user.id,Date.now()+cookieOptions.maxAge),cookieOptions);
+  res.status(201).json({ok:true,business:{name:business.name,slug:business.slug,catalogUrl:"/catalogo/"+business.slug,adminUrl:"/acceso/"+business.slug}});
 }));
 app.post("/api/login",asyncRoute(async(req,res)=>{
-  const login=clean(req.body.email||req.body.username,254).toLowerCase(), password=String(req.body.password||""), pin=String(req.body.pin||"");
-  if(req.body.businessSlug){const settings=await getSettings();if(clean(req.body.businessSlug,60)!==settings.businessSlug) throw fail(404,"Enlace de acceso no válido.");}
-  const {rows}=await pool.query("SELECT * FROM users WHERE (LOWER(username)=$1 OR LOWER(COALESCE(email,''))=$1) AND active=TRUE LIMIT 1",[login]);const user=rows[0];
-  const validPassword=!!(user&&password&&await bcrypt.compare(password,user.password_hash));
-  const validPin=!!(user&&pin&&user.pin_hash&&await bcrypt.compare(pin,user.pin_hash));
-  if(!user||(!validPassword&&!validPin)) throw fail(401,"Usuario o contraseña incorrectos.");
-  res.cookie("colmado_session",signSession(user.id,Date.now()+cookieOptions.maxAge),cookieOptions);res.json({ok:true});
+  const login=clean(req.body.email||req.body.username,254).toLowerCase(),password=String(req.body.password||""),pin=String(req.body.pin||"");
+  const slug=clean(req.body.businessSlug,60);
+  const business=slug?await findBusinessBySlug(slug):(await pool.query("SELECT id,slug,active FROM businesses WHERE is_default=TRUE ORDER BY id LIMIT 1")).rows[0];
+  if(!business||!business.active)throw fail(404,"El enlace de acceso no corresponde a un colmado activo.");
+  const user=await tenantContext.run({businessId:Number(business.id)},async()=>{
+    const {rows}=await pool.query("SELECT * FROM users WHERE (LOWER(username)=$1 OR LOWER(COALESCE(email,''))=$1) AND active=TRUE LIMIT 1",[login]);
+    const candidate=rows[0];
+    const validPassword=!!(candidate&&password&&await bcrypt.compare(password,candidate.password_hash));
+    const validPin=!!(candidate&&pin&&candidate.pin_hash&&await bcrypt.compare(pin,candidate.pin_hash));
+    if(!candidate||(!validPassword&&!validPin))throw fail(401,"Usuario o contraseña incorrectos.");
+    return candidate;
+  });
+  res.cookie("colmado_session",signSession(business.id,user.id,Date.now()+cookieOptions.maxAge),cookieOptions);
+  res.json({ok:true});
 }));
 app.post("/api/logout",(req,res)=>{res.clearCookie("colmado_session",{httpOnly:true,secure:isProduction,sameSite:"lax",path:"/"});res.json({ok:true});});
 app.get("/api/admin/me",authenticate,(req,res)=>res.json({user:req.user,areas:AREAS}));
@@ -558,7 +649,7 @@ app.patch("/api/admin/orders/:id",authenticate,requireArea("pedidos"),asyncRoute
   } catch(error) {await client.query("ROLLBACK");throw error;} finally {client.release();}
 }));
 
-app.post("/api/public/orders",asyncRoute(async(req,res)=>{
+app.post("/api/public/orders/:slug",bindPublicBusiness("slug"),asyncRoute(async(req,res)=>{
   const name=clean(req.body.customerName,100),phone=clean(req.body.customerPhone,40),address=clean(req.body.address,250);
   const sector=clean(req.body.sector,100),note=clean(req.body.note,500),payment=clean(req.body.paymentMethod||"Efectivo",30);
   if(name.length<2||phone.length<7||address.length<5) throw fail(400,"Completa nombre, teléfono y dirección.");
@@ -657,17 +748,23 @@ app.put("/api/admin/employees/:id",authenticate,requireArea("empleados"),asyncRo
 
 app.get("/api/admin/settings",authenticate,requireArea("configuracion"),asyncRoute(async(req,res)=>res.json({settings:await getSettings()})));
 app.put("/api/admin/settings",authenticate,requireArea("configuracion"),asyncRoute(async(req,res)=>{
-  const allowed=["businessName","rnc","phone","whatsapp","address","deliveryFee","itbisEnabled","itbisRate","whatsappMessage","businessSlug","brandColor","themeMode","catalogPublished"],values={};
+  const allowed=["businessName","rnc","phone","whatsapp","address","deliveryFee","itbisEnabled","itbisRate","whatsappMessage","businessSlug","brandColor","themeMode","catalogPublished","logoUrl"],values={};
   for(const key of allowed) if(Object.prototype.hasOwnProperty.call(req.body,key)) values[key]=req.body[key];
   if(values.deliveryFee!==undefined) values.deliveryFee=Math.max(0,money(values.deliveryFee));
   if(values.itbisRate!==undefined) values.itbisRate=Math.min(100,Math.max(0,n(values.itbisRate)));
   if(values.businessName!==undefined) values.businessName=clean(values.businessName,120);
   if(values.whatsapp!==undefined) values.whatsapp=clean(values.whatsapp,30);
-  if(values.businessSlug!==undefined){values.businessSlug=clean(values.businessSlug,60).toLowerCase().replace(/[^a-z0-9-]/g,"-").replace(/-+/g,"-").replace(/^-|-$/g,"");if(values.businessSlug.length<3) throw fail(400,"El enlace corto debe tener al menos 3 caracteres.");}
-  if(values.brandColor!==undefined&&!/^#[0-9a-fA-F]{6}$/.test(values.brandColor)) throw fail(400,"El color debe ser hexadecimal, por ejemplo #123c2c.");
-  if(values.themeMode!==undefined&&!["light","dark"].includes(values.themeMode)) throw fail(400,"Selecciona un tema válido.");
-  for(const [key,value] of Object.entries(values)) await pool.query("INSERT INTO settings(key,value) VALUES($1,$2::jsonb) ON CONFLICT(key) DO UPDATE SET value=EXCLUDED.value",[key,JSON.stringify(value)]);
-  res.json({settings:await getSettings()});
+  if(values.businessName!==undefined) values.businessName=clean(values.businessName,120);
+  if(values.businessSlug!==undefined){values.businessSlug=clean(values.businessSlug,60).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9-]/g,"-").replace(/-+/g,"-").replace(/^-|-$/g,"");if(values.businessSlug.length<3)throw fail(400,"El enlace corto debe tener al menos 3 caracteres.");}
+  if(values.brandColor!==undefined&&!/^#[0-9a-fA-F]{6}$/.test(values.brandColor))throw fail(400,"El color debe ser hexadecimal, por ejemplo #123c2c.");
+  if(values.themeMode!==undefined&&!["light","dark"].includes(values.themeMode))throw fail(400,"Selecciona un tema válido.");
+  if(values.logoUrl!==undefined&&values.logoUrl!==""&&(!/^data:image\/(png|jpeg|webp);base64,/.test(values.logoUrl)||values.logoUrl.length>1000000))throw fail(400,"El logo debe ser PNG, JPG o WebP y no superar aproximadamente 700 KB.");
+  const businessId=Number(req.businessId||tenantContext.getStore()?.businessId);
+  for(const [key,value] of Object.entries(values))await pool.query("INSERT INTO business_settings(business_id,key,value) VALUES($1,$2,$3::jsonb) ON CONFLICT(business_id,key) DO UPDATE SET value=EXCLUDED.value",[businessId,key,JSON.stringify(value)]);
+  const merged=await getSettings();
+  await pool.query("UPDATE businesses SET name=$1,slug=$2,phone=$3,whatsapp=$4,address=$5,rnc=$6,brand_color=$7,theme_mode=$8,published=$9,logo_url=$10,updated_at=NOW() WHERE id=$11",
+    [merged.businessName,merged.businessSlug,merged.phone,merged.whatsapp,merged.address,merged.rnc,merged.brandColor,merged.themeMode,merged.catalogPublished!==false,merged.logoUrl||"",businessId]);
+  res.json({settings:merged,catalogUrl:"/catalogo/"+merged.businessSlug});
 }));
 
 app.get("/api/admin/closings",authenticate,requireArea("cuadre"),asyncRoute(async(req,res)=>{const {rows}=await pool.query("SELECT * FROM cash_closings ORDER BY created_at DESC LIMIT 100");res.json({closings:rows});}));
@@ -695,7 +792,10 @@ app.use((error,req,res,next)=>{
 async function startServer() {
   await configureDatabase();
   await initDatabase();
-  app.listen(PORT,"0.0.0.0",()=>console.log("Sistema de colmado activo en puerto "+PORT));
+  const migrationPath=path.join(__dirname,"migrations","001-multi-business-foundation.sql");
+  if(!fs.existsSync(migrationPath))throw new Error("Falta la migración multi-colmado 001.");
+  await pool.query(fs.readFileSync(migrationPath,"utf8"));
+  app.listen(PORT,"0.0.0.0",()=>console.log("Sistema de colmados activo en puerto "+PORT));
 }
 
 startServer().catch(async error=>{
