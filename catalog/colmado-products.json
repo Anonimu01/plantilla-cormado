@@ -18484,5 +18484,379 @@
     "detail_label": "Al detalle / fracción",
     "unit_label": "Unidad",
     "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0897",
+    "sku": "COL-0897",
+    "name": "Mantequilla individual en sobre",
+    "category": "Lácteos y Huevos",
+    "description": "Presentación individual habitual en colmados y supermercados dominicanos. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0897",
+    "family_name": "Mantequilla individual en sobre",
+    "variant_label": "Sobre",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Sobre",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0898",
+    "sku": "COL-0898",
+    "name": "Margarina individual en sobre",
+    "category": "Lácteos y Huevos",
+    "description": "Presentación individual habitual en colmados y supermercados dominicanos. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0898",
+    "family_name": "Margarina individual en sobre",
+    "variant_label": "Sobre",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Sobre",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0899",
+    "sku": "COL-0899",
+    "name": "Café instantáneo individual en sobre",
+    "category": "Abarrotes y Granos",
+    "description": "Presentación individual habitual en colmados y supermercados dominicanos. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0899",
+    "family_name": "Café instantáneo individual en sobre",
+    "variant_label": "Sobre",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Sobre",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0900",
+    "sku": "COL-0900",
+    "name": "Café 3 en 1 en sobre",
+    "category": "Abarrotes y Granos",
+    "description": "Presentación individual habitual en colmados y supermercados dominicanos. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0900",
+    "family_name": "Café 3 en 1 en sobre",
+    "variant_label": "Sobre",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Sobre",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0901",
+    "sku": "COL-0901",
+    "name": "Café con leche en sobre",
+    "category": "Abarrotes y Granos",
+    "description": "Presentación individual habitual en colmados y supermercados dominicanos. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0901",
+    "family_name": "Café con leche en sobre",
+    "variant_label": "Sobre",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Sobre",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0902",
+    "sku": "COL-0902",
+    "name": "Sopa instantánea de res en sobre",
+    "category": "Abarrotes y Granos",
+    "description": "Presentación individual habitual en colmados y supermercados dominicanos. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0902",
+    "family_name": "Sopa instantánea de res en sobre",
+    "variant_label": "Sobre",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Sobre",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0903",
+    "sku": "COL-0903",
+    "name": "Sopa instantánea de pollo picante en sobre",
+    "category": "Abarrotes y Granos",
+    "description": "Presentación individual habitual en colmados y supermercados dominicanos. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0903",
+    "family_name": "Sopa instantánea de pollo picante en sobre",
+    "variant_label": "Sobre",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Sobre",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0904",
+    "sku": "COL-0904",
+    "name": "Sopa instantánea de camarón en vaso",
+    "category": "Abarrotes y Granos",
+    "description": "Presentación individual habitual en colmados y supermercados dominicanos. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0904",
+    "family_name": "Sopa instantánea de camarón en vaso",
+    "variant_label": "Vaso",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Vaso",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0905",
+    "sku": "COL-0905",
+    "name": "Sopa instantánea de pollo en vaso",
+    "category": "Abarrotes y Granos",
+    "description": "Presentación individual habitual en colmados y supermercados dominicanos. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0905",
+    "family_name": "Sopa instantánea de pollo en vaso",
+    "variant_label": "Vaso",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Vaso",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0906",
+    "sku": "COL-0906",
+    "name": "Sopa instantánea de res en vaso",
+    "category": "Abarrotes y Granos",
+    "description": "Presentación individual habitual en colmados y supermercados dominicanos. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0906",
+    "family_name": "Sopa instantánea de res en vaso",
+    "variant_label": "Vaso",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Vaso",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0907",
+    "sku": "COL-0907",
+    "name": "Sopa instantánea de cerdo en vaso",
+    "category": "Abarrotes y Granos",
+    "description": "Presentación individual habitual en colmados y supermercados dominicanos. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0907",
+    "family_name": "Sopa instantánea de cerdo en vaso",
+    "variant_label": "Vaso",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Vaso",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0908",
+    "sku": "COL-0908",
+    "name": "Sopa instantánea de vegetales en vaso",
+    "category": "Abarrotes y Granos",
+    "description": "Presentación individual habitual en colmados y supermercados dominicanos. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0908",
+    "family_name": "Sopa instantánea de vegetales en vaso",
+    "variant_label": "Vaso",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Vaso",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0909",
+    "sku": "COL-0909",
+    "name": "Sopa instantánea de queso en vaso",
+    "category": "Abarrotes y Granos",
+    "description": "Presentación individual habitual en colmados y supermercados dominicanos. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0909",
+    "family_name": "Sopa instantánea de queso en vaso",
+    "variant_label": "Vaso",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Vaso",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0910",
+    "sku": "COL-0910",
+    "name": "Sopa instantánea picante en vaso",
+    "category": "Abarrotes y Granos",
+    "description": "Presentación individual habitual en colmados y supermercados dominicanos. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0910",
+    "family_name": "Sopa instantánea picante en vaso",
+    "variant_label": "Vaso",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Vaso",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0911",
+    "sku": "COL-0911",
+    "name": "Sopa instantánea sabor chuleta en sobre",
+    "category": "Abarrotes y Granos",
+    "description": "Presentación individual habitual en colmados y supermercados dominicanos. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0911",
+    "family_name": "Sopa instantánea sabor chuleta en sobre",
+    "variant_label": "Sobre",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Sobre",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0912",
+    "sku": "COL-0912",
+    "name": "Sopa instantánea sabor hongos en sobre",
+    "category": "Abarrotes y Granos",
+    "description": "Presentación individual habitual en colmados y supermercados dominicanos. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0912",
+    "family_name": "Sopa instantánea sabor hongos en sobre",
+    "variant_label": "Sobre",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Sobre",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0913",
+    "sku": "COL-0913",
+    "name": "Sopa instantánea sabor costilla ahumada en sobre",
+    "category": "Abarrotes y Granos",
+    "description": "Presentación individual habitual en colmados y supermercados dominicanos. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0913",
+    "family_name": "Sopa instantánea sabor costilla ahumada en sobre",
+    "variant_label": "Sobre",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Sobre",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0914",
+    "sku": "COL-0914",
+    "name": "Sopa instantánea de gallina con fideos en sobre",
+    "category": "Abarrotes y Granos",
+    "description": "Presentación individual habitual en colmados y supermercados dominicanos. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0914",
+    "family_name": "Sopa instantánea de gallina con fideos en sobre",
+    "variant_label": "Sobre",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Sobre",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0915",
+    "sku": "COL-0915",
+    "name": "Sopa instantánea de vegetales en sobre",
+    "category": "Abarrotes y Granos",
+    "description": "Presentación individual habitual en colmados y supermercados dominicanos. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0915",
+    "family_name": "Sopa instantánea de vegetales en sobre",
+    "variant_label": "Sobre",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Sobre",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0916",
+    "sku": "COL-0916",
+    "name": "Sopa instantánea de cerdo en sobre",
+    "category": "Abarrotes y Granos",
+    "description": "Presentación individual habitual en colmados y supermercados dominicanos. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0916",
+    "family_name": "Sopa instantánea de cerdo en sobre",
+    "variant_label": "Sobre",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Sobre",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0917",
+    "sku": "COL-0917",
+    "name": "Sopa instantánea de res en vaso grande",
+    "category": "Abarrotes y Granos",
+    "description": "Presentación individual habitual en colmados y supermercados dominicanos. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0917",
+    "family_name": "Sopa instantánea de res en vaso grande",
+    "variant_label": "Vaso grande",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Vaso grande",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0918",
+    "sku": "COL-0918",
+    "name": "Sopa instantánea de pollo en vaso grande",
+    "category": "Abarrotes y Granos",
+    "description": "Presentación individual habitual en colmados y supermercados dominicanos. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0918",
+    "family_name": "Sopa instantánea de pollo en vaso grande",
+    "variant_label": "Vaso grande",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Vaso grande",
+    "low_stock": 5
   }
 ]
