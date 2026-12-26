@@ -15792,5 +15792,2442 @@
     "family_key": "colmado-0738",
     "family_name": "Chorizo criollo al peso",
     "variant_label": "Por libra / al detalle"
+  },
+  {
+    "catalog_key": "colmado-0739",
+    "sku": "COL-0739",
+    "name": "Rasuradora desechable para hombre",
+    "category": "Cuidado Personal y Bebé",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0739",
+    "family_name": "Rasuradora desechable para hombre",
+    "variant_label": "Unidad",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0740",
+    "sku": "COL-0740",
+    "name": "Rasuradora desechable para mujer",
+    "category": "Cuidado Personal y Bebé",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0740",
+    "family_name": "Rasuradora desechable para mujer",
+    "variant_label": "Unidad",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0741",
+    "sku": "COL-0741",
+    "name": "Cuchillas de afeitar repuesto",
+    "category": "Cuidado Personal y Bebé",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0741",
+    "family_name": "Cuchillas de afeitar repuesto",
+    "variant_label": "Paquete",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0742",
+    "sku": "COL-0742",
+    "name": "Hojas de afeitar doble filo",
+    "category": "Cuidado Personal y Bebé",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0742",
+    "family_name": "Hojas de afeitar doble filo",
+    "variant_label": "Paquete",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0743",
+    "sku": "COL-0743",
+    "name": "Máquina de afeitar reutilizable",
+    "category": "Cuidado Personal y Bebé",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0743",
+    "family_name": "Máquina de afeitar reutilizable",
+    "variant_label": "Unidad",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0744",
+    "sku": "COL-0744",
+    "name": "Brocha de afeitar",
+    "category": "Cuidado Personal y Bebé",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0744",
+    "family_name": "Brocha de afeitar",
+    "variant_label": "Unidad",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0745",
+    "sku": "COL-0745",
+    "name": "Loción para después de afeitar",
+    "category": "Cuidado Personal y Bebé",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0745",
+    "family_name": "Loción para después de afeitar",
+    "variant_label": "Frasco",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Frasco",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0746",
+    "sku": "COL-0746",
+    "name": "Gel para afeitar",
+    "category": "Cuidado Personal y Bebé",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0746",
+    "family_name": "Gel para afeitar",
+    "variant_label": "Tubo",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Tubo",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0747",
+    "sku": "COL-0747",
+    "name": "Espuma de afeitar",
+    "category": "Cuidado Personal y Bebé",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0747",
+    "family_name": "Espuma de afeitar",
+    "variant_label": "Lata",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Lata",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0748",
+    "sku": "COL-0748",
+    "name": "Crema para peinar",
+    "category": "Cuidado Personal y Bebé",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0748",
+    "family_name": "Crema para peinar",
+    "variant_label": "Pote",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Pote",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0749",
+    "sku": "COL-0749",
+    "name": "Gel fijador para cabello",
+    "category": "Cuidado Personal y Bebé",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0749",
+    "family_name": "Gel fijador para cabello",
+    "variant_label": "Pote",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Pote",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0750",
+    "sku": "COL-0750",
+    "name": "Brillantina para cabello",
+    "category": "Cuidado Personal y Bebé",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0750",
+    "family_name": "Brillantina para cabello",
+    "variant_label": "Pote",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Pote",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0751",
+    "sku": "COL-0751",
+    "name": "Peine plástico",
+    "category": "Cuidado Personal y Bebé",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0751",
+    "family_name": "Peine plástico",
+    "variant_label": "Unidad",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0752",
+    "sku": "COL-0752",
+    "name": "Cepillo para cabello",
+    "category": "Cuidado Personal y Bebé",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0752",
+    "family_name": "Cepillo para cabello",
+    "variant_label": "Unidad",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0753",
+    "sku": "COL-0753",
+    "name": "Ganchos para el pelo",
+    "category": "Cuidado Personal y Bebé",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0753",
+    "family_name": "Ganchos para el pelo",
+    "variant_label": "Paquete",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0754",
+    "sku": "COL-0754",
+    "name": "Colitas para el pelo",
+    "category": "Cuidado Personal y Bebé",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0754",
+    "family_name": "Colitas para el pelo",
+    "variant_label": "Paquete",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0755",
+    "sku": "COL-0755",
+    "name": "Cortaúñas",
+    "category": "Cuidado Personal y Bebé",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0755",
+    "family_name": "Cortaúñas",
+    "variant_label": "Unidad",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0756",
+    "sku": "COL-0756",
+    "name": "Lima de uñas",
+    "category": "Cuidado Personal y Bebé",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0756",
+    "family_name": "Lima de uñas",
+    "variant_label": "Unidad",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0757",
+    "sku": "COL-0757",
+    "name": "Pinza de cejas",
+    "category": "Cuidado Personal y Bebé",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0757",
+    "family_name": "Pinza de cejas",
+    "variant_label": "Unidad",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0758",
+    "sku": "COL-0758",
+    "name": "Algodón en bolitas",
+    "category": "Cuidado Personal y Bebé",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0758",
+    "family_name": "Algodón en bolitas",
+    "variant_label": "Paquete",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0759",
+    "sku": "COL-0759",
+    "name": "Hisopos de algodón",
+    "category": "Cuidado Personal y Bebé",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0759",
+    "family_name": "Hisopos de algodón",
+    "variant_label": "Caja",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Caja",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0760",
+    "sku": "COL-0760",
+    "name": "Toallitas húmedas para bebé",
+    "category": "Cuidado Personal y Bebé",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0760",
+    "family_name": "Toallitas húmedas para bebé",
+    "variant_label": "Paquete",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0761",
+    "sku": "COL-0761",
+    "name": "Aceite para bebé",
+    "category": "Cuidado Personal y Bebé",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0761",
+    "family_name": "Aceite para bebé",
+    "variant_label": "Frasco",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Frasco",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0762",
+    "sku": "COL-0762",
+    "name": "Champú para bebé",
+    "category": "Cuidado Personal y Bebé",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0762",
+    "family_name": "Champú para bebé",
+    "variant_label": "Frasco",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Frasco",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0763",
+    "sku": "COL-0763",
+    "name": "Jabón para bebé",
+    "category": "Cuidado Personal y Bebé",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0763",
+    "family_name": "Jabón para bebé",
+    "variant_label": "Barra",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Barra",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0764",
+    "sku": "COL-0764",
+    "name": "Talco para bebé",
+    "category": "Cuidado Personal y Bebé",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0764",
+    "family_name": "Talco para bebé",
+    "variant_label": "Pote",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Pote",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0765",
+    "sku": "COL-0765",
+    "name": "Biberón",
+    "category": "Cuidado Personal y Bebé",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0765",
+    "family_name": "Biberón",
+    "variant_label": "Unidad",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0766",
+    "sku": "COL-0766",
+    "name": "Chupete para bebé",
+    "category": "Cuidado Personal y Bebé",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0766",
+    "family_name": "Chupete para bebé",
+    "variant_label": "Unidad",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0767",
+    "sku": "COL-0767",
+    "name": "Crema corporal pequeña",
+    "category": "Cuidado Personal y Bebé",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0767",
+    "family_name": "Crema corporal pequeña",
+    "variant_label": "Frasco",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Frasco",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0768",
+    "sku": "COL-0768",
+    "name": "Desodorante en barra",
+    "category": "Cuidado Personal y Bebé",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0768",
+    "family_name": "Desodorante en barra",
+    "variant_label": "Unidad",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0769",
+    "sku": "COL-0769",
+    "name": "Protector diario femenino",
+    "category": "Cuidado Personal y Bebé",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0769",
+    "family_name": "Protector diario femenino",
+    "variant_label": "Paquete",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0770",
+    "sku": "COL-0770",
+    "name": "Toallas sanitarias con alas",
+    "category": "Cuidado Personal y Bebé",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0770",
+    "family_name": "Toallas sanitarias con alas",
+    "variant_label": "Paquete",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0771",
+    "sku": "COL-0771",
+    "name": "Pañuelos faciales",
+    "category": "Cuidado Personal y Bebé",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0771",
+    "family_name": "Pañuelos faciales",
+    "variant_label": "Paquete",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0772",
+    "sku": "COL-0772",
+    "name": "Papel higiénico individual",
+    "category": "Cuidado Personal y Bebé",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0772",
+    "family_name": "Papel higiénico individual",
+    "variant_label": "Rollo",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Rollo",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0773",
+    "sku": "COL-0773",
+    "name": "Cuaderno rayado pequeño",
+    "category": "Papelería y Útiles",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0773",
+    "family_name": "Cuaderno rayado pequeño",
+    "variant_label": "Unidad",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0774",
+    "sku": "COL-0774",
+    "name": "Cuaderno rayado grande",
+    "category": "Papelería y Útiles",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0774",
+    "family_name": "Cuaderno rayado grande",
+    "variant_label": "Unidad",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0775",
+    "sku": "COL-0775",
+    "name": "Libreta de apuntes",
+    "category": "Papelería y Útiles",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0775",
+    "family_name": "Libreta de apuntes",
+    "variant_label": "Unidad",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0776",
+    "sku": "COL-0776",
+    "name": "Lápiz de escribir",
+    "category": "Papelería y Útiles",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0776",
+    "family_name": "Lápiz de escribir",
+    "variant_label": "Unidad",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0777",
+    "sku": "COL-0777",
+    "name": "Lapicero azul",
+    "category": "Papelería y Útiles",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0777",
+    "family_name": "Lapicero azul",
+    "variant_label": "Unidad",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0778",
+    "sku": "COL-0778",
+    "name": "Lapicero negro",
+    "category": "Papelería y Útiles",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0778",
+    "family_name": "Lapicero negro",
+    "variant_label": "Unidad",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0779",
+    "sku": "COL-0779",
+    "name": "Lapicero rojo",
+    "category": "Papelería y Útiles",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0779",
+    "family_name": "Lapicero rojo",
+    "variant_label": "Unidad",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0780",
+    "sku": "COL-0780",
+    "name": "Borrador escolar",
+    "category": "Papelería y Útiles",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0780",
+    "family_name": "Borrador escolar",
+    "variant_label": "Unidad",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0781",
+    "sku": "COL-0781",
+    "name": "Sacapuntas",
+    "category": "Papelería y Útiles",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0781",
+    "family_name": "Sacapuntas",
+    "variant_label": "Unidad",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0782",
+    "sku": "COL-0782",
+    "name": "Regla escolar",
+    "category": "Papelería y Útiles",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0782",
+    "family_name": "Regla escolar",
+    "variant_label": "Unidad",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0783",
+    "sku": "COL-0783",
+    "name": "Tijera escolar",
+    "category": "Papelería y Útiles",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0783",
+    "family_name": "Tijera escolar",
+    "variant_label": "Unidad",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0784",
+    "sku": "COL-0784",
+    "name": "Pegamento escolar",
+    "category": "Papelería y Útiles",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0784",
+    "family_name": "Pegamento escolar",
+    "variant_label": "Unidad",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0785",
+    "sku": "COL-0785",
+    "name": "Cinta adhesiva pequeña",
+    "category": "Papelería y Útiles",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0785",
+    "family_name": "Cinta adhesiva pequeña",
+    "variant_label": "Unidad",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0786",
+    "sku": "COL-0786",
+    "name": "Lápices de colores",
+    "category": "Papelería y Útiles",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0786",
+    "family_name": "Lápices de colores",
+    "variant_label": "Caja",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Caja",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0787",
+    "sku": "COL-0787",
+    "name": "Crayones",
+    "category": "Papelería y Útiles",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0787",
+    "family_name": "Crayones",
+    "variant_label": "Caja",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Caja",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0788",
+    "sku": "COL-0788",
+    "name": "Marcadores escolares",
+    "category": "Papelería y Útiles",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0788",
+    "family_name": "Marcadores escolares",
+    "variant_label": "Paquete",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0789",
+    "sku": "COL-0789",
+    "name": "Resaltador",
+    "category": "Papelería y Útiles",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0789",
+    "family_name": "Resaltador",
+    "variant_label": "Unidad",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0790",
+    "sku": "COL-0790",
+    "name": "Papel bond hojas sueltas",
+    "category": "Papelería y Útiles",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0790",
+    "family_name": "Papel bond hojas sueltas",
+    "variant_label": "Paquete",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0791",
+    "sku": "COL-0791",
+    "name": "Cartulina",
+    "category": "Papelería y Útiles",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0791",
+    "family_name": "Cartulina",
+    "variant_label": "Unidad",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0792",
+    "sku": "COL-0792",
+    "name": "Sobre manila",
+    "category": "Papelería y Útiles",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0792",
+    "family_name": "Sobre manila",
+    "variant_label": "Unidad",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0793",
+    "sku": "COL-0793",
+    "name": "Folder plástico",
+    "category": "Papelería y Útiles",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0793",
+    "family_name": "Folder plástico",
+    "variant_label": "Unidad",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0794",
+    "sku": "COL-0794",
+    "name": "Folder manila",
+    "category": "Papelería y Útiles",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0794",
+    "family_name": "Folder manila",
+    "variant_label": "Unidad",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0795",
+    "sku": "COL-0795",
+    "name": "Papel construcción",
+    "category": "Papelería y Útiles",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0795",
+    "family_name": "Papel construcción",
+    "variant_label": "Paquete",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0796",
+    "sku": "COL-0796",
+    "name": "Corrector líquido",
+    "category": "Papelería y Útiles",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0796",
+    "family_name": "Corrector líquido",
+    "variant_label": "Unidad",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0797",
+    "sku": "COL-0797",
+    "name": "Pizarra pequeña",
+    "category": "Papelería y Útiles",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0797",
+    "family_name": "Pizarra pequeña",
+    "variant_label": "Unidad",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0798",
+    "sku": "COL-0798",
+    "name": "Tiza blanca",
+    "category": "Papelería y Útiles",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0798",
+    "family_name": "Tiza blanca",
+    "variant_label": "Caja",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Caja",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0799",
+    "sku": "COL-0799",
+    "name": "Vasos desechables pequeños",
+    "category": "Desechables y Accesorios",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0799",
+    "family_name": "Vasos desechables pequeños",
+    "variant_label": "Paquete",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0800",
+    "sku": "COL-0800",
+    "name": "Vasos desechables grandes",
+    "category": "Desechables y Accesorios",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0800",
+    "family_name": "Vasos desechables grandes",
+    "variant_label": "Paquete",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0801",
+    "sku": "COL-0801",
+    "name": "Platos desechables pequeños",
+    "category": "Desechables y Accesorios",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0801",
+    "family_name": "Platos desechables pequeños",
+    "variant_label": "Paquete",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0802",
+    "sku": "COL-0802",
+    "name": "Platos desechables grandes",
+    "category": "Desechables y Accesorios",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0802",
+    "family_name": "Platos desechables grandes",
+    "variant_label": "Paquete",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0803",
+    "sku": "COL-0803",
+    "name": "Cubiertos desechables surtidos",
+    "category": "Desechables y Accesorios",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0803",
+    "family_name": "Cubiertos desechables surtidos",
+    "variant_label": "Paquete",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0804",
+    "sku": "COL-0804",
+    "name": "Cucharas desechables",
+    "category": "Desechables y Accesorios",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0804",
+    "family_name": "Cucharas desechables",
+    "variant_label": "Paquete",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0805",
+    "sku": "COL-0805",
+    "name": "Tenedores desechables",
+    "category": "Desechables y Accesorios",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0805",
+    "family_name": "Tenedores desechables",
+    "variant_label": "Paquete",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0806",
+    "sku": "COL-0806",
+    "name": "Cuchillos desechables",
+    "category": "Desechables y Accesorios",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0806",
+    "family_name": "Cuchillos desechables",
+    "variant_label": "Paquete",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0807",
+    "sku": "COL-0807",
+    "name": "Sorbetes o pajillas",
+    "category": "Desechables y Accesorios",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0807",
+    "family_name": "Sorbetes o pajillas",
+    "variant_label": "Paquete",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0808",
+    "sku": "COL-0808",
+    "name": "Envases foam para comida",
+    "category": "Desechables y Accesorios",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0808",
+    "family_name": "Envases foam para comida",
+    "variant_label": "Paquete",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0809",
+    "sku": "COL-0809",
+    "name": "Envases plásticos para comida",
+    "category": "Desechables y Accesorios",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0809",
+    "family_name": "Envases plásticos para comida",
+    "variant_label": "Paquete",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0810",
+    "sku": "COL-0810",
+    "name": "Fundas plásticas pequeñas",
+    "category": "Desechables y Accesorios",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0810",
+    "family_name": "Fundas plásticas pequeñas",
+    "variant_label": "Paquete",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0811",
+    "sku": "COL-0811",
+    "name": "Fundas plásticas grandes",
+    "category": "Desechables y Accesorios",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0811",
+    "family_name": "Fundas plásticas grandes",
+    "variant_label": "Paquete",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0812",
+    "sku": "COL-0812",
+    "name": "Fundas tipo camiseta",
+    "category": "Desechables y Accesorios",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0812",
+    "family_name": "Fundas tipo camiseta",
+    "variant_label": "Paquete",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0813",
+    "sku": "COL-0813",
+    "name": "Papel aluminio",
+    "category": "Desechables y Accesorios",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0813",
+    "family_name": "Papel aluminio",
+    "variant_label": "Rollo",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Rollo",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0814",
+    "sku": "COL-0814",
+    "name": "Papel film transparente",
+    "category": "Desechables y Accesorios",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0814",
+    "family_name": "Papel film transparente",
+    "variant_label": "Rollo",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Rollo",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0815",
+    "sku": "COL-0815",
+    "name": "Servilletas paquete pequeño",
+    "category": "Desechables y Accesorios",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0815",
+    "family_name": "Servilletas paquete pequeño",
+    "variant_label": "Paquete",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0816",
+    "sku": "COL-0816",
+    "name": "Servilletas paquete grande",
+    "category": "Desechables y Accesorios",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0816",
+    "family_name": "Servilletas paquete grande",
+    "variant_label": "Paquete",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0817",
+    "sku": "COL-0817",
+    "name": "Velas pequeñas",
+    "category": "Desechables y Accesorios",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0817",
+    "family_name": "Velas pequeñas",
+    "variant_label": "Paquete",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0818",
+    "sku": "COL-0818",
+    "name": "Velón",
+    "category": "Desechables y Accesorios",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0818",
+    "family_name": "Velón",
+    "variant_label": "Unidad",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0819",
+    "sku": "COL-0819",
+    "name": "Bandejas desechables",
+    "category": "Desechables y Accesorios",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0819",
+    "family_name": "Bandejas desechables",
+    "variant_label": "Paquete",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0820",
+    "sku": "COL-0820",
+    "name": "Bolsas para hielo",
+    "category": "Desechables y Accesorios",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0820",
+    "family_name": "Bolsas para hielo",
+    "variant_label": "Paquete",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0821",
+    "sku": "COL-0821",
+    "name": "Comida para perro pequeña",
+    "category": "Mascotas",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0821",
+    "family_name": "Comida para perro pequeña",
+    "variant_label": "Funda",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Funda",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0822",
+    "sku": "COL-0822",
+    "name": "Comida para perro mediana",
+    "category": "Mascotas",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0822",
+    "family_name": "Comida para perro mediana",
+    "variant_label": "Funda",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Funda",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0823",
+    "sku": "COL-0823",
+    "name": "Comida para perro grande",
+    "category": "Mascotas",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0823",
+    "family_name": "Comida para perro grande",
+    "variant_label": "Funda",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Funda",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0824",
+    "sku": "COL-0824",
+    "name": "Comida para gato pequeña",
+    "category": "Mascotas",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0824",
+    "family_name": "Comida para gato pequeña",
+    "variant_label": "Funda",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Funda",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0825",
+    "sku": "COL-0825",
+    "name": "Comida para gato mediana",
+    "category": "Mascotas",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0825",
+    "family_name": "Comida para gato mediana",
+    "variant_label": "Funda",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Funda",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0826",
+    "sku": "COL-0826",
+    "name": "Arena sanitaria para gato",
+    "category": "Mascotas",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0826",
+    "family_name": "Arena sanitaria para gato",
+    "variant_label": "Funda",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Funda",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0827",
+    "sku": "COL-0827",
+    "name": "Galletas para perro",
+    "category": "Mascotas",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0827",
+    "family_name": "Galletas para perro",
+    "variant_label": "Paquete",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0828",
+    "sku": "COL-0828",
+    "name": "Champú para mascotas",
+    "category": "Mascotas",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0828",
+    "family_name": "Champú para mascotas",
+    "variant_label": "Frasco",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Frasco",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0829",
+    "sku": "COL-0829",
+    "name": "Jabón para mascotas",
+    "category": "Mascotas",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0829",
+    "family_name": "Jabón para mascotas",
+    "variant_label": "Barra",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Barra",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0830",
+    "sku": "COL-0830",
+    "name": "Collar para perro",
+    "category": "Mascotas",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0830",
+    "family_name": "Collar para perro",
+    "variant_label": "Unidad",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0831",
+    "sku": "COL-0831",
+    "name": "Correa para perro",
+    "category": "Mascotas",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0831",
+    "family_name": "Correa para perro",
+    "variant_label": "Unidad",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0832",
+    "sku": "COL-0832",
+    "name": "Plato para mascota",
+    "category": "Mascotas",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0832",
+    "family_name": "Plato para mascota",
+    "variant_label": "Unidad",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0833",
+    "sku": "COL-0833",
+    "name": "Pilas AA",
+    "category": "Ferretería y Misceláneos",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0833",
+    "family_name": "Pilas AA",
+    "variant_label": "Paquete",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0834",
+    "sku": "COL-0834",
+    "name": "Pilas AAA",
+    "category": "Ferretería y Misceláneos",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0834",
+    "family_name": "Pilas AAA",
+    "variant_label": "Paquete",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0835",
+    "sku": "COL-0835",
+    "name": "Pila tipo botón",
+    "category": "Ferretería y Misceláneos",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0835",
+    "family_name": "Pila tipo botón",
+    "variant_label": "Unidad",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0836",
+    "sku": "COL-0836",
+    "name": "Bombillo LED pequeño",
+    "category": "Ferretería y Misceláneos",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0836",
+    "family_name": "Bombillo LED pequeño",
+    "variant_label": "Unidad",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0837",
+    "sku": "COL-0837",
+    "name": "Bombillo LED grande",
+    "category": "Ferretería y Misceláneos",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0837",
+    "family_name": "Bombillo LED grande",
+    "variant_label": "Unidad",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0838",
+    "sku": "COL-0838",
+    "name": "Cinta aislante eléctrica",
+    "category": "Ferretería y Misceláneos",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0838",
+    "family_name": "Cinta aislante eléctrica",
+    "variant_label": "Rollo",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Rollo",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0839",
+    "sku": "COL-0839",
+    "name": "Pegamento instantáneo",
+    "category": "Ferretería y Misceláneos",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0839",
+    "family_name": "Pegamento instantáneo",
+    "variant_label": "Unidad",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0840",
+    "sku": "COL-0840",
+    "name": "Pegamento multiuso",
+    "category": "Ferretería y Misceláneos",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0840",
+    "family_name": "Pegamento multiuso",
+    "variant_label": "Tubo",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Tubo",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0841",
+    "sku": "COL-0841",
+    "name": "Clavos pequeños",
+    "category": "Ferretería y Misceláneos",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0841",
+    "family_name": "Clavos pequeños",
+    "variant_label": "Paquete",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0842",
+    "sku": "COL-0842",
+    "name": "Clavos grandes",
+    "category": "Ferretería y Misceláneos",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0842",
+    "family_name": "Clavos grandes",
+    "variant_label": "Paquete",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0843",
+    "sku": "COL-0843",
+    "name": "Tornillos surtidos",
+    "category": "Ferretería y Misceláneos",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0843",
+    "family_name": "Tornillos surtidos",
+    "variant_label": "Paquete",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0844",
+    "sku": "COL-0844",
+    "name": "Ganchos para colgar",
+    "category": "Ferretería y Misceláneos",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0844",
+    "family_name": "Ganchos para colgar",
+    "variant_label": "Paquete",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0845",
+    "sku": "COL-0845",
+    "name": "Candado pequeño",
+    "category": "Ferretería y Misceláneos",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0845",
+    "family_name": "Candado pequeño",
+    "variant_label": "Unidad",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0846",
+    "sku": "COL-0846",
+    "name": "Candado mediano",
+    "category": "Ferretería y Misceláneos",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0846",
+    "family_name": "Candado mediano",
+    "variant_label": "Unidad",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0847",
+    "sku": "COL-0847",
+    "name": "Destornillador pequeño",
+    "category": "Ferretería y Misceláneos",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0847",
+    "family_name": "Destornillador pequeño",
+    "variant_label": "Unidad",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0848",
+    "sku": "COL-0848",
+    "name": "Alicate pequeño",
+    "category": "Ferretería y Misceláneos",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0848",
+    "family_name": "Alicate pequeño",
+    "variant_label": "Unidad",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0849",
+    "sku": "COL-0849",
+    "name": "Cinta métrica pequeña",
+    "category": "Ferretería y Misceláneos",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0849",
+    "family_name": "Cinta métrica pequeña",
+    "variant_label": "Unidad",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0850",
+    "sku": "COL-0850",
+    "name": "Extensión eléctrica corta",
+    "category": "Ferretería y Misceláneos",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0850",
+    "family_name": "Extensión eléctrica corta",
+    "variant_label": "Unidad",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0851",
+    "sku": "COL-0851",
+    "name": "Adaptador eléctrico",
+    "category": "Ferretería y Misceláneos",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0851",
+    "family_name": "Adaptador eléctrico",
+    "variant_label": "Unidad",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0852",
+    "sku": "COL-0852",
+    "name": "Enchufe macho",
+    "category": "Ferretería y Misceláneos",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0852",
+    "family_name": "Enchufe macho",
+    "variant_label": "Unidad",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0853",
+    "sku": "COL-0853",
+    "name": "Interruptor sencillo",
+    "category": "Ferretería y Misceláneos",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0853",
+    "family_name": "Interruptor sencillo",
+    "variant_label": "Unidad",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0854",
+    "sku": "COL-0854",
+    "name": "Cable USB de carga",
+    "category": "Ferretería y Misceláneos",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0854",
+    "family_name": "Cable USB de carga",
+    "variant_label": "Unidad",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0855",
+    "sku": "COL-0855",
+    "name": "Cargador de celular",
+    "category": "Ferretería y Misceláneos",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0855",
+    "family_name": "Cargador de celular",
+    "variant_label": "Unidad",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0856",
+    "sku": "COL-0856",
+    "name": "Audífonos alámbricos",
+    "category": "Ferretería y Misceláneos",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0856",
+    "family_name": "Audífonos alámbricos",
+    "variant_label": "Unidad",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0857",
+    "sku": "COL-0857",
+    "name": "Linterna pequeña",
+    "category": "Ferretería y Misceláneos",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0857",
+    "family_name": "Linterna pequeña",
+    "variant_label": "Unidad",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0858",
+    "sku": "COL-0858",
+    "name": "Paraguas sencillo",
+    "category": "Ferretería y Misceláneos",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0858",
+    "family_name": "Paraguas sencillo",
+    "variant_label": "Unidad",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0859",
+    "sku": "COL-0859",
+    "name": "Imperdibles o alfileres de seguridad",
+    "category": "Ferretería y Misceláneos",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0859",
+    "family_name": "Imperdibles o alfileres de seguridad",
+    "variant_label": "Paquete",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0860",
+    "sku": "COL-0860",
+    "name": "Agujas de coser",
+    "category": "Ferretería y Misceláneos",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0860",
+    "family_name": "Agujas de coser",
+    "variant_label": "Paquete",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Paquete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0861",
+    "sku": "COL-0861",
+    "name": "Hilo de coser",
+    "category": "Ferretería y Misceláneos",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0861",
+    "family_name": "Hilo de coser",
+    "variant_label": "Carrete",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Carrete",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0862",
+    "sku": "COL-0862",
+    "name": "Tijera doméstica",
+    "category": "Ferretería y Misceláneos",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0862",
+    "family_name": "Tijera doméstica",
+    "variant_label": "Unidad",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0863",
+    "sku": "COL-0863",
+    "name": "Avena a granel",
+    "category": "Abarrotes y Granos",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0863",
+    "family_name": "Avena a granel",
+    "variant_label": "Libra",
+    "modes": [
+      "lb",
+      "detail"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Libra",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0864",
+    "sku": "COL-0864",
+    "name": "Harina de maíz a granel",
+    "category": "Abarrotes y Granos",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0864",
+    "family_name": "Harina de maíz a granel",
+    "variant_label": "Libra",
+    "modes": [
+      "lb",
+      "detail"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Libra",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0865",
+    "sku": "COL-0865",
+    "name": "Harina de trigo a granel",
+    "category": "Abarrotes y Granos",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0865",
+    "family_name": "Harina de trigo a granel",
+    "variant_label": "Libra",
+    "modes": [
+      "lb",
+      "detail"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Libra",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0866",
+    "sku": "COL-0866",
+    "name": "Maíz para palomitas a granel",
+    "category": "Abarrotes y Granos",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0866",
+    "family_name": "Maíz para palomitas a granel",
+    "variant_label": "Libra",
+    "modes": [
+      "lb",
+      "detail"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Libra",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0867",
+    "sku": "COL-0867",
+    "name": "Maní a granel",
+    "category": "Abarrotes y Granos",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0867",
+    "family_name": "Maní a granel",
+    "variant_label": "Libra",
+    "modes": [
+      "lb",
+      "detail"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Libra",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0868",
+    "sku": "COL-0868",
+    "name": "Cocoa en polvo a granel",
+    "category": "Abarrotes y Granos",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0868",
+    "family_name": "Cocoa en polvo a granel",
+    "variant_label": "Libra",
+    "modes": [
+      "lb",
+      "detail"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Libra",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0869",
+    "sku": "COL-0869",
+    "name": "Orégano seco a granel",
+    "category": "Abarrotes y Granos",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0869",
+    "family_name": "Orégano seco a granel",
+    "variant_label": "Onza",
+    "modes": [
+      "detail"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Onza",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0870",
+    "sku": "COL-0870",
+    "name": "Canela molida a granel",
+    "category": "Abarrotes y Granos",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0870",
+    "family_name": "Canela molida a granel",
+    "variant_label": "Onza",
+    "modes": [
+      "detail"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Onza",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0871",
+    "sku": "COL-0871",
+    "name": "Clavo dulce a granel",
+    "category": "Abarrotes y Granos",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0871",
+    "family_name": "Clavo dulce a granel",
+    "variant_label": "Onza",
+    "modes": [
+      "detail"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Onza",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0872",
+    "sku": "COL-0872",
+    "name": "Pimienta molida a granel",
+    "category": "Abarrotes y Granos",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0872",
+    "family_name": "Pimienta molida a granel",
+    "variant_label": "Onza",
+    "modes": [
+      "detail"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Onza",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0873",
+    "sku": "COL-0873",
+    "name": "Comino molido a granel",
+    "category": "Abarrotes y Granos",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0873",
+    "family_name": "Comino molido a granel",
+    "variant_label": "Onza",
+    "modes": [
+      "detail"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Onza",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0874",
+    "sku": "COL-0874",
+    "name": "Aceite de cocinar a granel",
+    "category": "Abarrotes y Granos",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0874",
+    "family_name": "Aceite de cocinar a granel",
+    "variant_label": "Litro",
+    "modes": [
+      "detail"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Litro",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0875",
+    "sku": "COL-0875",
+    "name": "Mayonesa sobre individual",
+    "category": "Enlatados y Conservas",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0875",
+    "family_name": "Mayonesa sobre individual",
+    "variant_label": "Sobre",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Sobre",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0876",
+    "sku": "COL-0876",
+    "name": "Ketchup sobre individual",
+    "category": "Enlatados y Conservas",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0876",
+    "family_name": "Ketchup sobre individual",
+    "variant_label": "Sobre",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Sobre",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0877",
+    "sku": "COL-0877",
+    "name": "Mostaza sobre individual",
+    "category": "Enlatados y Conservas",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0877",
+    "family_name": "Mostaza sobre individual",
+    "variant_label": "Sobre",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Sobre",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0878",
+    "sku": "COL-0878",
+    "name": "Salsa picante sobre individual",
+    "category": "Enlatados y Conservas",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0878",
+    "family_name": "Salsa picante sobre individual",
+    "variant_label": "Sobre",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Sobre",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0879",
+    "sku": "COL-0879",
+    "name": "Sazón líquido sobre individual",
+    "category": "Enlatados y Conservas",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0879",
+    "family_name": "Sazón líquido sobre individual",
+    "variant_label": "Sobre",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Sobre",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0880",
+    "sku": "COL-0880",
+    "name": "Caldo de pollo cubito",
+    "category": "Enlatados y Conservas",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0880",
+    "family_name": "Caldo de pollo cubito",
+    "variant_label": "Unidad",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Unidad",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0881",
+    "sku": "COL-0881",
+    "name": "Caldo de res cubito",
+    "category": "Enlatados y Conservas",
+    "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
+    "image_url": "",
+    "family_key": "colmado-0881",
+    "family_name": "Caldo de res cubito",
+    "variant_label": "Unidad",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Unidad",
+    "low_stock": 5
   }
 ]
