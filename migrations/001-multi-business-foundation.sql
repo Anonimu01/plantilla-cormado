@@ -4,8 +4,8 @@
 -- tenant-scoped query in server.js. Applying columns alone is not sufficient
 -- to activate multi-tenancy safely.
 --
--- Existing rows are assigned to one "legacy" business without changing their
--- IDs, prices, stock, orders, invoices, images, settings values, or timestamps.
+-- Existing rows are assigned to the exact legacy business identified by the
+-- existing settings. Ambiguous pre-existing business records cause a hard stop.
 
 BEGIN;
 
@@ -25,29 +25,44 @@ CREATE TABLE IF NOT EXISTS businesses (
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
--- Create exactly one initial business from the existing global settings.
-INSERT INTO businesses
-  (name, slug, published, phone, whatsapp, address, rnc, brand_color, theme_mode)
-SELECT
-  COALESCE((SELECT value #>> '{}' FROM settings WHERE key='businessName'), 'Mi Colmado'),
-  COALESCE(NULLIF(regexp_replace(lower(COALESCE(
-    (SELECT value #>> '{}' FROM settings WHERE key='businessSlug'), 'mi-colmado'
-  )), '[^a-z0-9-]+', '-', 'g'), ''), 'mi-colmado'),
-  COALESCE((SELECT (value #>> '{}')::boolean FROM settings WHERE key='catalogPublished'), TRUE),
-  COALESCE((SELECT value #>> '{}' FROM settings WHERE key='phone'), ''),
-  COALESCE((SELECT value #>> '{}' FROM settings WHERE key='whatsapp'), ''),
-  COALESCE((SELECT value #>> '{}' FROM settings WHERE key='address'), ''),
-  COALESCE((SELECT value #>> '{}' FROM settings WHERE key='rnc'), ''),
-  COALESCE((SELECT value #>> '{}' FROM settings WHERE key='brandColor'), '#123c2c'),
-  COALESCE((SELECT value #>> '{}' FROM settings WHERE key='themeMode'), 'light')
-WHERE NOT EXISTS (SELECT 1 FROM businesses WHERE slug='mi-colmado' OR slug=COALESCE(
-  (SELECT value #>> '{}' FROM settings WHERE key='businessSlug'), 'mi-colmado'
-));
+-- Resolve or create the legacy business by its existing slug. Never choose
+-- an arbitrary first business when the database already contains other rows.
+DO $$
+DECLARE
+  legacy_slug TEXT;
+  legacy_id BIGINT;
+  business_count BIGINT;
+BEGIN
+  SELECT COALESCE(NULLIF(value #>> '{}', ''), 'mi-colmado')
+    INTO legacy_slug
+    FROM settings WHERE key='businessSlug';
+  legacy_slug := COALESCE(legacy_slug, 'mi-colmado');
 
--- A deterministic fallback for an installation whose old slug was already used.
-INSERT INTO businesses(name, slug, published)
-SELECT 'Mi Colmado', 'colmado-inicial', TRUE
-WHERE NOT EXISTS (SELECT 1 FROM businesses);
+  SELECT id INTO legacy_id FROM businesses WHERE slug=legacy_slug;
+  SELECT COUNT(*) INTO business_count FROM businesses;
+
+  IF legacy_id IS NULL AND business_count = 0 THEN
+    INSERT INTO businesses
+      (name, slug, published, phone, whatsapp, address, rnc, brand_color, theme_mode)
+    VALUES (
+      COALESCE((SELECT value #>> '{}' FROM settings WHERE key='businessName'), 'Mi Colmado'),
+      legacy_slug,
+      COALESCE((SELECT (value #>> '{}')::boolean FROM settings WHERE key='catalogPublished'), TRUE),
+      COALESCE((SELECT value #>> '{}' FROM settings WHERE key='phone'), ''),
+      COALESCE((SELECT value #>> '{}' FROM settings WHERE key='whatsapp'), ''),
+      COALESCE((SELECT value #>> '{}' FROM settings WHERE key='address'), ''),
+      COALESCE((SELECT value #>> '{}' FROM settings WHERE key='rnc'), ''),
+      COALESCE((SELECT value #>> '{}' FROM settings WHERE key='brandColor'), '#123c2c'),
+      COALESCE((SELECT value #>> '{}' FROM settings WHERE key='themeMode'), 'light')
+    ) RETURNING id INTO legacy_id;
+  ELSIF legacy_id IS NULL THEN
+    RAISE EXCEPTION 'No se pudo identificar el colmado original por slug %. No se modificaron los datos.', legacy_slug;
+  END IF;
+
+  CREATE TEMP TABLE IF NOT EXISTS migration_legacy_business (id BIGINT PRIMARY KEY) ON COMMIT DROP;
+  TRUNCATE migration_legacy_business;
+  INSERT INTO migration_legacy_business(id) VALUES (legacy_id);
+END $$;
 
 ALTER TABLE users ADD COLUMN IF NOT EXISTS business_id BIGINT;
 ALTER TABLE products ADD COLUMN IF NOT EXISTS business_id BIGINT;
@@ -56,13 +71,13 @@ ALTER TABLE invoices ADD COLUMN IF NOT EXISTS business_id BIGINT;
 ALTER TABLE inventory_counts ADD COLUMN IF NOT EXISTS business_id BIGINT;
 ALTER TABLE cash_closings ADD COLUMN IF NOT EXISTS business_id BIGINT;
 
--- Keep every pre-existing record under the initial business.
-UPDATE users SET business_id=(SELECT id FROM businesses ORDER BY id LIMIT 1) WHERE business_id IS NULL;
-UPDATE products SET business_id=(SELECT id FROM businesses ORDER BY id LIMIT 1) WHERE business_id IS NULL;
-UPDATE orders SET business_id=(SELECT id FROM businesses ORDER BY id LIMIT 1) WHERE business_id IS NULL;
-UPDATE invoices SET business_id=(SELECT id FROM businesses ORDER BY id LIMIT 1) WHERE business_id IS NULL;
-UPDATE inventory_counts SET business_id=(SELECT id FROM businesses ORDER BY id LIMIT 1) WHERE business_id IS NULL;
-UPDATE cash_closings SET business_id=(SELECT id FROM businesses ORDER BY id LIMIT 1) WHERE business_id IS NULL;
+-- Preserve every existing row and its primary key; only assign its tenant.
+UPDATE users SET business_id=(SELECT id FROM migration_legacy_business) WHERE business_id IS NULL;
+UPDATE products SET business_id=(SELECT id FROM migration_legacy_business) WHERE business_id IS NULL;
+UPDATE orders SET business_id=(SELECT id FROM migration_legacy_business) WHERE business_id IS NULL;
+UPDATE invoices SET business_id=(SELECT id FROM migration_legacy_business) WHERE business_id IS NULL;
+UPDATE inventory_counts SET business_id=(SELECT id FROM migration_legacy_business) WHERE business_id IS NULL;
+UPDATE cash_closings SET business_id=(SELECT id FROM migration_legacy_business) WHERE business_id IS NULL;
 
 ALTER TABLE users ALTER COLUMN business_id SET NOT NULL;
 ALTER TABLE products ALTER COLUMN business_id SET NOT NULL;
@@ -93,7 +108,6 @@ BEGIN
   END IF;
 END $$;
 
--- Replace global uniqueness with per-business uniqueness.
 ALTER TABLE users DROP CONSTRAINT IF EXISTS users_username_key;
 DROP INDEX IF EXISTS users_email_unique_idx;
 CREATE UNIQUE INDEX IF NOT EXISTS users_business_username_unique_idx ON users(business_id, lower(username));
@@ -104,8 +118,6 @@ DROP INDEX IF EXISTS products_catalog_key_idx;
 CREATE UNIQUE INDEX IF NOT EXISTS products_business_catalog_key_idx
   ON products(business_id, catalog_key) WHERE catalog_key IS NOT NULL;
 
--- Keep the legacy settings table intact for backward compatibility with the
--- existing application startup. Each business receives its own settings copy.
 CREATE TABLE IF NOT EXISTS business_settings (
   business_id BIGINT NOT NULL REFERENCES businesses(id) ON DELETE CASCADE,
   key TEXT NOT NULL,
@@ -113,7 +125,7 @@ CREATE TABLE IF NOT EXISTS business_settings (
   PRIMARY KEY (business_id, key)
 );
 INSERT INTO business_settings(business_id,key,value)
-SELECT (SELECT id FROM businesses ORDER BY id LIMIT 1), key, value
+SELECT (SELECT id FROM migration_legacy_business), key, value
 FROM settings
 ON CONFLICT (business_id,key) DO NOTHING;
 
@@ -126,6 +138,5 @@ CREATE INDEX IF NOT EXISTS cash_closings_business_date_idx ON cash_closings(busi
 
 COMMIT;
 
--- Rollback guidance (manual, after restoring a backup):
--- Restore the pre-migration database backup before removing business_id columns,
--- indexes, businesses, and business_settings.
+-- Rollback guidance: restore the pre-migration database backup before removing
+-- business_id columns, indexes, businesses, and business_settings.
