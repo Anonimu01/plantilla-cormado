@@ -114,6 +114,13 @@ CREATE INDEX IF NOT EXISTS inventory_counts_business_created_idx ON inventory_co
 CREATE INDEX IF NOT EXISTS cash_closings_business_date_idx ON cash_closings(business_id, closing_date DESC);
 
 -- Database-enforced tenant isolation. Every request receives a per-business database context.
+ALTER TABLE businesses ENABLE ROW LEVEL SECURITY;
+ALTER TABLE businesses FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS tenant_isolation ON businesses;
+CREATE POLICY tenant_isolation ON businesses
+USING (COALESCE(current_setting('app.is_platform_admin',true),'false')='true' OR id=NULLIF(current_setting('app.business_id',true),'')::bigint)
+WITH CHECK (COALESCE(current_setting('app.is_platform_admin',true),'false')='true' OR id=NULLIF(current_setting('app.business_id',true),'')::bigint);
+
 ALTER TABLE users ENABLE ROW LEVEL SECURITY;
 ALTER TABLE users FORCE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS tenant_isolation ON users;
