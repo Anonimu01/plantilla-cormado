@@ -16,7 +16,7 @@ Aplicación web para administrar un colmado en República Dominicana, con catál
 ### Catálogo público
 - Catálogo base precargado con 715 productos únicos en 13 categorías dominicanas; el colmadero solo debe introducir el precio y la existencia real para publicarlos.
 - Fotografías de producto existentes y fotos ilustrativas por categoría cuando aún falta la foto exacta; la referencia queda identificada como ilustrativa.
-- Modalidades por libra, al detalle/porción y por unidad/paquete/caja.
+- Modalidad definida por producto: libra, unidad, pieza, manojo, mazorca, lata, frasco, botella, sobre, funda, bolsa, paquete, caja, cartón, six pack, galón o combo.
 - Disponibilidad en tiempo real, ofertas por fecha, búsqueda y carrito.
 - Los productos sin precio y existencia permanecen ocultos a los clientes. Los artículos agotados se muestran como agotados, sin permitir agregarlos al carrito.
 - Los pedidos de la página reservan inventario al registrarse; cancelar un pedido devuelve las existencias. Las ventas de caja también descuentan inventario.
@@ -81,12 +81,16 @@ Para publicarlo en Render u otro proveedor:
 - Start command: `npm start`.
 - Configura el servicio para usar el puerto definido por `PORT`.
 
-La aplicación crea las tablas y valores iniciales al arrancar. Añade el inventario real desde el panel; no se incluyen productos ficticios.
+La aplicación crea las tablas y valores iniciales al arrancar. Las plantillas incluyen precios y existencias iniciales temporales de demostración: revisa y sustituye esos valores por los precios y cantidades físicos reales antes de vender.
 
 ## Notas importantes antes de operar
 
 - Configura el número de WhatsApp internacional del colmado en Configuración, solo dígitos con código de país (por ejemplo, 1809…).
 - Completa costo de compra para cada modalidad de los productos. La tarjeta de ganancia estimada se habilita cuando los costos de los productos activos están completos.
+- La existencia de cada SKU se registra en la unidad indicada en su presentación: productos a granel y artículos pesados en libras; productos empacados por paquete, funda, bolsa, lata, botella, caja, six pack, cartón o presentación exacta.
+- Las cantidades de productos vendidos por unidad son enteras; los productos por libra admiten fracciones. No se convierte automáticamente una caja o saco a unidades de otro SKU: cada presentación mantiene su propio conteo.
+- Tras actualizar una modalidad de venta, realiza un conteo físico de los productos afectados. El sistema conserva el número anterior de existencias y no lo transforma de piezas a libras.
+- Se corrigieron los SKU repetidos de las presentaciones de arroz Bisonó y cajas de cerveza; cada presentación tiene un código único.
 - Verifica precios, unidades de inventario, tasa de ITBIS y tarifa de delivery antes de empezar a vender.
 - Las órdenes se guardan antes de abrir WhatsApp. Abrir WhatsApp no significa que el cliente haya enviado o confirmado el mensaje.
 - El estado Entregado descuenta inventario una sola vez. No se permite retroceder un pedido ya entregado.
