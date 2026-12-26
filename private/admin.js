@@ -154,7 +154,7 @@ function renderCartCount() {$("#cart-count").textContent=state.cart.reduce((sum,
 function openModal(id) {$("#"+id).hidden=false;document.body.style.overflow="hidden";}
 function closeModal(id) {$("#"+id).hidden=true;document.body.style.overflow="";}
 function renderCart() {
-  $("#cart-items").innerHTML=state.cart.length?state.cart.map((item,index)=>`<div class="cart-item"><div><strong>${esc(item.name)}</strong><small>${item.qty} ${esc(item.label)} · ${fmt(item.unitPrice)} c/u</small></div><div><strong>${fmt(item.qty*item.unitPrice)}</strong><br><button type="button" data-remove-cart="${index}">Quitar</button></div></div>`).join(""):'<div class="empty-state"><strong>Tu carrito está vacío</strong>Agrega productos del catálogo para continuar.</div>';
+  $("#cart-items").innerHTML=state.cart.length?state.cart.map((item,index)=>`<div class="cart-item"><div><strong>${esc(item.name)}</strong><small>${item.qty} ${esc(item.label)} · ${fmt(item.unitPrice)} c/u</small></div><div><strong>${fmt(item.enteredAmount??item.qty*item.unitPrice)}</strong><br><button type="button" data-remove-cart="${index}">Quitar</button></div></div>`).join(""):'<div class="empty-state"><strong>Tu carrito está vacío</strong>Agrega productos del catálogo para continuar.</div>';
   const totals=cartTotals();
   $("#cart-totals").innerHTML=`<div class="total-line"><span>Subtotal</span><strong>${fmt(totals.subtotal)}</strong></div><div class="total-line"><span>ITBIS ${state.settings.itbisEnabled?`(${num(state.settings.itbisRate)}%)`:"(no aplicado)"}</span><strong>${fmt(totals.itbis)}</strong></div><div class="total-line"><span>Delivery</span><strong>${fmt(totals.delivery)}</strong></div><div class="total-line grand"><span>Total</span><strong>${fmt(totals.total)}</strong></div>`;
   $("#checkout-form button[type=submit]").disabled=!state.cart.length;
@@ -363,7 +363,7 @@ async function renderPOS(target) {
   target.innerHTML=pageIntro("Caja y facturación interna","Registra ventas presenciales o por teléfono. Cada venta descuenta inventario.")+
     `<div class="pos-layout"><div class="panel-card"><div class="panel-heading"><h3>Agregar productos a la venta</h3></div>
       <div class="form-stack"><label>Producto<select id="pos-product"><option value="">Selecciona un producto</option>${state.adminProducts.map(p=>`<option value="${p.id}">${esc(p.name)} · Stock ${num(p.stock)} ${esc(stockUnitLabel(p))}</option>`).join("")}</select></label>
-      <div class="form-two"><label>Modalidad<select id="pos-mode"><option value="unit">Unidad</option><option value="lb">Libra</option><option value="detail">Detalle</option></select></label><label>Cantidad<input id="pos-qty" type="number" min="1" step="1" value="1"></label></div>
+      <div class="form-two"><label>Modalidad<select id="pos-mode"><option value="unit">Unidad</option><option value="lb">Libra</option><option value="detail">Detalle</option><option value="amount">Al detalle por importe</option></select></label><label>Cantidad<input id="pos-qty" type="number" min="1" step="1" value="1"></label></div>
       <button class="button button-primary" type="button" id="pos-add">Agregar a la factura +</button></div>
       <div class="panel-heading" style="margin-top:25px"><h3>Productos de la factura</h3></div><div id="pos-lines" class="pos-list"></div>
     </div>
@@ -379,7 +379,7 @@ async function renderPOS(target) {
   state.posItems=[];renderPOSLines();
 }
 function currentPosTotals() {
-  const subtotal=state.posItems.reduce((s,item)=>s+item.qty*item.unitPrice,0);
+  const subtotal=state.posItems.reduce((s,item)=>s+(item.enteredAmount??item.qty*item.unitPrice),0);
   const discount=Math.min(subtotal,Math.max(0,num($("#pos-discount")?.value)));
   const itbis=state.settings.itbisEnabled?(subtotal-discount)*num(state.settings.itbisRate)/100:0;
   return {subtotal,discount,itbis,total:subtotal-discount+itbis};
@@ -398,12 +398,18 @@ function addPOSProduct() {
   const id=Number($("#pos-product").value),product=state.adminProducts.find(p=>Number(p.id)===id);
   if(!product) return toast("Selecciona un producto.",true);
   const mode=$("#pos-mode").value;if(!(product.modes||[]).includes(mode)) return toast("Ese producto no tiene esa modalidad de venta.",true);
-  const qty=num($("#pos-qty").value),price=productPrice(product,mode);
-  if(qty<=0||qty>num(product.stock)) return toast("Cantidad fuera de la existencia disponible.",true);
-   if(mode==="unit"&&!Number.isInteger(qty)) return toast("Los productos por unidad requieren cantidades enteras.",true);
+  const entered=num($("#pos-qty").value),price=productPrice(product,mode);
+  if(entered<=0) return toast("Cantidad o importe inválido.",true);
+  if(mode==="unit"&&!Number.isInteger(entered)) return toast("Los productos por unidad requieren cantidades enteras.",true);
+  if(mode==="amount"){
+    const minimum=num(product.amount_min)||10,increment=num(product.amount_increment)||5,steps=(entered-minimum)/increment;
+    if(entered<minimum||Math.abs(steps-Math.round(steps))>0.000001)return toast("El mínimo es RD$"+minimum.toFixed(2)+" y el incremento es RD$"+increment.toFixed(2)+".",true);
+  }
+  const qty=mode==="amount"?entered/num(product.price_lb):entered;
+  if(qty>num(product.stock)) return toast("Cantidad fuera de la existencia disponible.",true);
   const existing=state.posItems.find(i=>i.productId===id&&i.mode===mode);
-  if(existing){existing.qty+=qty;if(existing.qty>num(product.stock))return toast("No hay existencia suficiente.",true);}
-  else state.posItems.push({productId:id,product,name:product.name,mode,qty,unitPrice:price});
+  if(existing){existing.qty+=qty;if(existing.qty>num(product.stock))return toast("No hay existencia suficiente.",true);if(mode==="amount")existing.enteredAmount+=entered;}
+  else state.posItems.push({productId:id,product,name:product.name,mode,qty,unitPrice:price,enteredAmount:mode==="amount"?entered:null});
   renderPOSLines();
 }
 async function saveInvoice() {
@@ -414,7 +420,7 @@ async function saveInvoice() {
       discount:$("#pos-discount").value,
       paymentMethod:$("#pos-payment").value,
       cashReceived:$("#pos-cash").value,
-      items:state.posItems.map(i=>({productId:i.productId,mode:i.mode,qty:i.qty}))
+      items:state.posItems.map(i=>({productId:i.productId,mode:i.mode,qty:i.mode==="amount"?i.enteredAmount:i.qty}))
     });
     state.lastInvoice=result.invoice;state.posItems=[];
     $("#receipt-body").innerHTML=receiptHtml(result.invoice);openModal("receipt-modal");
