@@ -116,3 +116,16 @@ h1,h2,h3,h4,strong{font-family:Manrope,sans-serif}h1,h2,h3,p{margin-top:0}h1{let
 .availability-switch.is-on{color:var(--success,#16834a);border-color:rgba(22,131,74,.35)}
 .availability-switch.is-on::before{background:#22a06b}
 .availability-switch.is-on .availability-switch-knob{transform:translateX(12px)}
+
+
+/* Multi-colmado identity */
+.brand-logo{width:40px;height:40px;object-fit:contain;border-radius:11px;background:#fff;padding:3px;box-shadow:0 5px 14px rgba(18,60,44,.12)}
+.admin-brand-logo{background:#fff}
+.settings-logo-preview{display:block;width:112px;height:84px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:10px;padding:7px;margin-top:8px}
+.auth-register-link{text-align:center;font-size:12px!important;margin:20px 0 0!important;color:var(--muted)}
+.auth-register-link a{color:var(--green);font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.register-card{max-width:560px}
+.register-card h1{margin-bottom:9px}
+.register-card .form-stack{gap:13px}
+.register-card .form-two{align-items:start}
+@media(max-width:680px){.register-card{padding:24px}.register-card .form-two{grid-template-columns:1fr}.admin-brand-logo,.brand-logo{width:36px;height:36px}}

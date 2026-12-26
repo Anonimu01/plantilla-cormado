@@ -12,7 +12,7 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <main class="auth-screen">
     <section class="auth-card">
-      <a class="back-link" href="/">← Volver al catálogo público</a>
+      <a class="back-link" href="/catalogo">← Volver al catálogo público</a>
       <span class="eyebrow">ÁREA PRIVADA</span>
       <h1 id="auth-title">Acceso administrativo</h1>
       <p id="auth-description">Ingresa con tus credenciales para administrar el colmado.</p>
@@ -21,10 +21,11 @@
         <label>Correo electrónico o usuario<input name="username" required autocomplete="username" placeholder="correo@ejemplo.com"></label>
         <label>Contraseña<input name="password" type="password" minlength="8" autocomplete="current-password" placeholder="Contraseña (o deja vacío si usarás PIN)"></label>
         <label>PIN de acceso (opcional)<input name="pin" type="password" inputmode="numeric" minlength="4" maxlength="8" autocomplete="one-time-code" placeholder="PIN de empleado"></label>
-        <small id="setup-hint" class="form-hint" hidden>La primera cuenta será el administrador principal. Usa una contraseña de al menos 10 caracteres.</small>
+        <small id="setup-hint" class="form-hint" hidden>La primera cuenta será el administrador de este colmado. Usa una contraseña de al menos 10 caracteres.</small>
         <button class="button button-primary button-wide" type="submit" id="auth-submit">Entrar al panel</button>
       </form>
       <p class="auth-security">Acceso protegido · Solo personal autorizado</p>
+      <p class="auth-register-link">¿Tienes un colmado? <a href="/registro">Crear mi colmado y su catálogo</a></p>
     </section>
   </main>
   <script src="/admin/login.js" defer></script>

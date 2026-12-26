@@ -218,7 +218,11 @@ async function loadAdminSession() {
   state.user=data.user;state.areas=data.user.role==="admin"?data.areas:(data.user.areas||[]);
   const config=await api("/api/public/catalog");
   state.settings={...state.settings,...config.settings};
+  const publishButton=$("#publish-catalog-global");if(publishButton)publishButton.textContent=state.settings.catalogPublished===false?"Publicar catálogo":"Despublicar catálogo";
   applyBrandTheme(state.settings);
+  const adminLogo=$("#admin-business-logo"),adminMark=$("#admin-brand-mark");
+  if(adminLogo){adminLogo.hidden=!state.settings.logoUrl;adminLogo.src=state.settings.logoUrl||"";}
+  if(adminMark)adminMark.hidden=Boolean(state.settings.logoUrl);
   $("#user-name").textContent=state.user.name;$("#user-role").textContent=state.user.role==="admin"?"Administrador":"Empleado";
   $("#user-avatar").textContent=(state.user.name||"A").trim().charAt(0).toUpperCase();
   $("#admin-business-name").textContent=state.settings.businessName||"Mi Colmado";
@@ -516,8 +520,9 @@ async function renderClosing(target) {
 async function renderSettings(target) {
   const data=await api("/api/admin/settings");state.settings={...state.settings,...data.settings};const s=state.settings;
   target.innerHTML=pageIntro("Configuración general","Datos del colmado y valores que utiliza el catálogo público.")+
-    `<div class="panel-card"><div class="panel-heading"><h3>Datos del negocio</h3></div><form id="settings-form"><div class="form-grid">
+    `<div class="panel-card"><div class="panel-heading"><h3>Datos del negocio</h3></div><div class="form-actions"><button class="button button-primary" type="button" id="publish-catalog">${s.catalogPublished===false?"Publicar catálogo":"Catálogo publicado · Despublicar"}</button><a class="button button-outline" href="/catalogo/${esc(s.businessSlug||"mi-colmado")}" target="_blank" rel="noopener">Abrir catálogo ↗</a><button class="button button-outline" type="button" id="copy-catalog-link">Copiar URL pública</button><p class="inline-note">URL pública: <strong>${esc(window.location.origin+"/catalogo/"+(s.businessSlug||"mi-colmado"))}</strong></p></div><p class="inline-note">${s.catalogPublished===false?"El catálogo está oculto para clientes. Publícalo cuando esté listo.":"El catálogo está visible para clientes."}</p><form id="settings-form"><div class="form-grid">
       <div class="field"><label>Nombre del colmado</label><input name="businessName" value="${esc(s.businessName)}" required></div>
+      <div class="field full"><label>Logo del colmado</label><input name="logo_file" type="file" accept="image/png,image/jpeg,image/webp"><small class="inline-note">Este logo pertenece únicamente a este colmado.</small>${s.logoUrl?`<img class="settings-logo-preview" src="${esc(s.logoUrl)}" alt="Logo actual">`:""}</div>
       <div class="field"><label>RNC (opcional)</label><input name="rnc" value="${esc(s.rnc||"")}"></div>
       <div class="field"><label>Teléfono</label><input name="phone" value="${esc(s.phone||"")}"></div>
       <div class="field"><label>WhatsApp de pedidos</label><input name="whatsapp" value="${esc(s.whatsapp||"")}" placeholder="18090000000"></div>
@@ -533,15 +538,24 @@ async function renderSettings(target) {
     <div class="panel-card"><div class="panel-heading"><h3>Seguridad y persistencia</h3></div><p class="inline-note">La primera cuenta creada queda como administrador principal. Las cuentas de empleados usan permisos por área. Configura DATABASE_URL y SESSION_SECRET en el proveedor de alojamiento; utiliza una base PostgreSQL persistente y no compartas las credenciales.</p></div>`;
 }
 async function submitSettings(event) {
-  event.preventDefault();const fd=new FormData(event.currentTarget);
+  event.preventDefault();const form=event.currentTarget,fd=new FormData(form);
   try {
+    let logoUrl=state.settings.logoUrl||"";
+    const logoFile=form.elements.logo_file?.files?.[0];
+    if(logoFile)logoUrl=await readProductImage(logoFile);
     const result=await put("/api/admin/settings",{
+      logoUrl,
       businessName:fd.get("businessName"),rnc:fd.get("rnc"),phone:fd.get("phone"),whatsapp:fd.get("whatsapp"),
       deliveryFee:fd.get("deliveryFee"),itbisRate:fd.get("itbisRate"),address:fd.get("address"),
       whatsappMessage:fd.get("whatsappMessage"),itbisEnabled:fd.get("itbisEnabled")==="on",
       businessSlug:fd.get("businessSlug"),brandColor:fd.get("brandColor"),themeMode:fd.get("themeMode")
     });
-    state.settings={...state.settings,...result.settings};applyBrandTheme(state.settings);toast("Configuración actualizada.");
+    state.settings={...state.settings,...result.settings};applyBrandTheme(state.settings);
+    const adminLogo=$("#admin-business-logo"),adminMark=$("#admin-brand-mark");
+    if(adminLogo){adminLogo.hidden=!state.settings.logoUrl;adminLogo.src=state.settings.logoUrl||"";}
+    if(adminMark)adminMark.hidden=Boolean(state.settings.logoUrl);
+    await renderAdminView("configuracion");
+    toast("Configuración actualizada.");
   }catch(error){toast(error.message,true);}
 }
 async function submitInventory(event) {
@@ -573,7 +587,7 @@ async function logout() {
   try {await post("/api/logout",{});}catch{}
   state.user=null;window.location.replace("/admin");
 }
-function goPublic() {window.location.href="/";}
+function goPublic() {window.location.href="/catalogo/"+encodeURIComponent(state.settings.businessSlug||"mi-colmado");}
 async function init() {
   try {await loadAdminSession();}
   catch {window.location.replace("/admin");}
@@ -586,6 +600,11 @@ document.addEventListener("click",async event=>{
   if(target.id==="auth-back") return goPublic();
   if(target.id==="logout-button") return logout();
   if(target.id==="go-store"||target.id==="admin-brand") return goPublic();
+  if(target.id==="publish-catalog-global"||target.id==="publish-catalog"){
+    target.disabled=true;
+    try{const published=state.settings.catalogPublished===false;const result=await put("/api/admin/settings",{catalogPublished:published});state.settings={...state.settings,...result.settings};toast(published?"Catálogo publicado para los clientes.":"Catálogo despublicado.");await renderAdminView("configuracion");}
+    catch(error){target.disabled=false;toast(error.message,true);}return;
+  }
   if(target.dataset.category){state.category=target.dataset.category;renderCategories();renderCatalog();return;}
   if(target.dataset.addProduct){
     const card=target.closest(".product-card");
@@ -595,6 +614,7 @@ document.addEventListener("click",async event=>{
   if(target.dataset.closeModal){closeModal(target.dataset.closeModal);return;}
   if(target.id==="receipt-print"){window.print();return;}
   if(target.id==="export-closings")return exportClosings();
+  if(target.id==="copy-catalog-link"){const link=window.location.origin+"/catalogo/"+(state.settings.businessSlug||"mi-colmado");try{await navigator.clipboard.writeText(link);toast("URL pública copiada: "+link);}catch{toast(link);}return;}
   if(target.dataset.adminView){return renderAdminView(target.dataset.adminView);}
   if(target.dataset.publishProduct){
     const row=target.closest("[data-catalog-setup-row]");
@@ -673,6 +693,11 @@ document.addEventListener("change",async event=>{
   }
 });
 document.addEventListener("input",event=>{
+  if(event.target.matches('#settings-form input[name="businessName"]')){
+    const slugInput=$('#settings-form input[name="businessSlug"]');
+    if(slugInput&&!slugInput.dataset.manual)slugInput.value=String(event.target.value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,60);
+  }
+  if(event.target.matches('#settings-form input[name="businessSlug"]'))event.target.dataset.manual="true";
   if(event.target.id==="product-search"){state.search=event.target.value;renderCatalog();}
   if(event.target.id==="catalog-template-search"){
     const term=event.target.value.trim().toLowerCase();

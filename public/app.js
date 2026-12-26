@@ -18,7 +18,7 @@ const CATEGORY_ICONS = {
 const state = {
   products:[],
   settings:{businessName:"Mi Colmado",deliveryFee:0,itbisEnabled:false,itbisRate:18},
-  category:"Todos",search:"",cart:[],selectedProduct:null,selectedFamilyKey:null
+  category:"Todos",search:"",cart:[],selectedProduct:null,selectedFamilyKey:null,businessSlug:""
 };
 const fmt = (value) => new Intl.NumberFormat("es-DO",{style:"currency",currency:"DOP",minimumFractionDigits:2}).format(Number(value)||0);
 const num = (value) => Number.isFinite(Number(value)) ? Number(value) : 0;
@@ -74,12 +74,19 @@ async function loadCatalog() {
     card.dataset.familyKey,
     {variant:$(".family-variant",card)?.value,mode:$(".catalog-mode",card)?.value,qty:$(".catalog-qty",card)?.value}
   ]));
-  const data=await api("/api/public/catalog?preview=true");
+  const routeMatch=window.location.pathname.match(/^\/catalogo\/([^/]+)/);
+  const businessSlug=routeMatch?decodeURIComponent(routeMatch[1]):"";
+  if(!businessSlug)throw new Error("Falta el enlace propio del colmado.");
+  state.businessSlug=businessSlug;
+  const data=await api("/api/public/catalog/"+encodeURIComponent(businessSlug));
   state.products=data.products||[];
   state.settings={...state.settings,...data.settings};
   applyBrandTheme(state.settings);
   $("#alcohol-legal-note").hidden=!state.products.some(product=>product.category==="Cervezas");
   $("#brand-name").textContent=state.settings.businessName||"Mi Colmado";
+  const brandLogo=$("#brand-logo"),brandMark=$("#public-brand-mark");
+  if(brandLogo){brandLogo.hidden=!state.settings.logoUrl;brandLogo.src=state.settings.logoUrl||"";}
+  if(brandMark)brandMark.hidden=Boolean(state.settings.logoUrl);
   $("#footer-name").textContent=state.settings.businessName||"Mi Colmado";
   $("#header-phone").hidden=!state.settings.phone;
   $("#header-phone").textContent=state.settings.phone||"";
@@ -307,7 +314,7 @@ async function sendOrder(event) {
       ageConfirmed:$("#age-confirmed").checked,
       items:state.cart.map(item=>({productId:item.productId,mode:item.mode,qty:item.qty}))
     };
-    const result=await post("/api/public/orders",body);
+    const result=await post("/api/public/orders/"+encodeURIComponent(state.businessSlug),body);
     state.cart=[];renderCartCount();renderCart();closeModal("cart-modal");
     toast("Pedido #"+result.order.id+" registrado en el sistema.");
     if(result.whatsappUrl&&popup) popup.location=result.whatsappUrl;
