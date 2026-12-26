@@ -200,6 +200,11 @@ async function seedCatalogTemplates() {
     "WHERE product.catalog_key=seeded.catalog_key",
     metadataValues
   );
+  // Reubica artículos desechables y papeles en su categoría propia sin tocar precios ni existencias.
+  await pool.query(
+    "UPDATE products SET category=$1,updated_at=NOW() WHERE catalog_key=ANY($2::text[]) AND category=$3",
+    ["Desechables y Accesorios",["colmado-0395","colmado-0396","colmado-0397","colmado-0398","colmado-0399","colmado-0407","colmado-0408","colmado-0409","colmado-0410","colmado-0411","colmado-0634","colmado-0635","colmado-0636","colmado-0674","colmado-0686","colmado-0688"],"Limpieza y Hogar"]
+  );
   // Actualiza unidades base solo cuando el negocio conserva la configuración inicial.
   // Las modalidades y etiquetas personalizadas se respetan.
   const unitConfigColumns=["catalog_key","previous_modes","previous_unit_label","previous_detail_label","modes","detail_label","unit_label"];
