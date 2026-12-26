@@ -168,6 +168,22 @@ async function seedCatalogTemplates() {
     "existing.catalog_key=seeded.catalog_key OR (LOWER(existing.name)=LOWER(seeded.name) AND existing.category=seeded.category)) "+
     "ON CONFLICT DO NOTHING";
   await pool.query(sql,values);
+  // Corrige los diez registros históricos que compartían SKU y catalog_key entre arroz y cerveza.
+  // La coincidencia por nombre, categoría y códigos anteriores evita cambiar el producto equivocado.
+  const skuFixes=templates.filter(item=>item.migration_v1_previous_sku&&item.migration_v1_previous_catalog_key);
+  const skuFixValues=[];
+  const skuFixColumns=["name","category","previous_catalog_key","previous_sku","catalog_key","sku"];
+  const skuFixTuples=skuFixes.map((item,index)=>{
+    const offset=index*skuFixColumns.length;
+    skuFixValues.push(item.name,item.category,item.migration_v1_previous_catalog_key,item.migration_v1_previous_sku,item.catalog_key,item.sku);
+    return "("+skuFixColumns.map((column,i)=>"$"+(offset+i+1)).join(",")+")";
+  });
+  if(skuFixes.length) await pool.query(
+    "UPDATE products AS product SET catalog_key=fix.catalog_key,sku=fix.sku,updated_at=NOW() "+
+    "FROM (VALUES "+skuFixTuples.join(",")+") AS fix("+skuFixColumns.join(",")+") "+
+    "WHERE product.name=fix.name AND product.category=fix.category AND product.catalog_key=fix.previous_catalog_key AND product.sku=fix.previous_sku",
+    skuFixValues
+  );
   const metadataColumns=["catalog_key","family_key","family_name","variant_label","image_url","image_source","image_license"];
   const metadataValues=[];
   const metadataTuples=templates.map((item,index)=>{
