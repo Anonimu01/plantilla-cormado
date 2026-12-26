@@ -34,8 +34,10 @@ $("#auth-form").addEventListener("submit",async event=>{
   const password=String(form.get("password")||"");
   if(setup&&password.length<10){toast("La contraseña debe tener al menos 10 caracteres.",true);return;}
   try{
+    const pathParts=window.location.pathname.split("/").filter(Boolean);
+    const businessSlug=pathParts[0]==="acceso"?pathParts[1]:null;
     await post(setup?"/api/setup":"/api/login",{
-      name:form.get("name"),username:form.get("username"),password,pin:form.get("pin")
+      name:form.get("name"),username:form.get("username"),email:form.get("username"),password,pin:form.get("pin"),businessSlug
     });
     window.location.replace("/admin/panel");
   }catch(error){toast(error.message,true);}
