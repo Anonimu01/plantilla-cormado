@@ -87,6 +87,9 @@ async function initDatabase() {
     );
     ALTER TABLE products ADD COLUMN IF NOT EXISTS catalog_unit_config_version INTEGER NOT NULL DEFAULT 0;
     ALTER TABLE products ADD COLUMN IF NOT EXISTS availability_managed BOOLEAN NOT NULL DEFAULT FALSE;
+    ALTER TABLE products ADD COLUMN IF NOT EXISTS amount_min NUMERIC(12,2) NOT NULL DEFAULT 10;
+    ALTER TABLE products ADD COLUMN IF NOT EXISTS amount_increment NUMERIC(12,2) NOT NULL DEFAULT 5;
+    ALTER TABLE products ADD COLUMN IF NOT EXISTS amount_base_unit TEXT NOT NULL DEFAULT 'lb';
     CREATE INDEX IF NOT EXISTS products_category_idx ON products(category);
     CREATE INDEX IF NOT EXISTS products_active_idx ON products(active);
     CREATE TABLE IF NOT EXISTS orders (
@@ -389,21 +392,30 @@ async function quoteItems(db,rawItems,lock=false) {
   if (!Array.isArray(rawItems)||rawItems.length===0||rawItems.length>100) throw fail(400,"Agrega productos al pedido.");
   const result=[];
   for (const raw of rawItems) {
-    const id=Number(raw.productId), mode=clean(raw.mode,20), qty=n(raw.qty);
-    if (!Number.isInteger(id)||qty<=0||qty>10000) throw fail(400,"Cantidad o producto inválido.");
-    if(mode==="unit"&&!Number.isInteger(qty)) throw fail(400,"Los productos vendidos por unidad requieren cantidades enteras.");
+    const id=Number(raw.productId), mode=clean(raw.mode,20), enteredQty=n(raw.qty);
+    if (!Number.isInteger(id)||enteredQty<=0||enteredQty>10000) throw fail(400,"Cantidad o producto inválido.");
+    if(mode==="unit"&&!Number.isInteger(enteredQty)) throw fail(400,"Los productos vendidos por unidad requieren cantidades enteras.");
     const sql="SELECT * FROM products WHERE id=$1"+(lock?" FOR UPDATE":"");
     const {rows}=await db.query(sql,[id]); const p=rows[0];
     if (!p||!p.active) throw fail(409,"Uno de los productos ya no está disponible.");
     if (!Array.isArray(p.modes)||!p.modes.includes(mode)) throw fail(400,"Modalidad no válida para "+p.name+".");
-    const field=mode==="lb"?"price_lb":mode==="detail"?"price_detail":"price_unit";
+    const field=mode==="lb"||mode==="amount"?"price_lb":mode==="detail"?"price_detail":"price_unit";
     const base=n(p[field]); if(base<=0) throw fail(400,"Falta configurar el precio de "+p.name+".");
+    let qty=enteredQty, amountTotal=null;
+    if(mode==="amount"){
+      const minimum=n(p.amount_min),increment=n(p.amount_increment);
+      if(minimum<=0||increment<=0||enteredQty<minimum) throw fail(400,"El importe mínimo para "+p.name+" es RD$"+minimum.toFixed(2)+".");
+      const steps=(enteredQty-minimum)/increment;
+      if(Math.abs(steps-Math.round(steps))>0.000001) throw fail(400,"Para "+p.name+", usa importes desde RD$"+minimum.toFixed(2)+" en incrementos de RD$"+increment.toFixed(2)+".");
+      amountTotal=money(enteredQty);qty=money(amountTotal/base);
+      if(qty<=0) throw fail(400,"El importe no alcanza para una cantidad válida de "+p.name+".");
+    }
     const costField=mode==="lb"||mode==="amount"?"cost_lb":mode==="detail"?"cost_detail":"cost_unit";
     const now=Date.now();
     const offer=p.offer_price!=null&&(!p.offer_start||new Date(p.offer_start).getTime()<=now)&&(!p.offer_end||new Date(p.offer_end).getTime()>=now);
     const unitPrice=money(offer?p.offer_price:base);
     if(n(p.stock)<qty) throw fail(409,"Existencia insuficiente de "+p.name+". Disponible: "+p.stock+".");
-    result.push({productId:p.id,name:p.name,familyName:p.family_name||p.name,variantLabel:p.variant_label||p.unit_label,imageUrl:p.image_url||"",category:p.category,mode,label:mode==="lb"?"lb":mode==="detail"?p.detail_label:p.unit_label,qty:money(qty),unitPrice,unitCost:n(p[costField]||p.cost_price),lineTotal:money(unitPrice*qty)});
+    result.push({productId:p.id,name:p.name,familyName:p.family_name||p.name,variantLabel:p.variant_label||p.unit_label,imageUrl:p.image_url||"",category:p.category,mode,label:mode==="amount"?(p.amount_base_unit||"lb"):mode==="lb"?"lb":mode==="detail"?p.detail_label:p.unit_label,qty:money(qty),unitPrice,unitCost:n(p[costField]||p.cost_price),lineTotal:amountTotal??money(unitPrice*qty),enteredAmount:amountTotal});
   }
   return result;
 }
@@ -477,18 +489,19 @@ app.get("/api/admin/products",authenticate,requireArea("productos"),asyncRoute(a
 function productInput(body) {
   const p={
     name:clean(body.name,140),category:clean(body.category,80),sku:clean(body.sku,50),description:clean(body.description,500),
-    image_url:clean(body.image_url,1000000),modes:Array.isArray(body.modes)?[...new Set(body.modes.filter(m=>["lb","detail","unit"].includes(m)))]:[],
+    image_url:clean(body.image_url,1000000),modes:Array.isArray(body.modes)?[...new Set(body.modes.filter(m=>["lb","detail","unit","amount"].includes(m)))]:[],
     price_lb:Math.max(0,money(body.price_lb)),price_detail:Math.max(0,money(body.price_detail)),price_unit:Math.max(0,money(body.price_unit)),cost_price:Math.max(0,money(body.cost_price)),cost_lb:Math.max(0,money(body.cost_lb)),cost_detail:Math.max(0,money(body.cost_detail)),cost_unit:Math.max(0,money(body.cost_unit)),
     detail_label:clean(body.detail_label||"Porción",40),unit_label:clean(body.unit_label||"Unidad",40),
+    amount_min:Math.max(0,money(body.amount_min??10)),amount_increment:Math.max(0.01,money(body.amount_increment??5)),amount_base_unit:clean(body.amount_base_unit||"lb",12),
     stock:Math.max(0,n(body.stock)),low_stock:Math.max(0,n(body.low_stock)),
     offer_price:body.offer_price===""||body.offer_price==null?null:Math.max(0,money(body.offer_price)),
     offer_start:body.offer_start||null,offer_end:body.offer_end||null,active:body.active!==false
   };
   if(!p.name||!p.category||!p.modes.length) throw fail(400,"Nombre, categoría y modalidad son obligatorios.");
-  if((p.modes.includes("lb")&&p.price_lb<=0)||(p.modes.includes("detail")&&p.price_detail<=0)||(p.modes.includes("unit")&&p.price_unit<=0)) throw fail(400,"Configura un precio mayor que cero para cada modalidad activa.");
+  if((p.modes.includes("lb")&&p.price_lb<=0)||(p.modes.includes("detail")&&p.price_detail<=0)||(p.modes.includes("unit")&&p.price_unit<=0)||(p.modes.includes("amount")&&(p.price_lb<=0||p.amount_min<=0))) throw fail(400,"Configura el precio base por libra y el importe mínimo para la venta al detalle.");
   return p;
 }
-const productColumns=["name","category","sku","description","image_url","modes","price_lb","price_detail","price_unit","cost_price","cost_lb","cost_detail","cost_unit","detail_label","unit_label","stock","low_stock","offer_price","offer_start","offer_end","active"];
+const productColumns=["name","category","sku","description","image_url","modes","price_lb","price_detail","price_unit","cost_price","cost_lb","cost_detail","cost_unit","detail_label","unit_label","amount_min","amount_increment","amount_base_unit","stock","low_stock","offer_price","offer_start","offer_end","active"];
 app.post("/api/admin/products",authenticate,requireArea("productos"),asyncRoute(async(req,res)=>{
   const p=productInput(req.body),values=productColumns.map(k=>k==="modes"?JSON.stringify(p[k]):p[k]);
   const marks=productColumns.map((k,i)=>"$"+(i+1)+(k==="modes"?"::jsonb":""));
