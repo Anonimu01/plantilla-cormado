@@ -20,6 +20,28 @@ const state = {
   settings:{businessName:"Mi Colmado",deliveryFee:0,itbisEnabled:false,itbisRate:18},
   category:"Todos",search:"",cart:[],selectedProduct:null,selectedFamilyKey:null,businessSlug:"",cartLoadedForSlug:""
 };
+let customerProfile=null;
+async function refreshCustomerSession(){
+  try{
+    const result=await api("/api/public/customers/me/"+encodeURIComponent(state.businessSlug));
+    customerProfile=result.customer;renderCustomerSession();return customerProfile;
+  }catch{customerProfile=null;renderCustomerSession();return null;}
+}
+function renderCustomerSession(){
+  const status=$("#customer-session-status");
+  if(status)status.textContent=customerProfile?"Sesión iniciada como "+customerProfile.name+".":"Inicia sesión para realizar tu pedido en este colmado.";
+  const name=$("#checkout-form [name=customerName]"),phone=$("#checkout-form [name=customerPhone]");
+  if(name)name.value=customerProfile?.name||"";
+  if(phone)phone.value=customerProfile?.phone||"";
+  const address=$("#checkout-form [name=address]"),sector=$("#checkout-form [name=sector]");
+  if(address&&customerProfile?.address)address.value=customerProfile.address;
+  if(sector&&customerProfile?.sector)sector.value=customerProfile.sector;
+  $("#customer-auth-fields").hidden=Boolean(customerProfile);
+  $("#customer-auth-profile").hidden=!customerProfile;
+  $("#customer-profile-name").textContent=customerProfile?.name||"";
+  $("#customer-profile-email").textContent=customerProfile?.email||"";
+}
+
 function cartStorageKey(slug=state.businessSlug) {return "colmado_cart:"+String(slug||"").toLowerCase();}
 function saveCart() {
   if(!state.businessSlug)return;
@@ -323,16 +345,33 @@ function renderCart() {
 function startCheckout() {
   renderCart();openModal("cart-modal");
 }
+
+async function customerLogin(register){
+  const email=$("#customer-auth-email").value.trim(),password=$("#customer-auth-password").value;
+  const body={email,password};
+  let endpoint="login";
+  if(register){
+    body.name=$("#customer-register-name").value.trim();body.phone=$("#customer-register-phone").value.trim();endpoint="register";
+  }
+  try{
+    const result=await post("/api/public/customers/"+endpoint+"/"+encodeURIComponent(state.businessSlug),body);
+    customerProfile=result.customer;renderCustomerSession();closeModal("customer-auth-modal");toast(register?"Cuenta creada correctamente.":"Sesión iniciada correctamente.");
+  }catch(error){toast(error.message,true);}
+}
+async function customerLogout(){
+  try{await post("/api/public/customers/logout/"+encodeURIComponent(state.businessSlug),{});customerProfile=null;renderCustomerSession();toast("Sesión cerrada.");}
+  catch(error){toast(error.message,true);}
+}
 async function sendOrder(event) {
   event.preventDefault();
-  if(!state.cart.length) return toast("Agrega productos antes de enviar.",true);
+  if(!state.cart.length) return toast("Agrega productos antes de enviar.",true);\n  if(!customerProfile){openModal("customer-auth-modal");return toast("Inicia sesión o crea tu cuenta en este colmado.",true);}
   const containsAlcohol=state.cart.some(item=>state.products.find(product=>Number(product.id)===Number(item.productId))?.category==="Cervezas");
   if(containsAlcohol&&!$("#age-confirmed").checked) return toast("Debes confirmar que tienes 18 años o más para solicitar cerveza.",true);
   const popup=window.open("about:blank","_blank");
   try {
     const form=new FormData(event.currentTarget);
     const body={
-      customerName:form.get("customerName"),customerPhone:form.get("customerPhone"),
+      customerName:customerProfile.name,customerPhone:customerProfile.phone,
       address:form.get("address"),sector:form.get("sector"),note:form.get("note"),
       paymentMethod:form.get("paymentMethod"),
       ageConfirmed:$("#age-confirmed").checked,
@@ -351,7 +390,7 @@ document.addEventListener("click",event=>{
   const productCard=event.target.closest(".product-card");
   if(productCard&&!event.target.closest("button,select,input,a")){const selected=currentFamilyProduct(productCard);if(selected)openProduct(selected.id);return;}
   if(!target)return;
-  if(target.id==="cart-open")return startCheckout();
+  if(target.id==="cart-open")return startCheckout();\n  if(target.id==="customer-account-open"){openModal("customer-auth-modal");return;}\n  if(target.id==="customer-login")return customerLogin(false);\n  if(target.id==="customer-register")return customerLogin(true);\n  if(target.id==="customer-logout")return customerLogout();
   if(target.dataset.category){state.category=target.dataset.category;renderCategories();renderCatalog();return;}
   if(target.dataset.openFamily){const card=target.closest(".family-card"),selected=card&&currentFamilyProduct(card);if(selected)openProduct(selected.id);return;}
   if(target.id==="detail-add"){const p=state.products.find(item=>Number(item.id)===Number($("#detail-variant").value));if(p)addToCart(p.id,$("#detail-mode").value,$("#detail-qty").value);closeModal("product-detail-modal");return;}
