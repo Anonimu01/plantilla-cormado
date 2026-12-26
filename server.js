@@ -509,10 +509,10 @@ app.post("/api/setup",bindSetupBusiness,asyncRoute(async(req,res)=>{
 app.post("/api/register",asyncRoute(async(req,res)=>{
   const businessName=clean(req.body.businessName,120);
   const slug=clean(req.body.businessSlug||businessName.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""),60);
-  const ownerName=clean(req.body.ownerName,100),username=clean(req.body.username,40).toLowerCase();
+  const ownerName=clean(req.body.ownerName,100),username=clean(req.body.username,40).toLowerCase().normalize("NFC");
   const email=clean(req.body.email,254).toLowerCase(),password=String(req.body.password||""),logoUrl=String(req.body.logoUrl||"");
   if(businessName.length<2||!/^[a-z0-9-]{3,60}$/.test(slug))throw fail(400,"Indica un nombre de colmado que permita crear un enlace válido.");
-  if(ownerName.length<2||!/^[a-z0-9_.-]{3,40}$/.test(username)||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||password.length<10)throw fail(400,"Completa los datos del administrador y usa una contraseña de al menos 10 caracteres.");
+  if(ownerName.length<2||!/^[\p{L}0-9_.-]{3,40}$/u.test(username)||!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)||password.length<10)throw fail(400,"Completa los datos del administrador y usa una contraseña de al menos 10 caracteres.");
   if(logoUrl&&(!/^data:image\/(png|jpeg|webp);base64,/.test(logoUrl)||logoUrl.length>1000000))throw fail(400,"El logo debe ser PNG, JPG o WebP y no superar aproximadamente 700 KB.");
   const client=await pool.connect();let business,user;
   try{
@@ -539,7 +539,7 @@ app.post("/api/register",asyncRoute(async(req,res)=>{
   res.status(201).json({ok:true,business:{name:business.name,slug:business.slug,catalogUrl:"/catalogo/"+business.slug,adminUrl:"/acceso/"+business.slug}});
 }));
 app.post("/api/login",asyncRoute(async(req,res)=>{
-  const login=clean(req.body.email||req.body.username,254).toLowerCase(),password=String(req.body.password||""),pin=String(req.body.pin||"");
+  const login=clean(req.body.email||req.body.username,254).toLowerCase().normalize("NFC"),password=String(req.body.password||""),pin=String(req.body.pin||"");
   const slug=clean(req.body.businessSlug,60);
   const business=slug?await findBusinessBySlug(slug):(await pool.query("SELECT id,slug,active FROM businesses WHERE is_default=TRUE ORDER BY id LIMIT 1")).rows[0];
   if(!business||!business.active)throw fail(404,"El enlace de acceso no corresponde a un colmado activo.");
