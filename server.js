@@ -74,7 +74,7 @@ async function initDatabase() {
       created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
     );
     CREATE TABLE IF NOT EXISTS products (
-      id BIGSERIAL PRIMARY KEY, catalog_key TEXT, family_key TEXT, family_name TEXT NOT NULL DEFAULT '', variant_label TEXT NOT NULL DEFAULT '',
+      id BIGSERIAL PRIMARY KEY, catalog_key TEXT, catalog_unit_config_version INTEGER NOT NULL DEFAULT 0, family_key TEXT, family_name TEXT NOT NULL DEFAULT '',
       image_source TEXT NOT NULL DEFAULT '', image_license TEXT NOT NULL DEFAULT '', name TEXT NOT NULL, category TEXT NOT NULL,
       sku TEXT NOT NULL DEFAULT '', description TEXT NOT NULL DEFAULT '', image_url TEXT NOT NULL DEFAULT '',
       modes JSONB NOT NULL DEFAULT '["unit"]'::jsonb,
@@ -85,6 +85,7 @@ async function initDatabase() {
       offer_start TIMESTAMPTZ, offer_end TIMESTAMPTZ, active BOOLEAN NOT NULL DEFAULT TRUE,
       created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(), updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
     );
+    ALTER TABLE products ADD COLUMN IF NOT EXISTS catalog_unit_config_version INTEGER NOT NULL DEFAULT 0;
     CREATE INDEX IF NOT EXISTS products_category_idx ON products(category);
     CREATE INDEX IF NOT EXISTS products_active_idx ON products(active);
     CREATE TABLE IF NOT EXISTS orders (
@@ -183,6 +184,24 @@ async function seedCatalogTemplates() {
     "WHERE product.catalog_key=seeded.catalog_key",
     metadataValues
   );
+  // Actualiza unidades base solo cuando el negocio conserva la configuración inicial.
+  // Las modalidades y etiquetas personalizadas se respetan.
+  const unitConfigColumns=["catalog_key","previous_modes","previous_unit_label","previous_detail_label","modes","detail_label","unit_label"];
+  const unitConfigValues=[];
+  const unitConfigTuples=templates.map((item,index)=>{
+    const offset=index*unitConfigColumns.length;
+    unitConfigValues.push(item.catalog_key,JSON.stringify(item.migration_v1_previous_modes||item.modes),item.migration_v1_previous_unit_label||item.unit_label,item.migration_v1_previous_detail_label||item.detail_label,JSON.stringify(item.modes),item.detail_label,item.unit_label);
+    return "("+unitConfigColumns.map((column,i)=>"$"+(offset+i+1)).join(",")+")";
+  });
+  await pool.query(
+    "UPDATE products AS product SET modes=seeded.modes::jsonb,detail_label=seeded.detail_label,unit_label=seeded.unit_label,catalog_unit_config_version=1,updated_at=NOW() "+
+    "FROM (VALUES "+unitConfigTuples.join(",")+") AS seeded("+unitConfigColumns.join(",")+") "+
+    "WHERE product.catalog_key=seeded.catalog_key AND COALESCE(product.catalog_unit_config_version,0)<1 AND "+
+    "((product.modes=seeded.previous_modes::jsonb AND product.unit_label=seeded.previous_unit_label AND product.detail_label=seeded.previous_detail_label) "+
+    "OR (product.modes=seeded.modes::jsonb AND product.unit_label=seeded.unit_label AND product.detail_label=seeded.detail_label))",
+    unitConfigValues
+  );
+  await pool.query("UPDATE products SET catalog_unit_config_version=1 WHERE catalog_key IS NOT NULL AND catalog_unit_config_version<1");
   // Valores temporales de demostración: solo se aplican a plantillas aún no activadas.
   // Los productos configurados manualmente por el colmadero no se sobrescriben.
   await pool.query(`
@@ -292,6 +311,7 @@ async function quoteItems(db,rawItems,lock=false) {
   for (const raw of rawItems) {
     const id=Number(raw.productId), mode=clean(raw.mode,20), qty=n(raw.qty);
     if (!Number.isInteger(id)||qty<=0||qty>10000) throw fail(400,"Cantidad o producto inválido.");
+    if(mode==="unit"&&!Number.isInteger(qty)) throw fail(400,"Los productos vendidos por unidad requieren cantidades enteras.");
     const sql="SELECT * FROM products WHERE id=$1"+(lock?" FOR UPDATE":"");
     const {rows}=await db.query(sql,[id]); const p=rows[0];
     if (!p||!p.active) throw fail(409,"Uno de los productos ya no está disponible.");
@@ -411,6 +431,7 @@ app.patch("/api/admin/products/:id/quick-setup",authenticate,requireArea("produc
   const price=priceInput===""||priceInput==null?n(product[priceField]):Math.max(0,money(priceInput));
   if(price<=0) throw fail(400,"Coloca un precio mayor que cero.");
   if(stock<=0) throw fail(400,"Coloca una existencia mayor que cero para publicar el producto.");
+  if(mode==="unit"&&!Number.isInteger(stock)) throw fail(400,"La existencia de este producto debe registrarse en unidades enteras.");
   const {rows:updated}=await pool.query("UPDATE products SET "+priceField+"=$1,stock=$2,active=TRUE,updated_at=NOW() WHERE id=$3 RETURNING *",[price,stock,id]);
   res.json({product:updated[0]});
 }));
@@ -495,8 +516,9 @@ app.post("/api/admin/inventory/counts",authenticate,requireArea("inventario"),as
     await client.query("BEGIN");const savedItems=[];
     for(const raw of req.body.items) {
       const id=Number(raw.productId),counted=Math.max(0,n(raw.countedStock)),reason=clean(raw.reason||"Conteo físico",120);
-      const {rows}=await client.query("SELECT id,name,stock FROM products WHERE id=$1 FOR UPDATE",[id]);
+      const {rows}=await client.query("SELECT id,name,stock,modes FROM products WHERE id=$1 FOR UPDATE",[id]);
       if(!rows[0]) throw fail(404,"Producto del conteo no encontrado.");
+      if(Array.isArray(rows[0].modes)&&rows[0].modes.length===1&&rows[0].modes[0]==="unit"&&!Number.isInteger(counted)) throw fail(400,"El conteo de "+rows[0].name+" debe ser una cantidad entera.");
       const system=n(rows[0].stock),difference=money(counted-system);
       await client.query("UPDATE products SET stock=$1,updated_at=NOW() WHERE id=$2",[counted,id]);
       savedItems.push({productId:id,name:rows[0].name,systemStock:system,countedStock:counted,difference,reason});
