@@ -56,7 +56,7 @@ const DEFAULT_SETTINGS = {
   businessName: "Mi Colmado", rnc: "", phone: "", whatsapp: "", address: "",
   deliveryFee: 0, itbisEnabled: false, itbisRate: 18,
   whatsappMessage: "Hola, quiero realizar este pedido:", currency: "DOP",
-  businessSlug: "mi-colmado", brandColor: "#123c2c", themeMode: "light"
+  businessSlug: "mi-colmado", brandColor: "#123c2c", themeMode: "light", catalogPublished: true
 };
 const n = (v) => Number.isFinite(Number(v)) ? Number(v) : 0;
 const money = (v) => Math.round((n(v) + Number.EPSILON) * 100) / 100;
@@ -361,6 +361,8 @@ const authenticate = asyncRoute(async(req,res,next)=>{
   if (!rows[0] || !rows[0].active) throw fail(401,"La sesión no está activa.");
   req.user=rows[0]; next();
 });
+app.get("/",(req,res)=>res.redirect("/admin"));
+app.get("/catalogo",(req,res)=>res.sendFile(path.join(__dirname,"public","index.html")));
 app.get("/admin", (req,res)=>res.sendFile(path.join(__dirname,"private","login.html")));
 app.get("/acceso/:slug",asyncRoute(async(req,res)=>{
   const settings=await getSettings();
@@ -439,6 +441,8 @@ function calculateTotals(items,settings,deliveryFee=0,discount=0) {
 app.get("/api/health",asyncRoute(async(req,res)=>{await pool.query("SELECT 1");res.json({ok:true,database:"connected"});}));
 app.get("/api/public/catalog",asyncRoute(async(req,res)=>{
   const includePreview=req.query.preview==="true";
+  const catalogSettings=await getSettings();
+  if(!includePreview && catalogSettings.catalogPublished===false) throw fail(404,"Este catálogo todavía no está publicado.");
   const productFilter=includePreview?"":"WHERE active=TRUE ";
   const [{rows},settings]=await Promise.all([
     pool.query("SELECT id,name,category,sku,description,image_url,image_source,image_license,family_key,family_name,variant_label,modes,price_lb,price_detail,price_unit,detail_label,unit_label,amount_min,amount_increment,amount_base_unit,stock,low_stock,offer_price,offer_start,offer_end,active FROM products "+productFilter+"ORDER BY category,family_name,variant_label,name"),
@@ -681,7 +685,7 @@ app.put("/api/admin/employees/:id",authenticate,requireArea("empleados"),asyncRo
 
 app.get("/api/admin/settings",authenticate,requireArea("configuracion"),asyncRoute(async(req,res)=>res.json({settings:await getSettings()})));
 app.put("/api/admin/settings",authenticate,requireArea("configuracion"),asyncRoute(async(req,res)=>{
-  const allowed=["businessName","rnc","phone","whatsapp","address","deliveryFee","itbisEnabled","itbisRate","whatsappMessage","businessSlug","brandColor","themeMode"],values={};
+  const allowed=["businessName","rnc","phone","whatsapp","address","deliveryFee","itbisEnabled","itbisRate","whatsappMessage","businessSlug","brandColor","themeMode","catalogPublished"],values={};
   for(const key of allowed) if(Object.prototype.hasOwnProperty.call(req.body,key)) values[key]=req.body[key];
   if(values.deliveryFee!==undefined) values.deliveryFee=Math.max(0,money(values.deliveryFee));
   if(values.itbisRate!==undefined) values.itbisRate=Math.min(100,Math.max(0,n(values.itbisRate)));
