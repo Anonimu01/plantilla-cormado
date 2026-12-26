@@ -530,6 +530,7 @@ async function renderSettings(target) {
       <div class="field"><label>ITBIS (%)</label><input name="itbisRate" type="number" min="0" max="100" step=".01" value="${num(s.itbisRate)}"></div>
       <div class="field"><label>Enlace corto del colmado</label><input name="businessSlug" required minlength="3" maxlength="60" value="${esc(s.businessSlug||"mi-colmado")}" placeholder="mi-colmado"><small class="inline-note">Acceso de empleados: /acceso/${esc(s.businessSlug||"mi-colmado")}</small></div>
       <div class="field"><label>Color principal</label><input name="brandColor" type="color" value="${/^#[0-9a-f]{6}$/i.test(s.brandColor||"")?s.brandColor:"#123c2c"}"></div>
+      <div class="field"><label>Color secundario</label><input name="accentColor" type="color" value="${/^#[0-9a-f]{6}$/i.test(s.accentColor||"")?s.accentColor:"#e6ae48"}"></div>
       <div class="field"><label>Tema de la página</label><select name="themeMode"><option value="light" ${s.themeMode!=="dark"?"selected":""}>Claro</option><option value="dark" ${s.themeMode==="dark"?"selected":""}>Oscuro</option></select></div>
       <div class="field full"><label>Dirección</label><input name="address" value="${esc(s.address||"")}"></div>
       <div class="field full"><label>Mensaje inicial de WhatsApp</label><textarea name="whatsappMessage" rows="2">${esc(s.whatsappMessage||"")}</textarea></div>
@@ -548,7 +549,7 @@ async function submitSettings(event) {
       businessName:fd.get("businessName"),rnc:fd.get("rnc"),phone:fd.get("phone"),whatsapp:fd.get("whatsapp"),
       deliveryFee:fd.get("deliveryFee"),itbisRate:fd.get("itbisRate"),address:fd.get("address"),
       whatsappMessage:fd.get("whatsappMessage"),itbisEnabled:fd.get("itbisEnabled")==="on",
-      businessSlug:fd.get("businessSlug"),brandColor:fd.get("brandColor"),themeMode:fd.get("themeMode")
+      businessSlug:fd.get("businessSlug"),brandColor:fd.get("brandColor"),accentColor:fd.get("accentColor"),themeMode:fd.get("themeMode")
     });
     state.settings={...state.settings,...result.settings};applyBrandTheme(state.settings);
     const adminLogo=$("#admin-business-logo"),adminMark=$("#admin-brand-mark");
