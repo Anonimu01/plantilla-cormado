@@ -6,10 +6,10 @@
     "category": "Abarrotes y Granos",
     "description": "Granos y productos secos de despensa.",
     "modes": [
-      "unit"
+      "lb"
     ],
     "detail_label": "Porción",
-    "unit_label": "Paquete / unidad",
+    "unit_label": "Libra",
     "low_stock": 5,
     "family_key": "arroz-selecto",
     "family_name": "Arroz Selecto",
@@ -22,10 +22,10 @@
     "category": "Abarrotes y Granos",
     "description": "Granos y productos secos de despensa.",
     "modes": [
-      "unit"
+      "lb"
     ],
     "detail_label": "Porción",
-    "unit_label": "Paquete / unidad",
+    "unit_label": "Libra",
     "low_stock": 5,
     "family_key": "arroz-selecto",
     "family_name": "Arroz Selecto",
@@ -38,10 +38,10 @@
     "category": "Abarrotes y Granos",
     "description": "Granos y productos secos de despensa.",
     "modes": [
-      "unit"
+      "lb"
     ],
     "detail_label": "Porción",
-    "unit_label": "Paquete / unidad",
+    "unit_label": "Libra",
     "low_stock": 5,
     "family_key": "arroz-selecto",
     "family_name": "Arroz Selecto",
@@ -54,10 +54,10 @@
     "category": "Abarrotes y Granos",
     "description": "Granos y productos secos de despensa.",
     "modes": [
-      "unit"
+      "lb"
     ],
     "detail_label": "Porción",
-    "unit_label": "Paquete / unidad",
+    "unit_label": "Libra",
     "low_stock": 5,
     "family_key": "arroz-selecto",
     "family_name": "Arroz Selecto",
@@ -70,10 +70,10 @@
     "category": "Abarrotes y Granos",
     "description": "Granos y productos secos de despensa.",
     "modes": [
-      "unit"
+      "lb"
     ],
     "detail_label": "Porción",
-    "unit_label": "Paquete / unidad",
+    "unit_label": "Libra",
     "low_stock": 5,
     "family_key": "arroz-selecto",
     "family_name": "Arroz Selecto",
@@ -150,10 +150,10 @@
     "category": "Abarrotes y Granos",
     "description": "Granos y productos secos de despensa.",
     "modes": [
-      "unit"
+      "lb"
     ],
     "detail_label": "Porción",
-    "unit_label": "Paquete / unidad",
+    "unit_label": "Libra",
     "low_stock": 5,
     "family_key": "sku-colmado-0010",
     "family_name": "Habichuelas rojas a granel",
@@ -166,10 +166,10 @@
     "category": "Abarrotes y Granos",
     "description": "Granos y productos secos de despensa.",
     "modes": [
-      "unit"
+      "lb"
     ],
     "detail_label": "Porción",
-    "unit_label": "Paquete / unidad",
+    "unit_label": "Libra",
     "low_stock": 5,
     "family_key": "sku-colmado-0011",
     "family_name": "Habichuelas negras a granel",
@@ -182,10 +182,10 @@
     "category": "Abarrotes y Granos",
     "description": "Granos y productos secos de despensa.",
     "modes": [
-      "unit"
+      "lb"
     ],
     "detail_label": "Porción",
-    "unit_label": "Paquete / unidad",
+    "unit_label": "Libra",
     "low_stock": 5,
     "family_key": "sku-colmado-0012",
     "family_name": "Habichuelas blancas a granel",
@@ -198,10 +198,10 @@
     "category": "Abarrotes y Granos",
     "description": "Granos y productos secos de despensa.",
     "modes": [
-      "unit"
+      "lb"
     ],
     "detail_label": "Porción",
-    "unit_label": "Paquete / unidad",
+    "unit_label": "Libra",
     "low_stock": 5,
     "family_key": "sku-colmado-0013",
     "family_name": "Habichuelas pintas a granel",
@@ -278,10 +278,10 @@
     "category": "Abarrotes y Granos",
     "description": "Granos y productos secos de despensa.",
     "modes": [
-      "unit"
+      "lb"
     ],
     "detail_label": "Porción",
-    "unit_label": "Paquete / unidad",
+    "unit_label": "Libra",
     "low_stock": 5,
     "family_key": "sku-colmado-0018",
     "family_name": "Maíz seco a granel",
@@ -294,10 +294,10 @@
     "category": "Abarrotes y Granos",
     "description": "Granos y productos secos de despensa.",
     "modes": [
-      "unit"
+      "lb"
     ],
     "detail_label": "Porción",
-    "unit_label": "Paquete / unidad",
+    "unit_label": "Libra",
     "low_stock": 5,
     "family_key": "sku-colmado-0019",
     "family_name": "Azúcar blanca a granel",
@@ -310,10 +310,10 @@
     "category": "Abarrotes y Granos",
     "description": "Granos y productos secos de despensa.",
     "modes": [
-      "unit"
+      "lb"
     ],
     "detail_label": "Porción",
-    "unit_label": "Paquete / unidad",
+    "unit_label": "Libra",
     "low_stock": 5,
     "family_key": "sku-colmado-0020",
     "family_name": "Azúcar crema a granel",
