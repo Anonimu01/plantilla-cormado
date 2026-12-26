@@ -378,6 +378,8 @@ async function sendOrder(event) {
       ageConfirmed:$("#age-confirmed").checked,
       items:state.cart.map(item=>({productId:item.productId,mode:item.mode,qty:item.qty}))
     };
+    const profileUpdate=await api("/api/public/customers/me/"+encodeURIComponent(state.businessSlug),{method:"PATCH",body:JSON.stringify({name:customerProfile.name,phone:customerProfile.phone,address:body.address,sector:body.sector})});
+    customerProfile=profileUpdate.customer;renderCustomerSession();
     const result=await post("/api/public/orders/"+encodeURIComponent(state.businessSlug),body);
     state.cart=[];saveCart();renderCartCount();renderCart();closeModal("cart-modal");
     toast("Pedido #"+result.order.id+" registrado en el sistema.");
