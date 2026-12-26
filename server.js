@@ -179,9 +179,9 @@ async function seedCatalogTemplates() {
     return "("+skuFixColumns.map((column,i)=>"$"+(offset+i+1)).join(",")+")";
   });
   if(skuFixes.length) await pool.query(
-    "UPDATE products AS product SET catalog_key=fix.catalog_key,sku=fix.sku,updated_at=NOW() "+
+    "UPDATE products AS product SET catalog_key=fix.catalog_key,sku=CASE WHEN product.sku=fix.previous_sku THEN fix.sku ELSE product.sku END,updated_at=NOW() "+
     "FROM (VALUES "+skuFixTuples.join(",")+") AS fix("+skuFixColumns.join(",")+") "+
-    "WHERE product.name=fix.name AND product.category=fix.category AND product.catalog_key=fix.previous_catalog_key AND product.sku=fix.previous_sku",
+    "WHERE product.name=fix.name AND product.category=fix.category AND product.catalog_key=fix.previous_catalog_key",
     skuFixValues
   );
   const metadataColumns=["catalog_key","family_key","family_name","variant_label","image_url","image_source","image_license"];
