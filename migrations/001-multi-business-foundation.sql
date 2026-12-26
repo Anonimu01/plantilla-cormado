@@ -9,6 +9,16 @@
 
 BEGIN;
 
+-- One-time in-database snapshots preserve the original records before tenant IDs
+-- are assigned. They are intentionally retained after migration for recovery.
+CREATE TABLE IF NOT EXISTS multi_colmado_backup_users AS SELECT * FROM users;
+CREATE TABLE IF NOT EXISTS multi_colmado_backup_products AS SELECT * FROM products;
+CREATE TABLE IF NOT EXISTS multi_colmado_backup_orders AS SELECT * FROM orders;
+CREATE TABLE IF NOT EXISTS multi_colmado_backup_invoices AS SELECT * FROM invoices;
+CREATE TABLE IF NOT EXISTS multi_colmado_backup_inventory_counts AS SELECT * FROM inventory_counts;
+CREATE TABLE IF NOT EXISTS multi_colmado_backup_cash_closings AS SELECT * FROM cash_closings;
+CREATE TABLE IF NOT EXISTS multi_colmado_backup_settings AS SELECT * FROM settings;
+
 CREATE TABLE IF NOT EXISTS businesses (
   id BIGSERIAL PRIMARY KEY,
   name TEXT NOT NULL,
