@@ -403,7 +403,7 @@ function showCustomerAuthMode(mode){
   $("#customer-auth-title").textContent=registering?"Crear cuenta":"Iniciar sesión";
 }
 async function customerLogin(register){
-  const password=$("#customer-auth-password").value;
+  const password=$(register?"#customer-register-password":"#customer-auth-password").value;
   const body={password};
   let endpoint="login";
   if(register){
