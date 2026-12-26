@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Crear colmado | Sistema de Colmados</title><link rel="stylesheet" href="/styles.css"></head>
+<body>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<main class="auth-screen"><section class="auth-card register-card">
+<a class="back-link" href="/admin">← Volver al acceso</a>
+<span class="eyebrow">NUEVO NEGOCIO</span><h1>Registra tu colmado</h1>
+<p>Se creará un panel privado y un catálogo independiente con los productos base del sistema.</p>
+<form id="register-form" class="form-stack">
+<label>Nombre del colmado *<input name="businessName" required minlength="2" maxlength="120" placeholder="Ej. Colmado Abreu"></label>
+<label>Nombre corto del enlace *<input name="businessSlug" required minlength="3" maxlength="60" placeholder="colmado-abreu"><small class="form-hint">Se utilizará en la dirección pública del catálogo y en el acceso administrativo.</small></label>
+<label>Logo del colmado<input name="logo_file" type="file" accept="image/png,image/jpeg,image/webp"><small class="form-hint">PNG, JPG o WebP, máximo 700 KB.</small></label>
+<div class="form-two"><label>Nombre del administrador *<input name="ownerName" required minlength="2"></label><label>Usuario *<input name="username" required minlength="3" maxlength="40" autocomplete="username"></label></div>
+<label>Correo electrónico *<input name="email" required type="email" autocomplete="email"></label>
+<label>Contraseña *<input name="password" required type="password" minlength="10" autocomplete="new-password"><small class="form-hint">Mínimo 10 caracteres.</small></label>
+<button class="button button-primary button-wide" type="submit" id="register-submit">Crear mi colmado y entrar</button>
+</form>
+<p class="auth-security">Tu panel, catálogo, empleados, inventario, pedidos y ventas serán independientes.</p>
+</section></main>
+<script src="/registro/registro.js" defer></script>
+</body></html>
