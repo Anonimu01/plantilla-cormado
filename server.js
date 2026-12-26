@@ -334,8 +334,8 @@ async function seedCatalogTemplates() {
 
   console.log("Catálogo base disponible: "+templates.length+" productos de referencia.");
 }
-async function getSettings(db=pool) {
-  const businessId=tenantContext.getStore()?.businessId;
+async function getSettings(db=pool, explicitBusinessId=null) {
+  const businessId=Number(explicitBusinessId||tenantContext.getStore()?.businessId||0);
   const result=businessId
     ? await db.query("SELECT key,value FROM business_settings WHERE business_id=$1",[businessId])
     : await db.query("SELECT key,value FROM settings");
@@ -476,14 +476,15 @@ async function sendPublicCatalog(req,res) {
   const session=readSession(req.cookies.colmado_session);
   const currentBusinessId=Number(req.business?.id||req.businessId||tenantContext.getStore()?.businessId||0);
   const includePreview=session?.businessId===currentBusinessId;
-  const catalogSettings=await getSettings();
+  if(!currentBusinessId)throw fail(404,"No se pudo identificar el colmado de este enlace.");
+  const catalogSettings=await getSettings(pool,currentBusinessId);
   if(!includePreview && catalogSettings.catalogPublished===false)throw fail(404,"Este catálogo todavía no está publicado.");
-  const productFilter=includePreview?"":"WHERE active=TRUE ";
+  const productFilter=includePreview?"":" AND active=TRUE";
   const [{rows},settings]=await Promise.all([
-    pool.query("SELECT id,name,category,sku,description,image_url,image_source,image_license,family_key,family_name,variant_label,modes,price_lb,price_detail,price_unit,detail_label,unit_label,amount_min,amount_increment,amount_base_unit,stock,low_stock,offer_price,offer_start,offer_end,active FROM products "+productFilter+"ORDER BY category,family_name,variant_label,name"),
-    getSettings()
+    pool.query("SELECT id,name,category,sku,description,image_url,image_source,image_license,family_key,family_name,variant_label,modes,price_lb,price_detail,price_unit,detail_label,unit_label,amount_min,amount_increment,amount_base_unit,stock,low_stock,offer_price,offer_start,offer_end,active FROM products WHERE business_id=$1"+productFilter+" ORDER BY category,family_name,variant_label,name",[currentBusinessId]),
+    getSettings(pool,currentBusinessId)
   ]);
-  res.json({products:rows,settings:{businessName:req.business?.name||settings.businessName,logoUrl:req.business?.logo_url||settings.logoUrl,whatsapp:settings.whatsapp,phone:settings.phone,address:settings.address,deliveryFee:settings.deliveryFee,itbisEnabled:settings.itbisEnabled,itbisRate:settings.itbisRate,whatsappMessage:settings.whatsappMessage,businessSlug:req.business?.slug||settings.businessSlug,brandColor:settings.brandColor,accentColor:settings.accentColor,themeMode:settings.themeMode}});
+  res.json({products:rows,settings:{businessName:settings.businessName||req.business?.name||"Mi Colmado",logoUrl:settings.logoUrl||req.business?.logo_url||"",whatsapp:settings.whatsapp,phone:settings.phone,address:settings.address,deliveryFee:settings.deliveryFee,itbisEnabled:settings.itbisEnabled,itbisRate:settings.itbisRate,whatsappMessage:settings.whatsappMessage,businessSlug:settings.businessSlug||req.business?.slug||"",brandColor:settings.brandColor,accentColor:settings.accentColor,themeMode:settings.themeMode}});
 }
 app.get("/api/public/catalog/:slug",bindPublicBusiness("slug"),asyncRoute(sendPublicCatalog));
 app.get("/api/public/catalog",authenticate,asyncRoute(sendPublicCatalog));
