@@ -352,7 +352,7 @@ function currentPosTotals() {
 }
 function renderPOSLines() {
   const holder=$("#pos-lines");if(!holder)return;
-  holder.innerHTML=state.posItems.length?state.posItems.map((item,index)=>`<div class="pos-row"><div class="pos-row-main"><strong>${esc(item.name)}</strong><small>${esc(modeLabel(item.product,item.mode))} · ${fmt(item.unitPrice)} c/u</small></div><input aria-label="Cantidad" data-pos-qty="${index}" type="number" min=".01" step=".01" value="${item.qty}"><strong>${fmt(item.qty*item.unitPrice)}</strong><button class="pos-remove" data-pos-remove="${index}" type="button">×</button></div>`).join(""):'<div class="empty-state">Añade productos para comenzar la factura.</div>';
+  holder.innerHTML=state.posItems.length?state.posItems.map((item,index)=>`<div class="pos-row"><div class="pos-row-main"><strong>${esc(item.name)}</strong><small>${esc(modeLabel(item.product,item.mode))} · ${fmt(item.unitPrice)} ${item.mode==="amount"?"por libra":"c/u"}</small></div><input aria-label="Cantidad o monto" data-pos-qty="${index}" type="number" min=".01" step=".01" value="${item.mode==="amount"?item.amount:item.qty}"><strong>${fmt(item.mode==="amount"?item.amount:item.qty*item.unitPrice)}</strong><button class="pos-remove" data-pos-remove="${index}" type="button">×</button></div>`).join(""):'<div class="empty-state">Añade productos para comenzar la factura.</div>';
   const t=currentPosTotals();
   $("#pos-total-preview").innerHTML=`<div class="total-line"><span>Subtotal</span><strong>${fmt(t.subtotal)}</strong></div><div class="total-line"><span>Descuento</span><strong>− ${fmt(t.discount)}</strong></div><div class="total-line"><span>ITBIS</span><strong>${fmt(t.itbis)}</strong></div><div class="total-line grand"><span>Total</span><strong>${fmt(t.total)}</strong></div>`;
   $("#pos-save").disabled=!state.posItems.length;
@@ -368,7 +368,7 @@ function addPOSProduct() {
   const qty=mode==="amount"?Math.round((requested/price)*1000)/1000:requested;
   if(requested<=0||qty>num(product.stock)) return toast("Monto o cantidad fuera de la existencia disponible.",true);
   const existing=state.posItems.find(i=>i.productId===id&&i.mode===mode);
-  if(existing){existing.qty+=qty;if(existing.qty>num(product.stock))return toast("No hay existencia suficiente.",true);}
+  if(existing){existing.qty+=qty;if(mode==="amount")existing.amount=Math.round((num(existing.amount)+requested)*100)/100;if(existing.qty>num(product.stock))return toast("No hay existencia suficiente.",true);}
   else state.posItems.push({productId:id,product,name:product.name,mode,qty,amount:mode==="amount"?Math.round(requested*100)/100:null,unitPrice:price});
   renderPOSLines();
 }
