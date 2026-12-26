@@ -222,7 +222,7 @@ function addToCart(productId,mode,qty) {
   const existing=state.cart.find(item=>cartItemKey(item)===String(product.id)+":"+mode);
   const nextQty=(existing?.qty||0)+amount;
   if(nextQty>num(product.stock)) return toast("No hay suficiente existencia para esa cantidad.",true);
-  if(existing) existing.qty=nextQty;
+  if(existing){existing.qty=nextQty;if(mode==="amount")existing.amount=moneySafe(num(existing.amount)+requested);}
   else state.cart.push({
     productId:product.id,name:product.name,familyName:product.family_name||product.name,
     variantLabel:product.variant_label||product.unit_label,image_url:product.image_url||"",
@@ -239,11 +239,11 @@ function cartTotals() {
   const delivery=num(state.settings.deliveryFee);
   return {subtotal,itbis,delivery,total:subtotal+itbis+delivery};
 }
-function renderCartCount() {$("#cart-count").textContent=state.cart.reduce((sum,item)=>sum+(item.mode==="amount"?num(item.amount):item.qty),0);}
+function renderCartCount() {$("#cart-count").textContent=state.cart.reduce((sum,item)=>sum+(item.mode==="amount"?1:item.qty),0);}
 function openModal(id) {$("#"+id).hidden=false;document.body.style.overflow="hidden";}
 function closeModal(id) {$("#"+id).hidden=true;document.body.style.overflow="";}
 function renderCart() {
-  $("#cart-items").innerHTML=state.cart.length?state.cart.map((item,index)=>`<div class="cart-item"><div class="cart-item-main">${item.image_url?`<img src="${esc(item.image_url)}" alt="${esc(item.name)}">`:`<span class="cart-item-placeholder">🛍️</span>`}<span><strong>${esc(item.familyName||item.name)}</strong><small>${esc(item.variantLabel||item.name)} · ${item.qty} ${esc(item.label)} × ${fmt(item.unitPrice)} c/u</small></span></div><div><strong>${fmt(item.qty*item.unitPrice)}</strong><br><button type="button" data-remove-cart="${index}">Quitar</button></div></div>`).join(""):'<div class="empty-state"><strong>Tu carrito está vacío</strong>Agrega productos del catálogo para continuar.</div>';
+  $("#cart-items").innerHTML=state.cart.length?state.cart.map((item,index)=>`<div class="cart-item"><div class="cart-item-main">${item.image_url?`<img src="${esc(item.image_url)}" alt="${esc(item.name)}">`:`<span class="cart-item-placeholder">🛍️</span>`}<span><strong>${esc(item.familyName||item.name)}</strong><small>${esc(item.variantLabel||item.name)} · ${item.mode==="amount"?"Compra por "+fmt(item.amount):item.qty+" "+esc(item.label)+" × "+fmt(item.unitPrice)+" c/u"}</small></span></div><div><strong>${fmt(item.mode==="amount"?item.amount:item.qty*item.unitPrice)}</strong><br><button type="button" data-remove-cart="${index}">Quitar</button></div></div>`).join(""):'<div class="empty-state"><strong>Tu carrito está vacío</strong>Agrega productos del catálogo para continuar.</div>';
   const containsAlcohol=state.cart.some(item=>state.products.find(product=>Number(product.id)===Number(item.productId))?.category==="Cervezas");
   const ageWrap=$("#age-verification-wrap"),ageCheck=$("#age-confirmed");
   ageWrap.hidden=!containsAlcohol;ageCheck.required=containsAlcohol;
