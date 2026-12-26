@@ -19920,5 +19920,41 @@
     "detail_label": "Al detalle / fracción",
     "unit_label": "Lata",
     "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0955",
+    "sku": "COL-0955",
+    "name": "Harina de maíz blanca a granel",
+    "category": "Abarrotes y Granos",
+    "description": "Harina de maíz blanca suelta para vender por libra o en fracciones al detalle.",
+    "image_url": "",
+    "family_key": "harina-maiz-blanca",
+    "family_name": "Harina de maíz blanca",
+    "variant_label": "A granel",
+    "modes": [
+      "lb",
+      "detail"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Libra",
+    "low_stock": 5
+  },
+  {
+    "catalog_key": "colmado-0956",
+    "sku": "COL-0956",
+    "name": "Harina de maíz amarilla a granel",
+    "category": "Abarrotes y Granos",
+    "description": "Harina de maíz amarilla suelta para vender por libra o en fracciones al detalle.",
+    "image_url": "",
+    "family_key": "harina-maiz-amarilla",
+    "family_name": "Harina de maíz amarilla",
+    "variant_label": "A granel",
+    "modes": [
+      "lb",
+      "detail"
+    ],
+    "detail_label": "Al detalle / fracción",
+    "unit_label": "Libra",
+    "low_stock": 5
   }
 ]
