@@ -42,11 +42,11 @@ function activeOffer(product) {
   return (!product.offer_start||new Date(product.offer_start).getTime()<=now)&&(!product.offer_end||new Date(product.offer_end).getTime()>=now);
 }
 function productPrice(product,mode) {
-  const field=mode==="lb"?"price_lb":mode==="detail"?"price_detail":"price_unit";
+  const field=mode==="lb"||mode==="amount"?"price_lb":mode==="detail"?"price_detail":"price_unit";
   return activeOffer(product)?num(product.offer_price):num(product[field]);
 }
 function modeLabel(product,mode) {
-  return mode==="lb"?"Por libra":mode==="detail"?(product.detail_label||"Porción"):(product.unit_label||"Unidad");
+  return mode==="amount"?"Venta al detalle (RD$)":mode==="lb"?"Por libra":mode==="detail"?(product.detail_label||"Porción"):(product.unit_label||"Unidad");
 }
 function stockUnitLabel(product) {
   return (product.modes||[]).includes("lb")?"lb":(product.unit_label||"unidades");
@@ -54,7 +54,8 @@ function stockUnitLabel(product) {
 function applyQuantityInput(input,mode) {
   if(!input)return;
   const whole=mode==="unit",step=whole?"1":"0.01";
-  input.min=step;input.step=step;
+  input.min=mode==="amount"?"0.01":step;input.step=mode==="amount"?"0.01":step;
+  if(mode==="amount")input.placeholder="Importe en RD$";
   if(whole&&(!Number.isInteger(Number(input.value))||Number(input.value)<1))input.value="1";
 }
 function publicModes(product) {
@@ -238,18 +239,24 @@ function addToCart(productId,mode,qty) {
   if(!product||product.active!==true||productPrice(product,mode)<=0) return toast("Este producto todavía no está disponible.",true);
   if(num(product.stock)<=0) return toast("Este producto está agotado.",true);
   const amount=num(qty);
-  if(amount<=0||amount>num(product.stock)) return toast("Revisa la cantidad disponible.",true);
+  if(amount<=0) return toast("Revisa la cantidad disponible.",true);
+  if(mode==="amount"){
+    const minimum=num(product.amount_min)||10,increment=num(product.amount_increment)||5,steps=(amount-minimum)/increment;
+    if(amount<minimum||Math.abs(steps-Math.round(steps))>0.000001)return toast("El mínimo es RD$"+minimum.toFixed(2)+" y los incrementos son de RD$"+increment.toFixed(2)+".",true);
+  }
+  const stockQty=mode==="amount"?amount/num(product.price_lb):amount;
+  if(stockQty>num(product.stock)) return toast("No hay suficiente existencia para ese importe.",true);
   if(mode==="unit"&&!Number.isInteger(amount)) return toast("Los productos por unidad requieren cantidades enteras.",true);
   const existing=state.cart.find(item=>cartItemKey(item)===String(product.id)+":"+mode);
-  const nextQty=(existing?.qty||0)+amount;
+  const nextQty=(existing?.qty||0)+(mode==="amount"?stockQty:amount);
   if(nextQty>num(product.stock)) return toast("No hay suficiente existencia para esa cantidad.",true);
   if(existing) existing.qty=nextQty;
   else state.cart.push({
     productId:product.id,name:product.name,familyName:product.family_name||product.name,
     variantLabel:product.variant_label||product.unit_label,image_url:product.image_url||"",image_is_reference:false,
     imageSource:product.image_source||"",mode,
-    label:mode==="lb"?"lb":mode==="detail"?product.detail_label:product.unit_label,
-    qty:amount,unitPrice:productPrice(product,mode)
+    label:mode==="amount"?"lb":mode==="lb"?"lb":mode==="detail"?product.detail_label:product.unit_label,
+    qty:mode==="amount"?stockQty:amount,unitPrice:productPrice(product,mode)
   });
   renderCartCount();
   toast("Producto agregado al carrito.");
