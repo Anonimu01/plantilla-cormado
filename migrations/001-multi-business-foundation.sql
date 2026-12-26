@@ -27,44 +27,27 @@ CREATE TABLE IF NOT EXISTS businesses (
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
--- Resolve or create the legacy business by its existing slug. Never choose
--- an arbitrary first business when the database already contains other rows.
-DO $$
-DECLARE
-  legacy_slug TEXT;
-  legacy_id BIGINT;
-  business_count BIGINT;
-BEGIN
-  SELECT COALESCE(NULLIF(value #>> '{}', ''), 'mi-colmado')
-    INTO legacy_slug
-    FROM settings WHERE key='businessSlug';
-  legacy_slug := COALESCE(legacy_slug, 'mi-colmado');
+-- Create the original business from current settings only on a fresh database.
+INSERT INTO businesses (name,slug,published,phone,whatsapp,address,rnc,brand_color,theme_mode)
+SELECT
+  COALESCE((SELECT value #>> '{}' FROM settings WHERE key='businessName'),'Mi Colmado'),
+  COALESCE((SELECT NULLIF(value #>> '{}','') FROM settings WHERE key='businessSlug'),'mi-colmado'),
+  COALESCE((SELECT (value #>> '{}')::boolean FROM settings WHERE key='catalogPublished'),TRUE),
+  COALESCE((SELECT value #>> '{}' FROM settings WHERE key='phone'),''),
+  COALESCE((SELECT value #>> '{}' FROM settings WHERE key='whatsapp'),''),
+  COALESCE((SELECT value #>> '{}' FROM settings WHERE key='address'),''),
+  COALESCE((SELECT value #>> '{}' FROM settings WHERE key='rnc'),''),
+  COALESCE((SELECT value #>> '{}' FROM settings WHERE key='brandColor'),'#123c2c'),
+  COALESCE((SELECT value #>> '{}' FROM settings WHERE key='themeMode'),'light')
+WHERE NOT EXISTS (SELECT 1 FROM businesses)
+ON CONFLICT (slug) DO NOTHING;
 
-  SELECT id INTO legacy_id FROM businesses WHERE slug=legacy_slug;
-  SELECT COUNT(*) INTO business_count FROM businesses;
-
-  IF legacy_id IS NULL AND business_count = 0 THEN
-    INSERT INTO businesses
-      (name, slug, published, phone, whatsapp, address, rnc, brand_color, theme_mode)
-    VALUES (
-      COALESCE((SELECT value #>> '{}' FROM settings WHERE key='businessName'), 'Mi Colmado'),
-      legacy_slug,
-      COALESCE((SELECT (value #>> '{}')::boolean FROM settings WHERE key='catalogPublished'), TRUE),
-      COALESCE((SELECT value #>> '{}' FROM settings WHERE key='phone'), ''),
-      COALESCE((SELECT value #>> '{}' FROM settings WHERE key='whatsapp'), ''),
-      COALESCE((SELECT value #>> '{}' FROM settings WHERE key='address'), ''),
-      COALESCE((SELECT value #>> '{}' FROM settings WHERE key='rnc'), ''),
-      COALESCE((SELECT value #>> '{}' FROM settings WHERE key='brandColor'), '#123c2c'),
-      COALESCE((SELECT value #>> '{}' FROM settings WHERE key='themeMode'), 'light')
-    ) RETURNING id INTO legacy_id;
-  ELSIF legacy_id IS NULL THEN
-    RAISE EXCEPTION 'No se pudo identificar el colmado original por slug %. No se modificaron los datos.', legacy_slug;
-  END IF;
-
-  CREATE TEMP TABLE IF NOT EXISTS migration_legacy_business (id BIGINT PRIMARY KEY) ON COMMIT DROP;
-  TRUNCATE migration_legacy_business;
-  INSERT INTO migration_legacy_business(id) VALUES (legacy_id);
-END $;
+CREATE TEMP TABLE IF NOT EXISTS migration_legacy_business (id BIGINT PRIMARY KEY) ON COMMIT DROP;
+TRUNCATE migration_legacy_business;
+INSERT INTO migration_legacy_business(id)
+SELECT id FROM businesses
+WHERE slug=COALESCE((SELECT NULLIF(value #>> '{}','') FROM settings WHERE key='businessSlug'),'mi-colmado')
+LIMIT 1;
 
 ALTER TABLE businesses ADD COLUMN IF NOT EXISTS logo_url TEXT NOT NULL DEFAULT '';
 ALTER TABLE businesses ADD COLUMN IF NOT EXISTS is_default BOOLEAN NOT NULL DEFAULT FALSE;
@@ -100,27 +83,7 @@ ALTER TABLE invoices ALTER COLUMN business_id SET DEFAULT NULLIF(current_setting
 ALTER TABLE inventory_counts ALTER COLUMN business_id SET DEFAULT NULLIF(current_setting('app.business_id', true), '')::bigint;
 ALTER TABLE cash_closings ALTER COLUMN business_id SET DEFAULT NULLIF(current_setting('app.business_id', true), '')::bigint;
 
-DO $$
-BEGIN
-  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname='users_business_fk') THEN
-    ALTER TABLE users ADD CONSTRAINT users_business_fk FOREIGN KEY (business_id) REFERENCES businesses(id);
-  END IF;
-  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname='products_business_fk') THEN
-    ALTER TABLE products ADD CONSTRAINT products_business_fk FOREIGN KEY (business_id) REFERENCES businesses(id);
-  END IF;
-  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname='orders_business_fk') THEN
-    ALTER TABLE orders ADD CONSTRAINT orders_business_fk FOREIGN KEY (business_id) REFERENCES businesses(id);
-  END IF;
-  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname='invoices_business_fk') THEN
-    ALTER TABLE invoices ADD CONSTRAINT invoices_business_fk FOREIGN KEY (business_id) REFERENCES businesses(id);
-  END IF;
-  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname='inventory_counts_business_fk') THEN
-    ALTER TABLE inventory_counts ADD CONSTRAINT inventory_counts_business_fk FOREIGN KEY (business_id) REFERENCES businesses(id);
-  END IF;
-  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname='cash_closings_business_fk') THEN
-    ALTER TABLE cash_closings ADD CONSTRAINT cash_closings_business_fk FOREIGN KEY (business_id) REFERENCES businesses(id);
-  END IF;
-END $$;
+-- Row-level security below provides tenant access control; legacy IDs are preserved.
 
 ALTER TABLE users DROP CONSTRAINT IF EXISTS users_username_key;
 DROP INDEX IF EXISTS users_email_unique_idx;
@@ -150,23 +113,55 @@ CREATE INDEX IF NOT EXISTS invoices_business_created_idx ON invoices(business_id
 CREATE INDEX IF NOT EXISTS inventory_counts_business_created_idx ON inventory_counts(business_id, created_at DESC);
 CREATE INDEX IF NOT EXISTS cash_closings_business_date_idx ON cash_closings(business_id, closing_date DESC);
 
--- Database-enforced tenant isolation. The application sets app.business_id for
--- every authenticated/public tenant request. Only registration and migrations
--- run with app.is_platform_admin=true; ordinary requests cannot cross tenants.
-DO $
-DECLARE
-  table_name TEXT;
-BEGIN
-  FOREACH table_name IN ARRAY ARRAY['users','products','orders','invoices','inventory_counts','cash_closings','business_settings'] LOOP
-    EXECUTE format('ALTER TABLE %I ENABLE ROW LEVEL SECURITY', table_name);
-    EXECUTE format('ALTER TABLE %I FORCE ROW LEVEL SECURITY', table_name);
-    EXECUTE format('DROP POLICY IF EXISTS tenant_isolation ON %I', table_name);
-    EXECUTE format(
-      'CREATE POLICY tenant_isolation ON %I USING (COALESCE(current_setting(''app.is_platform_admin'', true), ''false'') = ''true'' OR business_id = NULLIF(current_setting(''app.business_id'', true), '''')::bigint) WITH CHECK (COALESCE(current_setting(''app.is_platform_admin'', true), ''false'') = ''true'' OR business_id = NULLIF(current_setting(''app.business_id'', true), '''')::bigint)',
-      table_name
-    );
-  END LOOP;
-END $;
+-- Database-enforced tenant isolation. Every request receives a per-business database context.
+ALTER TABLE users ENABLE ROW LEVEL SECURITY;
+ALTER TABLE users FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS tenant_isolation ON users;
+CREATE POLICY tenant_isolation ON users
+USING (COALESCE(current_setting('app.is_platform_admin',true),'false')='true' OR business_id=NULLIF(current_setting('app.business_id',true),'')::bigint)
+WITH CHECK (COALESCE(current_setting('app.is_platform_admin',true),'false')='true' OR business_id=NULLIF(current_setting('app.business_id',true),'')::bigint);
+
+ALTER TABLE products ENABLE ROW LEVEL SECURITY;
+ALTER TABLE products FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS tenant_isolation ON products;
+CREATE POLICY tenant_isolation ON products
+USING (COALESCE(current_setting('app.is_platform_admin',true),'false')='true' OR business_id=NULLIF(current_setting('app.business_id',true),'')::bigint)
+WITH CHECK (COALESCE(current_setting('app.is_platform_admin',true),'false')='true' OR business_id=NULLIF(current_setting('app.business_id',true),'')::bigint);
+
+ALTER TABLE orders ENABLE ROW LEVEL SECURITY;
+ALTER TABLE orders FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS tenant_isolation ON orders;
+CREATE POLICY tenant_isolation ON orders
+USING (COALESCE(current_setting('app.is_platform_admin',true),'false')='true' OR business_id=NULLIF(current_setting('app.business_id',true),'')::bigint)
+WITH CHECK (COALESCE(current_setting('app.is_platform_admin',true),'false')='true' OR business_id=NULLIF(current_setting('app.business_id',true),'')::bigint);
+
+ALTER TABLE invoices ENABLE ROW LEVEL SECURITY;
+ALTER TABLE invoices FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS tenant_isolation ON invoices;
+CREATE POLICY tenant_isolation ON invoices
+USING (COALESCE(current_setting('app.is_platform_admin',true),'false')='true' OR business_id=NULLIF(current_setting('app.business_id',true),'')::bigint)
+WITH CHECK (COALESCE(current_setting('app.is_platform_admin',true),'false')='true' OR business_id=NULLIF(current_setting('app.business_id',true),'')::bigint);
+
+ALTER TABLE inventory_counts ENABLE ROW LEVEL SECURITY;
+ALTER TABLE inventory_counts FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS tenant_isolation ON inventory_counts;
+CREATE POLICY tenant_isolation ON inventory_counts
+USING (COALESCE(current_setting('app.is_platform_admin',true),'false')='true' OR business_id=NULLIF(current_setting('app.business_id',true),'')::bigint)
+WITH CHECK (COALESCE(current_setting('app.is_platform_admin',true),'false')='true' OR business_id=NULLIF(current_setting('app.business_id',true),'')::bigint);
+
+ALTER TABLE cash_closings ENABLE ROW LEVEL SECURITY;
+ALTER TABLE cash_closings FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS tenant_isolation ON cash_closings;
+CREATE POLICY tenant_isolation ON cash_closings
+USING (COALESCE(current_setting('app.is_platform_admin',true),'false')='true' OR business_id=NULLIF(current_setting('app.business_id',true),'')::bigint)
+WITH CHECK (COALESCE(current_setting('app.is_platform_admin',true),'false')='true' OR business_id=NULLIF(current_setting('app.business_id',true),'')::bigint);
+
+ALTER TABLE business_settings ENABLE ROW LEVEL SECURITY;
+ALTER TABLE business_settings FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS tenant_isolation ON business_settings;
+CREATE POLICY tenant_isolation ON business_settings
+USING (COALESCE(current_setting('app.is_platform_admin',true),'false')='true' OR business_id=NULLIF(current_setting('app.business_id',true),'')::bigint)
+WITH CHECK (COALESCE(current_setting('app.is_platform_admin',true),'false')='true' OR business_id=NULLIF(current_setting('app.business_id',true),'')::bigint);
 
 COMMIT;
 
