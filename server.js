@@ -674,10 +674,12 @@ app.post("/api/public/customers/register/:slug",bindPublicBusiness("slug"),async
   } catch(error) {if(error.code==="23505")throw fail(409,"Ya existe una cuenta con ese correo en este colmado.");throw error;}
 }));
 app.post("/api/public/customers/login/:slug",bindPublicBusiness("slug"),asyncRoute(async(req,res)=>{
-  const email=clean(req.body.email,254).toLowerCase(),password=String(req.body.password||"");
-  const {rows}=await pool.query("SELECT id,name,email,phone,address,sector,password_hash,active FROM customers WHERE business_id=$1 AND lower(email)=lower($2) LIMIT 1",[req.business.id,email]);
+  const identifier=clean(req.body.identifier||req.body.email,254).trim(),password=String(req.body.password||"");
+  if(!identifier||!password)throw fail(400,"Escribe tu correo o nombre completo y tu contraseña.");
+  const {rows}=await pool.query("SELECT id,name,email,phone,address,sector,password_hash,active FROM customers WHERE business_id=$1 AND (lower(email)=lower($2) OR lower(name)=lower($2)) ORDER BY id LIMIT 2",[req.business.id,identifier]);
+  if(rows.length>1)throw fail(409,"Hay más de una cuenta con ese nombre. Inicia sesión con tu correo electrónico.");
   const customer=rows[0];
-  if(!customer||!customer.active||!await bcrypt.compare(password,customer.password_hash))throw fail(401,"Correo o contraseña incorrectos.");
+  if(!customer||!customer.active||!await bcrypt.compare(password,customer.password_hash))throw fail(401,"Correo o nombre y contraseña incorrectos.");
   res.cookie("colmado_customer",signSession(req.business.id,customer.id,Date.now()+30*24*60*60*1000),{...cookieOptions,maxAge:30*24*60*60*1000});
   const {password_hash,...profile}=customer;res.json({customer:profile});
 }));
