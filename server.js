@@ -825,7 +825,7 @@ app.put("/api/admin/employees/:id",authenticate,requireArea("empleados"),asyncRo
 
 app.get("/api/admin/settings",authenticate,requireArea("configuracion"),asyncRoute(async(req,res)=>res.json({settings:await getSettings()})));
 app.put("/api/admin/settings",authenticate,requireArea("configuracion"),asyncRoute(async(req,res)=>{
-  const allowed=["businessName","rnc","phone","whatsapp","address","deliveryFee","itbisEnabled","itbisRate","whatsappMessage","businessSlug","brandColor","accentColor","themeMode","catalogPublished","logoUrl"],values={};
+  const allowed=["businessName","rnc","phone","whatsapp","address","deliveryFee","itbisEnabled","itbisRate","whatsappMessage","businessSlug","brandColor","accentColor","backgroundColor","surfaceColor","textColor","themeMode","catalogPublished","logoUrl"],values={};
   for(const key of allowed) if(Object.prototype.hasOwnProperty.call(req.body,key)) values[key]=req.body[key];
   if(values.deliveryFee!==undefined) values.deliveryFee=Math.max(0,money(values.deliveryFee));
   if(values.itbisRate!==undefined) values.itbisRate=Math.min(100,Math.max(0,n(values.itbisRate)));
