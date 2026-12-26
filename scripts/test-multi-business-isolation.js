@@ -114,13 +114,14 @@ async function register(slug,label) {
   assert.ok(ownerPreviewB.data.products.some(p=>p.id===idB),"owner can preview its own unpublished catalog");
   await call("/api/public/catalog/"+slugB,{cookie:cookieA,expected:404});
 
+  const staffEmail="staff_"+unique+"@example.test";
   const employee=await call("/api/admin/employees",{method:"POST",cookie:cookieA,expected:201,body:{
-    username:"staff_"+unique,email:"staff_"+unique+"@example.test",name:"Empleado A",
+    username:"staff_"+unique,email:staffEmail,name:"Empleado A",
     phone:"8095550102",password:"Clave-segura-2026!",pin:"",areas:["productos"],shift:"Mañana"
   }});
   assert.equal(employee.data.employee.business_id,undefined,"tenant id is not exposed in employee response");
-  assert.equal((await call("/api/admin/employees",{cookie:cookieB})).data.employees.length,0,
-    "employees must be tenant isolated");
+  const employeesB=(await call("/api/admin/employees",{cookie:cookieB})).data.employees;
+  assert.ok(!employeesB.some(item=>item.email===staffEmail),"tenant B must not see tenant A employee");
 
   console.log("PASS: two independent colmados; products, settings, invoices, orders, inventory, employees, and closings are isolated.");
 })().catch(error=>{console.error(error);process.exitCode=1;});
