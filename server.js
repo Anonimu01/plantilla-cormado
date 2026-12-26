@@ -12,6 +12,7 @@ const { Pool } = require("pg");
 const app = express();
 const PORT = Number(process.env.PORT || 3000);
 const SESSION_SECRET = process.env.SESSION_SECRET || crypto.randomBytes(32).toString("hex");
+const DATABASE_RUNTIME_ROLE = process.env.DATABASE_RUNTIME_ROLE || "colmado_runtime";
 const isProduction = process.env.NODE_ENV === "production";
 const useRemoteDatabase = process.env.USE_REMOTE_DATABASE === "true" ||
   (isProduction && process.env.USE_REMOTE_DATABASE !== "false");
@@ -24,6 +25,8 @@ function makeTenantAwarePool(rawPool) {
   async function applyContext(client) {
     const context = tenantContext.getStore();
     const businessId = context?.businessId ? String(context.businessId) : "";
+    await client.query("RESET ROLE");
+    if (businessId) await client.query("SET ROLE "+DATABASE_RUNTIME_ROLE);
     await client.query("SELECT set_config('app.business_id',$1,false), set_config('app.is_platform_admin',$2,false)",[businessId,businessId?"false":"true"]);
   }
   return {
@@ -31,7 +34,10 @@ function makeTenantAwarePool(rawPool) {
       const client=await rawPool.connect();
       try { await applyContext(client); return await client.query(...args); }
       finally {
-        try { await client.query("SELECT set_config('app.business_id','',false), set_config('app.is_platform_admin','true',false)"); } catch {}
+        try {
+          await client.query("SELECT set_config('app.business_id','',false), set_config('app.is_platform_admin','true',false)");
+          await client.query("RESET ROLE");
+        } catch {}
         client.release();
       }
     },
@@ -44,6 +50,7 @@ function makeTenantAwarePool(rawPool) {
         if(released)return;
         released=true;
         client.query("SELECT set_config('app.business_id','',false), set_config('app.is_platform_admin','true',false)")
+          .then(()=>client.query("RESET ROLE"))
           .then(()=>release(error)).catch(()=>release(error));
       };
       return client;
@@ -791,12 +798,26 @@ app.use((error,req,res,next)=>{
   const status=error.status||500;if(status>=500) console.error(error);
   res.status(status).json({error:status>=500?"Error interno del servidor. Revisa los registros.":error.message});
 });
+async function ensureTenantRuntimeRole() {
+  if(!/^[A-Za-z_][A-Za-z0-9_]{0,62}$/.test(DATABASE_RUNTIME_ROLE))throw new Error("DATABASE_RUNTIME_ROLE tiene un nombre inválido.");
+  const found=await pool.query("SELECT 1 FROM pg_roles WHERE rolname=$1",[DATABASE_RUNTIME_ROLE]);
+  if(!found.rows.length) {
+    await pool.query("CREATE ROLE "+DATABASE_RUNTIME_ROLE+" NOLOGIN NOSUPERUSER NOBYPASSRLS");
+  }
+  const membership=await pool.query("SELECT pg_has_role(current_user,$1,'MEMBER') AS member",[DATABASE_RUNTIME_ROLE]);
+  if(!membership.rows[0]?.member)await pool.query("GRANT "+DATABASE_RUNTIME_ROLE+" TO CURRENT_USER");
+  await pool.query("GRANT USAGE ON SCHEMA public TO "+DATABASE_RUNTIME_ROLE);
+  await pool.query("GRANT SELECT,INSERT,UPDATE,DELETE ON users,products,orders,invoices,inventory_counts,cash_closings,business_settings TO "+DATABASE_RUNTIME_ROLE);
+  await pool.query("GRANT USAGE,SELECT ON ALL SEQUENCES IN SCHEMA public TO "+DATABASE_RUNTIME_ROLE);
+}
+
 async function startServer() {
   await configureDatabase();
   await initDatabase();
   const migrationPath=path.join(__dirname,"migrations","001-multi-business-foundation.sql");
   if(!fs.existsSync(migrationPath))throw new Error("Falta la migración multi-colmado 001.");
   await pool.query(fs.readFileSync(migrationPath,"utf8"));
+  await ensureTenantRuntimeRole();
   app.listen(PORT,"0.0.0.0",()=>console.log("Sistema de colmados activo en puerto "+PORT));
 }
 
