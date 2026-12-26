@@ -21,6 +21,8 @@ CREATE TABLE IF NOT EXISTS businesses (
   rnc TEXT NOT NULL DEFAULT '',
   brand_color TEXT NOT NULL DEFAULT '#123c2c',
   theme_mode TEXT NOT NULL DEFAULT 'light',
+  logo_url TEXT NOT NULL DEFAULT '',
+  is_default BOOLEAN NOT NULL DEFAULT FALSE,
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
@@ -62,7 +64,12 @@ BEGIN
   CREATE TEMP TABLE IF NOT EXISTS migration_legacy_business (id BIGINT PRIMARY KEY) ON COMMIT DROP;
   TRUNCATE migration_legacy_business;
   INSERT INTO migration_legacy_business(id) VALUES (legacy_id);
-END $$;
+END $;
+
+ALTER TABLE businesses ADD COLUMN IF NOT EXISTS logo_url TEXT NOT NULL DEFAULT '';
+ALTER TABLE businesses ADD COLUMN IF NOT EXISTS is_default BOOLEAN NOT NULL DEFAULT FALSE;
+UPDATE businesses SET is_default=TRUE WHERE id=(SELECT id FROM businesses ORDER BY created_at,id LIMIT 1)
+  AND NOT EXISTS (SELECT 1 FROM businesses WHERE is_default=TRUE);
 
 ALTER TABLE users ADD COLUMN IF NOT EXISTS business_id BIGINT;
 ALTER TABLE products ADD COLUMN IF NOT EXISTS business_id BIGINT;
@@ -85,6 +92,13 @@ ALTER TABLE orders ALTER COLUMN business_id SET NOT NULL;
 ALTER TABLE invoices ALTER COLUMN business_id SET NOT NULL;
 ALTER TABLE inventory_counts ALTER COLUMN business_id SET NOT NULL;
 ALTER TABLE cash_closings ALTER COLUMN business_id SET NOT NULL;
+
+ALTER TABLE users ALTER COLUMN business_id SET DEFAULT NULLIF(current_setting('app.business_id', true), '')::bigint;
+ALTER TABLE products ALTER COLUMN business_id SET DEFAULT NULLIF(current_setting('app.business_id', true), '')::bigint;
+ALTER TABLE orders ALTER COLUMN business_id SET DEFAULT NULLIF(current_setting('app.business_id', true), '')::bigint;
+ALTER TABLE invoices ALTER COLUMN business_id SET DEFAULT NULLIF(current_setting('app.business_id', true), '')::bigint;
+ALTER TABLE inventory_counts ALTER COLUMN business_id SET DEFAULT NULLIF(current_setting('app.business_id', true), '')::bigint;
+ALTER TABLE cash_closings ALTER COLUMN business_id SET DEFAULT NULLIF(current_setting('app.business_id', true), '')::bigint;
 
 DO $$
 BEGIN
@@ -135,6 +149,24 @@ CREATE INDEX IF NOT EXISTS orders_business_created_idx ON orders(business_id, cr
 CREATE INDEX IF NOT EXISTS invoices_business_created_idx ON invoices(business_id, created_at DESC);
 CREATE INDEX IF NOT EXISTS inventory_counts_business_created_idx ON inventory_counts(business_id, created_at DESC);
 CREATE INDEX IF NOT EXISTS cash_closings_business_date_idx ON cash_closings(business_id, closing_date DESC);
+
+-- Database-enforced tenant isolation. The application sets app.business_id for
+-- every authenticated/public tenant request. Only registration and migrations
+-- run with app.is_platform_admin=true; ordinary requests cannot cross tenants.
+DO $
+DECLARE
+  table_name TEXT;
+BEGIN
+  FOREACH table_name IN ARRAY ARRAY['users','products','orders','invoices','inventory_counts','cash_closings','business_settings'] LOOP
+    EXECUTE format('ALTER TABLE %I ENABLE ROW LEVEL SECURITY', table_name);
+    EXECUTE format('ALTER TABLE %I FORCE ROW LEVEL SECURITY', table_name);
+    EXECUTE format('DROP POLICY IF EXISTS tenant_isolation ON %I', table_name);
+    EXECUTE format(
+      'CREATE POLICY tenant_isolation ON %I USING (COALESCE(current_setting(''app.is_platform_admin'', true), ''false'') = ''true'' OR business_id = NULLIF(current_setting(''app.business_id'', true), '''')::bigint) WITH CHECK (COALESCE(current_setting(''app.is_platform_admin'', true), ''false'') = ''true'' OR business_id = NULLIF(current_setting(''app.business_id'', true), '''')::bigint)',
+      table_name
+    );
+  END LOOP;
+END $;
 
 COMMIT;
 
