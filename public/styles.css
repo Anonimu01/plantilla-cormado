@@ -177,3 +177,10 @@ h1,h2,h3,h4,strong{font-family:Manrope,sans-serif}h1,h2,h3,p{margin-top:0}h1{let
     grid-template-columns: minmax(0, 1fr) !important;
   }
 }
+
+/* Tema oscuro aplicado al catálogo público */
+html[data-theme="dark"],html[data-theme="dark"] body{background:var(--paper);color:var(--ink)}
+html[data-theme="dark"] .hero,html[data-theme="dark"] .product-card,html[data-theme="dark"] .family-card,html[data-theme="dark"] .modal,html[data-theme="dark"] .cart-panel,html[data-theme="dark"] .search-box,html[data-theme="dark"] .category-chip,html[data-theme="dark"] .delivery-banner,html[data-theme="dark"] .public-footer{background:#1b2921!important;color:#edf3ee;border-color:#35483d}
+html[data-theme="dark"] .catalog-section,html[data-theme="dark"] main{background:#111b16;color:#edf3ee}
+html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="dark"] textarea{background:#142019;color:#edf3ee;border-color:#405448}
+html[data-theme="dark"] .product-description,html[data-theme="dark"] .hero p,html[data-theme="dark"] .public-footer p{color:#aab8ae}
