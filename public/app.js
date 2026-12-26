@@ -46,6 +46,15 @@ function productPrice(product,mode) {
 function modeLabel(product,mode) {
   return mode==="lb"?"Por libra":mode==="detail"?(product.detail_label||"Porción"):(product.unit_label||"Unidad");
 }
+function stockUnitLabel(product) {
+  return (product.modes||[]).includes("lb")?"lb":(product.unit_label||"unidades");
+}
+function applyQuantityInput(input,mode) {
+  if(!input)return;
+  const whole=mode==="unit",step=whole?"1":"0.01";
+  input.min=step;input.step=step;
+  if(whole&&(!Number.isInteger(Number(input.value))||Number(input.value)<1))input.value="1";
+}
 function publicModes(product) {
   return (product.modes||["unit"]).map(mode=>`<option value="${esc(mode)}">${esc(modeLabel(product,mode))} · ${fmt(productPrice(product,mode))}</option>`).join("");
 }
@@ -76,6 +85,7 @@ async function loadCatalog() {
     refreshFamilyCard(card);
     if(mode&&[...mode.options].some(option=>option.value===previous.mode))mode.value=previous.mode;
     if(quantity&&previous.qty)quantity.value=previous.qty;
+    applyQuantityInput(quantity,mode?.value||"unit");
     const product=currentFamilyProduct(card);
     if(product)$(".price-current",card).textContent=fmt(productPrice(product,mode?.value||product.modes?.[0]||"unit"));
   }
@@ -124,8 +134,9 @@ function renderFamilyCard(family) {
   const variantOptions=family.items.map(item=>'<option value="'+item.id+'" '+(Number(item.id)===Number(first.id)?"selected":"")+'>'+esc(item.variant_label||item.unit_label||item.name)+'</option>').join("");
   const mode=first.modes?.[0]||"unit";
   const price=productPrice(first,mode);
+  const quantityStep=mode==="unit"?"1":"0.01";
   const available=first.active===true&&price>0&&num(first.stock)>0;
-  const stockText=first.active!==true?"No disponible":num(first.stock)<=0?"Agotado":"Disponible · "+num(first.stock)+" "+(first.unit_label||"unidades");
+  const stockText=first.active!==true?"No disponible":num(first.stock)<=0?"Agotado":"Disponible · "+num(first.stock)+" "+stockUnitLabel(first);
   const imageSource=first.image_source?'<a class="image-source-link" href="'+esc(first.image_source)+'" target="_blank" rel="noopener noreferrer">Fuente de imagen</a>':"";
   return '<article class="product-card family-card" data-family-key="'+esc(family.key)+'" data-default-product-id="'+first.id+'" tabindex="0" role="group">'+
     '<button type="button" class="family-photo-button" data-open-family="'+esc(family.key)+'" aria-label="Ver '+esc(family.name)+'"><div class="product-photo">'+imageMarkup(first)+'</div></button>'+
@@ -136,7 +147,7 @@ function renderFamilyCard(family) {
     '<div class="price-line"><strong class="price-current">'+fmt(price)+'</strong></div>'+
     '<div class="stock-line '+(available?"":"out")+'">'+stockText+'</div>'+
     '<div class="product-controls"><select class="catalog-mode" aria-label="Forma de venta">'+publicModes(first)+'</select>'+
-    '<input class="catalog-qty" aria-label="Cantidad" type="number" min="0.01" max="'+Math.max(.01,num(first.stock))+'" step="0.01" value="1">'+
+    '<input class="catalog-qty" aria-label="Cantidad" type="number" min="'+quantityStep+'" max="'+Math.max(.01,num(first.stock))+'" step="'+quantityStep+'" value="1">'+
     '<button type="button" data-add-product="'+first.id+'" aria-label="Agregar '+esc(first.name)+'" '+(available?"":"disabled")+'>+</button></div>'+imageSource+
     '</div></article>';
 }
@@ -153,10 +164,11 @@ function refreshFamilyCard(card) {
   $(".price-current",card).textContent=fmt(price);
   const available=product.active===true&&price>0&&num(product.stock)>0;
   const stock=$(".stock-line",card);
-  stock.textContent=product.active!==true?"No disponible":num(product.stock)<=0?"Agotado":"Disponible · "+num(product.stock)+" "+(product.unit_label||"unidades");
+  stock.textContent=product.active!==true?"No disponible":num(product.stock)<=0?"Agotado":"Disponible · "+num(product.stock)+" "+stockUnitLabel(product);
   stock.classList.toggle("out",!available);
   const quantity=$(".catalog-qty",card);
   quantity.max=Math.max(.01,num(product.stock));
+  applyQuantityInput(quantity,modeSelect.value);
   const add=$("[data-add-product]",card);
   add.dataset.addProduct=product.id;
   add.setAttribute("aria-label","Agregar "+product.name);
@@ -188,6 +200,7 @@ function renderProductDetail(family,productId,quantityValue) {
   const photo=imageMarkup(product);
   const source=product.image_source?'<a class="image-source-link" href="'+esc(product.image_source)+'" target="_blank" rel="noopener noreferrer">Ver fuente de imagen</a>':"";
   const mode=product.modes?.[0]||"unit";
+  const quantityStep=mode==="unit"?"1":"0.01";
   const price=productPrice(product,mode);
   const available=product.active===true&&price>0&&num(product.stock)>0;
   $("#product-detail-content").innerHTML=
@@ -195,11 +208,12 @@ function renderProductDetail(family,productId,quantityValue) {
     '<h2>'+esc(family.name)+'</h2><p>'+esc(product.description||"Producto del colmado.")+'</p>'+
     '<label>Marca / tamaño / presentación<select id="detail-variant">'+variants+'</select></label>'+
     '<label>Forma de venta<select id="detail-mode">'+modes+'</select></label>'+
-    '<label>Cantidad<input id="detail-qty" type="number" min="0.01" max="'+Math.max(.01,num(product.stock))+'" step="0.01" value="'+esc(quantityValue||1)+'"></label>'+
+    '<label>Cantidad<input id="detail-qty" type="number" min="'+quantityStep+'" max="'+Math.max(.01,num(product.stock))+'" step="'+quantityStep+'" value="'+esc(quantityValue||1)+'"></label>'+
     '<strong id="detail-price">'+fmt(price)+'</strong>'+
-    '<span id="detail-stock" class="detail-stock">'+(available?"Disponible · "+num(product.stock)+" "+esc(product.unit_label||"unidades"):"No disponible")+'</span>'+
+    '<span id="detail-stock" class="detail-stock">'+(available?"Disponible · "+num(product.stock)+" "+esc(stockUnitLabel(product)):"No disponible")+'</span>'+
     source+
     '<button class="button button-primary button-wide" type="button" id="detail-add" '+(available?"":"disabled")+'>Agregar al carrito</button></div>';
+  applyQuantityInput($("#detail-qty"),mode);
 }
 function openProduct(productId) {
   const product=state.products.find(p=>Number(p.id)===Number(productId));
@@ -221,6 +235,7 @@ function addToCart(productId,mode,qty) {
   if(num(product.stock)<=0) return toast("Este producto está agotado.",true);
   const amount=num(qty);
   if(amount<=0||amount>num(product.stock)) return toast("Revisa la cantidad disponible.",true);
+  if(mode==="unit"&&!Number.isInteger(amount)) return toast("Los productos por unidad requieren cantidades enteras.",true);
   const existing=state.cart.find(item=>cartItemKey(item)===String(product.id)+":"+mode);
   const nextQty=(existing?.qty||0)+amount;
   if(nextQty>num(product.stock)) return toast("No hay suficiente existencia para esa cantidad.",true);
@@ -301,6 +316,7 @@ document.addEventListener("change",event=>{
   if(event.target.id==="detail-mode"){
     const product=state.products.find(item=>Number(item.id)===Number($("#detail-variant").value));
     if(product)$("#detail-price").textContent=fmt(productPrice(product,event.target.value));
+    applyQuantityInput($("#detail-qty"),event.target.value);
     return;
   }
   if(event.target.matches(".family-variant")){
@@ -308,6 +324,7 @@ document.addEventListener("change",event=>{
   }
   if(event.target.matches(".catalog-mode")){
     const card=event.target.closest(".family-card"),product=currentFamilyProduct(card);
+    applyQuantityInput($(".catalog-qty",card),event.target.value);
     if(product)$(".price-current",card).textContent=fmt(productPrice(product,event.target.value));
   }
 });
