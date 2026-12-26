@@ -14,7 +14,8 @@ Aplicación web para administrar un colmado en República Dominicana, con catál
 ## Funciones incluidas
 
 ### Catálogo público
-- Catálogo base precargado con 636 productos únicos en 13 categorías dominicanas; el colmadero solo debe introducir el precio y la existencia real para publicarlos.
+- Catálogo base precargado con 715 productos únicos en 13 categorías dominicanas; el colmadero solo debe introducir el precio y la existencia real para publicarlos.
+- Fotografías de producto existentes y fotos ilustrativas por categoría cuando aún falta la foto exacta; la referencia queda identificada como ilustrativa.
 - Modalidades por libra, al detalle/porción y por unidad/paquete/caja.
 - Disponibilidad en tiempo real, ofertas por fecha, búsqueda y carrito.
 - Los productos sin precio y existencia permanecen ocultos a los clientes. Los artículos agotados se muestran como agotados, sin permitir agregarlos al carrito.
