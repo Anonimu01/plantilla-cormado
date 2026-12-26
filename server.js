@@ -699,6 +699,26 @@ app.post("/api/public/customers/logout/:slug",bindPublicBusiness("slug"),asyncRo
   res.clearCookie("colmado_customer",{httpOnly:true,secure:isProduction,sameSite:"lax",path:"/"});
   res.json({ok:true});
 }));
+
+async function publicCustomerForCart(req){
+  const session=readSession(req.cookies.colmado_customer);
+  if(!session||session.businessId!==Number(req.business.id))throw fail(401,"Inicia sesión en este colmado para sincronizar tu carrito.");
+  const {rows}=await pool.query("SELECT id FROM customers WHERE id=$1 AND business_id=$2 AND active=TRUE",[session.userId,req.business.id]);
+  if(!rows[0])throw fail(401,"La sesión de cliente no está activa.");
+  return rows[0];
+}
+app.get("/api/public/customers/cart/:slug",bindPublicBusiness("slug"),asyncRoute(async(req,res)=>{
+  const customer=await publicCustomerForCart(req);
+  const {rows}=await pool.query("SELECT items FROM customer_carts WHERE business_id=$1 AND customer_id=$2",[req.business.id,customer.id]);
+  res.json({items:rows[0]?.items||[]});
+}));
+app.put("/api/public/customers/cart/:slug",bindPublicBusiness("slug"),asyncRoute(async(req,res)=>{
+  const customer=await publicCustomerForCart(req),items=Array.isArray(req.body.items)?req.body.items:[];
+  if(items.length>100)throw fail(400,"El carrito supera el límite permitido.");
+  const safe=items.map(item=>({productId:Number(item.productId),mode:clean(item.mode,20),qty:n(item.qty)})).filter(item=>Number.isInteger(item.productId)&&item.productId>0&&item.qty>0&&item.qty<=10000);
+  await pool.query("INSERT INTO customer_carts(business_id,customer_id,items,updated_at) VALUES($1,$2,$3::jsonb,NOW()) ON CONFLICT(business_id,customer_id) DO UPDATE SET items=EXCLUDED.items,updated_at=NOW()",[req.business.id,customer.id,JSON.stringify(safe)]);
+  res.json({ok:true,items:safe});
+}));
 app.post("/api/public/orders/:slug",bindPublicBusiness("slug"),asyncRoute(async(req,res)=>{
   const customerSession=readSession(req.cookies.colmado_customer);
   if(!customerSession||customerSession.businessId!==Number(req.business.id))throw fail(401,"Inicia sesión en este colmado para realizar tu pedido.");
@@ -854,7 +874,7 @@ async function ensureTenantRuntimeRole() {
   if(!membership.rows[0]?.member)await pool.query("GRANT "+DATABASE_RUNTIME_ROLE+" TO CURRENT_USER");
   await pool.query("GRANT USAGE ON SCHEMA public TO "+DATABASE_RUNTIME_ROLE);
   await pool.query("GRANT SELECT,UPDATE ON businesses TO "+DATABASE_RUNTIME_ROLE);
-  await pool.query("GRANT SELECT,INSERT,UPDATE,DELETE ON users,products,orders,invoices,inventory_counts,cash_closings,business_settings,customers TO "+DATABASE_RUNTIME_ROLE);
+  await pool.query("GRANT SELECT,INSERT,UPDATE,DELETE ON users,products,orders,invoices,inventory_counts,cash_closings,business_settings,customers,customer_carts TO "+DATABASE_RUNTIME_ROLE);
   await pool.query("GRANT USAGE,SELECT ON ALL SEQUENCES IN SCHEMA public TO "+DATABASE_RUNTIME_ROLE);
 }
 
@@ -884,6 +904,21 @@ async function startServer() {
     ALTER TABLE customers FORCE ROW LEVEL SECURITY;
     DROP POLICY IF EXISTS tenant_isolation ON customers;
     CREATE POLICY tenant_isolation ON customers
+      USING (business_id=NULLIF(current_setting('app.business_id',true),'')::bigint)
+      WITH CHECK (business_id=NULLIF(current_setting('app.business_id',true),'')::bigint);
+  `);
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS customer_carts (
+      business_id BIGINT NOT NULL REFERENCES businesses(id) ON DELETE CASCADE,
+      customer_id BIGINT NOT NULL REFERENCES customers(id) ON DELETE CASCADE,
+      items JSONB NOT NULL DEFAULT '[]'::jsonb,
+      updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+      PRIMARY KEY (business_id,customer_id)
+    );
+    ALTER TABLE customer_carts ENABLE ROW LEVEL SECURITY;
+    ALTER TABLE customer_carts FORCE ROW LEVEL SECURITY;
+    DROP POLICY IF EXISTS tenant_isolation ON customer_carts;
+    CREATE POLICY tenant_isolation ON customer_carts
       USING (business_id=NULLIF(current_setting('app.business_id',true),'')::bigint)
       WITH CHECK (business_id=NULLIF(current_setting('app.business_id',true),'')::bigint);
   `);
