@@ -15,7 +15,7 @@ Aplicación web para administrar un colmado en República Dominicana, con catál
 
 ### Catálogo público
 - Catálogo base precargado con 715 productos únicos en 13 categorías dominicanas; el colmadero solo debe introducir el precio y la existencia real para publicarlos.
-- Fotografías de producto existentes y fotos ilustrativas por categoría cuando aún falta la foto exacta; la referencia queda identificada como ilustrativa.
+- Fotografías asociadas al SKU y presentación exactos. Las fotos de Open Food Facts, Open Beauty Facts y Open Products Facts muestran su fuente y atribución CC BY-SA 4.0; si no hay coincidencia suficiente, el producto conserva su foto anterior o muestra un marcador neutro, nunca la foto de otro producto.
 - Modalidad definida por producto: libra, unidad, pieza, manojo, mazorca, lata, frasco, botella, sobre, funda, bolsa, paquete, caja, cartón, six pack, galón o combo.
 - Disponibilidad en tiempo real, ofertas por fecha, búsqueda y carrito.
 - Los productos sin precio y existencia permanecen ocultos a los clientes. Los artículos agotados se muestran como agotados, sin permitir agregarlos al carrito.
@@ -42,6 +42,14 @@ Aplicación web para administrar un colmado en República Dominicana, con catál
 - **Panel privado:** se entrega en `/admin/panel` solo cuando el servidor valida una sesión activa. Los archivos del panel están fuera de la carpeta pública y las API administrativas siguen protegidas por autenticación y permisos.
 
 Los clientes no reciben el HTML ni el JavaScript del panel desde el catálogo público. No hay un botón de Administración en la tienda.
+
+## Sincronizar fotos exactas de productos
+
+Ejecuta `npm run sync:product-images` para buscar imágenes frontales por nombre, marca, peso/volumen y tipo de envase. El proceso usa Open Food Facts para alimentos y bebidas, Open Beauty Facts para cosméticos y cuidado personal y Open Products Facts para limpieza y otros artículos.
+
+Solo reemplaza la foto cuando la coincidencia es suficientemente precisa. Los resultados dudosos o sin foto frontal quedan en el informe `reports/openfacts-image-audit.json` y no se asignan a otro producto. Las imágenes se mantienen alojadas en sus bases de origen y se guarda el enlace del producto, el código de barras y la referencia CC BY-SA 4.0.
+
+La búsqueda respeta el límite público de consultas de cada base. No uses el proceso como búsqueda en vivo para cada cliente; ejecútalo únicamente cuando actualices el catálogo. Los combos necesitan una composición propia y no se toman como si fueran un producto individual.
 
 ## Ejecución en GitHub Codespaces
 
