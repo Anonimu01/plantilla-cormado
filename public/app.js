@@ -64,6 +64,13 @@ async function restoreCustomerCart(){
   cartSyncReady=false;
   const result=await api("/api/public/customers/cart/"+encodeURIComponent(state.businessSlug));
   const saved=Array.isArray(result.items)?result.items:[];
+  const localBeforeLogin=state.cart.slice();
+  if(saved.length===0&&localBeforeLogin.length>0){
+    cartSyncReady=true;
+    await syncCartToServer();
+    renderCartCount();renderCart();
+    return;
+  }
   state.cart=saved.flatMap(item=>{
     const product=state.products.find(p=>Number(p.id)===Number(item.productId));
     if(!product||product.active!==true||!(product.modes||[]).includes(item.mode)||num(item.qty)<=0)return [];
