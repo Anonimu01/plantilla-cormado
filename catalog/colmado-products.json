@@ -11253,5 +11253,62 @@
     "family_key": "papel-toalla-lider",
     "family_name": "Papel Toalla Lider",
     "variant_label": "Paquete 2 rollos"
+  },
+  {
+    "catalog_key": "colmado-0687",
+    "sku": "COL-0687",
+    "name": "Mofongo Snax De Todito Frito Lay 52 g",
+    "category": "Snacks y Dulces",
+    "description": "Mezcla de platanitos, chicharrón y yuquitas Frito Lay, funda de 52 gramos.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Funda 52 g",
+    "low_stock": 2,
+    "image_url": "https://supermercadosnacional.com/media/catalog/product/2/0/2045083-1.jpg",
+    "image_source": "https://supermercadosrd.com/productos/mofongo-snax-frito-lay/18427",
+    "image_license": "Foto real del empaque del producto encontrada en fuente comercial; verificar permisos de reutilización comercial.",
+    "family_key": "snack-mofongo-snax",
+    "family_name": "Mofongo Snax De Todito",
+    "variant_label": "Funda 52 g"
+  },
+  {
+    "catalog_key": "colmado-0688",
+    "sku": "COL-0688",
+    "name": "Papel higiénico Líder grande paquete 24 rollos",
+    "category": "Limpieza y Hogar",
+    "description": "Papel higiénico Líder grande, paquete de 24 rollos.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Paquete 24 rollos",
+    "low_stock": 2,
+    "image_url": "https://supermercadosnacional.com/media/catalog/product/2/1/2143511-1.jpg",
+    "image_source": "https://supermercadosrd.com/productos/papel-higienico-grande-lider/27525",
+    "image_license": "Foto real del empaque del producto encontrada en fuente comercial; verificar permisos de reutilización comercial.",
+    "family_key": "papel-higienico-lider",
+    "family_name": "Papel higiénico Líder",
+    "variant_label": "Paquete 24 rollos"
+  },
+  {
+    "catalog_key": "colmado-0689",
+    "sku": "COL-0689",
+    "name": "Huevos Don Papito grandes 20 unidades",
+    "category": "Lácteos y Huevos",
+    "description": "Bandeja de 20 huevos grandes Don Papito.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Bandeja 20 huevos",
+    "low_stock": 2,
+    "image_url": "https://assets-sirenago.s3-us-west-1.amazonaws.com/product/large/00/00/03/8e/699c8b5c65bd0b843ea711048004b50d.png",
+    "image_source": "https://supermercadosrd.com/productos/don-papito-huevos-grandes/7503",
+    "image_license": "Foto real del empaque del producto encontrada en fuente comercial; verificar permisos de reutilización comercial.",
+    "family_key": "huevos-don-papito",
+    "family_name": "Huevos Don Papito",
+    "variant_label": "Bandeja 20 huevos"
   }
 ]
