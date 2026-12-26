@@ -506,7 +506,7 @@ app.patch("/api/admin/products/:id/availability",authenticate,requireArea("produ
     const modes=Array.isArray(product.modes)?product.modes:[];
     if(!modes.length) throw fail(400,"Activa al menos una modalidad de venta antes de publicar.");
     const missing=modes.some(mode=>{
-      const field=mode==="lb"?"price_lb":mode==="detail"?"price_detail":"price_unit";
+      const field=mode==="lb"||mode==="amount"?"price_lb":mode==="detail"?"price_detail":"price_unit";
       return n(product[field])<=0;
     });
     if(missing) throw fail(400,"Configura un precio para cada modalidad de venta antes de activar el producto.");
