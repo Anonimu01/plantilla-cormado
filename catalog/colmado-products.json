@@ -10749,5 +10749,81 @@
     "family_key": "enlatado-atun-calvo",
     "family_name": "Atún Calvo",
     "variant_label": "Lomos en agua · lata 170 g"
+  },
+  {
+    "catalog_key": "colmado-0666",
+    "sku": "COL-0666",
+    "detail_label": "Porción",
+    "low_stock": 3,
+    "name": "Habichuelas rojas Giselle 800 g",
+    "category": "Abarrotes y Granos",
+    "description": "Habichuelas rojas Giselle en empaque de 800 gramos.",
+    "modes": [
+      "unit"
+    ],
+    "unit_label": "Funda 800 g",
+    "image_url": "https://d31f1ehqijlcua.cloudfront.net/n/7/e/6/e/7e6e2c98820914b00799ca019977510a63a2042d_DriedBeans_504475_05.jpg",
+    "image_source": "https://www.sirena.do/giselle-habichuela-roja-larga-800gr-1024630/p",
+    "family_key": "habichuelas-rojas-giselle",
+    "family_name": "Habichuelas rojas Giselle",
+    "variant_label": "Funda 800 g",
+    "image_license": "Foto de producto publicada por fabricante o comercio; derechos de reutilización comercial no verificados."
+  },
+  {
+    "catalog_key": "colmado-0667",
+    "sku": "COL-0667",
+    "detail_label": "Porción",
+    "low_stock": 3,
+    "name": "Guandules verdes La Famosa con coco 15 oz",
+    "category": "Enlatados y Conservas",
+    "description": "Guandules verdes La Famosa con coco, lata de 15 onzas.",
+    "modes": [
+      "unit"
+    ],
+    "unit_label": "Lata 15 oz",
+    "image_url": "https://supermercadosnacional.com/media/catalog/product/2/0/2032973-1.jpg",
+    "image_source": "https://supermercadosrd.com/productos/guandules-verdes-con-coco-la-famosa/15261",
+    "family_key": "guandules-la-famosa",
+    "family_name": "Guandules La Famosa",
+    "variant_label": "Con coco · lata 15 oz",
+    "image_license": "Foto de producto publicada por fabricante o comercio; derechos de reutilización comercial no verificados."
+  },
+  {
+    "catalog_key": "colmado-0668",
+    "sku": "COL-0668",
+    "detail_label": "Porción",
+    "low_stock": 3,
+    "name": "Malta India six pack 12 oz",
+    "category": "Bebidas y Refrescos",
+    "description": "Malta India en paquete de seis botellas de 12 onzas.",
+    "modes": [
+      "unit"
+    ],
+    "unit_label": "Six pack · 6 botellas",
+    "image_url": "https://cdn.almacen.do/cdn-cgi/image/format%3Dauto%2Cquality%3D80/2022/03/Malta-India-12-oz-Turn.jpg",
+    "image_source": "https://almacen.do/producto/malta-india/",
+    "family_key": "malta-india",
+    "family_name": "Malta India",
+    "variant_label": "Six pack · 6 botellas de 12 oz",
+    "image_license": "Foto de producto publicada por fabricante o comercio; derechos de reutilización comercial no verificados."
+  },
+  {
+    "catalog_key": "colmado-0669",
+    "sku": "COL-0669",
+    "detail_label": "Porción",
+    "low_stock": 3,
+    "name": "Country Club naranja botella 2 litros",
+    "category": "Bebidas y Refrescos",
+    "description": "Refresco dominicano Country Club sabor naranja, botella de 2 litros.",
+    "modes": [
+      "unit"
+    ],
+    "unit_label": "Botella 2 litros",
+    "image_url": "https://i5.walmartimages.com/seo/Country-Club-Orange-Soda-2-L_7701d4a0-e1fe-40db-ac86-ae3c16cfaf34.4f28fe4a5a75a3af3f4a9abc369e49fa.jpeg",
+    "image_source": "https://business.walmart.com/ip/Country-Club-Orange-Soda-2-L/49087010",
+    "family_key": "bebida-country-club-naranja",
+    "family_name": "Country Club Naranja",
+    "variant_label": "Botella 2 litros",
+    "image_license": "Foto de producto publicada por fabricante o comercio; derechos de reutilización comercial no verificados."
   }
 ]
