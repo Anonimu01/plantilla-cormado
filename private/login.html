@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <meta name="theme-color" content="#123c2c">
-  <title>Acceso privado | Mi Colmado</title>
+  <title>Iniciar sesión | Mi Colmado</title>
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
@@ -14,18 +14,16 @@
     <section class="auth-card">
       <a class="back-link" href="/catalogo">← Volver al catálogo público</a>
       <span class="eyebrow">ÁREA PRIVADA</span>
-      <h1 id="auth-title">Acceso administrativo</h1>
-      <p id="auth-description">Ingresa con tus credenciales para administrar el colmado.</p>
+      <h1>Iniciar sesión</h1>
+      <p>Entra con el usuario y la contraseña de tu colmado.</p>
       <form id="auth-form" class="form-stack">
-        <label id="auth-name-wrap" hidden>Nombre completo<input name="name" autocomplete="name"></label>
         <label>Correo electrónico o usuario<input name="username" required autocomplete="username" placeholder="correo@ejemplo.com"></label>
-        <label>Contraseña<input name="password" type="password" minlength="8" autocomplete="current-password" placeholder="Contraseña (o deja vacío si usarás PIN)"></label>
+        <label>Contraseña<input name="password" type="password" minlength="8" autocomplete="current-password" placeholder="Tu contraseña"></label>
         <label>PIN de acceso (opcional)<input name="pin" type="password" inputmode="numeric" minlength="4" maxlength="8" autocomplete="one-time-code" placeholder="PIN de empleado"></label>
-        <small id="setup-hint" class="form-hint" hidden>La primera cuenta será el administrador de este colmado. Usa una contraseña de al menos 10 caracteres.</small>
-        <button class="button button-primary button-wide" type="submit" id="auth-submit">Entrar al panel</button>
+        <button class="button button-primary button-wide" type="submit" id="auth-submit">Iniciar sesión</button>
       </form>
       <p class="auth-security">Acceso protegido · Solo personal autorizado</p>
-      <p class="auth-register-link">¿Tienes un colmado? <a href="/registro">Crear mi colmado y su catálogo</a></p>
+      <p class="auth-register-link">¿Todavía no tienes colmado? <a href="/registro">Crear mi colmado y su catálogo</a></p>
     </section>
   </main>
   <script src="/admin/login.js" defer></script>
