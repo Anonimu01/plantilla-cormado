@@ -2246,7 +2246,8 @@
     "category": "Frutas, Víveres y Vegetales",
     "description": "Víveres, frutas y vegetales frescos; existencia registrada por libra.",
     "modes": [
-      "lb"
+      "lb",
+      "amount"
     ],
     "detail_label": "Porción",
     "unit_label": "Libra",
@@ -2265,7 +2266,8 @@
     "category": "Frutas, Víveres y Vegetales",
     "description": "Víveres, frutas y vegetales frescos; existencia registrada por libra.",
     "modes": [
-      "lb"
+      "lb",
+      "amount"
     ],
     "detail_label": "Porción",
     "unit_label": "Libra",
@@ -2284,7 +2286,8 @@
     "category": "Frutas, Víveres y Vegetales",
     "description": "Víveres, frutas y vegetales frescos; existencia registrada por libra.",
     "modes": [
-      "lb"
+      "lb",
+      "amount"
     ],
     "detail_label": "Porción",
     "unit_label": "Libra",
