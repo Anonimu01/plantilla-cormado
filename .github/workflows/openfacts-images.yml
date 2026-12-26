@@ -1,0 +1,42 @@
+name: Sincronizar fotos verificadas del catálogo
+on:
+  push:
+    branches: [main]
+    paths:
+      - "catalog/colmado-products.json"
+      - "scripts/sync-openfacts-images.js"
+      - "package.json"
+      - ".github/workflows/openfacts-images.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: openfacts-product-images
+  cancel-in-progress: false
+jobs:
+  sync-images:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Preparar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Buscar y aplicar fotos exactas
+        run: npm run sync:product-images
+      - name: Guardar catálogo e informe
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add catalog/colmado-products.json reports/openfacts-image-audit.json
+          if git diff --cached --quiet; then
+            echo "No hubo coincidencias nuevas que guardar."
+            exit 0
+          fi
+          git commit -m "chore: actualizar fotos verificadas desde Open Facts [skip ci]"
+          git push origin HEAD:main
