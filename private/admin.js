@@ -610,7 +610,7 @@ document.addEventListener("click",async event=>{
   const target=event.target.closest("button");if(!target)return;
   if(target.matches(".brand-color-swatch")){
     const form=$("#settings-form"),input=form?.elements[target.dataset.colorTarget];
-    if(input){input.value=target.dataset.color;applyBrandTheme({...state.settings,[target.dataset.colorTarget]:target.dataset.color});form.querySelectorAll(".brand-color-swatch").forEach(button=>button.classList.toggle("selected",button===target));}
+    if(input){input.value=target.dataset.color;input.dispatchEvent(new Event("change",{bubbles:true}));form.querySelectorAll(".brand-color-swatch").forEach(button=>button.classList.toggle("selected",button===target));}
     return;
   }
   if(target.id==="admin-open") return openAuth();
@@ -741,6 +741,27 @@ document.addEventListener("change",async event=>{
       toast(error.message||"No se pudo guardar el tema.",true);
     }
   }
+});
+document.addEventListener("change",async event=>{
+  const input=event.target;
+  if(!input.matches('#settings-form input[type="color"]'))return;
+  const key=input.name,value=input.value;
+  if(!["brandColor","accentColor","backgroundColor","surfaceColor","textColor"].includes(key))return;
+  const previous=state.settings[key];
+  state.settings={...state.settings,[key]:value};
+  applyBrandTheme(state.settings);
+  input.disabled=true;
+  try{
+    const result=await put("/api/admin/settings",{[key]:value});
+    state.settings={...state.settings,...result.settings};
+    applyBrandTheme(state.settings);
+    toast("Color guardado y aplicado al catálogo.");
+  }catch(error){
+    state.settings={...state.settings,[key]:previous};
+    input.value=previous||"#ffffff";
+    applyBrandTheme(state.settings);
+    toast(error.message||"No se pudo guardar el color.",true);
+  }finally{input.disabled=false;}
 });
 document.addEventListener("submit",event=>{
   if(event.target.id==="auth-form")return submitAuth(event);
