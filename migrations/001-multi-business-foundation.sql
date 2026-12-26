@@ -55,7 +55,6 @@ ALTER TABLE orders ADD COLUMN IF NOT EXISTS business_id BIGINT;
 ALTER TABLE invoices ADD COLUMN IF NOT EXISTS business_id BIGINT;
 ALTER TABLE inventory_counts ADD COLUMN IF NOT EXISTS business_id BIGINT;
 ALTER TABLE cash_closings ADD COLUMN IF NOT EXISTS business_id BIGINT;
-ALTER TABLE settings ADD COLUMN IF NOT EXISTS business_id BIGINT;
 
 -- Keep every pre-existing record under the initial business.
 UPDATE users SET business_id=(SELECT id FROM businesses ORDER BY id LIMIT 1) WHERE business_id IS NULL;
@@ -64,7 +63,6 @@ UPDATE orders SET business_id=(SELECT id FROM businesses ORDER BY id LIMIT 1) WH
 UPDATE invoices SET business_id=(SELECT id FROM businesses ORDER BY id LIMIT 1) WHERE business_id IS NULL;
 UPDATE inventory_counts SET business_id=(SELECT id FROM businesses ORDER BY id LIMIT 1) WHERE business_id IS NULL;
 UPDATE cash_closings SET business_id=(SELECT id FROM businesses ORDER BY id LIMIT 1) WHERE business_id IS NULL;
-UPDATE settings SET business_id=(SELECT id FROM businesses ORDER BY id LIMIT 1) WHERE business_id IS NULL;
 
 ALTER TABLE users ALTER COLUMN business_id SET NOT NULL;
 ALTER TABLE products ALTER COLUMN business_id SET NOT NULL;
@@ -72,7 +70,6 @@ ALTER TABLE orders ALTER COLUMN business_id SET NOT NULL;
 ALTER TABLE invoices ALTER COLUMN business_id SET NOT NULL;
 ALTER TABLE inventory_counts ALTER COLUMN business_id SET NOT NULL;
 ALTER TABLE cash_closings ALTER COLUMN business_id SET NOT NULL;
-ALTER TABLE settings ALTER COLUMN business_id SET NOT NULL;
 
 DO $$
 BEGIN
@@ -94,9 +91,6 @@ BEGIN
   IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname='cash_closings_business_fk') THEN
     ALTER TABLE cash_closings ADD CONSTRAINT cash_closings_business_fk FOREIGN KEY (business_id) REFERENCES businesses(id);
   END IF;
-  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname='settings_business_fk') THEN
-    ALTER TABLE settings ADD CONSTRAINT settings_business_fk FOREIGN KEY (business_id) REFERENCES businesses(id);
-  END IF;
 END $$;
 
 -- Replace global uniqueness with per-business uniqueness.
@@ -110,9 +104,18 @@ DROP INDEX IF EXISTS products_catalog_key_idx;
 CREATE UNIQUE INDEX IF NOT EXISTS products_business_catalog_key_idx
   ON products(business_id, catalog_key) WHERE catalog_key IS NOT NULL;
 
--- Settings become independently addressable per business.
-ALTER TABLE settings DROP CONSTRAINT IF EXISTS settings_pkey;
-ALTER TABLE settings ADD CONSTRAINT settings_pkey PRIMARY KEY (business_id, key);
+-- Keep the legacy settings table intact for backward compatibility with the
+-- existing application startup. Each business receives its own settings copy.
+CREATE TABLE IF NOT EXISTS business_settings (
+  business_id BIGINT NOT NULL REFERENCES businesses(id) ON DELETE CASCADE,
+  key TEXT NOT NULL,
+  value JSONB NOT NULL,
+  PRIMARY KEY (business_id, key)
+);
+INSERT INTO business_settings(business_id,key,value)
+SELECT (SELECT id FROM businesses ORDER BY id LIMIT 1), key, value
+FROM settings
+ON CONFLICT (business_id,key) DO NOTHING;
 
 CREATE INDEX IF NOT EXISTS users_business_idx ON users(business_id);
 CREATE INDEX IF NOT EXISTS products_business_active_idx ON products(business_id, active);
@@ -124,5 +127,5 @@ CREATE INDEX IF NOT EXISTS cash_closings_business_date_idx ON cash_closings(busi
 COMMIT;
 
 -- Rollback guidance (manual, after restoring a backup):
--- Restore the pre-migration database backup. Do not simply drop business_id:
--- settings primary key and uniqueness constraints were also changed.
+-- Restore the pre-migration database backup before removing business_id columns,
+-- indexes, businesses, and business_settings.
