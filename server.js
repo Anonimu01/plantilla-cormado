@@ -298,12 +298,13 @@ async function quoteItems(db,rawItems,lock=false) {
     if (!Array.isArray(p.modes)||!p.modes.includes(mode)) throw fail(400,"Modalidad no válida para "+p.name+".");
     const field=mode==="lb"||mode==="amount"?"price_lb":mode==="detail"?"price_detail":"price_unit";
     const base=n(p[field]); if(base<=0) throw fail(400,"Falta configurar el precio de "+p.name+".");
-    const qty=mode==="amount"?Math.round((requestedAmount/base)*1000)/1000:requestedQty;
-    if(qty<=0) throw fail(400,"El monto no representa una cantidad válida de "+p.name+".");
+
     const costField=mode==="lb"||mode==="amount"?"cost_lb":mode==="detail"?"cost_detail":"cost_unit";
     const now=Date.now();
     const offer=p.offer_price!=null&&(!p.offer_start||new Date(p.offer_start).getTime()<=now)&&(!p.offer_end||new Date(p.offer_end).getTime()>=now);
     const unitPrice=money(offer?p.offer_price:base);
+    const qty=mode==="amount"?Math.round((requestedAmount/unitPrice)*1000)/1000:requestedQty;
+    if(qty<=0) throw fail(400,"El monto no representa una cantidad válida de "+p.name+".");
     if(n(p.stock)<qty) throw fail(409,"Existencia insuficiente de "+p.name+". Disponible: "+p.stock+" libras.");
     result.push({productId:p.id,name:p.name,familyName:p.family_name||p.name,variantLabel:p.variant_label||p.unit_label,imageUrl:p.image_url||"",category:p.category,mode,label:mode==="lb"||mode==="amount"?"lb":mode==="detail"?p.detail_label:p.unit_label,qty:money(qty),unitPrice,unitCost:n(p[costField]||p.cost_price),amount:mode==="amount"?requestedAmount:null,lineTotal:mode==="amount"?requestedAmount:money(unitPrice*qty)});
   }
