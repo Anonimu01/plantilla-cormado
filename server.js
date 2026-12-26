@@ -49,7 +49,7 @@ async function configureDatabase() {
 app.disable("x-powered-by");
 app.use(express.json({ limit: "2mb" }));
 app.use(cookieParser());
-app.use(express.static("public"));
+app.use(express.static("public",{index:false}));
 
 const AREAS = ["dashboard","productos","caja","pedidos","inventario","empleados","configuracion","cuadre"];
 const DEFAULT_SETTINGS = {
