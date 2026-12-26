@@ -7479,7 +7479,10 @@
     "low_stock": 5,
     "family_key": "sku-colmado-0465",
     "family_name": "Café Santo Domingo molido 8 oz",
-    "variant_label": "Paquete / frasco / botella"
+    "variant_label": "Bolsa 8 oz",
+    "image_url": "https://supermercadosnacional.com/media/catalog/product/2/0/2006580-1.jpg",
+    "image_source": "https://supermercadosrd.com/product/cafe-espresso-santo-domingo/10648",
+    "image_license": "Foto de producto publicada por fabricante o comercio; derechos de reutilización comercial no verificados."
   },
   {
     "catalog_key": "colmado-0466",
@@ -7495,7 +7498,10 @@
     "low_stock": 5,
     "family_key": "sku-colmado-0466",
     "family_name": "Café Santo Domingo molido 1 lb",
-    "variant_label": "Paquete / frasco / botella"
+    "variant_label": "Bolsa 1 lb",
+    "image_url": "https://i5.walmartimages.com/asr/4882244e-b5c0-4b97-9203-b544abc3fc29.9f8cc742177f4e024ef6b811f0ee8ba3.jpeg?odnBg=FFFFFF&odnHeight=768&odnWidth=768",
+    "image_source": "https://www.walmart.com/ip/Cafe-Molido-Santo-Domingo-Coffee-1-Lb-Bags-3-pack-3-Lbs-Total/412685151",
+    "image_license": "Foto de producto publicada por fabricante o comercio; derechos de reutilización comercial no verificados."
   },
   {
     "catalog_key": "colmado-0467",
@@ -7655,7 +7661,10 @@
     "low_stock": 5,
     "family_key": "sku-colmado-0476",
     "family_name": "Aceite Crisol de soya 64 oz",
-    "variant_label": "Paquete / frasco / botella"
+    "variant_label": "Botella 64 oz · 1.89 litros",
+    "image_url": "https://tienda.farmaciacarol.com/Images/Products/21098503.jpg",
+    "image_source": "https://tienda.farmaciacarol.com/crisol-aceite-64oz-d-details.aspx",
+    "image_license": "Foto de producto publicada por fabricante o comercio; derechos de reutilización comercial no verificados."
   },
   {
     "catalog_key": "colmado-0477",
@@ -7671,7 +7680,10 @@
     "low_stock": 5,
     "family_key": "sku-colmado-0477",
     "family_name": "Aceite Crisol de soya 32 oz",
-    "variant_label": "Paquete / frasco / botella"
+    "variant_label": "Botella 32 oz · 1 litro",
+    "image_url": "https://assets-sirenago.s3-us-west-1.amazonaws.com/product/large/00/00/1a/73/42d7bb015251d73a9c2c4713b1f01f63.jpg",
+    "image_source": "https://supermercadosrd.com/productos/aceite-crisol-soya/12225",
+    "image_license": "Foto de producto publicada por fabricante o comercio; derechos de reutilización comercial no verificados."
   },
   {
     "catalog_key": "colmado-0478",
@@ -8391,7 +8403,10 @@
     "low_stock": 5,
     "family_key": "enlatado-sardinas",
     "family_name": "Sardinas",
-    "variant_label": "Líder en tomate 215 g"
+    "variant_label": "Lata 215 g",
+    "image_url": "https://jumbo.com.do/media/catalog/product/2/2/2227864-1.jpg",
+    "image_source": "https://supermercadosrd.com/productos/sardinas-en-salsa-de-tomate-lider/15421",
+    "image_license": "Foto de producto publicada por fabricante o comercio; derechos de reutilización comercial no verificados."
   },
   {
     "catalog_key": "colmado-0523",
@@ -8759,7 +8774,10 @@
     "low_stock": 5,
     "family_key": "pan-pan-sobao",
     "family_name": "Pan sobao",
-    "variant_label": "funda de 6 unidades"
+    "variant_label": "Funda de 6 unidades",
+    "image_url": "https://supermercadosnacional.com/media/catalog/product/2/0/2096342-1.jpg",
+    "image_source": "https://supermercadosrd.com/grupos/pan-sobao",
+    "image_license": "Foto de producto publicada por fabricante o comercio; derechos de reutilización comercial no verificados."
   },
   {
     "catalog_key": "colmado-0548",
@@ -10025,7 +10043,10 @@
     "low_stock": 5,
     "family_key": "limpieza-cloro",
     "family_name": "Cloro",
-    "variant_label": "Líder botella"
+    "variant_label": "Botella 1.5 galón",
+    "image_url": "https://supermercadosnacional.com/media/catalog/product/2/2/2209535-1.jpg",
+    "image_source": "https://supermercadosrd.com/productos/cloro-lider/28289",
+    "image_license": "Foto de producto publicada por fabricante o comercio; derechos de reutilización comercial no verificados."
   },
   {
     "catalog_key": "colmado-0626",
@@ -10690,5 +10711,43 @@
     "image_url": "https://jumbo.com.do/media/catalog/product/2/2/2227864-1.jpg",
     "image_source": "https://supermercadosrd.com/productos/sardinas-en-salsa-de-tomate-lider/15421",
     "image_license": "Foto de producto publicada por fabricante o comercio; derechos de reutilización comercial no verificados."
+  },
+  {
+    "catalog_key": "colmado-0664",
+    "sku": "COL-0664",
+    "name": "Habichuelas rojas La Famosa lata 15 oz",
+    "category": "Enlatados y Conservas",
+    "description": "Habichuelas rojas La Famosa cocidas, lata de 15 oz (425 g).",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Lata 15 oz",
+    "low_stock": 3,
+    "image_url": "https://cdn.almacen.do/2020/03/Habichuelas-Rojas-La-Famosa-15-oz-Front.jpg",
+    "image_source": "https://almacen.do/producto/habichuelas-rojas-la-famosa-15-oz/",
+    "image_license": "Foto de producto publicada por fabricante o comercio; derechos de reutilización comercial no verificados.",
+    "family_key": "enlatado-habichuelas-la-famosa",
+    "family_name": "Habichuelas La Famosa",
+    "variant_label": "Lata 15 oz"
+  },
+  {
+    "catalog_key": "colmado-0665",
+    "sku": "COL-0665",
+    "name": "Atún Calvo lomos en agua 170 g",
+    "category": "Enlatados y Conservas",
+    "description": "Atún Calvo lomos en agua, lata de 170 g.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Lata 170 g",
+    "low_stock": 3,
+    "image_url": "https://supermercadosnacional.com/media/catalog/product/2/1/2103067-1.jpg",
+    "image_source": "https://supermercadosrd.com/productos/atun-lomo-en-agua-ligero-calvo/15105",
+    "image_license": "Foto de producto publicada por fabricante o comercio; derechos de reutilización comercial no verificados.",
+    "family_key": "enlatado-atun-calvo",
+    "family_name": "Atún Calvo",
+    "variant_label": "Lomos en agua · lata 170 g"
   }
 ]
