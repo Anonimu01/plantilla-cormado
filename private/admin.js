@@ -723,6 +723,25 @@ document.addEventListener("input",event=>{
   }
   if(event.target.id==="pos-discount"||event.target.id==="pos-cash")renderPOSLines();
 });
+document.addEventListener("change",async event=>{
+  if(event.target.matches('#settings-form select[name="themeMode"]')){
+    const selectedMode=event.target.value;
+    const previousMode=state.settings.themeMode||"light";
+    state.settings={...state.settings,themeMode:selectedMode};
+    applyBrandTheme(state.settings);
+    try{
+      const result=await put("/api/admin/settings",{themeMode:selectedMode});
+      state.settings={...state.settings,...result.settings};
+      applyBrandTheme(state.settings);
+      toast("Tema "+(selectedMode==="dark"?"oscuro":"claro")+" guardado y aplicado al catálogo.");
+    }catch(error){
+      state.settings={...state.settings,themeMode:previousMode};
+      event.target.value=previousMode;
+      applyBrandTheme(state.settings);
+      toast(error.message||"No se pudo guardar el tema.",true);
+    }
+  }
+});
 document.addEventListener("submit",event=>{
   if(event.target.id==="auth-form")return submitAuth(event);
   if(event.target.id==="checkout-form")return sendOrder(event);
