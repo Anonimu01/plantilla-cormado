@@ -214,3 +214,10 @@ html[data-theme="dark"] .product-description,html[data-theme="dark"] .hero p,htm
 .theme-dark .empty-state,.theme-dark .inline-note{color:var(--muted)}
 .theme-dark .button-outline{background:#24372c;color:var(--ink);border-color:var(--line)}
 .theme-dark .button-outline:hover{background:#304638}
+
+/* Aplicación consistente del tema en raíz, cuerpo y controles del navegador. */
+html.theme-dark,html.theme-dark body{color-scheme:dark;background:var(--paper);color:var(--ink)}
+html:not(.theme-dark),html:not(.theme-dark) body{color-scheme:light}
+html.theme-dark .public-header,html.theme-dark .public-footer,html.theme-dark .catalog-section,html.theme-dark .admin-shell,html.theme-dark .admin-main,html.theme-dark .admin-content{background-color:var(--paper);color:var(--ink)}
+html.theme-dark .product-card,html.theme-dark .panel-card,html.theme-dark .stat-card,html.theme-dark .admin-topbar,html.theme-dark .sidebar,html.theme-dark .modal,html.theme-dark .auth-card{background:var(--white);color:var(--ink);border-color:var(--line)}
+html.theme-dark input,html.theme-dark select,html.theme-dark textarea{background:#142019;color:var(--ink);border-color:#405448}
