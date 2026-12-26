@@ -110,20 +110,22 @@ function getCatalogFamilies() {
     return group;
   }).sort((a,b)=>a.category.localeCompare(b.category,"es")||a.name.localeCompare(b.name,"es"));
 }
-function categoryFallbackImage(product) {
-  const sameFamily=product.family_key&&state.products.find(item=>item.family_key===product.family_key&&item.image_url);
-  const sameCategory=state.products.find(item=>item.category===product.category&&item.image_url);
-  const anyPhoto=state.products.find(item=>item.image_url);
-  return sameFamily?.image_url||sameCategory?.image_url||anyPhoto?.image_url||"";
+function openFactsImageLabel(product) {
+  const source=String(product.image_source||"");
+  if(source.includes("openbeautyfacts.org"))return "Open Beauty Facts · CC BY-SA 4.0";
+  if(source.includes("openproductsfacts.org"))return "Open Products Facts · CC BY-SA 4.0";
+  if(source.includes("openfoodfacts.org"))return "Open Food Facts · CC BY-SA 4.0";
+  return "Fuente de imagen";
 }
 function imageMarkup(product) {
-  const exact=Boolean(product.image_url);
-  const image=product.image_url||categoryFallbackImage(product);
+  const image=product.image_url;
   if(image) {
-    const tag='<img src="'+esc(image)+'" alt="'+esc(product.name)+(exact?'':' — imagen ilustrativa')+'" loading="lazy" referrerpolicy="no-referrer">';
-    return exact?tag:'<div class="catalog-reference-photo">'+tag+'<small>Imagen ilustrativa</small></div>';
+    const tag='<img src="'+esc(image)+'" alt="'+esc(product.name)+'" loading="lazy" referrerpolicy="no-referrer">';
+    const credit=String(product.image_source||"").match(/open(food|beauty|products)facts\.org/i)
+      ? '<small class="image-license-caption">CC BY-SA 4.0 · Open Facts</small>' : "";
+    return tag+credit;
   }
-  return '<div class="catalog-image-missing"><span>'+(CATEGORY_ICONS[product.category]||"🛍️")+'</span><small>Imagen de referencia</small></div>';
+  return '<div class="catalog-image-missing"><span>'+(CATEGORY_ICONS[product.category]||"🛍️")+'</span><small>Foto exacta pendiente</small></div>';
 }
 function currentFamilyProduct(card) {
   const id=Number($(".family-variant",card)?.value||card.dataset.defaultProductId);
@@ -137,7 +139,7 @@ function renderFamilyCard(family) {
   const quantityStep=mode==="unit"?"1":"0.01";
   const available=first.active===true&&price>0&&num(first.stock)>0;
   const stockText=first.active!==true?"No disponible":num(first.stock)<=0?"Agotado":"Disponible · "+num(first.stock)+" "+stockUnitLabel(first);
-  const imageSource=first.image_source?'<a class="image-source-link" href="'+esc(first.image_source)+'" target="_blank" rel="noopener noreferrer">Fuente de imagen</a>':"";
+  const imageSource=first.image_source?'<a class="image-source-link" href="'+esc(first.image_source)+'" target="_blank" rel="noopener noreferrer">'+esc(openFactsImageLabel(first))+'</a>':"";
   return '<article class="product-card family-card" data-family-key="'+esc(family.key)+'" data-default-product-id="'+first.id+'" tabindex="0" role="group">'+
     '<button type="button" class="family-photo-button" data-open-family="'+esc(family.key)+'" aria-label="Ver '+esc(family.name)+'"><div class="product-photo">'+imageMarkup(first)+'</div></button>'+
     '<div class="product-content"><span class="product-category">'+esc(family.category)+'</span><h3>'+esc(family.name)+'</h3>'+
@@ -198,7 +200,7 @@ function renderProductDetail(family,productId,quantityValue) {
   const variants=family.items.map(item=>'<option value="'+item.id+'" '+(Number(item.id)===Number(product.id)?"selected":"")+'>'+esc(item.variant_label||item.unit_label||item.name)+'</option>').join("");
   const modes=(product.modes||["unit"]).map(mode=>'<option value="'+esc(mode)+'">'+esc(modeLabel(product,mode))+' · '+fmt(productPrice(product,mode))+'</option>').join("");
   const photo=imageMarkup(product);
-  const source=product.image_source?'<a class="image-source-link" href="'+esc(product.image_source)+'" target="_blank" rel="noopener noreferrer">Ver fuente de imagen</a>':"";
+  const source=product.image_source?'<a class="image-source-link" href="'+esc(product.image_source)+'" target="_blank" rel="noopener noreferrer">'+esc(openFactsImageLabel(product))+'</a>':"";
   const mode=product.modes?.[0]||"unit";
   const quantityStep=mode==="unit"?"1":"0.01";
   const price=productPrice(product,mode);
@@ -242,7 +244,7 @@ function addToCart(productId,mode,qty) {
   if(existing) existing.qty=nextQty;
   else state.cart.push({
     productId:product.id,name:product.name,familyName:product.family_name||product.name,
-    variantLabel:product.variant_label||product.unit_label,image_url:product.image_url||categoryFallbackImage(product),image_is_reference:!product.image_url,
+    variantLabel:product.variant_label||product.unit_label,image_url:product.image_url||"",image_is_reference:false,
     imageSource:product.image_source||"",mode,
     label:mode==="lb"?"lb":mode==="detail"?product.detail_label:product.unit_label,
     qty:amount,unitPrice:productPrice(product,mode)
