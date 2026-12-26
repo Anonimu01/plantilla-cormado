@@ -6,9 +6,10 @@
     "category": "Abarrotes y Granos",
     "description": "Granos y productos secos de despensa.",
     "modes": [
-      "lb"
+      "lb",
+      "detail"
     ],
-    "detail_label": "Porción",
+    "detail_label": "Al detalle (fracción de libra)",
     "unit_label": "Libra",
     "low_stock": 5,
     "family_key": "arroz-selecto",
@@ -18,7 +19,12 @@
       "unit"
     ],
     "migration_v1_previous_unit_label": "Paquete / unidad",
-    "migration_v1_previous_detail_label": "Porción"
+    "migration_v1_previous_detail_label": "Porción",
+    "migration_v2_previous_modes": [
+      "lb"
+    ],
+    "migration_v2_previous_detail_label": "Porción",
+    "migration_v2_previous_unit_label": "Libra"
   },
   {
     "catalog_key": "colmado-0002",
@@ -27,9 +33,10 @@
     "category": "Abarrotes y Granos",
     "description": "Granos y productos secos de despensa.",
     "modes": [
-      "lb"
+      "lb",
+      "detail"
     ],
-    "detail_label": "Porción",
+    "detail_label": "Al detalle (fracción de libra)",
     "unit_label": "Libra",
     "low_stock": 5,
     "family_key": "arroz-selecto",
@@ -39,7 +46,12 @@
       "unit"
     ],
     "migration_v1_previous_unit_label": "Paquete / unidad",
-    "migration_v1_previous_detail_label": "Porción"
+    "migration_v1_previous_detail_label": "Porción",
+    "migration_v2_previous_modes": [
+      "lb"
+    ],
+    "migration_v2_previous_detail_label": "Porción",
+    "migration_v2_previous_unit_label": "Libra"
   },
   {
     "catalog_key": "colmado-0003",
@@ -48,9 +60,10 @@
     "category": "Abarrotes y Granos",
     "description": "Granos y productos secos de despensa.",
     "modes": [
-      "lb"
+      "lb",
+      "detail"
     ],
-    "detail_label": "Porción",
+    "detail_label": "Al detalle (fracción de libra)",
     "unit_label": "Libra",
     "low_stock": 5,
     "family_key": "arroz-selecto",
@@ -60,7 +73,12 @@
       "unit"
     ],
     "migration_v1_previous_unit_label": "Paquete / unidad",
-    "migration_v1_previous_detail_label": "Porción"
+    "migration_v1_previous_detail_label": "Porción",
+    "migration_v2_previous_modes": [
+      "lb"
+    ],
+    "migration_v2_previous_detail_label": "Porción",
+    "migration_v2_previous_unit_label": "Libra"
   },
   {
     "catalog_key": "colmado-0004",
@@ -69,9 +87,10 @@
     "category": "Abarrotes y Granos",
     "description": "Granos y productos secos de despensa.",
     "modes": [
-      "lb"
+      "lb",
+      "detail"
     ],
-    "detail_label": "Porción",
+    "detail_label": "Al detalle (fracción de libra)",
     "unit_label": "Libra",
     "low_stock": 5,
     "family_key": "arroz-selecto",
@@ -81,7 +100,12 @@
       "unit"
     ],
     "migration_v1_previous_unit_label": "Paquete / unidad",
-    "migration_v1_previous_detail_label": "Porción"
+    "migration_v1_previous_detail_label": "Porción",
+    "migration_v2_previous_modes": [
+      "lb"
+    ],
+    "migration_v2_previous_detail_label": "Porción",
+    "migration_v2_previous_unit_label": "Libra"
   },
   {
     "catalog_key": "colmado-0005",
@@ -90,9 +114,10 @@
     "category": "Abarrotes y Granos",
     "description": "Granos y productos secos de despensa.",
     "modes": [
-      "lb"
+      "lb",
+      "detail"
     ],
-    "detail_label": "Porción",
+    "detail_label": "Al detalle (fracción de libra)",
     "unit_label": "Libra",
     "low_stock": 5,
     "family_key": "arroz-selecto",
@@ -102,7 +127,12 @@
       "unit"
     ],
     "migration_v1_previous_unit_label": "Paquete / unidad",
-    "migration_v1_previous_detail_label": "Porción"
+    "migration_v1_previous_detail_label": "Porción",
+    "migration_v2_previous_modes": [
+      "lb"
+    ],
+    "migration_v2_previous_detail_label": "Porción",
+    "migration_v2_previous_unit_label": "Libra"
   },
   {
     "catalog_key": "colmado-0006",
@@ -384,9 +414,10 @@
     "category": "Abarrotes y Granos",
     "description": "Granos y productos secos de despensa.",
     "modes": [
-      "lb"
+      "lb",
+      "detail"
     ],
-    "detail_label": "Porción",
+    "detail_label": "Al detalle (fracción de libra)",
     "unit_label": "Libra",
     "low_stock": 5,
     "family_key": "sku-colmado-0019",
@@ -396,7 +427,12 @@
       "unit"
     ],
     "migration_v1_previous_unit_label": "Paquete / unidad",
-    "migration_v1_previous_detail_label": "Porción"
+    "migration_v1_previous_detail_label": "Porción",
+    "migration_v2_previous_modes": [
+      "lb"
+    ],
+    "migration_v2_previous_detail_label": "Porción",
+    "migration_v2_previous_unit_label": "Libra"
   },
   {
     "catalog_key": "colmado-0020",
@@ -405,9 +441,10 @@
     "category": "Abarrotes y Granos",
     "description": "Granos y productos secos de despensa.",
     "modes": [
-      "lb"
+      "lb",
+      "detail"
     ],
-    "detail_label": "Porción",
+    "detail_label": "Al detalle (fracción de libra)",
     "unit_label": "Libra",
     "low_stock": 5,
     "family_key": "sku-colmado-0020",
@@ -417,7 +454,12 @@
       "unit"
     ],
     "migration_v1_previous_unit_label": "Paquete / unidad",
-    "migration_v1_previous_detail_label": "Porción"
+    "migration_v1_previous_detail_label": "Porción",
+    "migration_v2_previous_modes": [
+      "lb"
+    ],
+    "migration_v2_previous_detail_label": "Porción",
+    "migration_v2_previous_unit_label": "Libra"
   },
   {
     "catalog_key": "colmado-0021",
@@ -912,9 +954,10 @@
     "category": "Abarrotes y Granos",
     "description": "Producto vendido al peso; la existencia se registra en libras.",
     "modes": [
-      "lb"
+      "lb",
+      "detail"
     ],
-    "detail_label": "Porción",
+    "detail_label": "Al detalle (fracción de libra)",
     "unit_label": "Libra",
     "low_stock": 8,
     "family_key": "arroz-selecto",
@@ -924,7 +967,12 @@
       "lb"
     ],
     "migration_v1_previous_unit_label": "Libra",
-    "migration_v1_previous_detail_label": "Porción"
+    "migration_v1_previous_detail_label": "Porción",
+    "migration_v2_previous_modes": [
+      "lb"
+    ],
+    "migration_v2_previous_detail_label": "Porción",
+    "migration_v2_previous_unit_label": "Libra"
   },
   {
     "catalog_key": "colmado-0045",
@@ -975,9 +1023,10 @@
     "category": "Abarrotes y Granos",
     "description": "Producto vendido al peso; la existencia se registra en libras.",
     "modes": [
-      "lb"
+      "lb",
+      "detail"
     ],
-    "detail_label": "Porción",
+    "detail_label": "Al detalle (fracción de libra)",
     "unit_label": "Libra",
     "low_stock": 8,
     "family_key": "sku-colmado-0047",
@@ -987,7 +1036,12 @@
       "lb"
     ],
     "migration_v1_previous_unit_label": "Libra",
-    "migration_v1_previous_detail_label": "Porción"
+    "migration_v1_previous_detail_label": "Porción",
+    "migration_v2_previous_modes": [
+      "lb"
+    ],
+    "migration_v2_previous_detail_label": "Porción",
+    "migration_v2_previous_unit_label": "Libra"
   },
   {
     "catalog_key": "colmado-0048",
@@ -996,9 +1050,10 @@
     "category": "Abarrotes y Granos",
     "description": "Producto vendido al peso; la existencia se registra en libras.",
     "modes": [
-      "lb"
+      "lb",
+      "detail"
     ],
-    "detail_label": "Porción",
+    "detail_label": "Al detalle (fracción de libra)",
     "unit_label": "Libra",
     "low_stock": 8,
     "family_key": "sku-colmado-0048",
@@ -1008,7 +1063,12 @@
       "lb"
     ],
     "migration_v1_previous_unit_label": "Libra",
-    "migration_v1_previous_detail_label": "Porción"
+    "migration_v1_previous_detail_label": "Porción",
+    "migration_v2_previous_modes": [
+      "lb"
+    ],
+    "migration_v2_previous_detail_label": "Porción",
+    "migration_v2_previous_unit_label": "Libra"
   },
   {
     "catalog_key": "colmado-0049",
@@ -2205,9 +2265,10 @@
     "category": "Carnes y Embutidos",
     "description": "Carne, pollo, pescado o embutido vendido al peso.",
     "modes": [
-      "lb"
+      "lb",
+      "detail"
     ],
-    "detail_label": "Porción",
+    "detail_label": "Al detalle (fracción de libra)",
     "unit_label": "Libra",
     "low_stock": 5,
     "family_key": "carne-longaniza",
@@ -2217,7 +2278,12 @@
       "lb"
     ],
     "migration_v1_previous_unit_label": "Libra",
-    "migration_v1_previous_detail_label": "Porción"
+    "migration_v1_previous_detail_label": "Porción",
+    "migration_v2_previous_modes": [
+      "lb"
+    ],
+    "migration_v2_previous_detail_label": "Porción",
+    "migration_v2_previous_unit_label": "Libra"
   },
   {
     "catalog_key": "colmado-0106",
@@ -2226,9 +2292,10 @@
     "category": "Carnes y Embutidos",
     "description": "Carne, pollo, pescado o embutido vendido al peso.",
     "modes": [
-      "lb"
+      "lb",
+      "detail"
     ],
-    "detail_label": "Porción",
+    "detail_label": "Al detalle (fracción de libra)",
     "unit_label": "Libra",
     "low_stock": 5,
     "family_key": "sku-colmado-0106",
@@ -2238,7 +2305,12 @@
       "lb"
     ],
     "migration_v1_previous_unit_label": "Libra",
-    "migration_v1_previous_detail_label": "Porción"
+    "migration_v1_previous_detail_label": "Porción",
+    "migration_v2_previous_modes": [
+      "lb"
+    ],
+    "migration_v2_previous_detail_label": "Porción",
+    "migration_v2_previous_unit_label": "Libra"
   },
   {
     "catalog_key": "colmado-0107",
@@ -2331,9 +2403,10 @@
     "category": "Carnes y Embutidos",
     "description": "Carne, pollo, pescado o embutido vendido al peso.",
     "modes": [
-      "lb"
+      "lb",
+      "detail"
     ],
-    "detail_label": "Porción",
+    "detail_label": "Al detalle (fracción de libra)",
     "unit_label": "Libra",
     "low_stock": 5,
     "family_key": "sku-colmado-0111",
@@ -2346,7 +2419,12 @@
       "lb"
     ],
     "migration_v1_previous_unit_label": "Libra",
-    "migration_v1_previous_detail_label": "Porción"
+    "migration_v1_previous_detail_label": "Porción",
+    "migration_v2_previous_modes": [
+      "lb"
+    ],
+    "migration_v2_previous_detail_label": "Porción",
+    "migration_v2_previous_unit_label": "Libra"
   },
   {
     "catalog_key": "colmado-0112",
@@ -2355,9 +2433,10 @@
     "category": "Carnes y Embutidos",
     "description": "Carne, pollo, pescado o embutido vendido al peso.",
     "modes": [
-      "lb"
+      "lb",
+      "detail"
     ],
-    "detail_label": "Porción",
+    "detail_label": "Al detalle (fracción de libra)",
     "unit_label": "Libra",
     "low_stock": 5,
     "family_key": "carne-salami-induveca-cocido",
@@ -2367,7 +2446,12 @@
       "lb"
     ],
     "migration_v1_previous_unit_label": "Libra",
-    "migration_v1_previous_detail_label": "Porción"
+    "migration_v1_previous_detail_label": "Porción",
+    "migration_v2_previous_modes": [
+      "lb"
+    ],
+    "migration_v2_previous_detail_label": "Porción",
+    "migration_v2_previous_unit_label": "Libra"
   },
   {
     "catalog_key": "colmado-0113",
@@ -2376,9 +2460,10 @@
     "category": "Carnes y Embutidos",
     "description": "Carne, pollo, pescado o embutido vendido al peso.",
     "modes": [
-      "lb"
+      "lb",
+      "detail"
     ],
-    "detail_label": "Porción",
+    "detail_label": "Al detalle (fracción de libra)",
     "unit_label": "Libra",
     "low_stock": 5,
     "family_key": "sku-colmado-0113",
@@ -2388,7 +2473,12 @@
       "lb"
     ],
     "migration_v1_previous_unit_label": "Libra",
-    "migration_v1_previous_detail_label": "Porción"
+    "migration_v1_previous_detail_label": "Porción",
+    "migration_v2_previous_modes": [
+      "lb"
+    ],
+    "migration_v2_previous_detail_label": "Porción",
+    "migration_v2_previous_unit_label": "Libra"
   },
   {
     "catalog_key": "colmado-0114",
@@ -2397,9 +2487,10 @@
     "category": "Carnes y Embutidos",
     "description": "Carne, pollo, pescado o embutido vendido al peso.",
     "modes": [
-      "lb"
+      "lb",
+      "detail"
     ],
-    "detail_label": "Porción",
+    "detail_label": "Al detalle (fracción de libra)",
     "unit_label": "Libra",
     "low_stock": 5,
     "family_key": "carne-salchichas-para-hot-dog",
@@ -2409,7 +2500,12 @@
       "lb"
     ],
     "migration_v1_previous_unit_label": "Libra",
-    "migration_v1_previous_detail_label": "Porción"
+    "migration_v1_previous_detail_label": "Porción",
+    "migration_v2_previous_modes": [
+      "lb"
+    ],
+    "migration_v2_previous_detail_label": "Porción",
+    "migration_v2_previous_unit_label": "Libra"
   },
   {
     "catalog_key": "colmado-0115",
@@ -2418,9 +2514,10 @@
     "category": "Carnes y Embutidos",
     "description": "Carne, pollo, pescado o embutido vendido al peso.",
     "modes": [
-      "lb"
+      "lb",
+      "detail"
     ],
-    "detail_label": "Porción",
+    "detail_label": "Al detalle (fracción de libra)",
     "unit_label": "Libra",
     "low_stock": 5,
     "family_key": "sku-colmado-0115",
@@ -2430,7 +2527,12 @@
       "lb"
     ],
     "migration_v1_previous_unit_label": "Libra",
-    "migration_v1_previous_detail_label": "Porción"
+    "migration_v1_previous_detail_label": "Porción",
+    "migration_v2_previous_modes": [
+      "lb"
+    ],
+    "migration_v2_previous_detail_label": "Porción",
+    "migration_v2_previous_unit_label": "Libra"
   },
   {
     "catalog_key": "colmado-0116",
@@ -2439,9 +2541,10 @@
     "category": "Carnes y Embutidos",
     "description": "Carne, pollo, pescado o embutido vendido al peso.",
     "modes": [
-      "lb"
+      "lb",
+      "detail"
     ],
-    "detail_label": "Porción",
+    "detail_label": "Al detalle (fracción de libra)",
     "unit_label": "Libra",
     "low_stock": 5,
     "family_key": "sku-colmado-0116",
@@ -2451,7 +2554,12 @@
       "lb"
     ],
     "migration_v1_previous_unit_label": "Libra",
-    "migration_v1_previous_detail_label": "Porción"
+    "migration_v1_previous_detail_label": "Porción",
+    "migration_v2_previous_modes": [
+      "lb"
+    ],
+    "migration_v2_previous_detail_label": "Porción",
+    "migration_v2_previous_unit_label": "Libra"
   },
   {
     "catalog_key": "colmado-0117",
@@ -2460,9 +2568,10 @@
     "category": "Carnes y Embutidos",
     "description": "Carne, pollo, pescado o embutido vendido al peso.",
     "modes": [
-      "lb"
+      "lb",
+      "detail"
     ],
-    "detail_label": "Porción",
+    "detail_label": "Al detalle (fracción de libra)",
     "unit_label": "Libra",
     "low_stock": 5,
     "family_key": "sku-colmado-0117",
@@ -2472,7 +2581,12 @@
       "lb"
     ],
     "migration_v1_previous_unit_label": "Libra",
-    "migration_v1_previous_detail_label": "Porción"
+    "migration_v1_previous_detail_label": "Porción",
+    "migration_v2_previous_modes": [
+      "lb"
+    ],
+    "migration_v2_previous_detail_label": "Porción",
+    "migration_v2_previous_unit_label": "Libra"
   },
   {
     "catalog_key": "colmado-0118",
@@ -2481,9 +2595,10 @@
     "category": "Carnes y Embutidos",
     "description": "Carne, pollo, pescado o embutido vendido al peso.",
     "modes": [
-      "lb"
+      "lb",
+      "detail"
     ],
-    "detail_label": "Porción",
+    "detail_label": "Al detalle (fracción de libra)",
     "unit_label": "Libra",
     "low_stock": 5,
     "family_key": "sku-colmado-0118",
@@ -2493,7 +2608,12 @@
       "lb"
     ],
     "migration_v1_previous_unit_label": "Libra",
-    "migration_v1_previous_detail_label": "Porción"
+    "migration_v1_previous_detail_label": "Porción",
+    "migration_v2_previous_modes": [
+      "lb"
+    ],
+    "migration_v2_previous_detail_label": "Porción",
+    "migration_v2_previous_unit_label": "Libra"
   },
   {
     "catalog_key": "colmado-0119",
@@ -2502,9 +2622,10 @@
     "category": "Carnes y Embutidos",
     "description": "Carne, pollo, pescado o embutido vendido al peso.",
     "modes": [
-      "lb"
+      "lb",
+      "detail"
     ],
-    "detail_label": "Porción",
+    "detail_label": "Al detalle (fracción de libra)",
     "unit_label": "Libra",
     "low_stock": 5,
     "family_key": "sku-colmado-0119",
@@ -2517,7 +2638,12 @@
       "lb"
     ],
     "migration_v1_previous_unit_label": "Libra",
-    "migration_v1_previous_detail_label": "Porción"
+    "migration_v1_previous_detail_label": "Porción",
+    "migration_v2_previous_modes": [
+      "lb"
+    ],
+    "migration_v2_previous_detail_label": "Porción",
+    "migration_v2_previous_unit_label": "Libra"
   },
   {
     "catalog_key": "colmado-0120",
@@ -2526,9 +2652,10 @@
     "category": "Carnes y Embutidos",
     "description": "Carne, pollo, pescado o embutido vendido al peso.",
     "modes": [
-      "lb"
+      "lb",
+      "detail"
     ],
-    "detail_label": "Porción",
+    "detail_label": "Al detalle (fracción de libra)",
     "unit_label": "Libra",
     "low_stock": 5,
     "family_key": "sku-colmado-0120",
@@ -2538,7 +2665,12 @@
       "lb"
     ],
     "migration_v1_previous_unit_label": "Libra",
-    "migration_v1_previous_detail_label": "Porción"
+    "migration_v1_previous_detail_label": "Porción",
+    "migration_v2_previous_modes": [
+      "lb"
+    ],
+    "migration_v2_previous_detail_label": "Porción",
+    "migration_v2_previous_unit_label": "Libra"
   },
   {
     "catalog_key": "colmado-0121",
@@ -13810,9 +13942,10 @@
     "category": "Abarrotes y Granos",
     "description": "Arroz Campos, presentación a granel · por libra.",
     "modes": [
-      "lb"
+      "lb",
+      "detail"
     ],
-    "detail_label": "Porción",
+    "detail_label": "Al detalle (fracción de libra)",
     "unit_label": "Libra",
     "low_stock": 5,
     "family_key": "arroz-campos",
@@ -13822,7 +13955,12 @@
       "lb"
     ],
     "migration_v1_previous_unit_label": "A granel · por libra",
-    "migration_v1_previous_detail_label": "Porción"
+    "migration_v1_previous_detail_label": "Porción",
+    "migration_v2_previous_modes": [
+      "lb"
+    ],
+    "migration_v2_previous_detail_label": "Porción",
+    "migration_v2_previous_unit_label": "Libra"
   },
   {
     "catalog_key": "colmado-0649",
@@ -13903,9 +14041,10 @@
     "category": "Abarrotes y Granos",
     "description": "Arroz La Garza, presentación a granel · por libra.",
     "modes": [
-      "lb"
+      "lb",
+      "detail"
     ],
-    "detail_label": "Porción",
+    "detail_label": "Al detalle (fracción de libra)",
     "unit_label": "Libra",
     "low_stock": 5,
     "family_key": "arroz-la-garza",
@@ -13915,7 +14054,12 @@
       "lb"
     ],
     "migration_v1_previous_unit_label": "A granel · por libra",
-    "migration_v1_previous_detail_label": "Porción"
+    "migration_v1_previous_detail_label": "Porción",
+    "migration_v2_previous_modes": [
+      "lb"
+    ],
+    "migration_v2_previous_detail_label": "Porción",
+    "migration_v2_previous_unit_label": "Libra"
   },
   {
     "catalog_key": "colmado-0716",
@@ -14025,9 +14169,10 @@
     "category": "Abarrotes y Granos",
     "description": "Arroz Bisonó, presentación a granel · por libra.",
     "modes": [
-      "lb"
+      "lb",
+      "detail"
     ],
-    "detail_label": "Porción",
+    "detail_label": "Al detalle (fracción de libra)",
     "unit_label": "Libra",
     "low_stock": 5,
     "family_key": "arroz-bisono",
@@ -14039,7 +14184,12 @@
     "migration_v1_previous_unit_label": "A granel · por libra",
     "migration_v1_previous_detail_label": "Porción",
     "migration_v1_previous_sku": "COL-0657",
-    "migration_v1_previous_catalog_key": "colmado-0657"
+    "migration_v1_previous_catalog_key": "colmado-0657",
+    "migration_v2_previous_modes": [
+      "lb"
+    ],
+    "migration_v2_previous_detail_label": "Porción",
+    "migration_v2_previous_unit_label": "Libra"
   },
   {
     "catalog_key": "colmado-0658",
@@ -14138,9 +14288,10 @@
     "category": "Abarrotes y Granos",
     "description": "Arroz Pimco, presentación a granel · por libra.",
     "modes": [
-      "lb"
+      "lb",
+      "detail"
     ],
-    "detail_label": "Porción",
+    "detail_label": "Al detalle (fracción de libra)",
     "unit_label": "Libra",
     "low_stock": 5,
     "family_key": "arroz-pimco",
@@ -14150,7 +14301,12 @@
       "lb"
     ],
     "migration_v1_previous_unit_label": "A granel · por libra",
-    "migration_v1_previous_detail_label": "Porción"
+    "migration_v1_previous_detail_label": "Porción",
+    "migration_v2_previous_modes": [
+      "lb"
+    ],
+    "migration_v2_previous_detail_label": "Porción",
+    "migration_v2_previous_unit_label": "Libra"
   },
   {
     "catalog_key": "colmado-0663",
@@ -15417,5 +15573,224 @@
     ],
     "migration_v1_previous_unit_label": "Cartón 250 ml",
     "migration_v1_previous_detail_label": "Porción"
+  },
+  {
+    "catalog_key": "colmado-0726",
+    "sku": "COL-0726",
+    "name": "Guineo verde unidad",
+    "category": "Frutas, Víveres y Vegetales",
+    "description": "Producto de colmado dominicano; configura precio y existencia reales antes de vender.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad",
+    "low_stock": 5,
+    "family_key": "colmado-0726",
+    "family_name": "Guineo verde unidad",
+    "variant_label": "Por unidad"
+  },
+  {
+    "catalog_key": "colmado-0727",
+    "sku": "COL-0727",
+    "name": "Guineo maduro unidad",
+    "category": "Frutas, Víveres y Vegetales",
+    "description": "Producto de colmado dominicano; configura precio y existencia reales antes de vender.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Unidad",
+    "low_stock": 5,
+    "family_key": "colmado-0727",
+    "family_name": "Guineo maduro unidad",
+    "variant_label": "Por unidad"
+  },
+  {
+    "catalog_key": "colmado-0728",
+    "sku": "COL-0728",
+    "name": "Salami de pollo al peso",
+    "category": "Carnes y Embutidos",
+    "description": "Producto de colmado dominicano; configura precio y existencia reales antes de vender.",
+    "modes": [
+      "lb",
+      "detail"
+    ],
+    "detail_label": "Al detalle (fracción de libra)",
+    "unit_label": "Libra",
+    "low_stock": 5,
+    "family_key": "colmado-0728",
+    "family_name": "Salami de pollo al peso",
+    "variant_label": "Por libra / al detalle"
+  },
+  {
+    "catalog_key": "colmado-0729",
+    "sku": "COL-0729",
+    "name": "Salami tipo mallita al peso",
+    "category": "Carnes y Embutidos",
+    "description": "Producto de colmado dominicano; configura precio y existencia reales antes de vender.",
+    "modes": [
+      "lb",
+      "detail"
+    ],
+    "detail_label": "Al detalle (fracción de libra)",
+    "unit_label": "Libra",
+    "low_stock": 5,
+    "family_key": "colmado-0729",
+    "family_name": "Salami tipo mallita al peso",
+    "variant_label": "Por libra / al detalle"
+  },
+  {
+    "catalog_key": "colmado-0730",
+    "sku": "COL-0730",
+    "name": "Salami genérico al peso",
+    "category": "Carnes y Embutidos",
+    "description": "Producto de colmado dominicano; configura precio y existencia reales antes de vender.",
+    "modes": [
+      "lb",
+      "detail"
+    ],
+    "detail_label": "Al detalle (fracción de libra)",
+    "unit_label": "Libra",
+    "low_stock": 5,
+    "family_key": "colmado-0730",
+    "family_name": "Salami genérico al peso",
+    "variant_label": "Por libra / al detalle"
+  },
+  {
+    "catalog_key": "colmado-0731",
+    "sku": "COL-0731",
+    "name": "Jamón cocido al peso",
+    "category": "Carnes y Embutidos",
+    "description": "Producto de colmado dominicano; configura precio y existencia reales antes de vender.",
+    "modes": [
+      "lb",
+      "detail"
+    ],
+    "detail_label": "Al detalle (fracción de libra)",
+    "unit_label": "Libra",
+    "low_stock": 5,
+    "family_key": "colmado-0731",
+    "family_name": "Jamón cocido al peso",
+    "variant_label": "Por libra / al detalle"
+  },
+  {
+    "catalog_key": "colmado-0732",
+    "sku": "COL-0732",
+    "name": "Jamón picnic al peso",
+    "category": "Carnes y Embutidos",
+    "description": "Producto de colmado dominicano; configura precio y existencia reales antes de vender.",
+    "modes": [
+      "lb",
+      "detail"
+    ],
+    "detail_label": "Al detalle (fracción de libra)",
+    "unit_label": "Libra",
+    "low_stock": 5,
+    "family_key": "colmado-0732",
+    "family_name": "Jamón picnic al peso",
+    "variant_label": "Por libra / al detalle"
+  },
+  {
+    "catalog_key": "colmado-0733",
+    "sku": "COL-0733",
+    "name": "Queso danés al peso",
+    "category": "Carnes y Embutidos",
+    "description": "Producto de colmado dominicano; configura precio y existencia reales antes de vender.",
+    "modes": [
+      "lb",
+      "detail"
+    ],
+    "detail_label": "Al detalle (fracción de libra)",
+    "unit_label": "Libra",
+    "low_stock": 5,
+    "family_key": "colmado-0733",
+    "family_name": "Queso danés al peso",
+    "variant_label": "Por libra / al detalle"
+  },
+  {
+    "catalog_key": "colmado-0734",
+    "sku": "COL-0734",
+    "name": "Queso cheddar al peso",
+    "category": "Carnes y Embutidos",
+    "description": "Producto de colmado dominicano; configura precio y existencia reales antes de vender.",
+    "modes": [
+      "lb",
+      "detail"
+    ],
+    "detail_label": "Al detalle (fracción de libra)",
+    "unit_label": "Libra",
+    "low_stock": 5,
+    "family_key": "colmado-0734",
+    "family_name": "Queso cheddar al peso",
+    "variant_label": "Por libra / al detalle"
+  },
+  {
+    "catalog_key": "colmado-0735",
+    "sku": "COL-0735",
+    "name": "Queso mozzarella al peso",
+    "category": "Carnes y Embutidos",
+    "description": "Producto de colmado dominicano; configura precio y existencia reales antes de vender.",
+    "modes": [
+      "lb",
+      "detail"
+    ],
+    "detail_label": "Al detalle (fracción de libra)",
+    "unit_label": "Libra",
+    "low_stock": 5,
+    "family_key": "colmado-0735",
+    "family_name": "Queso mozzarella al peso",
+    "variant_label": "Por libra / al detalle"
+  },
+  {
+    "catalog_key": "colmado-0736",
+    "sku": "COL-0736",
+    "name": "Salchichón al peso",
+    "category": "Carnes y Embutidos",
+    "description": "Producto de colmado dominicano; configura precio y existencia reales antes de vender.",
+    "modes": [
+      "lb",
+      "detail"
+    ],
+    "detail_label": "Al detalle (fracción de libra)",
+    "unit_label": "Libra",
+    "low_stock": 5,
+    "family_key": "colmado-0736",
+    "family_name": "Salchichón al peso",
+    "variant_label": "Por libra / al detalle"
+  },
+  {
+    "catalog_key": "colmado-0737",
+    "sku": "COL-0737",
+    "name": "Longaniza de cerdo al peso",
+    "category": "Carnes y Embutidos",
+    "description": "Producto de colmado dominicano; configura precio y existencia reales antes de vender.",
+    "modes": [
+      "lb",
+      "detail"
+    ],
+    "detail_label": "Al detalle (fracción de libra)",
+    "unit_label": "Libra",
+    "low_stock": 5,
+    "family_key": "colmado-0737",
+    "family_name": "Longaniza de cerdo al peso",
+    "variant_label": "Por libra / al detalle"
+  },
+  {
+    "catalog_key": "colmado-0738",
+    "sku": "COL-0738",
+    "name": "Chorizo criollo al peso",
+    "category": "Carnes y Embutidos",
+    "description": "Producto de colmado dominicano; configura precio y existencia reales antes de vender.",
+    "modes": [
+      "lb",
+      "detail"
+    ],
+    "detail_label": "Al detalle (fracción de libra)",
+    "unit_label": "Libra",
+    "low_stock": 5,
+    "family_key": "colmado-0738",
+    "family_name": "Chorizo criollo al peso",
+    "variant_label": "Por libra / al detalle"
   }
 ]
