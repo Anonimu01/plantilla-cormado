@@ -269,7 +269,7 @@ async function renderProducts(target) {
   const p=state.adminProducts.find(x=>Number(x.id)===Number(state.productEditId));
   const selectedModes=p?.modes||["unit"];
   const primaryMode=selectedModes[0]||"unit";
-  const templateProducts=state.adminProducts.filter(item=>item.catalog_key&&(!item.active||num(item.stock)<=num(item.low_stock)));
+  const templateProducts=state.adminProducts.filter(item=>item.catalog_key&&!item.active&&!item.availability_managed);
   const templateRows=templateProducts.map(item=>{
     const mode=(item.modes||["unit"])[0];
     const field=mode==="lb"?"price_lb":mode==="detail"?"price_detail":"price_unit";
@@ -289,9 +289,9 @@ async function renderProducts(target) {
       <label class="search-box catalog-template-search"><span aria-hidden="true">⌕</span><input id="catalog-template-search" type="search" placeholder="Buscar arroz, cerveza, leche, detergente..."></label>
       <div class="data-table-wrap"><table><thead><tr><th>Producto</th><th>Presentación</th><th>Precio</th><th>Existencia</th><th>Acción</th></tr></thead><tbody>${templateRows||'<tr><td colspan="5"><div class="empty-state">No hay productos pendientes.</div></td></tr>'}</tbody></table></div>
     </div></details>`;
-  const listedProducts=state.adminProducts.filter(item=>!item.catalog_key||item.active);
+  const listedProducts=state.adminProducts;
   const productTableRows=listedProducts.map(item=>{
-    const stock=num(item.stock),status=!item.active?(item.catalog_key?"Pendiente":"Inactivo"):stock<=0?"Agotado":stock<=num(item.low_stock)?"Por agotarse":"Disponible";
+    const stock=num(item.stock),status=!item.active?"Inactivo":stock<=0?"Agotado":stock<=num(item.low_stock)?"Por agotarse":"Disponible";
     return `<tr><td><div style="display:flex;align-items:center;gap:9px">${adminProductThumb(item)}<span class="table-title">${esc(item.name)}</span></div></td><td>${esc(item.category)}</td><td>${(item.modes||[]).map(m=>`<span class="mode-tag">${m==="lb"?"Libra":m==="detail"?"Detalle":"Unidad"} ${fmt(productPrice(item,m))}</span>`).join("")}</td><td>${stock} ${esc(stockUnitLabel(item))} ${stock<=num(item.low_stock)?'<span class="status-pill warning">Bajo</span>':""}</td><td>${statusPill(status)}</td><td><div class="table-actions"><button type="button" class="availability-switch ${item.active?"is-on":""}" role="switch" aria-checked="${item.active?"true":"false"}" data-toggle-product="${item.id}" data-active="${item.active?"true":"false"}"><span class="availability-switch-knob"></span><span>${item.active?"Activo":"Inactivo"}</span></button><button class="mini-button" data-edit-product="${item.id}">Editar</button></div></td></tr>`;
   }).join("");
   target.innerHTML=pageIntro("Productos e inventario","Catálogo preparado para colmados dominicanos: configura precios y cantidades reales.")+
