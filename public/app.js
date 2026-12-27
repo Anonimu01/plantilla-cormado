@@ -231,7 +231,7 @@ function openFactsImageLabel(product) {
 function imageMarkup(product) {
   const image=product.image_url;
   if(image) {
-    const tag='<img src="'+esc(image)+'" alt="'+esc(product.name)+'" loading="lazy" referrerpolicy="no-referrer">';
+    const tag='<img src="'+esc(image)+'" alt="'+esc(product.name)+'" loading="lazy" decoding="async" fetchpriority="low" referrerpolicy="no-referrer">';
     const credit=String(product.image_source||"").match(/open(food|beauty|products)facts\.org/i)
       ? '<small class="image-license-caption">CC BY-SA 4.0 · Open Facts</small>' : "";
     return tag+credit;
@@ -300,7 +300,9 @@ function refreshFamilyCard(card) {
   add.setAttribute("aria-label","Agregar "+product.name);
   add.disabled=!available;
 }
+let catalogRenderVersion=0;
 function renderCatalog() {
+  const renderVersion=++catalogRenderVersion;
   const term=state.search.toLowerCase();
   const families=getCatalogFamilies().filter(family=>{
     const matchesCat=state.category==="Todos"||family.category===state.category;
@@ -308,10 +310,32 @@ function renderCatalog() {
     return matchesCat&&(!term||haystack.includes(term));
   });
   const productCount=families.reduce((sum,family)=>sum+family.items.length,0);
+  const grid=$("#product-grid");
   $("#catalog-status").textContent=productCount
-    ? productCount+" presentaciones disponibles en "+families.length+" familias. Selecciona la marca y el tamaño antes de agregar."
+    ? productCount+" presentaciones disponibles en "+families.length+" familias. Mostrando productos progresivamente."
     : "No encontramos productos con esa búsqueda.";
-  $("#product-grid").innerHTML=families.map(renderFamilyCard).join("");
+  grid.replaceChildren();
+  if(!families.length)return;
+  const batchSize=36;
+  let offset=0;
+  const appendBatch=()=>{
+    if(renderVersion!==catalogRenderVersion)return;
+    const fragment=document.createDocumentFragment();
+    const end=Math.min(offset+batchSize,families.length);
+    for(;offset<end;offset++){
+      const template=document.createElement("template");
+      template.innerHTML=renderFamilyCard(families[offset]).trim();
+      if(template.content.firstElementChild)fragment.append(template.content.firstElementChild);
+    }
+    grid.append(fragment);
+    if(offset<families.length){
+      if("requestIdleCallback" in window)requestIdleCallback(appendBatch,{timeout:120});
+      else setTimeout(appendBatch,0);
+    }else{
+      $("#catalog-status").textContent=productCount+" presentaciones disponibles en "+families.length+" familias.";
+    }
+  };
+  appendBatch();
 }
 function getFamilyByKey(key) {
   return getCatalogFamilies().find(family=>family.key===key)||null;
@@ -535,6 +559,5 @@ loadCatalog().catch(error=>{
   const status=$("#catalog-status");
   if(status)status.textContent="No se pudo cargar el catálogo: "+(error?.message||"error desconocido")+". Revisa que el servidor esté iniciado y vuelve a cargar la página.";
 });
-setInterval(()=>{
-  if(document.visibilityState==="visible") loadCatalog().catch(()=>{});
-},5000);
+// El catálogo se carga al entrar. Evitamos descargar y reconstruir miles de productos cada cinco segundos.
+
