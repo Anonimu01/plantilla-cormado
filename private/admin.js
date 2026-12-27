@@ -331,14 +331,13 @@ async function renderProducts(target) {
       <div class="field full"><label>Modalidades de venta</label><small class="inline-note">La modalidad por unidad permite vender 1, 2, 5 o las piezas que el cliente quiera. Registra la existencia en la misma unidad: huevos individuales, sobres, potes, botellas, etc. La venta por importe calcula el peso usando el precio por libra.</small><div class="check-row">
         <label><input type="checkbox" name="mode" value="lb" ${selectedModes.includes("lb")?"checked":""}> Por libra</label>
         <label><input type="checkbox" name="mode" value="detail" ${selectedModes.includes("detail")?"checked":""}> Porción / fracción de peso</label>
-        <label><input type="checkbox" name="mode" value="amount" ${selectedModes.includes("amount")?"checked":""}> Por importe RD$ (calcula el peso)</label>
+        <label><input type="checkbox" name="mode" value="amount" ${selectedModes.includes("amount")?"checked":""}> Al detalle: el cliente elige cuánto gastar (calcula el peso)</label>
         <label><input type="checkbox" name="mode" value="unit" ${selectedModes.includes("unit")?"checked":""}> Por unidad al detalle (pieza, sobre, pote, botella, paquete o caja)</label>
       </div></div>
       ${priceInput("price_lb","Precio por libra (RD$)",p?.price_lb||0)}
       ${priceInput("price_detail","Precio al detalle (RD$)",p?.price_detail||0)}
       ${priceInput("price_unit","Precio por unidad (RD$)",p?.price_unit||0)}
       <div class="field"><label>Importe mínimo al detalle (RD$)</label><input name="amount_min" type="number" min="0.01" step="0.01" value="${esc(p?.amount_min??10)}"></div>
-      <div class="field"><label>Incremento permitido (RD$)</label><input name="amount_increment" type="number" min="0.01" step="0.01" value="${esc(p?.amount_increment??5)}"></div>
       <div class="field"><label>Unidad base para calcular</label><select name="amount_base_unit"><option value="lb" ${(p?.amount_base_unit||"lb")==="lb"?"selected":""}>Libra</option></select></div>
       <small class="inline-note">El cliente indica cuánto dinero desea gastar; el sistema calcula el peso con el precio por libra y descuenta ese peso del inventario.</small>
       ${priceInput("cost_lb","Costo de compra por libra (RD$)",p?.cost_lb||0)}
@@ -395,7 +394,7 @@ async function saveProduct(event) {
       modes,price_lb:fd.get("price_lb"),price_detail:fd.get("price_detail"),price_unit:fd.get("price_unit"),
       cost_price:0,cost_lb:fd.get("cost_lb"),cost_detail:fd.get("cost_detail"),cost_unit:fd.get("cost_unit"),
       detail_label:fd.get("detail_label"),unit_label:fd.get("unit_label"),amount_min:fd.get("amount_min"),
-      amount_increment:fd.get("amount_increment"),amount_base_unit:fd.get("amount_base_unit"),
+      amount_base_unit:fd.get("amount_base_unit"),
       stock:fd.get("stock"),low_stock:fd.get("low_stock"),offer_price:fd.get("offer_price"),
       offer_start:fd.get("offer_start")||null,offer_end:fd.get("offer_end")||null,active:fd.get("active")==="true"
     };
