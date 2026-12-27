@@ -920,7 +920,7 @@
     "catalog_key": "colmado-0034",
     "sku": "COL-0034",
     "name": "Fideos para sopa paquete",
-    "category": "Abarrotes y Granos",
+    "category": "Sopas, Caldos y Sazones",
     "description": "Granos y productos secos de despensa.",
     "modes": [
       "unit"
@@ -1413,7 +1413,7 @@
     "catalog_key": "colmado-0052",
     "sku": "COL-0052",
     "name": "Sardinas Líder en salsa de tomate 15 oz",
-    "category": "Enlatados y Conservas",
+    "category": "Salsas y Condimentos",
     "description": "Conserva, salsa o aderezo empacado.",
     "modes": [
       "unit"
@@ -1437,7 +1437,7 @@
     "catalog_key": "colmado-0053",
     "sku": "COL-0053",
     "name": "Sardinas en aceite 15 oz",
-    "category": "Enlatados y Conservas",
+    "category": "Aceites y Grasas",
     "description": "Conserva, salsa o aderezo empacado.",
     "modes": [
       "unit"
@@ -1479,7 +1479,7 @@
     "catalog_key": "colmado-0055",
     "sku": "COL-0055",
     "name": "Atún en aceite lata",
-    "category": "Enlatados y Conservas",
+    "category": "Aceites y Grasas",
     "description": "Conserva, salsa o aderezo empacado.",
     "modes": [
       "unit"
@@ -1752,7 +1752,7 @@
     "catalog_key": "colmado-0068",
     "sku": "COL-0068",
     "name": "Salsa de tomate lata",
-    "category": "Enlatados y Conservas",
+    "category": "Salsas y Condimentos",
     "description": "Conserva, salsa o aderezo empacado.",
     "modes": [
       "unit"
@@ -1857,7 +1857,7 @@
     "catalog_key": "colmado-0073",
     "sku": "COL-0073",
     "name": "Sopa de pollo en lata",
-    "category": "Enlatados y Conservas",
+    "category": "Sopas, Caldos y Sazones",
     "description": "Conserva, salsa o aderezo empacado.",
     "modes": [
       "unit"
@@ -1878,7 +1878,7 @@
     "catalog_key": "colmado-0074",
     "sku": "COL-0074",
     "name": "Sopa de tomate en lata",
-    "category": "Enlatados y Conservas",
+    "category": "Sopas, Caldos y Sazones",
     "description": "Conserva, salsa o aderezo empacado.",
     "modes": [
       "unit"
@@ -1941,7 +1941,7 @@
     "catalog_key": "colmado-0077",
     "sku": "COL-0077",
     "name": "Pepinillos en vinagre frasco",
-    "category": "Enlatados y Conservas",
+    "category": "Salsas y Condimentos",
     "description": "Conserva, salsa o aderezo empacado.",
     "modes": [
       "unit"
@@ -2004,7 +2004,7 @@
     "catalog_key": "colmado-0080",
     "sku": "COL-0080",
     "name": "Mayonesa Baldom frasco",
-    "category": "Enlatados y Conservas",
+    "category": "Salsas y Condimentos",
     "description": "Conserva, salsa o aderezo empacado.",
     "modes": [
       "unit"
@@ -2028,7 +2028,7 @@
     "catalog_key": "colmado-0081",
     "sku": "COL-0081",
     "name": "Mayonesa clásica frasco",
-    "category": "Enlatados y Conservas",
+    "category": "Salsas y Condimentos",
     "description": "Conserva, salsa o aderezo empacado.",
     "modes": [
       "unit"
@@ -2049,7 +2049,7 @@
     "catalog_key": "colmado-0082",
     "sku": "COL-0082",
     "name": "Ketchup frasco",
-    "category": "Enlatados y Conservas",
+    "category": "Salsas y Condimentos",
     "description": "Conserva, salsa o aderezo empacado.",
     "modes": [
       "unit"
@@ -2070,7 +2070,7 @@
     "catalog_key": "colmado-0083",
     "sku": "COL-0083",
     "name": "Mostaza frasco",
-    "category": "Enlatados y Conservas",
+    "category": "Salsas y Condimentos",
     "description": "Conserva, salsa o aderezo empacado.",
     "modes": [
       "unit"
@@ -2091,7 +2091,7 @@
     "catalog_key": "colmado-0084",
     "sku": "COL-0084",
     "name": "Salsa picante frasco",
-    "category": "Enlatados y Conservas",
+    "category": "Salsas y Condimentos",
     "description": "Conserva, salsa o aderezo empacado.",
     "modes": [
       "unit"
@@ -2112,7 +2112,7 @@
     "catalog_key": "colmado-0085",
     "sku": "COL-0085",
     "name": "Salsa inglesa botella",
-    "category": "Enlatados y Conservas",
+    "category": "Salsas y Condimentos",
     "description": "Conserva, salsa o aderezo empacado.",
     "modes": [
       "unit"
@@ -2133,7 +2133,7 @@
     "catalog_key": "colmado-0086",
     "sku": "COL-0086",
     "name": "Salsa de soya botella",
-    "category": "Enlatados y Conservas",
+    "category": "Salsas y Condimentos",
     "description": "Conserva, salsa o aderezo empacado.",
     "modes": [
       "unit"
@@ -2154,7 +2154,7 @@
     "catalog_key": "colmado-0087",
     "sku": "COL-0087",
     "name": "Vinagre blanco botella",
-    "category": "Enlatados y Conservas",
+    "category": "Salsas y Condimentos",
     "description": "Conserva, salsa o aderezo empacado.",
     "modes": [
       "unit"
@@ -2175,7 +2175,7 @@
     "catalog_key": "colmado-0088",
     "sku": "COL-0088",
     "name": "Vinagre de manzana botella",
-    "category": "Enlatados y Conservas",
+    "category": "Salsas y Condimentos",
     "description": "Conserva, salsa o aderezo empacado.",
     "modes": [
       "unit"
@@ -4958,7 +4958,7 @@
     "catalog_key": "colmado-0174",
     "sku": "COL-0174",
     "name": "Leche Rica UHT entera 1 litro",
-    "category": "Lácteos y Huevos",
+    "category": "Leches",
     "description": "Lácteo refrigerado o empacado; conservar según la etiqueta.",
     "modes": [
       "unit"
@@ -4982,7 +4982,7 @@
     "catalog_key": "colmado-0175",
     "sku": "COL-0175",
     "name": "Leche Rica UHT semidescremada 1 litro",
-    "category": "Lácteos y Huevos",
+    "category": "Leches",
     "description": "Lácteo refrigerado o empacado; conservar según la etiqueta.",
     "modes": [
       "unit"
@@ -5006,7 +5006,7 @@
     "catalog_key": "colmado-0176",
     "sku": "COL-0176",
     "name": "Leche Rica UHT descremada 1 litro",
-    "category": "Lácteos y Huevos",
+    "category": "Leches",
     "description": "Lácteo refrigerado o empacado; conservar según la etiqueta.",
     "modes": [
       "unit"
@@ -5027,7 +5027,7 @@
     "catalog_key": "colmado-0177",
     "sku": "COL-0177",
     "name": "Leche evaporada lata pequeña",
-    "category": "Lácteos y Huevos",
+    "category": "Leches",
     "description": "Lácteo refrigerado o empacado; conservar según la etiqueta.",
     "modes": [
       "unit"
@@ -5048,7 +5048,7 @@
     "catalog_key": "colmado-0178",
     "sku": "COL-0178",
     "name": "Leche evaporada lata grande",
-    "category": "Lácteos y Huevos",
+    "category": "Leches",
     "description": "Lácteo refrigerado o empacado; conservar según la etiqueta.",
     "modes": [
       "unit"
@@ -5069,7 +5069,7 @@
     "catalog_key": "colmado-0179",
     "sku": "COL-0179",
     "name": "Leche en polvo Milex bolsa",
-    "category": "Lácteos y Huevos",
+    "category": "Leches",
     "description": "Lácteo refrigerado o empacado; conservar según la etiqueta.",
     "modes": [
       "unit"
@@ -5093,7 +5093,7 @@
     "catalog_key": "colmado-0180",
     "sku": "COL-0180",
     "name": "Leche en polvo Milex lata",
-    "category": "Lácteos y Huevos",
+    "category": "Leches",
     "description": "Lácteo refrigerado o empacado; conservar según la etiqueta.",
     "modes": [
       "unit"
@@ -5114,7 +5114,7 @@
     "catalog_key": "colmado-0181",
     "sku": "COL-0181",
     "name": "Leche en polvo Nido lata",
-    "category": "Lácteos y Huevos",
+    "category": "Leches",
     "description": "Lácteo refrigerado o empacado; conservar según la etiqueta.",
     "modes": [
       "unit"
@@ -5138,7 +5138,7 @@
     "catalog_key": "colmado-0182",
     "sku": "COL-0182",
     "name": "Leche en polvo Nido bolsa",
-    "category": "Lácteos y Huevos",
+    "category": "Leches",
     "description": "Lácteo refrigerado o empacado; conservar según la etiqueta.",
     "modes": [
       "unit"
@@ -5390,7 +5390,7 @@
     "catalog_key": "colmado-0194",
     "sku": "COL-0194",
     "name": "Crema de leche caja",
-    "category": "Lácteos y Huevos",
+    "category": "Leches",
     "description": "Lácteo refrigerado o empacado; conservar según la etiqueta.",
     "modes": [
       "unit"
@@ -5432,7 +5432,7 @@
     "catalog_key": "colmado-0196",
     "sku": "COL-0196",
     "name": "Leche chocolatada cajita",
-    "category": "Lácteos y Huevos",
+    "category": "Leches",
     "description": "Lácteo refrigerado o empacado; conservar según la etiqueta.",
     "modes": [
       "unit"
@@ -5453,7 +5453,7 @@
     "catalog_key": "colmado-0197",
     "sku": "COL-0197",
     "name": "Leche condensada lata",
-    "category": "Lácteos y Huevos",
+    "category": "Leches",
     "description": "Lácteo refrigerado o empacado; conservar según la etiqueta.",
     "modes": [
       "unit"
@@ -7388,7 +7388,7 @@
     "catalog_key": "colmado-0286",
     "sku": "COL-0286",
     "name": "Chocolate de leche listo para beber cajita",
-    "category": "Bebidas y Refrescos",
+    "category": "Leches",
     "description": "Bebida empacada; tamaño y presentación indicados en el nombre.",
     "modes": [
       "unit"
@@ -11236,7 +11236,7 @@
     "catalog_key": "colmado-0465",
     "sku": "COL-0465",
     "name": "Café Santo Domingo molido 8 oz",
-    "category": "Abarrotes y Granos",
+    "category": "Café, Cocoa e Infusiones",
     "description": "Productos de despensa, café, aceites, condimentos y sazones.",
     "modes": [
       "unit"
@@ -11260,7 +11260,7 @@
     "catalog_key": "colmado-0466",
     "sku": "COL-0466",
     "name": "Café Santo Domingo molido 1 lb",
-    "category": "Abarrotes y Granos",
+    "category": "Café, Cocoa e Infusiones",
     "description": "Productos de despensa, café, aceites, condimentos y sazones.",
     "modes": [
       "unit"
@@ -11284,7 +11284,7 @@
     "catalog_key": "colmado-0467",
     "sku": "COL-0467",
     "name": "Café Santo Domingo descafeinado paquete",
-    "category": "Abarrotes y Granos",
+    "category": "Café, Cocoa e Infusiones",
     "description": "Productos de despensa, café, aceites, condimentos y sazones.",
     "modes": [
       "unit"
@@ -11305,7 +11305,7 @@
     "catalog_key": "colmado-0468",
     "sku": "COL-0468",
     "name": "Café Santo Domingo instantáneo frasco",
-    "category": "Abarrotes y Granos",
+    "category": "Café, Cocoa e Infusiones",
     "description": "Productos de despensa, café, aceites, condimentos y sazones.",
     "modes": [
       "unit"
@@ -11326,7 +11326,7 @@
     "catalog_key": "colmado-0469",
     "sku": "COL-0469",
     "name": "Café Pilón molido 400 g",
-    "category": "Abarrotes y Granos",
+    "category": "Café, Cocoa e Infusiones",
     "description": "Productos de despensa, café, aceites, condimentos y sazones.",
     "modes": [
       "unit"
@@ -11347,7 +11347,7 @@
     "catalog_key": "colmado-0470",
     "sku": "COL-0470",
     "name": "Café Pilón molido 1 lb",
-    "category": "Abarrotes y Granos",
+    "category": "Café, Cocoa e Infusiones",
     "description": "Productos de despensa, café, aceites, condimentos y sazones.",
     "modes": [
       "unit"
@@ -11368,7 +11368,7 @@
     "catalog_key": "colmado-0471",
     "sku": "COL-0471",
     "name": "Café instantáneo frasco pequeño",
-    "category": "Abarrotes y Granos",
+    "category": "Café, Cocoa e Infusiones",
     "description": "Productos de despensa, café, aceites, condimentos y sazones.",
     "modes": [
       "unit"
@@ -11389,7 +11389,7 @@
     "catalog_key": "colmado-0472",
     "sku": "COL-0472",
     "name": "Café instantáneo frasco grande",
-    "category": "Abarrotes y Granos",
+    "category": "Café, Cocoa e Infusiones",
     "description": "Productos de despensa, café, aceites, condimentos y sazones.",
     "modes": [
       "unit"
@@ -11452,7 +11452,7 @@
     "catalog_key": "colmado-0475",
     "sku": "COL-0475",
     "name": "Cocoa en polvo paquete",
-    "category": "Abarrotes y Granos",
+    "category": "Café, Cocoa e Infusiones",
     "description": "Productos de despensa, café, aceites, condimentos y sazones.",
     "modes": [
       "unit"
@@ -11473,7 +11473,7 @@
     "catalog_key": "colmado-0476",
     "sku": "COL-0476",
     "name": "Aceite Crisol de soya 64 oz",
-    "category": "Abarrotes y Granos",
+    "category": "Aceites y Grasas",
     "description": "Productos de despensa, café, aceites, condimentos y sazones.",
     "modes": [
       "unit"
@@ -11497,7 +11497,7 @@
     "catalog_key": "colmado-0477",
     "sku": "COL-0477",
     "name": "Aceite Crisol de soya 32 oz",
-    "category": "Abarrotes y Granos",
+    "category": "Aceites y Grasas",
     "description": "Productos de despensa, café, aceites, condimentos y sazones.",
     "modes": [
       "unit"
@@ -11521,7 +11521,7 @@
     "catalog_key": "colmado-0478",
     "sku": "COL-0478",
     "name": "Aceite Crisol de maíz 32 oz",
-    "category": "Abarrotes y Granos",
+    "category": "Aceites y Grasas",
     "description": "Productos de despensa, café, aceites, condimentos y sazones.",
     "modes": [
       "unit"
@@ -11542,7 +11542,7 @@
     "catalog_key": "colmado-0479",
     "sku": "COL-0479",
     "name": "Aceite vegetal botella 1 litro",
-    "category": "Abarrotes y Granos",
+    "category": "Aceites y Grasas",
     "description": "Productos de despensa, café, aceites, condimentos y sazones.",
     "modes": [
       "unit"
@@ -11563,7 +11563,7 @@
     "catalog_key": "colmado-0480",
     "sku": "COL-0480",
     "name": "Aceite vegetal botella 64 oz",
-    "category": "Abarrotes y Granos",
+    "category": "Aceites y Grasas",
     "description": "Productos de despensa, café, aceites, condimentos y sazones.",
     "modes": [
       "unit"
@@ -11584,7 +11584,7 @@
     "catalog_key": "colmado-0481",
     "sku": "COL-0481",
     "name": "Aceite de oliva botella 250 ml",
-    "category": "Abarrotes y Granos",
+    "category": "Aceites y Grasas",
     "description": "Productos de despensa, café, aceites, condimentos y sazones.",
     "modes": [
       "unit"
@@ -11605,7 +11605,7 @@
     "catalog_key": "colmado-0482",
     "sku": "COL-0482",
     "name": "Aceite de oliva botella 500 ml",
-    "category": "Abarrotes y Granos",
+    "category": "Aceites y Grasas",
     "description": "Productos de despensa, café, aceites, condimentos y sazones.",
     "modes": [
       "unit"
@@ -11626,7 +11626,7 @@
     "catalog_key": "colmado-0483",
     "sku": "COL-0483",
     "name": "Aceite de canola botella 32 oz",
-    "category": "Abarrotes y Granos",
+    "category": "Aceites y Grasas",
     "description": "Productos de despensa, café, aceites, condimentos y sazones.",
     "modes": [
       "unit"
@@ -11647,7 +11647,7 @@
     "catalog_key": "colmado-0484",
     "sku": "COL-0484",
     "name": "Aceite de girasol botella 32 oz",
-    "category": "Abarrotes y Granos",
+    "category": "Aceites y Grasas",
     "description": "Productos de despensa, café, aceites, condimentos y sazones.",
     "modes": [
       "unit"
@@ -11710,7 +11710,7 @@
     "catalog_key": "colmado-0487",
     "sku": "COL-0487",
     "name": "Caldo Doña Gallina pollo 12 unidades",
-    "category": "Abarrotes y Granos",
+    "category": "Sopas, Caldos y Sazones",
     "description": "Productos de despensa, café, aceites, condimentos y sazones.",
     "modes": [
       "unit"
@@ -11731,7 +11731,7 @@
     "catalog_key": "colmado-0488",
     "sku": "COL-0488",
     "name": "Caldo Doña Gallina res 12 unidades",
-    "category": "Abarrotes y Granos",
+    "category": "Sopas, Caldos y Sazones",
     "description": "Productos de despensa, café, aceites, condimentos y sazones.",
     "modes": [
       "unit"
@@ -11752,7 +11752,7 @@
     "catalog_key": "colmado-0489",
     "sku": "COL-0489",
     "name": "Caldo Maggi pollo caja",
-    "category": "Abarrotes y Granos",
+    "category": "Sopas, Caldos y Sazones",
     "description": "Productos de despensa, café, aceites, condimentos y sazones.",
     "modes": [
       "unit"
@@ -11773,7 +11773,7 @@
     "catalog_key": "colmado-0490",
     "sku": "COL-0490",
     "name": "Caldo Maggi res caja",
-    "category": "Abarrotes y Granos",
+    "category": "Sopas, Caldos y Sazones",
     "description": "Productos de despensa, café, aceites, condimentos y sazones.",
     "modes": [
       "unit"
@@ -11794,7 +11794,7 @@
     "catalog_key": "colmado-0491",
     "sku": "COL-0491",
     "name": "Sazón completo en polvo sobre",
-    "category": "Abarrotes y Granos",
+    "category": "Sopas, Caldos y Sazones",
     "description": "Productos de despensa, café, aceites, condimentos y sazones.",
     "modes": [
       "unit"
@@ -11815,7 +11815,7 @@
     "catalog_key": "colmado-0492",
     "sku": "COL-0492",
     "name": "Sazón líquido botella",
-    "category": "Abarrotes y Granos",
+    "category": "Sopas, Caldos y Sazones",
     "description": "Productos de despensa, café, aceites, condimentos y sazones.",
     "modes": [
       "unit"
@@ -11983,7 +11983,7 @@
     "catalog_key": "colmado-0500",
     "sku": "COL-0500",
     "name": "Ajo en polvo sobre",
-    "category": "Abarrotes y Granos",
+    "category": "Salsas y Condimentos",
     "description": "Productos de despensa, café, aceites, condimentos y sazones.",
     "modes": [
       "unit"
@@ -12004,7 +12004,7 @@
     "catalog_key": "colmado-0501",
     "sku": "COL-0501",
     "name": "Cebolla en polvo sobre",
-    "category": "Abarrotes y Granos",
+    "category": "Salsas y Condimentos",
     "description": "Productos de despensa, café, aceites, condimentos y sazones.",
     "modes": [
       "unit"
@@ -12088,7 +12088,7 @@
     "catalog_key": "colmado-0505",
     "sku": "COL-0505",
     "name": "Sazón con achiote sobre",
-    "category": "Abarrotes y Granos",
+    "category": "Sopas, Caldos y Sazones",
     "description": "Productos de despensa, café, aceites, condimentos y sazones.",
     "modes": [
       "unit"
@@ -12109,7 +12109,7 @@
     "catalog_key": "colmado-0506",
     "sku": "COL-0506",
     "name": "Caldo de verduras cubitos caja",
-    "category": "Abarrotes y Granos",
+    "category": "Sopas, Caldos y Sazones",
     "description": "Productos de despensa, café, aceites, condimentos y sazones.",
     "modes": [
       "unit"
@@ -12130,7 +12130,7 @@
     "catalog_key": "colmado-0507",
     "sku": "COL-0507",
     "name": "Sopa instantánea de pollo sobre",
-    "category": "Abarrotes y Granos",
+    "category": "Sopas, Caldos y Sazones",
     "description": "Productos de despensa, café, aceites, condimentos y sazones.",
     "modes": [
       "unit"
@@ -12151,7 +12151,7 @@
     "catalog_key": "colmado-0508",
     "sku": "COL-0508",
     "name": "Sopa instantánea de camarón sobre",
-    "category": "Abarrotes y Granos",
+    "category": "Sopas, Caldos y Sazones",
     "description": "Productos de despensa, café, aceites, condimentos y sazones.",
     "modes": [
       "unit"
@@ -12172,7 +12172,7 @@
     "catalog_key": "colmado-0509",
     "sku": "COL-0509",
     "name": "Vinagre balsámico botella",
-    "category": "Abarrotes y Granos",
+    "category": "Salsas y Condimentos",
     "description": "Productos de despensa, café, aceites, condimentos y sazones.",
     "modes": [
       "unit"
@@ -12256,7 +12256,7 @@
     "catalog_key": "colmado-0513",
     "sku": "COL-0513",
     "name": "Leche de coco lata",
-    "category": "Abarrotes y Granos",
+    "category": "Leches",
     "description": "Productos de despensa, café, aceites, condimentos y sazones.",
     "modes": [
       "unit"
@@ -12382,7 +12382,7 @@
     "catalog_key": "colmado-0519",
     "sku": "COL-0519",
     "name": "Café molido a granel",
-    "category": "Abarrotes y Granos",
+    "category": "Café, Cocoa e Infusiones",
     "description": "Producto seco vendido al peso.",
     "modes": [
       "lb",
@@ -12518,7 +12518,7 @@
     "catalog_key": "colmado-0524",
     "sku": "COL-0524",
     "name": "Atún Calvo en aceite paquete 3 latas",
-    "category": "Enlatados y Conservas",
+    "category": "Aceites y Grasas",
     "description": "Enlatados y conservas en diferentes presentaciones.",
     "modes": [
       "unit"
@@ -12560,7 +12560,7 @@
     "catalog_key": "colmado-0526",
     "sku": "COL-0526",
     "name": "Atún Paco Fish en aceite lata",
-    "category": "Enlatados y Conservas",
+    "category": "Aceites y Grasas",
     "description": "Enlatados y conservas en diferentes presentaciones.",
     "modes": [
       "unit"
@@ -12749,7 +12749,7 @@
     "catalog_key": "colmado-0535",
     "sku": "COL-0535",
     "name": "Salsa de pizza frasco",
-    "category": "Enlatados y Conservas",
+    "category": "Salsas y Condimentos",
     "description": "Enlatados y conservas en diferentes presentaciones.",
     "modes": [
       "unit"
@@ -12770,7 +12770,7 @@
     "catalog_key": "colmado-0536",
     "sku": "COL-0536",
     "name": "Salsa para pasta frasco",
-    "category": "Enlatados y Conservas",
+    "category": "Salsas y Condimentos",
     "description": "Enlatados y conservas en diferentes presentaciones.",
     "modes": [
       "unit"
@@ -12917,7 +12917,7 @@
     "catalog_key": "colmado-0545",
     "sku": "COL-0545",
     "name": "Salsa tártara frasco",
-    "category": "Enlatados y Conservas",
+    "category": "Salsas y Condimentos",
     "description": "Enlatados y conservas en diferentes presentaciones.",
     "modes": [
       "unit"
@@ -13781,7 +13781,7 @@
     "catalog_key": "colmado-0586",
     "sku": "COL-0586",
     "name": "Leche de almendras caja 1 litro",
-    "category": "Bebidas y Refrescos",
+    "category": "Leches",
     "description": "Bebidas en distintas marcas y tamaños.",
     "modes": [
       "unit"
@@ -15570,7 +15570,7 @@
     "catalog_key": "colmado-0663",
     "sku": "COL-0663",
     "name": "Sardinas Líder en salsa de tomate 215 g",
-    "category": "Enlatados y Conservas",
+    "category": "Salsas y Condimentos",
     "description": "Lata de sardinas Líder en salsa de tomate, presentación 215 g.",
     "modes": [
       "unit"
@@ -15972,7 +15972,7 @@
     "catalog_key": "colmado-0680",
     "sku": "COL-0680",
     "name": "Leche evaporada Carnation Clavel 13 oz",
-    "category": "Lácteos y Huevos",
+    "category": "Leches",
     "description": "Leche evaporada Carnation Clavel, lata de 13 onzas.",
     "modes": [
       "unit"
@@ -16236,7 +16236,7 @@
     "catalog_key": "colmado-0691",
     "sku": "COL-0691",
     "name": "Sardinas Paco Fish en salsa de tomate 425 g",
-    "category": "Enlatados y Conservas",
+    "category": "Salsas y Condimentos",
     "description": "Sardinas Paco Fish en salsa de tomate, lata de 425 gramos.",
     "modes": [
       "unit"
@@ -16260,7 +16260,7 @@
     "catalog_key": "colmado-0692",
     "sku": "COL-0692",
     "name": "Sardinas Paco Fish en salsa picante 425 g",
-    "category": "Enlatados y Conservas",
+    "category": "Salsas y Condimentos",
     "description": "Sardinas Paco Fish en salsa de tomate picante, lata de 425 gramos.",
     "modes": [
       "unit"
@@ -16356,7 +16356,7 @@
     "catalog_key": "colmado-0696",
     "sku": "COL-0696",
     "name": "Leche Rica La Vaquita entera 1 litro",
-    "category": "Lácteos y Huevos",
+    "category": "Leches",
     "description": "Leche Rica La Vaquita entera, cartón de un litro.",
     "modes": [
       "unit"
@@ -16644,7 +16644,7 @@
     "catalog_key": "colmado-0708",
     "sku": "COL-0708",
     "name": "Salsa condimentada La Famosa lata 227 g",
-    "category": "Enlatados y Conservas",
+    "category": "Salsas y Condimentos",
     "description": "Salsa condimentada La Famosa, lata de 227 gramos (8 onzas).",
     "modes": [
       "unit"
@@ -16716,7 +16716,7 @@
     "catalog_key": "colmado-0711",
     "sku": "COL-0711",
     "name": "Ketchup Baldom squeeze 15 oz",
-    "category": "Enlatados y Conservas",
+    "category": "Salsas y Condimentos",
     "description": "Ketchup de tomate Baldom en botella squeeze de 15 onzas (430 g).",
     "modes": [
       "unit"
@@ -16788,7 +16788,7 @@
     "catalog_key": "colmado-0714",
     "sku": "COL-0714",
     "name": "Leche Rica La Vaquita 2% 1 litro",
-    "category": "Lácteos y Huevos",
+    "category": "Leches",
     "description": "Leche Rica La Vaquita con 2% de grasa, cartón de un litro.",
     "modes": [
       "unit"
@@ -16812,7 +16812,7 @@
     "catalog_key": "colmado-0715",
     "sku": "COL-0715",
     "name": "Leche evaporada Rica cartón 250 ml",
-    "category": "Lácteos y Huevos",
+    "category": "Leches",
     "description": "Leche evaporada Rica enriquecida con vitaminas A y D, cartón de 250 ml.",
     "modes": [
       "unit"
@@ -19381,7 +19381,7 @@
     "catalog_key": "colmado-0868",
     "sku": "COL-0868",
     "name": "Cocoa en polvo a granel",
-    "category": "Abarrotes y Granos",
+    "category": "Café, Cocoa e Infusiones",
     "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
     "image_url": "",
     "family_key": "colmado-0868",
@@ -19492,7 +19492,7 @@
     "catalog_key": "colmado-0874",
     "sku": "COL-0874",
     "name": "Aceite de cocinar a granel",
-    "category": "Abarrotes y Granos",
+    "category": "Aceites y Grasas",
     "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
     "image_url": "",
     "family_key": "colmado-0874",
@@ -19509,7 +19509,7 @@
     "catalog_key": "colmado-0875",
     "sku": "COL-0875",
     "name": "Mayonesa sobre individual",
-    "category": "Enlatados y Conservas",
+    "category": "Salsas y Condimentos",
     "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
     "image_url": "",
     "family_key": "colmado-0875",
@@ -19526,7 +19526,7 @@
     "catalog_key": "colmado-0876",
     "sku": "COL-0876",
     "name": "Ketchup sobre individual",
-    "category": "Enlatados y Conservas",
+    "category": "Salsas y Condimentos",
     "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
     "image_url": "",
     "family_key": "colmado-0876",
@@ -19543,7 +19543,7 @@
     "catalog_key": "colmado-0877",
     "sku": "COL-0877",
     "name": "Mostaza sobre individual",
-    "category": "Enlatados y Conservas",
+    "category": "Salsas y Condimentos",
     "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
     "image_url": "",
     "family_key": "colmado-0877",
@@ -19560,7 +19560,7 @@
     "catalog_key": "colmado-0878",
     "sku": "COL-0878",
     "name": "Salsa picante sobre individual",
-    "category": "Enlatados y Conservas",
+    "category": "Salsas y Condimentos",
     "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
     "image_url": "",
     "family_key": "colmado-0878",
@@ -19577,7 +19577,7 @@
     "catalog_key": "colmado-0879",
     "sku": "COL-0879",
     "name": "Sazón líquido sobre individual",
-    "category": "Enlatados y Conservas",
+    "category": "Sopas, Caldos y Sazones",
     "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
     "image_url": "",
     "family_key": "colmado-0879",
@@ -19594,7 +19594,7 @@
     "catalog_key": "colmado-0880",
     "sku": "COL-0880",
     "name": "Caldo de pollo cubito",
-    "category": "Enlatados y Conservas",
+    "category": "Sopas, Caldos y Sazones",
     "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
     "image_url": "",
     "family_key": "colmado-0880",
@@ -19611,7 +19611,7 @@
     "catalog_key": "colmado-0881",
     "sku": "COL-0881",
     "name": "Caldo de res cubito",
-    "category": "Enlatados y Conservas",
+    "category": "Sopas, Caldos y Sazones",
     "description": "Artículo habitual de colmado dominicano. Configura precio y existencia reales en administración.",
     "image_url": "",
     "family_key": "colmado-0881",
@@ -19917,7 +19917,7 @@
     "catalog_key": "colmado-0899",
     "sku": "COL-0899",
     "name": "Café instantáneo individual en sobre",
-    "category": "Abarrotes y Granos",
+    "category": "Café, Cocoa e Infusiones",
     "description": "Presentación individual habitual en colmados y supermercados dominicanos. Configura precio y existencia reales en administración.",
     "image_url": "",
     "family_key": "colmado-0899",
@@ -19934,7 +19934,7 @@
     "catalog_key": "colmado-0900",
     "sku": "COL-0900",
     "name": "Café 3 en 1 en sobre",
-    "category": "Abarrotes y Granos",
+    "category": "Café, Cocoa e Infusiones",
     "description": "Presentación individual habitual en colmados y supermercados dominicanos. Configura precio y existencia reales en administración.",
     "image_url": "",
     "family_key": "colmado-0900",
@@ -19951,7 +19951,7 @@
     "catalog_key": "colmado-0901",
     "sku": "COL-0901",
     "name": "Café con leche en sobre",
-    "category": "Abarrotes y Granos",
+    "category": "Leches",
     "description": "Presentación individual habitual en colmados y supermercados dominicanos. Configura precio y existencia reales en administración.",
     "image_url": "",
     "family_key": "colmado-0901",
@@ -19968,7 +19968,7 @@
     "catalog_key": "colmado-0902",
     "sku": "COL-0902",
     "name": "Sopa instantánea de res en sobre",
-    "category": "Abarrotes y Granos",
+    "category": "Sopas, Caldos y Sazones",
     "description": "Presentación individual habitual en colmados y supermercados dominicanos. Configura precio y existencia reales en administración.",
     "image_url": "",
     "family_key": "colmado-0902",
@@ -19985,7 +19985,7 @@
     "catalog_key": "colmado-0903",
     "sku": "COL-0903",
     "name": "Sopa instantánea de pollo picante en sobre",
-    "category": "Abarrotes y Granos",
+    "category": "Sopas, Caldos y Sazones",
     "description": "Presentación individual habitual en colmados y supermercados dominicanos. Configura precio y existencia reales en administración.",
     "image_url": "",
     "family_key": "colmado-0903",
@@ -20002,7 +20002,7 @@
     "catalog_key": "colmado-0904",
     "sku": "COL-0904",
     "name": "Sopa instantánea de camarón en vaso",
-    "category": "Abarrotes y Granos",
+    "category": "Sopas, Caldos y Sazones",
     "description": "Presentación individual habitual en colmados y supermercados dominicanos. Configura precio y existencia reales en administración.",
     "image_url": "",
     "family_key": "colmado-0904",
@@ -20019,7 +20019,7 @@
     "catalog_key": "colmado-0905",
     "sku": "COL-0905",
     "name": "Sopa instantánea de pollo en vaso",
-    "category": "Abarrotes y Granos",
+    "category": "Sopas, Caldos y Sazones",
     "description": "Presentación individual habitual en colmados y supermercados dominicanos. Configura precio y existencia reales en administración.",
     "image_url": "",
     "family_key": "colmado-0905",
@@ -20036,7 +20036,7 @@
     "catalog_key": "colmado-0906",
     "sku": "COL-0906",
     "name": "Sopa instantánea de res en vaso",
-    "category": "Abarrotes y Granos",
+    "category": "Sopas, Caldos y Sazones",
     "description": "Presentación individual habitual en colmados y supermercados dominicanos. Configura precio y existencia reales en administración.",
     "image_url": "",
     "family_key": "colmado-0906",
@@ -20053,7 +20053,7 @@
     "catalog_key": "colmado-0907",
     "sku": "COL-0907",
     "name": "Sopa instantánea de cerdo en vaso",
-    "category": "Abarrotes y Granos",
+    "category": "Sopas, Caldos y Sazones",
     "description": "Presentación individual habitual en colmados y supermercados dominicanos. Configura precio y existencia reales en administración.",
     "image_url": "",
     "family_key": "colmado-0907",
@@ -20070,7 +20070,7 @@
     "catalog_key": "colmado-0908",
     "sku": "COL-0908",
     "name": "Sopa instantánea de vegetales en vaso",
-    "category": "Abarrotes y Granos",
+    "category": "Sopas, Caldos y Sazones",
     "description": "Presentación individual habitual en colmados y supermercados dominicanos. Configura precio y existencia reales en administración.",
     "image_url": "",
     "family_key": "colmado-0908",
@@ -20087,7 +20087,7 @@
     "catalog_key": "colmado-0909",
     "sku": "COL-0909",
     "name": "Sopa instantánea de queso en vaso",
-    "category": "Abarrotes y Granos",
+    "category": "Sopas, Caldos y Sazones",
     "description": "Presentación individual habitual en colmados y supermercados dominicanos. Configura precio y existencia reales en administración.",
     "image_url": "",
     "family_key": "colmado-0909",
@@ -20104,7 +20104,7 @@
     "catalog_key": "colmado-0910",
     "sku": "COL-0910",
     "name": "Sopa instantánea picante en vaso",
-    "category": "Abarrotes y Granos",
+    "category": "Sopas, Caldos y Sazones",
     "description": "Presentación individual habitual en colmados y supermercados dominicanos. Configura precio y existencia reales en administración.",
     "image_url": "",
     "family_key": "colmado-0910",
@@ -20121,7 +20121,7 @@
     "catalog_key": "colmado-0911",
     "sku": "COL-0911",
     "name": "Sopa instantánea sabor chuleta en sobre",
-    "category": "Abarrotes y Granos",
+    "category": "Sopas, Caldos y Sazones",
     "description": "Presentación individual habitual en colmados y supermercados dominicanos. Configura precio y existencia reales en administración.",
     "image_url": "",
     "family_key": "colmado-0911",
@@ -20138,7 +20138,7 @@
     "catalog_key": "colmado-0912",
     "sku": "COL-0912",
     "name": "Sopa instantánea sabor hongos en sobre",
-    "category": "Abarrotes y Granos",
+    "category": "Sopas, Caldos y Sazones",
     "description": "Presentación individual habitual en colmados y supermercados dominicanos. Configura precio y existencia reales en administración.",
     "image_url": "",
     "family_key": "colmado-0912",
@@ -20155,7 +20155,7 @@
     "catalog_key": "colmado-0913",
     "sku": "COL-0913",
     "name": "Sopa instantánea sabor costilla ahumada en sobre",
-    "category": "Abarrotes y Granos",
+    "category": "Sopas, Caldos y Sazones",
     "description": "Presentación individual habitual en colmados y supermercados dominicanos. Configura precio y existencia reales en administración.",
     "image_url": "",
     "family_key": "colmado-0913",
@@ -20172,7 +20172,7 @@
     "catalog_key": "colmado-0914",
     "sku": "COL-0914",
     "name": "Sopa instantánea de gallina con fideos en sobre",
-    "category": "Abarrotes y Granos",
+    "category": "Sopas, Caldos y Sazones",
     "description": "Presentación individual habitual en colmados y supermercados dominicanos. Configura precio y existencia reales en administración.",
     "image_url": "",
     "family_key": "colmado-0914",
@@ -20189,7 +20189,7 @@
     "catalog_key": "colmado-0915",
     "sku": "COL-0915",
     "name": "Sopa instantánea de vegetales en sobre",
-    "category": "Abarrotes y Granos",
+    "category": "Sopas, Caldos y Sazones",
     "description": "Presentación individual habitual en colmados y supermercados dominicanos. Configura precio y existencia reales en administración.",
     "image_url": "",
     "family_key": "colmado-0915",
@@ -20206,7 +20206,7 @@
     "catalog_key": "colmado-0916",
     "sku": "COL-0916",
     "name": "Sopa instantánea de cerdo en sobre",
-    "category": "Abarrotes y Granos",
+    "category": "Sopas, Caldos y Sazones",
     "description": "Presentación individual habitual en colmados y supermercados dominicanos. Configura precio y existencia reales en administración.",
     "image_url": "",
     "family_key": "colmado-0916",
@@ -20223,7 +20223,7 @@
     "catalog_key": "colmado-0917",
     "sku": "COL-0917",
     "name": "Sopa instantánea de res en vaso grande",
-    "category": "Abarrotes y Granos",
+    "category": "Sopas, Caldos y Sazones",
     "description": "Presentación individual habitual en colmados y supermercados dominicanos. Configura precio y existencia reales en administración.",
     "image_url": "",
     "family_key": "colmado-0917",
@@ -20240,7 +20240,7 @@
     "catalog_key": "colmado-0918",
     "sku": "COL-0918",
     "name": "Sopa instantánea de pollo en vaso grande",
-    "category": "Abarrotes y Granos",
+    "category": "Sopas, Caldos y Sazones",
     "description": "Presentación individual habitual en colmados y supermercados dominicanos. Configura precio y existencia reales en administración.",
     "image_url": "",
     "family_key": "colmado-0918",
@@ -20563,7 +20563,7 @@
     "catalog_key": "colmado-0937",
     "sku": "COL-0937",
     "name": "Atún desmenuzado en aceite lata",
-    "category": "Enlatados y Conservas",
+    "category": "Aceites y Grasas",
     "description": "Producto de venta habitual en colmados y comercios dominicanos. Configura precio y existencia reales en administración.",
     "image_url": "",
     "family_key": "colmado-0937",
@@ -20597,7 +20597,7 @@
     "catalog_key": "colmado-0939",
     "sku": "COL-0939",
     "name": "Arenque ahumado en salsa de tomate lata",
-    "category": "Enlatados y Conservas",
+    "category": "Salsas y Condimentos",
     "description": "Producto de venta habitual en colmados y comercios dominicanos. Configura precio y existencia reales en administración.",
     "image_url": "",
     "family_key": "colmado-0939",
@@ -20614,7 +20614,7 @@
     "catalog_key": "colmado-0940",
     "sku": "COL-0940",
     "name": "Arenque ahumado en salsa de mostaza lata",
-    "category": "Enlatados y Conservas",
+    "category": "Salsas y Condimentos",
     "description": "Producto de venta habitual en colmados y comercios dominicanos. Configura precio y existencia reales en administración.",
     "image_url": "",
     "family_key": "colmado-0940",
@@ -20767,7 +20767,7 @@
     "catalog_key": "colmado-0949",
     "sku": "COL-0949",
     "name": "Leche condensada lata pequeña",
-    "category": "Lácteos y Huevos",
+    "category": "Leches",
     "description": "Producto de venta habitual en colmados y comercios dominicanos. Configura precio y existencia reales en administración.",
     "image_url": "",
     "family_key": "colmado-0949",
@@ -20852,7 +20852,7 @@
     "catalog_key": "colmado-0954",
     "sku": "COL-0954",
     "name": "Sardinas en salsa de tomate lata",
-    "category": "Enlatados y Conservas",
+    "category": "Salsas y Condimentos",
     "description": "Producto de venta habitual en colmados y comercios dominicanos. Configura precio y existencia reales en administración.",
     "image_url": "",
     "family_key": "colmado-0954",
@@ -20916,5 +20916,37 @@
     "amount_min": 10,
     "amount_increment": 5,
     "amount_base_unit": "lb"
+  },
+  {
+    "catalog_key": "colmado-0957",
+    "sku": "COL-0957",
+    "name": "Sazón Ranchero Completo líquido individual",
+    "category": "Sopas, Caldos y Sazones",
+    "description": "Sazón líquido en presentación individual para venta por unidad.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Sobre",
+    "low_stock": 5,
+    "family_key": "sazon-ranchero-liquido",
+    "family_name": "Sazón Ranchero Completo",
+    "variant_label": "Presentación individual"
+  },
+  {
+    "catalog_key": "colmado-0958",
+    "sku": "COL-0958",
+    "name": "Sopita Gustosita individual",
+    "category": "Sopas, Caldos y Sazones",
+    "description": "Sopita individual para venta por unidad.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Sobre",
+    "low_stock": 5,
+    "family_key": "sopita-gustosita",
+    "family_name": "Sopita Gustosita",
+    "variant_label": "Unidad individual"
   }
 ]
