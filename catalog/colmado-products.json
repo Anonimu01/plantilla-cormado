@@ -22097,5 +22097,1145 @@
     "family_name": "Aceite Linda en sobre",
     "variant_label": "Caja 60 sobres",
     "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1017",
+    "sku": "COL-1017",
+    "name": "Sazón en polvo Ricompleto Doña Gallina 180 g",
+    "category": "Sopas, Caldos y Sazones",
+    "description": "Presentación comercial identificada en catálogos de supermercados o fabricantes dominicanos. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Envase (180 g)",
+    "low_stock": 5,
+    "family_key": "sazon-ricompleto-dona-gallina",
+    "family_name": "Sazón en polvo Ricompleto Doña Gallina",
+    "variant_label": "Envase 180 g",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1018",
+    "sku": "COL-1018",
+    "name": "Sazón en polvo Ricompleto Doña Gallina 280 g",
+    "category": "Sopas, Caldos y Sazones",
+    "description": "Presentación comercial identificada en catálogos de supermercados o fabricantes dominicanos. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Envase (280 g)",
+    "low_stock": 5,
+    "family_key": "sazon-ricompleto-dona-gallina",
+    "family_name": "Sazón en polvo Ricompleto Doña Gallina",
+    "variant_label": "Envase 280 g",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1019",
+    "sku": "COL-1019",
+    "name": "Sazón Maggi Completo 280 g",
+    "category": "Sopas, Caldos y Sazones",
+    "description": "Presentación comercial identificada en catálogos de supermercados o fabricantes dominicanos. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Envase (280 g)",
+    "low_stock": 5,
+    "family_key": "sazon-maggi-completo",
+    "family_name": "Sazón Maggi Completo",
+    "variant_label": "Envase 280 g",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1020",
+    "sku": "COL-1020",
+    "name": "Sazonador Naturísimo Maggi 260 g",
+    "category": "Sopas, Caldos y Sazones",
+    "description": "Presentación comercial identificada en catálogos de supermercados o fabricantes dominicanos. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Envase (260 g)",
+    "low_stock": 5,
+    "family_key": "naturisimo-maggi",
+    "family_name": "Sazonador Naturísimo Maggi",
+    "variant_label": "Envase 260 g",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1021",
+    "sku": "COL-1021",
+    "name": "Sazón Goya con azafrán 1.41 oz",
+    "category": "Sopas, Caldos y Sazones",
+    "description": "Presentación comercial identificada en catálogos de supermercados o fabricantes dominicanos. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Sobre (1.41 oz)",
+    "low_stock": 5,
+    "family_key": "sazon-goya-azafran",
+    "family_name": "Sazón Goya con azafrán",
+    "variant_label": "Sobre 1.41 oz",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1022",
+    "sku": "COL-1022",
+    "name": "Sazón Goya culantro y achiote 1.41 oz",
+    "category": "Sopas, Caldos y Sazones",
+    "description": "Presentación comercial identificada en catálogos de supermercados o fabricantes dominicanos. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Sobre (1.41 oz)",
+    "low_stock": 5,
+    "family_key": "sazon-goya-culantro-achiote",
+    "family_name": "Sazón Goya culantro y achiote",
+    "variant_label": "Sobre 1.41 oz",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1023",
+    "sku": "COL-1023",
+    "name": "Sazón líquido Constanza verdura 14 oz",
+    "category": "Sopas, Caldos y Sazones",
+    "description": "Presentación comercial identificada en catálogos de supermercados o fabricantes dominicanos. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella (14 oz)",
+    "low_stock": 5,
+    "family_key": "sazon-liquido-constanza-verdura",
+    "family_name": "Sazón líquido Constanza verdura",
+    "variant_label": "Botella 14 oz",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1024",
+    "sku": "COL-1024",
+    "name": "Sazón completo en polvo Wala 8 oz",
+    "category": "Sopas, Caldos y Sazones",
+    "description": "Presentación comercial identificada en catálogos de supermercados o fabricantes dominicanos. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Envase (8 oz)",
+    "low_stock": 5,
+    "family_key": "sazon-wala-completo",
+    "family_name": "Sazón completo Wala",
+    "variant_label": "Envase 8 oz",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1025",
+    "sku": "COL-1025",
+    "name": "Sazón líquido Wala 14 oz",
+    "category": "Sopas, Caldos y Sazones",
+    "description": "Presentación comercial identificada en catálogos de supermercados o fabricantes dominicanos. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella (14 oz)",
+    "low_stock": 5,
+    "family_key": "sazon-liquido-wala",
+    "family_name": "Sazón líquido Wala",
+    "variant_label": "Botella 14 oz",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1026",
+    "sku": "COL-1026",
+    "name": "Sazón Ranchero líquido 29.5 oz",
+    "category": "Sopas, Caldos y Sazones",
+    "description": "Presentación comercial identificada en catálogos de supermercados o fabricantes dominicanos. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella (29.5 oz)",
+    "low_stock": 5,
+    "family_key": "sazon-ranchero-liquido",
+    "family_name": "Sazón Ranchero líquido",
+    "variant_label": "Botella 29.5 oz",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1027",
+    "sku": "COL-1027",
+    "name": "Sazón Ranchero líquido 120 oz",
+    "category": "Sopas, Caldos y Sazones",
+    "description": "Presentación comercial identificada en catálogos de supermercados o fabricantes dominicanos. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Envase (120 oz)",
+    "low_stock": 5,
+    "family_key": "sazon-ranchero-liquido",
+    "family_name": "Sazón Ranchero líquido",
+    "variant_label": "Envase 120 oz",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1028",
+    "sku": "COL-1028",
+    "name": "Sazón con tomate Ricompleto paquete 6 unidades",
+    "category": "Sopas, Caldos y Sazones",
+    "description": "Presentación comercial identificada en catálogos de supermercados o fabricantes dominicanos. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Paquete (6 unidades)",
+    "low_stock": 5,
+    "family_key": "sazon-tomate-ricompleto",
+    "family_name": "Sazón con tomate Ricompleto",
+    "variant_label": "Paquete 6 unidades",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1029",
+    "sku": "COL-1029",
+    "name": "Sazón Criollo sin pimienta Baldom 9.6 oz",
+    "category": "Sopas, Caldos y Sazones",
+    "description": "Presentación comercial identificada en catálogos de supermercados o fabricantes dominicanos. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Envase (9.6 oz)",
+    "low_stock": 5,
+    "family_key": "sazon-criollo-baldom",
+    "family_name": "Sazón Criollo Baldom sin pimienta",
+    "variant_label": "Envase 9.6 oz",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1030",
+    "sku": "COL-1030",
+    "name": "Sazón sabor pollo Constanza 227 g",
+    "category": "Sopas, Caldos y Sazones",
+    "description": "Presentación comercial identificada en catálogos de supermercados o fabricantes dominicanos. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Envase (227 g)",
+    "low_stock": 5,
+    "family_key": "sazon-pollo-constanza",
+    "family_name": "Sazón sabor pollo Constanza",
+    "variant_label": "Envase 227 g",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1031",
+    "sku": "COL-1031",
+    "name": "Adobo con limón y pimienta Goya 8 oz",
+    "category": "Salsas y Condimentos",
+    "description": "Presentación comercial identificada en catálogos de supermercados o fabricantes dominicanos. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Envase (8 oz)",
+    "low_stock": 5,
+    "family_key": "adobo-goya-limon-pimienta",
+    "family_name": "Adobo Goya limón y pimienta",
+    "variant_label": "Envase 8 oz",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1032",
+    "sku": "COL-1032",
+    "name": "Adobo con pimienta Goya 8 oz",
+    "category": "Salsas y Condimentos",
+    "description": "Presentación comercial identificada en catálogos de supermercados o fabricantes dominicanos. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Envase (8 oz)",
+    "low_stock": 5,
+    "family_key": "adobo-goya-pimienta",
+    "family_name": "Adobo Goya con pimienta",
+    "variant_label": "Envase 8 oz",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1033",
+    "sku": "COL-1033",
+    "name": "Orégano en sobre Wala 45 g",
+    "category": "Salsas y Condimentos",
+    "description": "Presentación comercial identificada en catálogos de supermercados o fabricantes dominicanos. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Sobre (45 g)",
+    "low_stock": 5,
+    "family_key": "oregano-wala",
+    "family_name": "Orégano Wala",
+    "variant_label": "Sobre 45 g",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1034",
+    "sku": "COL-1034",
+    "name": "Orégano molido Wala 90 g",
+    "category": "Salsas y Condimentos",
+    "description": "Presentación comercial identificada en catálogos de supermercados o fabricantes dominicanos. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Envase (90 g)",
+    "low_stock": 5,
+    "family_key": "oregano-wala",
+    "family_name": "Orégano Wala",
+    "variant_label": "Envase 90 g",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1035",
+    "sku": "COL-1035",
+    "name": "Orégano molido Oriente 190 g",
+    "category": "Salsas y Condimentos",
+    "description": "Presentación comercial identificada en catálogos de supermercados o fabricantes dominicanos. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Envase (190 g)",
+    "low_stock": 5,
+    "family_key": "oregano-oriente",
+    "family_name": "Orégano molido Oriente",
+    "variant_label": "Envase 190 g",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1036",
+    "sku": "COL-1036",
+    "name": "Pimienta negra molida Wala 75 g",
+    "category": "Salsas y Condimentos",
+    "description": "Presentación comercial identificada en catálogos de supermercados o fabricantes dominicanos. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Envase (75 g)",
+    "low_stock": 5,
+    "family_key": "pimienta-negra-wala",
+    "family_name": "Pimienta negra molida Wala",
+    "variant_label": "Envase 75 g",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1037",
+    "sku": "COL-1037",
+    "name": "Canela entera Wala 60 g",
+    "category": "Salsas y Condimentos",
+    "description": "Presentación comercial identificada en catálogos de supermercados o fabricantes dominicanos. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Sobre (60 g)",
+    "low_stock": 5,
+    "family_key": "canela-entera-wala",
+    "family_name": "Canela entera Wala",
+    "variant_label": "Sobre 60 g",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1038",
+    "sku": "COL-1038",
+    "name": "Canela molida Wala 65 g",
+    "category": "Salsas y Condimentos",
+    "description": "Presentación comercial identificada en catálogos de supermercados o fabricantes dominicanos. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Sobre (65 g)",
+    "low_stock": 5,
+    "family_key": "canela-molida-wala",
+    "family_name": "Canela molida Wala",
+    "variant_label": "Sobre 65 g",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1039",
+    "sku": "COL-1039",
+    "name": "Clavo dulce entero Oriente 70 g",
+    "category": "Salsas y Condimentos",
+    "description": "Presentación comercial identificada en catálogos de supermercados o fabricantes dominicanos. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Frasco (70 g)",
+    "low_stock": 5,
+    "family_key": "clavo-dulce-oriente",
+    "family_name": "Clavo dulce Oriente",
+    "variant_label": "Frasco 70 g",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1040",
+    "sku": "COL-1040",
+    "name": "Anís dulce Wala 38 g",
+    "category": "Salsas y Condimentos",
+    "description": "Presentación comercial identificada en catálogos de supermercados o fabricantes dominicanos. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Sobre (38 g)",
+    "low_stock": 5,
+    "family_key": "anis-dulce-wala",
+    "family_name": "Anís dulce Wala",
+    "variant_label": "Sobre 38 g",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1041",
+    "sku": "COL-1041",
+    "name": "Anís dulce Oriente 38 g",
+    "category": "Salsas y Condimentos",
+    "description": "Presentación comercial identificada en catálogos de supermercados o fabricantes dominicanos. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Sobre (38 g)",
+    "low_stock": 5,
+    "family_key": "anis-dulce-oriente",
+    "family_name": "Anís dulce Oriente",
+    "variant_label": "Sobre 38 g",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1042",
+    "sku": "COL-1042",
+    "name": "Anís dulce Oriente 70 g",
+    "category": "Salsas y Condimentos",
+    "description": "Presentación comercial identificada en catálogos de supermercados o fabricantes dominicanos. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Frasco (70 g)",
+    "low_stock": 5,
+    "family_key": "anis-dulce-oriente",
+    "family_name": "Anís dulce Oriente",
+    "variant_label": "Frasco 70 g",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1043",
+    "sku": "COL-1043",
+    "name": "Anís dulce Oriente 450 g",
+    "category": "Salsas y Condimentos",
+    "description": "Presentación comercial identificada en catálogos de supermercados o fabricantes dominicanos. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Frasco (450 g)",
+    "low_stock": 5,
+    "family_key": "anis-dulce-oriente",
+    "family_name": "Anís dulce Oriente",
+    "variant_label": "Frasco 450 g",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1044",
+    "sku": "COL-1044",
+    "name": "Anís estrella Oriente 15 g",
+    "category": "Salsas y Condimentos",
+    "description": "Presentación comercial identificada en catálogos de supermercados o fabricantes dominicanos. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Sobre (15 g)",
+    "low_stock": 5,
+    "family_key": "anis-estrella-oriente",
+    "family_name": "Anís estrella Oriente",
+    "variant_label": "Sobre 15 g",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1045",
+    "sku": "COL-1045",
+    "name": "Anís estrella Oriente 200 g",
+    "category": "Salsas y Condimentos",
+    "description": "Presentación comercial identificada en catálogos de supermercados o fabricantes dominicanos. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Frasco (200 g)",
+    "low_stock": 5,
+    "family_key": "anis-estrella-oriente",
+    "family_name": "Anís estrella Oriente",
+    "variant_label": "Frasco 200 g",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1046",
+    "sku": "COL-1046",
+    "name": "Nuez moscada molida Oriente 28.5 g",
+    "category": "Salsas y Condimentos",
+    "description": "Presentación comercial identificada en catálogos de supermercados o fabricantes dominicanos. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Sobre (28.5 g)",
+    "low_stock": 5,
+    "family_key": "nuez-moscada-oriente",
+    "family_name": "Nuez moscada Oriente",
+    "variant_label": "Sobre 28.5 g",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1047",
+    "sku": "COL-1047",
+    "name": "Malagueta entera Oriente 30 g",
+    "category": "Salsas y Condimentos",
+    "description": "Presentación comercial identificada en catálogos de supermercados o fabricantes dominicanos. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Sobre (30 g)",
+    "low_stock": 5,
+    "family_key": "malagueta-oriente",
+    "family_name": "Malagueta Oriente",
+    "variant_label": "Sobre 30 g",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1048",
+    "sku": "COL-1048",
+    "name": "Malagueta molida Oriente 85 g",
+    "category": "Salsas y Condimentos",
+    "description": "Presentación comercial identificada en catálogos de supermercados o fabricantes dominicanos. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Frasco (85 g)",
+    "low_stock": 5,
+    "family_key": "malagueta-oriente",
+    "family_name": "Malagueta Oriente",
+    "variant_label": "Frasco 85 g",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1049",
+    "sku": "COL-1049",
+    "name": "Ajo en pasta Constanza 4.5 oz",
+    "category": "Salsas y Condimentos",
+    "description": "Presentación comercial identificada en catálogos de supermercados o fabricantes dominicanos. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Envase (4.5 oz)",
+    "low_stock": 5,
+    "family_key": "ajo-pasta-constanza",
+    "family_name": "Ajo en pasta Constanza",
+    "variant_label": "Envase 4.5 oz",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1050",
+    "sku": "COL-1050",
+    "name": "Romero Carmencita 25 g",
+    "category": "Salsas y Condimentos",
+    "description": "Presentación comercial identificada en catálogos de supermercados o fabricantes dominicanos. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Frasco (25 g)",
+    "low_stock": 5,
+    "family_key": "romero-carmencita",
+    "family_name": "Romero Carmencita",
+    "variant_label": "Frasco 25 g",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1051",
+    "sku": "COL-1051",
+    "name": "Jengibre molido Carmencita 37 g",
+    "category": "Salsas y Condimentos",
+    "description": "Presentación comercial identificada en catálogos de supermercados o fabricantes dominicanos. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Frasco (37 g)",
+    "low_stock": 5,
+    "family_key": "jengibre-molido-carmencita",
+    "family_name": "Jengibre molido Carmencita",
+    "variant_label": "Frasco 37 g",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1052",
+    "sku": "COL-1052",
+    "name": "Curry Badia 2 oz",
+    "category": "Salsas y Condimentos",
+    "description": "Presentación comercial identificada en catálogos de supermercados o fabricantes dominicanos. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Frasco (2 oz)",
+    "low_stock": 5,
+    "family_key": "curry-badia",
+    "family_name": "Curry Badia",
+    "variant_label": "Frasco 2 oz",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1053",
+    "sku": "COL-1053",
+    "name": "Tomillo Badia 0.5 oz",
+    "category": "Salsas y Condimentos",
+    "description": "Presentación comercial identificada en catálogos de supermercados o fabricantes dominicanos. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Sobre (0.5 oz)",
+    "low_stock": 5,
+    "family_key": "tomillo-badia",
+    "family_name": "Tomillo Badia",
+    "variant_label": "Sobre 0.5 oz",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1054",
+    "sku": "COL-1054",
+    "name": "Perejil Oriente 8 g",
+    "category": "Salsas y Condimentos",
+    "description": "Presentación comercial identificada en catálogos de supermercados o fabricantes dominicanos. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Sobre (8 g)",
+    "low_stock": 5,
+    "family_key": "perejil-oriente",
+    "family_name": "Perejil Oriente",
+    "variant_label": "Sobre 8 g",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1055",
+    "sku": "COL-1055",
+    "name": "Cilantro molido Badia 1.75 oz",
+    "category": "Salsas y Condimentos",
+    "description": "Presentación comercial identificada en catálogos de supermercados o fabricantes dominicanos. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Frasco (1.75 oz)",
+    "low_stock": 5,
+    "family_key": "cilantro-molido-badia",
+    "family_name": "Cilantro molido Badia",
+    "variant_label": "Frasco 1.75 oz",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1056",
+    "sku": "COL-1056",
+    "name": "Té de jengibre y jamaica Líder 20 sobres",
+    "category": "Café, Cocoa e Infusiones",
+    "description": "Presentación comercial identificada en catálogos de supermercados o fabricantes dominicanos. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Caja (20 sobres)",
+    "low_stock": 5,
+    "family_key": "te-lider-jengibre-jamaica",
+    "family_name": "Té Líder jengibre y jamaica",
+    "variant_label": "Caja 20 sobres",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1057",
+    "sku": "COL-1057",
+    "name": "Té de rosa de jamaica Líder 20 sobres",
+    "category": "Café, Cocoa e Infusiones",
+    "description": "Presentación comercial identificada en catálogos de supermercados o fabricantes dominicanos. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Caja (20 sobres)",
+    "low_stock": 5,
+    "family_key": "te-lider-rosa-jamaica",
+    "family_name": "Té Líder rosa de jamaica",
+    "variant_label": "Caja 20 sobres",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1058",
+    "sku": "COL-1058",
+    "name": "Té de canela Líder 25 sobres",
+    "category": "Café, Cocoa e Infusiones",
+    "description": "Presentación comercial identificada en catálogos de supermercados o fabricantes dominicanos. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Caja (25 sobres)",
+    "low_stock": 5,
+    "family_key": "te-lider-canela",
+    "family_name": "Té Líder de canela",
+    "variant_label": "Caja 25 sobres",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1059",
+    "sku": "COL-1059",
+    "name": "Té de tilo Líder 25 sobres",
+    "category": "Café, Cocoa e Infusiones",
+    "description": "Presentación comercial identificada en catálogos de supermercados o fabricantes dominicanos. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Caja (25 sobres)",
+    "low_stock": 5,
+    "family_key": "te-lider-tilo",
+    "family_name": "Té Líder de tilo",
+    "variant_label": "Caja 25 sobres",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1060",
+    "sku": "COL-1060",
+    "name": "Té de jengibre, limón y rooibos Líder 20 sobres",
+    "category": "Café, Cocoa e Infusiones",
+    "description": "Presentación comercial identificada en catálogos de supermercados o fabricantes dominicanos. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Caja (20 sobres)",
+    "low_stock": 5,
+    "family_key": "te-lider-jengibre-limon-rooibos",
+    "family_name": "Té Líder jengibre, limón y rooibos",
+    "variant_label": "Caja 20 sobres",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1061",
+    "sku": "COL-1061",
+    "name": "Té de jengibre y cúrcuma Líder 20 sobres",
+    "category": "Café, Cocoa e Infusiones",
+    "description": "Presentación comercial identificada en catálogos de supermercados o fabricantes dominicanos. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Caja (20 sobres)",
+    "low_stock": 5,
+    "family_key": "te-lider-jengibre-curcuma",
+    "family_name": "Té Líder jengibre y cúrcuma",
+    "variant_label": "Caja 20 sobres",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1062",
+    "sku": "COL-1062",
+    "name": "Infusión herbal Colite Líder 25 sobres",
+    "category": "Café, Cocoa e Infusiones",
+    "description": "Presentación comercial identificada en catálogos de supermercados o fabricantes dominicanos. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Caja (25 sobres)",
+    "low_stock": 5,
+    "family_key": "infusion-colite-lider",
+    "family_name": "Infusión herbal Colite Líder",
+    "variant_label": "Caja 25 sobres",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1063",
+    "sku": "COL-1063",
+    "name": "Infusión Tranquite Líder 20 sobres",
+    "category": "Café, Cocoa e Infusiones",
+    "description": "Presentación comercial identificada en catálogos de supermercados o fabricantes dominicanos. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Caja (20 sobres)",
+    "low_stock": 5,
+    "family_key": "infusion-tranquite-lider",
+    "family_name": "Infusión Tranquite Líder",
+    "variant_label": "Caja 20 sobres",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1064",
+    "sku": "COL-1064",
+    "name": "Infusión Dormite Líder 25 sobres",
+    "category": "Café, Cocoa e Infusiones",
+    "description": "Presentación comercial identificada en catálogos de supermercados o fabricantes dominicanos. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Caja (25 sobres)",
+    "low_stock": 5,
+    "family_key": "infusion-dormite-lider",
+    "family_name": "Infusión Dormite Líder",
+    "variant_label": "Caja 25 sobres",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1065",
+    "sku": "COL-1065",
+    "name": "Flor de manzanilla Oriente 10 g",
+    "category": "Café, Cocoa e Infusiones",
+    "description": "Presentación comercial identificada en catálogos de supermercados o fabricantes dominicanos. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Sobre (10 g)",
+    "low_stock": 5,
+    "family_key": "manzanilla-oriente",
+    "family_name": "Flor de manzanilla Oriente",
+    "variant_label": "Sobre 10 g",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1066",
+    "sku": "COL-1066",
+    "name": "Flor de manzanilla Oriente 120 g",
+    "category": "Café, Cocoa e Infusiones",
+    "description": "Presentación comercial identificada en catálogos de supermercados o fabricantes dominicanos. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Frasco (120 g)",
+    "low_stock": 5,
+    "family_key": "manzanilla-oriente",
+    "family_name": "Flor de manzanilla Oriente",
+    "variant_label": "Frasco 120 g",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1067",
+    "sku": "COL-1067",
+    "name": "Flor de tilo Oriente 12 g",
+    "category": "Café, Cocoa e Infusiones",
+    "description": "Presentación comercial identificada en catálogos de supermercados o fabricantes dominicanos. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Sobre (12 g)",
+    "low_stock": 5,
+    "family_key": "tilo-oriente",
+    "family_name": "Flor de tilo Oriente",
+    "variant_label": "Sobre 12 g",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1068",
+    "sku": "COL-1068",
+    "name": "Flor de tilo Oriente 140 g",
+    "category": "Café, Cocoa e Infusiones",
+    "description": "Presentación comercial identificada en catálogos de supermercados o fabricantes dominicanos. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Frasco (140 g)",
+    "low_stock": 5,
+    "family_key": "tilo-oriente",
+    "family_name": "Flor de tilo Oriente",
+    "variant_label": "Frasco 140 g",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1069",
+    "sku": "COL-1069",
+    "name": "Hoja de limoncillo Oriente 12 g",
+    "category": "Café, Cocoa e Infusiones",
+    "description": "Presentación comercial identificada en catálogos de supermercados o fabricantes dominicanos. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Sobre (12 g)",
+    "low_stock": 5,
+    "family_key": "limoncillo-oriente",
+    "family_name": "Hoja de limoncillo Oriente",
+    "variant_label": "Sobre 12 g",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1070",
+    "sku": "COL-1070",
+    "name": "Alhucema Oriente 12 g",
+    "category": "Café, Cocoa e Infusiones",
+    "description": "Presentación comercial identificada en catálogos de supermercados o fabricantes dominicanos. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Sobre (12 g)",
+    "low_stock": 5,
+    "family_key": "alhucema-oriente",
+    "family_name": "Alhucema Oriente",
+    "variant_label": "Sobre 12 g",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1071",
+    "sku": "COL-1071",
+    "name": "Hoja de sen Oriente 12 g",
+    "category": "Café, Cocoa e Infusiones",
+    "description": "Presentación comercial identificada en catálogos de supermercados o fabricantes dominicanos. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Sobre (12 g)",
+    "low_stock": 5,
+    "family_key": "hoja-sen-oriente",
+    "family_name": "Hoja de sen Oriente",
+    "variant_label": "Sobre 12 g",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1072",
+    "sku": "COL-1072",
+    "name": "Hoja de ozúa Oriente 12 g",
+    "category": "Café, Cocoa e Infusiones",
+    "description": "Presentación comercial identificada en catálogos de supermercados o fabricantes dominicanos. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Sobre (12 g)",
+    "low_stock": 5,
+    "family_key": "hoja-ozua-oriente",
+    "family_name": "Hoja de ozúa Oriente",
+    "variant_label": "Sobre 12 g",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1073",
+    "sku": "COL-1073",
+    "name": "Linaza molida Oriente 100 g",
+    "category": "Salsas y Condimentos",
+    "description": "Presentación comercial identificada en catálogos de supermercados o fabricantes dominicanos. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Sobre (100 g)",
+    "low_stock": 5,
+    "family_key": "linaza-molida-oriente",
+    "family_name": "Linaza molida Oriente",
+    "variant_label": "Sobre 100 g",
+    "migration_add_to_existing": true
   }
 ]
