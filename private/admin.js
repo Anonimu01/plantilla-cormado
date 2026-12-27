@@ -272,9 +272,12 @@ async function renderDashboard(target) {
   const stockAlert=(data.lowStockProducts||[]).length
     ?`<div class="panel-card stock-alert-panel"><div class="panel-heading"><div><h3>Inventario que necesita atención</h3><p>Actualiza las existencias antes de que se agoten.</p></div><span class="status-pill warning">${data.lowStock} avisos</span></div><div class="low-stock-list">${lowRows}</div></div>`
     :`<div class="panel-card stock-clear-panel"><strong>Inventario al día</strong><p>No hay productos por debajo de su nivel de alerta.</p></div>`;
-  target.innerHTML=pageIntro("Resumen del negocio","Indicadores y actividad de hoy.")+
-    `<div class="stats-grid">${stat("Ventas de hoy",fmt(data.salesToday),"▤","Facturación interna y pedidos entregados")}${stat("Facturas de mostrador",data.invoicesToday,"▧","Ventas registradas en caja")}${stat("Pedidos abiertos",data.openOrders,"⌁","Pedidos pendientes de completar")}${stat("Pedidos WhatsApp pendientes",data.pendingOrders,"◷","Esperando preparación")}${stat("Productos bajos de stock",data.lowStock,"▥","Requieren reposición")}${stat("Ganancia estimada",data.costsConfigured?fmt(data.estimatedProfitToday):"Configurar costos","↗",data.costsConfigured?"Ventas menos costo por modalidad":"Completa costos por modalidad en Productos")}</div>
+  target.innerHTML=pageIntro("Resumen del negocio","Ventas separadas por día y actividad del colmado.")+
+    `<div class="stats-grid">${stat("Ventas de hoy",fmt(data.salesToday),"▤","Facturas y pedidos entregados de hoy")}${stat("Ventas de ayer",fmt(data.salesYesterday),"◷","Cierre del día anterior")}${stat("Facturas de hoy",data.invoicesToday,"▧","Ventas registradas en caja")}${stat("Facturas de ayer",data.invoicesYesterday,"▧","Facturas del día anterior")}${stat("Pedidos abiertos",data.openOrders,"⌁","Pendientes de completar")}${stat("Productos bajos de stock",data.lowStock,"▥","Requieren reposición")}${stat("Ganancia estimada",data.costsConfigured?fmt(data.estimatedProfitToday):"Configurar costos","↗",data.costsConfigured?"Ventas menos costo por modalidad":"Completa costos por modalidad en Productos")}</div>
     ${stockAlert}
+    <div class="panel-card"><div class="panel-heading"><h3>Ventas de hoy y ayer</h3><button class="mini-button" data-admin-view="caja">Ver historial por fecha</button></div>
+    ${(data.recentSales||[]).length?`<div class="data-table-wrap"><table><thead><tr><th>Tipo</th><th>Venta</th><th>Cliente</th><th>Total</th><th>Pago</th><th>Fecha</th></tr></thead><tbody>${data.recentSales.map(v=>`<tr><td>${esc(v.source)}</td><td class="table-title">#${v.id}</td><td>${esc(v.customer_name)}</td><td><strong>${fmt(v.total)}</strong></td><td>${esc(v.payment_method)}</td><td>${dateTime(v.created_at)}</td></tr>`).join("")}</tbody></table></div>`:'<div class="empty-state">Todavía no hay ventas registradas hoy ni ayer.</div>'}
+    <div class="inline-note">Las ventas se conservan en el historial; las de ayer quedan separadas del resumen de hoy y se pueden consultar por fecha en Caja.</div></div>
     <div class="panel-card"><div class="panel-heading"><h3>Pedidos recientes</h3><button class="mini-button" data-admin-view="pedidos">Ver todos</button></div>
     ${data.recentOrders.length?`<div class="data-table-wrap"><table><thead><tr><th>Pedido</th><th>Cliente</th><th>Total</th><th>Estado</th><th>Fecha</th></tr></thead><tbody>${data.recentOrders.map(o=>`<tr><td class="table-title">#${o.id}</td><td>${esc(o.customer_name)}</td><td>${fmt(o.total)}</td><td>${statusPill(o.status)}</td><td>${dateTime(o.created_at)}</td></tr>`).join("")}</tbody></table></div>`:'<div class="empty-state">Todavía no hay pedidos registrados.</div>'}
     <div class="inline-note">Los pedidos de la página reservan existencias al registrarse; si se cancelan, el inventario se devuelve automáticamente. La ganancia estimada requiere configurar los costos de compra.</div></div>`;
@@ -588,13 +591,14 @@ async function submitEmployee(event) {
   }catch(error){toast(error.message,true);}
 }
 async function submitClosing(event) {
-  event.preventDefault();const fd=new FormData(event.currentTarget);
+  event.preventDefault();const form=event.currentTarget,button=form.querySelector('button[type="submit"]'),original=button?.textContent,fd=new FormData(form);
+  if(button){button.disabled=true;button.textContent="Calculando y guardando cuadre…";}
   try {
     const result=await post("/api/admin/closings",{date:fd.get("date"),cashDeclared:fd.get("cashDeclared")});
-    const c=result.closing;
-    toast("Cuadre guardado. Diferencia: "+fmt(c.difference));
+    const c=result.closing,totals=c.totals||{};
+    toast("Cuadre guardado. Ventas: "+fmt(totals.grandTotal)+" · Efectivo esperado: "+fmt(c.cash_expected)+" · Diferencia: "+fmt(c.difference));
     await renderAdminView("cuadre");
-  }catch(error){toast(error.message,true);}
+  }catch(error){toast(error.message||"No se pudo guardar el cuadre.",true);if(button){button.disabled=false;button.textContent=original||"Tirar cuadre y guardar cierre";}}
 }
 async function logout() {
   try {await post("/api/logout",{});}catch{}
