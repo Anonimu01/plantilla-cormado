@@ -40,7 +40,7 @@ const hostLastRequest = new Map();
 const searchCache = new Map();
 const stats = {
   total: 0, realImages: 0, placeholders: 0, skippedExisting: 0,
-  barcodeLookups: 0, nameSearches: 0, apiErrors: 0, downloadErrors: 0
+  barcodeLookups: 0, nameSearches: 0, cachedNameSearchHits: 0, apiErrors: 0, downloadErrors: 0
 };
 const noImage = [];
 
@@ -422,6 +422,7 @@ async function main() {
     existingImagesPreserved:stats.skippedExisting,
     barcodeLookups:stats.barcodeLookups,
     nameSearches:stats.nameSearches,
+    cachedNameSearchHits:stats.cachedNameSearchHits,
     apiErrors:stats.apiErrors,
     imageDownloadErrors:stats.downloadErrors,
     productsNeedingRealImageReview:noImage.length,
