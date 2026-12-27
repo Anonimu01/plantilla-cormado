@@ -40,3 +40,4 @@ jobs:
           fi
           git commit -m "chore: integrar fotos verificadas faltantes [skip ci]"
           git push origin HEAD:main
+# Reejecución controlada para integrar las fotos verificadas que faltan.
