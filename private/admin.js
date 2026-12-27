@@ -322,7 +322,7 @@ async function renderProducts(target) {
   target.innerHTML=pageIntro("Productos e inventario","Catálogo preparado para colmados dominicanos: configura precios y cantidades reales.")+
     setupPanel+
     (state.productFormOpen||p?`<div class="panel-card" id="product-editor"><div class="panel-heading"><div><h3>${p?"Editar producto":"Agregar producto"}</h3><p>Los cambios se reflejan en el catálogo público.</p></div>${p?'<button type="button" class="mini-button" data-cancel-edit>Cancelar edición</button>':""}</div>
-    <form id="product-form"><div class="form-grid">
+    <form id="product-form" novalidate><div class="form-grid">
       <div class="field"><label>Nombre del producto *</label><input name="name" required value="${esc(p?.name||"")}" placeholder="Ej. Arroz selecto"></div>
       <div class="field"><label>Categoría *</label><select name="category" required>${CATEGORIES.map(c=>`<option ${p?.category===c?"selected":""}>${esc(c)}</option>`).join("")}</select></div>
       <div class="field"><label>Código / SKU</label><input name="sku" value="${esc(p?.sku||"")}"></div>
@@ -372,6 +372,8 @@ async function saveProduct(event) {
   const submitButton=form.querySelector('button[type="submit"]');
   const originalLabel=submitButton?.textContent||"Guardar cambios";
   const fd=new FormData(form);
+  if(!String(fd.get("name")||"").trim()) return toast("Escribe el nombre del producto.",true);
+  if(!String(fd.get("category")||"").trim()) return toast("Selecciona la categoría del producto.",true);
   form.dataset.saving="true";
   if(submitButton){submitButton.disabled=true;submitButton.textContent="Guardando cambios…";}
   try {
