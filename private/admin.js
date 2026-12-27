@@ -22,7 +22,7 @@ const AREA_INFO = {
 const state = {
   products:[], settings:{businessName:"Mi Colmado",deliveryFee:0,itbisEnabled:false,itbisRate:18},
   category:"Todos", search:"", cart:[], user:null, areas:[], view:"dashboard",
-  adminProducts:[], invoices:[], employees:[], orders:[], inventory:[], productEditId:null, productFormOpen:false, employeeEditId:null, posItems:[],
+  adminProducts:[], invoices:[], employees:[], orders:[], inventory:[], productEditId:null, productFormOpen:false, productReturnTop:null, productReturnId:null, employeeEditId:null, posItems:[],
   lastInvoice:null
 };
 const fmt = (value) => new Intl.NumberFormat("es-DO",{style:"currency",currency:"DOP",minimumFractionDigits:2}).format(Number(value)||0);
@@ -317,7 +317,7 @@ async function renderProducts(target) {
   const listedProducts=state.adminProducts;
   const productTableRows=listedProducts.map(item=>{
     const stock=num(item.stock),status=!item.active?"Inactivo":stock<=0?"Agotado":stock<=num(item.low_stock)?"Por agotarse":"Disponible";
-    return `<tr><td><div style="display:flex;align-items:center;gap:9px">${adminProductThumb(item)}<span class="table-title">${esc(item.name)}</span></div></td><td>${esc(item.category)}</td><td>${(item.modes||[]).map(m=>`<span class="mode-tag">${m==="lb"?"Libra":m==="detail"?"Detalle":"Unidad"} ${fmt(productPrice(item,m))}</span>`).join("")}</td><td>${stock} ${esc(stockUnitLabel(item))} ${stock<=num(item.low_stock)?'<span class="status-pill warning">Bajo</span>':""}</td><td>${statusPill(status)}</td><td><div class="table-actions"><button type="button" class="availability-switch ${item.active?"is-on":""}" role="switch" aria-checked="${item.active?"true":"false"}" data-toggle-product="${item.id}" data-active="${item.active?"true":"false"}"><span class="availability-switch-knob"></span><span>${item.active?"Activo":"Inactivo"}</span></button><button class="mini-button" data-edit-product="${item.id}">Editar</button></div></td></tr>`;
+    return `<tr data-product-row="${item.id}"><td><div style="display:flex;align-items:center;gap:9px">${adminProductThumb(item)}<span class="table-title">${esc(item.name)}</span></div></td><td>${esc(item.category)}</td><td>${(item.modes||[]).map(m=>`<span class="mode-tag">${m==="lb"?"Libra":m==="detail"?"Detalle":"Unidad"} ${fmt(productPrice(item,m))}</span>`).join("")}</td><td>${stock} ${esc(stockUnitLabel(item))} ${stock<=num(item.low_stock)?'<span class="status-pill warning">Bajo</span>':""}</td><td>${statusPill(status)}</td><td><div class="table-actions"><button type="button" class="availability-switch ${item.active?"is-on":""}" role="switch" aria-checked="${item.active?"true":"false"}" data-toggle-product="${item.id}" data-active="${item.active?"true":"false"}"><span class="availability-switch-knob"></span><span>${item.active?"Activo":"Inactivo"}</span></button><button class="mini-button" data-edit-product="${item.id}">Editar</button></div></td></tr>`;
   }).join("");
   target.innerHTML=pageIntro("Productos e inventario","Catálogo preparado para colmados dominicanos: configura precios y cantidades reales.")+
     setupPanel+
@@ -379,7 +379,7 @@ async function saveProduct(event) {
     };
     if(!body.modes.length) throw new Error("Selecciona al menos una modalidad.");
     if(state.productEditId) await put("/api/admin/products/"+state.productEditId,body);else await post("/api/admin/products",body);
-    state.productEditId=null;state.productFormOpen=false;await renderAdminView("productos");$("#admin-content .panel-card")?.scrollIntoView({behavior:"smooth",block:"start"});toast("Producto guardado correctamente.");
+    const returnId=state.productReturnId;const returnTop=state.productReturnTop;state.productEditId=null;state.productFormOpen=false;await renderAdminView("productos");const returnRow=$("#admin-content [data-product-row=\""+returnId+"\"]");if(returnRow&&returnTop!==null){window.scrollBy({top:returnRow.getBoundingClientRect().top-returnTop,behavior:"instant"});}state.productReturnTop=null;state.productReturnId=null;toast("Producto guardado correctamente.");
   } catch(error) {toast(error.message,true);}
 }
 async function renderPOS(target) {
@@ -654,7 +654,7 @@ document.addEventListener("click",async event=>{
     return;
   }
   if(target.dataset.newProduct){state.productEditId=null;state.productFormOpen=true;await renderAdminView("productos");$("#product-editor")?.scrollIntoView({behavior:"smooth",block:"start"});$("#product-form [name=name]")?.focus({preventScroll:true});return;}
-  if(target.dataset.editProduct){state.productEditId=Number(target.dataset.editProduct);state.productFormOpen=true;await renderAdminView("productos");$("#product-editor")?.scrollIntoView({behavior:"smooth",block:"start"});$("#product-form [name=name]")?.focus({preventScroll:true});return;}
+  if(target.dataset.editProduct){const editRow=target.closest("[data-product-row]");state.productReturnTop=editRow?.getBoundingClientRect().top??null;state.productReturnId=Number(target.dataset.editProduct);state.productEditId=state.productReturnId;state.productFormOpen=true;await renderAdminView("productos");$("#product-editor")?.scrollIntoView({behavior:"smooth",block:"start"});$("#product-form [name=name]")?.focus({preventScroll:true});return;}
   if(target.dataset.cancelEdit!==undefined){state.productEditId=null;state.productFormOpen=false;return renderAdminView("productos");}
   if(target.dataset.toggleProduct){
     const nextActive=target.dataset.active!=="true";
