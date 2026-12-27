@@ -150,7 +150,8 @@ function compatiblePackage(expected, found) {
 }
 function candidateScore(p, c) {
   const image = productImage(c);
-  if (!image) return null;
+  const s3Image = s3ImageUrl(c);
+  if (!image && !s3Image) return null;
   const title = [c.product_name, c.product_name_es, c.product_name_en].filter(Boolean).join(" ");
   if (!title.trim()) return null;
   const target = tokens([p.name, getBrand(p)].filter(Boolean).join(" "));
@@ -255,28 +256,44 @@ async function byName(database, p) {
   }
 }
 function s3ImageUrl(candidate) {
-  const code = String(candidate.code || "").replace(/\\D/g, "");
+  const code = String(candidate.code || "").replace(/\D/g, "");
   if (code.length < 8 || code.length > 14) return "";
-  const normalized = code.padStart(13, "0");
-  const folder = normalized.slice(0,3) + "/" + normalized.slice(3,6) + "/" +
-    normalized.slice(6,9) + "/" + normalized.slice(9);
-  const selected = candidate.selected_images && candidate.selected_images.front;
-  let imageId = "";
-  if (selected && typeof selected === "object") {
-    for (const lang of ["es","en", ...Object.keys(selected)]) {
-      const entry = selected[lang];
-      if (entry && typeof entry === "object" && (entry.imgid || entry.id)) {
-        imageId = String(entry.imgid || entry.id); break;
-      }
+
+  // Open Food Facts rellena códigos de menos de 13 dígitos con ceros a la izquierda.
+  const normalized = code.length < 13 ? code.padStart(13, "0") : code;
+  const folder = [
+    normalized.slice(0, 3),
+    normalized.slice(3, 6),
+    normalized.slice(6, 9),
+    normalized.slice(9)
+  ].join("/");
+
+  const images = candidate.images && typeof candidate.images === "object"
+    ? candidate.images : {};
+
+  // Prioriza la imagen frontal elegida (español, inglés y luego otros idiomas).
+  const frontKeys = Object.keys(images)
+    .filter(key => /^front(?:_[a-z]{2})?$/i.test(key))
+    .sort((a, b) => {
+      const rank = key => key === "front_es" ? 0 : key === "front_en" ? 1 : key === "front" ? 2 : 3;
+      return rank(a) - rank(b);
+    });
+
+  for (const key of frontKeys) {
+    const meta = images[key];
+    const imageId = String(meta && meta.imgid || "").replace(/\D/g, "");
+    const rawImage = imageId ? images[imageId] : null;
+    if (imageId && rawImage && rawImage.sizes && rawImage.sizes["400"]) {
+      return S3_BUCKET + folder + "/" + imageId + ".400.jpg";
     }
   }
-  const images = candidate.images && typeof candidate.images === "object" ? candidate.images : {};
-  if (!imageId) {
-    const ids = Object.keys(images).filter(k => /^\\d+$/.test(k) &&
-      images[k] && images[k].sizes && images[k].sizes["400"]).sort((a,b)=>Number(a)-Number(b));
-    if (ids.length) imageId = ids[0];
-  }
-  return imageId ? S3_BUCKET + folder + "/" + encodeURIComponent(imageId) + ".400.jpg" : "";
+
+  // Si el producto no tiene frontal seleccionado, usa una fotografía disponible del mismo código.
+  const ids = Object.keys(images)
+    .filter(key => /^\d+$/.test(key) && images[key] && images[key].sizes && images[key].sizes["400"])
+    .sort((a, b) => Number(b) - Number(a));
+
+  return ids.length ? S3_BUCKET + folder + "/" + ids[0] + ".400.jpg" : "";
 }
 function sourcePage(database, code) {
   return "https://world." + database + ".org/product/" + encodeURIComponent(String(code || ""));
@@ -439,7 +456,8 @@ async function main() {
   stats.total=targets.length;
   stats.skippedExisting=products.length-targets.length;
   console.log("Categoría: "+(CATEGORY || "todas")+" | catálogo: "+products.length+" productos; por procesar: "+targets.length);
-  console.log("Fuente prioritaria de fotografías: Open Food Facts AWS S3 (400px); respaldo: imágenes directas de Open Facts.");\n  console.log("User-Agent: "+USER_AGENT+"; pausa mínima por petición/worker: "+DELAY_MS+" ms; trabajadores: "+WORKERS);
+  console.log("Fuente prioritaria: Open Food Facts AWS S3 (400px); respaldo: imágenes públicas directas de Open Food Facts.");
+  console.log("User-Agent: "+USER_AGENT+"; pausa mínima por petición/worker: "+DELAY_MS+" ms; trabajadores: "+WORKERS);
 
   await runPool(targets,WORKERS,processOne);
 
