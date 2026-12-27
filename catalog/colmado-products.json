@@ -21897,5 +21897,205 @@
     "family_name": "Papel higiénico Wala",
     "variant_label": "Paquete 24 rollos",
     "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1007",
+    "sku": "COL-1007",
+    "name": "Ketchup Saint George 4 lb",
+    "category": "Salsas y Condimentos",
+    "description": "Presentación comercial identificada en el catálogo de un suplidor dominicano. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Envase (4 lb)",
+    "low_stock": 5,
+    "family_key": "ketchup-saint-george",
+    "family_name": "Ketchup Saint George",
+    "variant_label": "Envase 4 lb",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1008",
+    "sku": "COL-1008",
+    "name": "Mayonesa Saint George medio galón",
+    "category": "Salsas y Condimentos",
+    "description": "Presentación comercial identificada en el catálogo de un suplidor dominicano. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Pote (medio galón)",
+    "low_stock": 5,
+    "family_key": "mayonesa-saint-george",
+    "family_name": "Mayonesa Saint George",
+    "variant_label": "Pote medio galón",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1009",
+    "sku": "COL-1009",
+    "name": "Sazón Ranchero Completo líquido paquete 12 unidades",
+    "category": "Sopas, Caldos y Sazones",
+    "description": "Presentación comercial identificada en el catálogo de un suplidor dominicano. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Paquete (12 unidades)",
+    "low_stock": 5,
+    "family_key": "sazon-ranchero-liquido",
+    "family_name": "Sazón Ranchero Completo",
+    "variant_label": "Paquete 12 unidades",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1010",
+    "sku": "COL-1010",
+    "name": "Sopita Gustosita paquete 48 unidades",
+    "category": "Sopas, Caldos y Sazones",
+    "description": "Presentación comercial identificada en el catálogo de un suplidor dominicano. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Paquete (48 unidades)",
+    "low_stock": 5,
+    "family_key": "sopita-gustosita",
+    "family_name": "Sopita Gustosita",
+    "variant_label": "Paquete 48 unidades",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1011",
+    "sku": "COL-1011",
+    "name": "Gallinita MAGGI 10 g paquete 24 sobres",
+    "category": "Sopas, Caldos y Sazones",
+    "description": "Presentación comercial identificada en el catálogo de un suplidor dominicano. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Paquete (24 sobres)",
+    "low_stock": 5,
+    "family_key": "maggi-gallinita",
+    "family_name": "MAGGI Gallinita",
+    "variant_label": "Paquete 24 sobres",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1012",
+    "sku": "COL-1012",
+    "name": "Vinagre Bona Plus mediano",
+    "category": "Salsas y Condimentos",
+    "description": "Presentación comercial identificada en el catálogo de un suplidor dominicano. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella mediana",
+    "low_stock": 5,
+    "family_key": "vinagre-bona-plus",
+    "family_name": "Vinagre Bona Plus",
+    "variant_label": "Botella mediana",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1013",
+    "sku": "COL-1013",
+    "name": "Choco Leche Nuva 200 ml paquete 24 unidades",
+    "category": "Leches",
+    "description": "Presentación comercial identificada en el catálogo de un suplidor dominicano. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Paquete (24 unidades)",
+    "low_stock": 5,
+    "family_key": "choco-leche-nuva",
+    "family_name": "Choco Leche Nuva",
+    "variant_label": "Paquete 24 unidades",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1014",
+    "sku": "COL-1014",
+    "name": "Leche Listamilk 200 ml paquete 27 unidades",
+    "category": "Leches",
+    "description": "Presentación comercial identificada en el catálogo de un suplidor dominicano. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Paquete (27 unidades)",
+    "low_stock": 5,
+    "family_key": "leche-listamilk",
+    "family_name": "Leche Listamilk",
+    "variant_label": "Paquete 27 unidades",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1015",
+    "sku": "COL-1015",
+    "name": "Leche Listamilk 500 ml paquete 18 unidades",
+    "category": "Leches",
+    "description": "Presentación comercial identificada en el catálogo de un suplidor dominicano. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Paquete (18 unidades)",
+    "low_stock": 5,
+    "family_key": "leche-listamilk",
+    "family_name": "Leche Listamilk",
+    "variant_label": "Paquete 18 unidades",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1016",
+    "sku": "COL-1016",
+    "name": "Aceite Linda sobre 4 oz caja 60 unidades",
+    "category": "Aceites y Grasas",
+    "description": "Presentación comercial identificada en el catálogo de un suplidor dominicano. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Caja (60 sobres)",
+    "low_stock": 5,
+    "family_key": "aceite-linda-sobre",
+    "family_name": "Aceite Linda en sobre",
+    "variant_label": "Caja 60 sobres",
+    "migration_add_to_existing": true
   }
 ]
