@@ -446,10 +446,8 @@ async function quoteItems(db,rawItems,lock=false) {
     const base=n(p[field]); if(base<=0) throw fail(400,"Falta configurar el precio de "+p.name+".");
     let qty=enteredQty, amountTotal=null;
     if(mode==="amount"){
-      const minimum=n(p.amount_min),increment=n(p.amount_increment);
-      if(minimum<=0||increment<=0||enteredQty<minimum) throw fail(400,"El importe mínimo para "+p.name+" es RD$"+minimum.toFixed(2)+".");
-      const steps=(enteredQty-minimum)/increment;
-      if(Math.abs(steps-Math.round(steps))>0.000001) throw fail(400,"Para "+p.name+", usa importes desde RD$"+minimum.toFixed(2)+" en incrementos de RD$"+increment.toFixed(2)+".");
+      const minimum=n(p.amount_min)||10;
+      if(enteredQty<minimum) throw fail(400,"Este producto está disponible desde RD$"+minimum.toFixed(2)+" en adelante.");
       amountTotal=money(enteredQty);qty=money(amountTotal/base);
       if(qty<=0) throw fail(400,"El importe no alcanza para una cantidad válida de "+p.name+".");
     }
