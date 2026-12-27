@@ -61,8 +61,8 @@ function getBrand(p) {
 }
 function searchTerms(p) {
   const raw = [p.name, getBrand(p)].filter(Boolean).join(" ")
-    .replace(/\\b\\d+(?:[.,]\\d+)?\\s*(?:fl\\s*oz|fluid\\s*ounces?|oz|lbs?|lb|kg|mg|g|ml|cl|litros?|liters?|l)\\b/gi, " ")
-    .replace(/\\b\\d+(?:[.,]\\d+)?\\b/g, " ");
+    .replace(/\b\d+(?:[.,]\d+)?\s*(?:fl\s*oz|fluid\s*ounces?|oz|lbs?|lb|kg|mg|g|ml|cl|litros?|liters?|l)\b/gi, " ")
+    .replace(/\b\d+(?:[.,]\d+)?\b/g, " ");
   return tokens(raw).join(" ").trim() || String(p.name || "").trim();
 }
 function getBarcode(p) {
