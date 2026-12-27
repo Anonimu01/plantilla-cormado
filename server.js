@@ -793,7 +793,12 @@ app.post("/api/admin/invoices",authenticate,requireArea("caja"),asyncRoute(async
     await client.query("COMMIT");res.status(201).json({invoice:rows[0]});
   } catch(error) {await client.query("ROLLBACK");throw error;} finally {client.release();}
 }));
-app.get("/api/admin/invoices",authenticate,requireArea("caja"),asyncRoute(async(req,res)=>{const date=/^\d{4}-\d{2}-\d{2}$/.test(req.query.date||"")?req.query.date:"";const {rows}=date?await pool.query("SELECT * FROM invoices WHERE (created_at AT TIME ZONE 'America/Santo_Domingo')::date=$1::date ORDER BY created_at DESC",[date]):await pool.query("SELECT * FROM invoices ORDER BY created_at DESC LIMIT 500");res.json({invoices:rows,date:date||null});}));
+app.get("/api/admin/invoices",authenticate,requireArea("caja"),asyncRoute(async(req,res)=>{
+  const date=/^\d{4}-\d{2}-\d{2}$/.test(req.query.date||"")?req.query.date:"";
+  const sql="SELECT * FROM (SELECT id,'Factura' AS source,customer_name,subtotal,discount,itbis,total,payment_method,cash_received,change_due,items,employee_id,created_at FROM invoices UNION ALL SELECT id,'Pedido entregado' AS source,customer_name,0 AS subtotal,0 AS discount,0 AS itbis,total,payment_method,0 AS cash_received,0 AS change_due,items,NULL::bigint AS employee_id,created_at FROM orders WHERE status='Entregado') sales "+(date?"WHERE (created_at AT TIME ZONE 'America/Santo_Domingo')::date=$1::date ":"")+"ORDER BY created_at DESC"+(date?"":" LIMIT 500");
+  const {rows}=date?await pool.query(sql,[date]):await pool.query(sql);
+  res.json({invoices:rows,date:date||null});
+}));
 
 app.post("/api/admin/inventory/counts",authenticate,requireArea("inventario"),asyncRoute(async(req,res)=>{
   if(!Array.isArray(req.body.items)||!req.body.items.length) throw fail(400,"No hay conteos para guardar.");
