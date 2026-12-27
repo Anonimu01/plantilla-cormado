@@ -20948,5 +20948,37 @@
     "family_key": "sopita-gustosita",
     "family_name": "Sopita Gustosita",
     "variant_label": "Unidad individual"
+  },
+  {
+    "catalog_key": "colmado-0959",
+    "sku": "COL-0959",
+    "name": "Aceite Crisol sobre individual",
+    "category": "Aceites y Grasas",
+    "description": "Aceite de cocinar en presentación individual tipo sobre, para venta por unidad.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Sobre",
+    "low_stock": 5,
+    "family_key": "aceite-crisol-sobre",
+    "family_name": "Aceite Crisol",
+    "variant_label": "Sobre individual"
+  },
+  {
+    "catalog_key": "colmado-0960",
+    "sku": "COL-0960",
+    "name": "Caldo en polvo MAGGI Gallinita 10 g",
+    "category": "Sopas, Caldos y Sazones",
+    "description": "Caldo en polvo en sobre individual de 10 gramos.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Sobre",
+    "low_stock": 5,
+    "family_key": "maggi-gallinita",
+    "family_name": "MAGGI Gallinita",
+    "variant_label": "Sobre 10 g"
   }
 ]
