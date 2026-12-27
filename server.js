@@ -865,19 +865,41 @@ app.put("/api/admin/settings",authenticate,requireArea("configuracion"),asyncRou
   res.json({settings:merged,catalogUrl:"/catalogo/"+merged.businessSlug});
 }));
 
+app.post("/api/admin/cash-drawer/open",authenticate,requireArea("caja"),asyncRoute(async(req,res)=>{
+  const source=clean(req.body.source||"printer",30),invoiceId=Number(req.body.invoiceId)||null;
+  const received=Math.max(0,money(req.body.cashReceived)),change=Math.max(0,money(req.body.changeDue));
+  const {rows}=await pool.query("INSERT INTO cash_drawer_sessions(opened_by,source,invoice_id,note) VALUES($1,$2,$3,$4) RETURNING id,opened_at",[req.user.id,source,invoiceId,clean(req.body.note,180)]);
+  const session=rows[0];
+  if(received>0) await pool.query("INSERT INTO cash_drawer_movements(session_id,business_id,movement_type,amount,reason,employee_id) SELECT $1,business_id,'cash_in',$2,'Efectivo recibido en venta',$3 FROM cash_drawer_sessions WHERE id=$1",[session.id,received,req.user.id]);
+  if(change>0) await pool.query("INSERT INTO cash_drawer_movements(session_id,business_id,movement_type,amount,reason,employee_id) SELECT $1,business_id,'cash_out',$2,'Devuelta de venta',$3 FROM cash_drawer_sessions WHERE id=$1",[session.id,change,req.user.id]);
+  res.status(201).json({session});
+}));
+app.post("/api/admin/cash-drawer/movements",authenticate,requireArea("caja"),asyncRoute(async(req,res)=>{
+  const type=req.body.type==="cash_out"?"cash_out":req.body.type==="cash_in"?"cash_in":null;
+  const amount=money(req.body.amount),reason=clean(req.body.reason,180);
+  if(!type||amount<=0||!reason) throw fail(400,"Indica tipo, importe mayor que cero y motivo del movimiento.");
+  const {rows:sessions}=await pool.query("SELECT id,business_id FROM cash_drawer_sessions ORDER BY opened_at DESC LIMIT 1");
+  if(!sessions[0]) throw fail(409,"Primero registra una apertura de caja desde la gaveta.");
+  const {rows}=await pool.query("INSERT INTO cash_drawer_movements(session_id,business_id,movement_type,amount,reason,employee_id) VALUES($1,$2,$3,$4,$5,$6) RETURNING *",[sessions[0].id,sessions[0].business_id,type,amount,reason,req.user.id]);
+  res.status(201).json({movement:rows[0]});
+}));
 app.get("/api/admin/closings",authenticate,requireArea("cuadre"),asyncRoute(async(req,res)=>{const {rows}=await pool.query("SELECT * FROM cash_closings ORDER BY closing_date DESC,created_at DESC LIMIT 100");res.json({closings:rows});}));
 app.post("/api/admin/closings",authenticate,requireArea("cuadre"),asyncRoute(async(req,res)=>{
   const date=/^\d{4}-\d{2}-\d{2}$/.test(req.body.date||"")?req.body.date:new Date().toLocaleDateString("en-CA",{timeZone:"America/Santo_Domingo"});
   const declared=Math.max(0,money(req.body.cashDeclared));
-  const [invoices,orders,deliveryCosts]=await Promise.all([
+  const [invoices,orders,deliveryCosts,salesBreakdown,drawerSessions]=await Promise.all([
     pool.query("SELECT payment_method,COALESCE(SUM(total),0) AS amount,COUNT(*)::int AS count FROM invoices WHERE (created_at AT TIME ZONE 'America/Santo_Domingo')::date=$1::date GROUP BY payment_method",[date]),
     pool.query("SELECT payment_method,COALESCE(SUM(total),0) AS amount,COUNT(*)::int AS count FROM orders WHERE status='Entregado' AND (created_at AT TIME ZONE 'America/Santo_Domingo')::date=$1::date GROUP BY payment_method",[date]),
-    pool.query("SELECT COALESCE(SUM(delivery_cost),0) AS amount FROM orders WHERE status='Entregado' AND (created_at AT TIME ZONE 'America/Santo_Domingo')::date=$1::date",[date])
+    pool.query("SELECT COALESCE(SUM(delivery_cost),0) AS amount FROM orders WHERE status='Entregado' AND (created_at AT TIME ZONE 'America/Santo_Domingo')::date=$1::date",[date]),
+    pool.query("SELECT 'mostrador' AS channel,COALESCE(SUM(total),0) AS amount,COUNT(*)::int AS count FROM invoices WHERE (created_at AT TIME ZONE 'America/Santo_Domingo')::date=$1::date UNION ALL SELECT 'pedidos' AS channel,COALESCE(SUM(total),0) AS amount,COUNT(*)::int AS count FROM orders WHERE status='Entregado' AND (created_at AT TIME ZONE 'America/Santo_Domingo')::date=$1::date",[date]),
+    pool.query("SELECT s.id,s.opened_at,s.source,s.invoice_id,COALESCE(json_agg(json_build_object('id',m.id,'type',m.movement_type,'amount',m.amount,'reason',m.reason,'createdAt',m.created_at) ORDER BY m.created_at) FILTER (WHERE m.id IS NOT NULL),'[]'::json) AS movements FROM cash_drawer_sessions s LEFT JOIN cash_drawer_movements m ON m.session_id=s.id WHERE (s.opened_at AT TIME ZONE 'America/Santo_Domingo')::date=$1::date GROUP BY s.id ORDER BY s.opened_at",[date])
   ]);
   const payments={};for(const row of [...invoices.rows,...orders.rows]) payments[row.payment_method]=money((payments[row.payment_method]||0)+n(row.amount));
   const expected=money(payments.Efectivo||0),grand=money(Object.values(payments).reduce((sum,v)=>sum+v,0));
   const totalDeliveryCost=money(deliveryCosts.rows[0].amount);
-  const totals={date,payments,grandTotal:grand,deliveryCosts:totalDeliveryCost,netAfterDeliveryCosts:money(grand-totalDeliveryCost),invoiceCount:invoices.rows.reduce((sum,row)=>sum+row.count,0),deliveredOrders:orders.rows.reduce((sum,row)=>sum+row.count,0)};
+  const byChannel=Object.fromEntries(salesBreakdown.rows.map(row=>[row.channel,{amount:money(row.amount),count:row.count}]));
+  const drawer=drawerSessions.rows.map(session=>({...session,movements:session.movements||[],hasMovement:(session.movements||[]).length>0}));
+  const totals={date,payments,grandTotal:grand,deliveryCosts:totalDeliveryCost,netAfterDeliveryCosts:money(grand-totalDeliveryCost),invoiceCount:invoices.rows.reduce((sum,row)=>sum+row.count,0),deliveredOrders:orders.rows.reduce((sum,row)=>sum+row.count,0),salesByChannel:byChannel,drawerSessions:drawer,drawerAlerts:drawer.filter(session=>!session.hasMovement).map(session=>({openedAt:session.opened_at,sessionId:session.id,message:"Caja abierta sin movimiento"}))};
   const {rows}=await pool.query("INSERT INTO cash_closings(closing_date,totals,cash_declared,cash_expected,difference,employee_id) VALUES($1::date,$2::jsonb,$3,$4,$5,$6) RETURNING *",[date,JSON.stringify(totals),declared,expected,money(declared-expected),req.user.id]);
   res.status(201).json({closing:rows[0],message:"Cuadre calculado y guardado correctamente."});
 }));
@@ -897,7 +919,7 @@ async function ensureTenantRuntimeRole() {
   if(!membership.rows[0]?.member)await pool.query("GRANT "+DATABASE_RUNTIME_ROLE+" TO CURRENT_USER");
   await pool.query("GRANT USAGE ON SCHEMA public TO "+DATABASE_RUNTIME_ROLE);
   await pool.query("GRANT SELECT,UPDATE ON businesses TO "+DATABASE_RUNTIME_ROLE);
-  await pool.query("GRANT SELECT,INSERT,UPDATE,DELETE ON users,products,orders,invoices,inventory_counts,cash_closings,business_settings,customers,customer_carts TO "+DATABASE_RUNTIME_ROLE);
+  await pool.query("GRANT SELECT,INSERT,UPDATE,DELETE ON users,products,orders,invoices,inventory_counts,cash_closings,cash_drawer_sessions,cash_drawer_movements,business_settings,customers,customer_carts TO "+DATABASE_RUNTIME_ROLE);
   await pool.query("GRANT USAGE,SELECT ON ALL SEQUENCES IN SCHEMA public TO "+DATABASE_RUNTIME_ROLE);
 }
 
