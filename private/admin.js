@@ -385,6 +385,7 @@ async function saveProduct(event) {
 async function renderPOS(target) {
   const [products,history]=await Promise.all([api("/api/admin/products"),api("/api/admin/invoices")]);
   state.adminProducts=products.products.filter(p=>p.active&&num(p.stock)>0);state.invoices=history.invoices;
+  const historyDate=new Date().toLocaleDateString("en-CA",{timeZone:"America/Santo_Domingo"});
   target.innerHTML=pageIntro("Caja y facturación interna","Registra ventas presenciales o por teléfono. Cada venta descuenta inventario.")+
     `<div class="pos-layout"><div class="panel-card"><div class="panel-heading"><h3>Agregar productos a la venta</h3></div>
       <div class="form-stack"><label>Producto<select id="pos-product"><option value="">Selecciona un producto</option>${state.adminProducts.map(p=>`<option value="${p.id}">${esc(p.name)} · Stock ${num(p.stock)} ${esc(stockUnitLabel(p))}</option>`).join("")}</select></label>
@@ -400,7 +401,7 @@ async function renderPOS(target) {
       <div id="pos-total-preview"></div><button id="pos-save" type="button" class="button button-primary button-wide">Guardar factura e imprimir</button>
       <small class="form-hint">El total se recalcula en el servidor usando los precios guardados. El descuento se aplica como monto en RD$.</small></div>
     </div></div>
-    <div class="panel-card" style="margin-top:16px"><div class="panel-heading"><h3>Historial de facturas recientes</h3></div>${invoiceTable(state.invoices.slice(0,25))}</div>`;
+    <div class="panel-card" style="margin-top:16px"><div class="panel-heading"><div><h3>Historial de ventas</h3><p>Consulta las facturas guardadas de cualquier fecha.</p></div><label>Buscar por fecha<input id="invoice-history-date" type="date" value="${historyDate}"></label></div><div id="invoice-history-results">${invoiceTable(state.invoices)}</div></div>`;
   state.posItems=[];renderPOSLines();
 }
 function currentPosTotals() {
@@ -748,6 +749,12 @@ document.addEventListener("change",async event=>{
 });
 document.addEventListener("change",async event=>{
   const input=event.target;
+  if(input.id==="invoice-history-date"){
+    const holder=$("#invoice-history-results");if(holder)holder.innerHTML='<div class="empty-state">Buscando ventas de esa fecha…</div>';
+    try{const data=await api("/api/admin/invoices?date="+encodeURIComponent(input.value));state.invoices=data.invoices||[];if(holder)holder.innerHTML=invoiceTable(state.invoices);}
+    catch(error){if(holder)holder.innerHTML='<div class="empty-state">'+esc(error.message)+'</div>';toast(error.message,true);}
+    return;
+  }
   if(!input.matches('#settings-form input[type="color"]'))return;
   const key=input.name,value=input.value;
   if(!["brandColor","accentColor","backgroundColor","surfaceColor","textColor"].includes(key))return;
