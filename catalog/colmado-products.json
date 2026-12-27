@@ -20980,5 +20980,53 @@
     "family_key": "maggi-gallinita",
     "family_name": "MAGGI Gallinita",
     "variant_label": "Sobre 10 g"
+  },
+  {
+    "catalog_key": "colmado-0961",
+    "sku": "COL-0961",
+    "name": "Aceite Linda sobre 4 oz",
+    "category": "Aceites y Grasas",
+    "description": "Aceite de cocinar en sobre individual de 4 onzas.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Sobre (4 oz)",
+    "low_stock": 5,
+    "family_key": "aceite-linda-sobre",
+    "family_name": "Aceite Linda",
+    "variant_label": "Sobre 4 oz"
+  },
+  {
+    "catalog_key": "colmado-0962",
+    "sku": "COL-0962",
+    "name": "Ketchup La Famosa sobre 57 g",
+    "category": "Salsas y Condimentos",
+    "description": "Ketchup en sobre individual de 57 gramos.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Sobre (57 g)",
+    "low_stock": 5,
+    "family_key": "ketchup-la-famosa-sobre",
+    "family_name": "Ketchup La Famosa",
+    "variant_label": "Sobre 57 g"
+  },
+  {
+    "catalog_key": "colmado-0963",
+    "sku": "COL-0963",
+    "name": "Mayonesa Baldom sobre individual",
+    "category": "Salsas y Condimentos",
+    "description": "Mayonesa Baldom en sobre individual para venta por unidad.",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Sobre",
+    "low_stock": 5,
+    "family_key": "mayonesa-baldom-sobre",
+    "family_name": "Mayonesa Baldom",
+    "variant_label": "Sobre individual"
   }
 ]
