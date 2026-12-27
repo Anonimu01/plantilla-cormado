@@ -921,7 +921,7 @@ async function startServer() {
   await pool.query("UPDATE products SET category='Café, Cocoa e Infusiones',updated_at=NOW() WHERE category='Abarrotes y Granos' AND (LOWER(name) LIKE '%café%' OR LOWER(name) LIKE '%cafe%' OR LOWER(name) LIKE '%cocoa%')");
   // Agrega las presentaciones nuevas a los colmados existentes sin activar productos ni inventar precios o existencias.
   const catalogTemplates=JSON.parse(fs.readFileSync(path.join(__dirname,"catalog","colmado-products.json"),"utf8"));
-  const newTemplates=catalogTemplates.filter(item=>["colmado-0957","colmado-0958","colmado-0959","colmado-0960"].includes(item.catalog_key));
+  const newTemplates=catalogTemplates.filter(item=>["colmado-0957","colmado-0958","colmado-0959","colmado-0960","colmado-0961","colmado-0962","colmado-0963"].includes(item.catalog_key));
   const businesses=(await pool.query("SELECT id FROM businesses WHERE active=TRUE")).rows;
   for(const business of businesses) for(const item of newTemplates) {
     await pool.query(
