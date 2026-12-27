@@ -24557,5 +24557,885 @@
     "family_name": "Salsa pesto Gallo albahaca",
     "variant_label": "Frasco 190 g",
     "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1140",
+    "sku": "COL-1140",
+    "name": "Arroz selecto Campos paquete 3 lb",
+    "category": "Abarrotes y Granos",
+    "description": "Presentación comercial documentada en catálogos de supermercados dominicanos o informes de Pro Consumidor. Precio y existencia se configuran desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Paquete (3 lb)",
+    "low_stock": 5,
+    "family_key": "arroz-campos",
+    "family_name": "Arroz Campos",
+    "variant_label": "Paquete 3 lb",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1141",
+    "sku": "COL-1141",
+    "name": "Arroz selecto Campos paquete 5 lb",
+    "category": "Abarrotes y Granos",
+    "description": "Presentación comercial documentada en catálogos de supermercados dominicanos o informes de Pro Consumidor. Precio y existencia se configuran desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Paquete (5 lb)",
+    "low_stock": 5,
+    "family_key": "arroz-campos",
+    "family_name": "Arroz Campos",
+    "variant_label": "Paquete 5 lb",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1142",
+    "sku": "COL-1142",
+    "name": "Arroz selecto Campos paquete 10 lb",
+    "category": "Abarrotes y Granos",
+    "description": "Presentación comercial documentada en catálogos de supermercados dominicanos o informes de Pro Consumidor. Precio y existencia se configuran desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Paquete (10 lb)",
+    "low_stock": 5,
+    "family_key": "arroz-campos",
+    "family_name": "Arroz Campos",
+    "variant_label": "Paquete 10 lb",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1143",
+    "sku": "COL-1143",
+    "name": "Arroz selecto Campos saco 20 lb",
+    "category": "Abarrotes y Granos",
+    "description": "Presentación comercial documentada en catálogos de supermercados dominicanos o informes de Pro Consumidor. Precio y existencia se configuran desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Saco (20 lb)",
+    "low_stock": 5,
+    "family_key": "arroz-campos",
+    "family_name": "Arroz Campos",
+    "variant_label": "Saco 20 lb",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1144",
+    "sku": "COL-1144",
+    "name": "Arroz La Garza paquete 3 lb",
+    "category": "Abarrotes y Granos",
+    "description": "Presentación comercial documentada en catálogos de supermercados dominicanos o informes de Pro Consumidor. Precio y existencia se configuran desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Paquete (3 lb)",
+    "low_stock": 5,
+    "family_key": "arroz-la-garza",
+    "family_name": "Arroz La Garza",
+    "variant_label": "Paquete 3 lb",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1145",
+    "sku": "COL-1145",
+    "name": "Arroz La Garza saco 20 lb",
+    "category": "Abarrotes y Granos",
+    "description": "Presentación comercial documentada en catálogos de supermercados dominicanos o informes de Pro Consumidor. Precio y existencia se configuran desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Saco (20 lb)",
+    "low_stock": 5,
+    "family_key": "arroz-la-garza",
+    "family_name": "Arroz La Garza",
+    "variant_label": "Saco 20 lb",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1146",
+    "sku": "COL-1146",
+    "name": "Arroz Wala saco 20 lb",
+    "category": "Abarrotes y Granos",
+    "description": "Presentación comercial documentada en catálogos de supermercados dominicanos o informes de Pro Consumidor. Precio y existencia se configuran desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Saco (20 lb)",
+    "low_stock": 5,
+    "family_key": "arroz-wala",
+    "family_name": "Arroz Wala",
+    "variant_label": "Saco 20 lb",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1147",
+    "sku": "COL-1147",
+    "name": "Habichuelas rojas Don Rodrigo 400 g",
+    "category": "Abarrotes y Granos",
+    "description": "Presentación comercial documentada en catálogos de supermercados dominicanos o informes de Pro Consumidor. Precio y existencia se configuran desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Paquete (400 g)",
+    "low_stock": 5,
+    "family_key": "habichuelas-rojas-don-rodrigo",
+    "family_name": "Habichuelas rojas Don Rodrigo",
+    "variant_label": "Paquete 400 g",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1148",
+    "sku": "COL-1148",
+    "name": "Habichuelas rojas Don Rodrigo 800 g",
+    "category": "Abarrotes y Granos",
+    "description": "Presentación comercial documentada en catálogos de supermercados dominicanos o informes de Pro Consumidor. Precio y existencia se configuran desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Paquete (800 g)",
+    "low_stock": 5,
+    "family_key": "habichuelas-rojas-don-rodrigo",
+    "family_name": "Habichuelas rojas Don Rodrigo",
+    "variant_label": "Paquete 800 g",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1149",
+    "sku": "COL-1149",
+    "name": "Habichuelas negras Don Rodrigo 400 g",
+    "category": "Abarrotes y Granos",
+    "description": "Presentación comercial documentada en catálogos de supermercados dominicanos o informes de Pro Consumidor. Precio y existencia se configuran desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Paquete (400 g)",
+    "low_stock": 5,
+    "family_key": "habichuelas-negras-don-rodrigo",
+    "family_name": "Habichuelas negras Don Rodrigo",
+    "variant_label": "Paquete 400 g",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1150",
+    "sku": "COL-1150",
+    "name": "Habichuelas negras Don Rodrigo 800 g",
+    "category": "Abarrotes y Granos",
+    "description": "Presentación comercial documentada en catálogos de supermercados dominicanos o informes de Pro Consumidor. Precio y existencia se configuran desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Paquete (800 g)",
+    "low_stock": 5,
+    "family_key": "habichuelas-negras-don-rodrigo",
+    "family_name": "Habichuelas negras Don Rodrigo",
+    "variant_label": "Paquete 800 g",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1151",
+    "sku": "COL-1151",
+    "name": "Habichuelas pintas Don Rodrigo 400 g",
+    "category": "Abarrotes y Granos",
+    "description": "Presentación comercial documentada en catálogos de supermercados dominicanos o informes de Pro Consumidor. Precio y existencia se configuran desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Paquete (400 g)",
+    "low_stock": 5,
+    "family_key": "habichuelas-pintas-don-rodrigo",
+    "family_name": "Habichuelas pintas Don Rodrigo",
+    "variant_label": "Paquete 400 g",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1152",
+    "sku": "COL-1152",
+    "name": "Habichuelas pintas Don Rodrigo 800 g",
+    "category": "Abarrotes y Granos",
+    "description": "Presentación comercial documentada en catálogos de supermercados dominicanos o informes de Pro Consumidor. Precio y existencia se configuran desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Paquete (800 g)",
+    "low_stock": 5,
+    "family_key": "habichuelas-pintas-don-rodrigo",
+    "family_name": "Habichuelas pintas Don Rodrigo",
+    "variant_label": "Paquete 800 g",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1153",
+    "sku": "COL-1153",
+    "name": "Habichuelas rojas La Sanjuanera 400 g",
+    "category": "Abarrotes y Granos",
+    "description": "Presentación comercial documentada en catálogos de supermercados dominicanos o informes de Pro Consumidor. Precio y existencia se configuran desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Paquete (400 g)",
+    "low_stock": 5,
+    "family_key": "habichuelas-rojas-sanjuanera",
+    "family_name": "Habichuelas rojas La Sanjuanera",
+    "variant_label": "Paquete 400 g",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1154",
+    "sku": "COL-1154",
+    "name": "Habichuelas rojas La Sanjuanera 800 g",
+    "category": "Abarrotes y Granos",
+    "description": "Presentación comercial documentada en catálogos de supermercados dominicanos o informes de Pro Consumidor. Precio y existencia se configuran desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Paquete (800 g)",
+    "low_stock": 5,
+    "family_key": "habichuelas-rojas-sanjuanera",
+    "family_name": "Habichuelas rojas La Sanjuanera",
+    "variant_label": "Paquete 800 g",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1155",
+    "sku": "COL-1155",
+    "name": "Aceite de soya Crisol galón 128 oz",
+    "category": "Aceites y Grasas",
+    "description": "Presentación comercial documentada en catálogos de supermercados dominicanos o informes de Pro Consumidor. Precio y existencia se configuran desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Galón (128 oz)",
+    "low_stock": 5,
+    "family_key": "aceite-crisol-soya",
+    "family_name": "Aceite de soya Crisol",
+    "variant_label": "Galón 128 oz",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1156",
+    "sku": "COL-1156",
+    "name": "Aceite de soya Crisol 64 oz",
+    "category": "Aceites y Grasas",
+    "description": "Presentación comercial documentada en catálogos de supermercados dominicanos o informes de Pro Consumidor. Precio y existencia se configuran desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella (64 oz)",
+    "low_stock": 5,
+    "family_key": "aceite-crisol-soya",
+    "family_name": "Aceite de soya Crisol",
+    "variant_label": "Botella 64 oz",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1157",
+    "sku": "COL-1157",
+    "name": "Aceite de soya Crisol 32 oz",
+    "category": "Aceites y Grasas",
+    "description": "Presentación comercial documentada en catálogos de supermercados dominicanos o informes de Pro Consumidor. Precio y existencia se configuran desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella (32 oz)",
+    "low_stock": 5,
+    "family_key": "aceite-crisol-soya",
+    "family_name": "Aceite de soya Crisol",
+    "variant_label": "Botella 32 oz",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1158",
+    "sku": "COL-1158",
+    "name": "Aceite de soya La Joya 64 oz",
+    "category": "Aceites y Grasas",
+    "description": "Presentación comercial documentada en catálogos de supermercados dominicanos o informes de Pro Consumidor. Precio y existencia se configuran desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Galón (64 oz)",
+    "low_stock": 5,
+    "family_key": "aceite-la-joya-soya",
+    "family_name": "Aceite de soya La Joya",
+    "variant_label": "Galón 64 oz",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1159",
+    "sku": "COL-1159",
+    "name": "Aceite de soya La Joya 128 oz",
+    "category": "Aceites y Grasas",
+    "description": "Presentación comercial documentada en catálogos de supermercados dominicanos o informes de Pro Consumidor. Precio y existencia se configuran desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Galón (128 oz)",
+    "low_stock": 5,
+    "family_key": "aceite-la-joya-soya",
+    "family_name": "Aceite de soya La Joya",
+    "variant_label": "Galón 128 oz",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1160",
+    "sku": "COL-1160",
+    "name": "Leche en polvo Milex funda 360 g",
+    "category": "Leches",
+    "description": "Presentación comercial documentada en catálogos de supermercados dominicanos o informes de Pro Consumidor. Precio y existencia se configuran desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Funda (360 g)",
+    "low_stock": 5,
+    "family_key": "leche-milex-polvo",
+    "family_name": "Leche en polvo Milex",
+    "variant_label": "Funda 360 g",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1161",
+    "sku": "COL-1161",
+    "name": "Leche en polvo Milex funda 800 g",
+    "category": "Leches",
+    "description": "Presentación comercial documentada en catálogos de supermercados dominicanos o informes de Pro Consumidor. Precio y existencia se configuran desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Funda (800 g)",
+    "low_stock": 5,
+    "family_key": "leche-milex-polvo",
+    "family_name": "Leche en polvo Milex",
+    "variant_label": "Funda 800 g",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1162",
+    "sku": "COL-1162",
+    "name": "Leche en polvo Milex funda 1,500 g",
+    "category": "Leches",
+    "description": "Presentación comercial documentada en catálogos de supermercados dominicanos o informes de Pro Consumidor. Precio y existencia se configuran desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Funda (1,500 g)",
+    "low_stock": 5,
+    "family_key": "leche-milex-polvo",
+    "family_name": "Leche en polvo Milex",
+    "variant_label": "Funda 1,500 g",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1163",
+    "sku": "COL-1163",
+    "name": "Leche en polvo Milex funda 2,200 g",
+    "category": "Leches",
+    "description": "Presentación comercial documentada en catálogos de supermercados dominicanos o informes de Pro Consumidor. Precio y existencia se configuran desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Funda (2,200 g)",
+    "low_stock": 5,
+    "family_key": "leche-milex-polvo",
+    "family_name": "Leche en polvo Milex",
+    "variant_label": "Funda 2,200 g",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1164",
+    "sku": "COL-1164",
+    "name": "Leche en polvo Milex lata 900 g",
+    "category": "Leches",
+    "description": "Presentación comercial documentada en catálogos de supermercados dominicanos o informes de Pro Consumidor. Precio y existencia se configuran desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Lata (900 g)",
+    "low_stock": 5,
+    "family_key": "leche-milex-polvo-lata",
+    "family_name": "Leche en polvo Milex lata",
+    "variant_label": "Lata 900 g",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1165",
+    "sku": "COL-1165",
+    "name": "Leche en polvo Nido funda 800 g",
+    "category": "Leches",
+    "description": "Presentación comercial documentada en catálogos de supermercados dominicanos o informes de Pro Consumidor. Precio y existencia se configuran desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Funda (800 g)",
+    "low_stock": 5,
+    "family_key": "leche-nido-polvo",
+    "family_name": "Leche en polvo Nido",
+    "variant_label": "Funda 800 g",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1166",
+    "sku": "COL-1166",
+    "name": "Leche en polvo Nido funda 2,200 g",
+    "category": "Leches",
+    "description": "Presentación comercial documentada en catálogos de supermercados dominicanos o informes de Pro Consumidor. Precio y existencia se configuran desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Funda (2,200 g)",
+    "low_stock": 5,
+    "family_key": "leche-nido-polvo",
+    "family_name": "Leche en polvo Nido",
+    "variant_label": "Funda 2,200 g",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1167",
+    "sku": "COL-1167",
+    "name": "Pasta de tomate Linda lata 900 g",
+    "category": "Enlatados y Conservas",
+    "description": "Presentación comercial documentada en catálogos de supermercados dominicanos o informes de Pro Consumidor. Precio y existencia se configuran desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Lata (900 g)",
+    "low_stock": 5,
+    "family_key": "pasta-tomate-linda",
+    "family_name": "Pasta de tomate Linda",
+    "variant_label": "Lata 900 g",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1168",
+    "sku": "COL-1168",
+    "name": "Pasta de tomate Victorina lata 900 g",
+    "category": "Enlatados y Conservas",
+    "description": "Presentación comercial documentada en catálogos de supermercados dominicanos o informes de Pro Consumidor. Precio y existencia se configuran desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Lata (900 g)",
+    "low_stock": 5,
+    "family_key": "pasta-tomate-victorina",
+    "family_name": "Pasta de tomate Victorina",
+    "variant_label": "Lata 900 g",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1169",
+    "sku": "COL-1169",
+    "name": "Maíz dulce La Famosa lata 8 oz",
+    "category": "Enlatados y Conservas",
+    "description": "Presentación comercial documentada en catálogos de supermercados dominicanos o informes de Pro Consumidor. Precio y existencia se configuran desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Lata (8 oz)",
+    "low_stock": 5,
+    "family_key": "maiz-dulce-la-famosa",
+    "family_name": "Maíz dulce La Famosa",
+    "variant_label": "Lata 8 oz",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1170",
+    "sku": "COL-1170",
+    "name": "Maíz dulce La Famosa lata 15 oz",
+    "category": "Enlatados y Conservas",
+    "description": "Presentación comercial documentada en catálogos de supermercados dominicanos o informes de Pro Consumidor. Precio y existencia se configuran desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Lata (15 oz)",
+    "low_stock": 5,
+    "family_key": "maiz-dulce-la-famosa",
+    "family_name": "Maíz dulce La Famosa",
+    "variant_label": "Lata 15 oz",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1171",
+    "sku": "COL-1171",
+    "name": "Guandules La Famosa lata 8 oz",
+    "category": "Enlatados y Conservas",
+    "description": "Presentación comercial documentada en catálogos de supermercados dominicanos o informes de Pro Consumidor. Precio y existencia se configuran desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Lata (8 oz)",
+    "low_stock": 5,
+    "family_key": "guandules-la-famosa",
+    "family_name": "Guandules La Famosa",
+    "variant_label": "Lata 8 oz",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1172",
+    "sku": "COL-1172",
+    "name": "Guandules La Famosa lata 15 oz",
+    "category": "Enlatados y Conservas",
+    "description": "Presentación comercial documentada en catálogos de supermercados dominicanos o informes de Pro Consumidor. Precio y existencia se configuran desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Lata (15 oz)",
+    "low_stock": 5,
+    "family_key": "guandules-la-famosa",
+    "family_name": "Guandules La Famosa",
+    "variant_label": "Lata 15 oz",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1173",
+    "sku": "COL-1173",
+    "name": "Guandules con coco La Famosa lata 8 oz",
+    "category": "Enlatados y Conservas",
+    "description": "Presentación comercial documentada en catálogos de supermercados dominicanos o informes de Pro Consumidor. Precio y existencia se configuran desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Lata (8 oz)",
+    "low_stock": 5,
+    "family_key": "guandules-coco-la-famosa",
+    "family_name": "Guandules con coco La Famosa",
+    "variant_label": "Lata 8 oz",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1174",
+    "sku": "COL-1174",
+    "name": "Guandules con coco La Famosa lata 15 oz",
+    "category": "Enlatados y Conservas",
+    "description": "Presentación comercial documentada en catálogos de supermercados dominicanos o informes de Pro Consumidor. Precio y existencia se configuran desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Lata (15 oz)",
+    "low_stock": 5,
+    "family_key": "guandules-coco-la-famosa",
+    "family_name": "Guandules con coco La Famosa",
+    "variant_label": "Lata 15 oz",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1175",
+    "sku": "COL-1175",
+    "name": "Sardina Paco Fish en aceite lata 106 g",
+    "category": "Enlatados y Conservas",
+    "description": "Presentación comercial documentada en catálogos de supermercados dominicanos o informes de Pro Consumidor. Precio y existencia se configuran desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Lata (106 g)",
+    "low_stock": 5,
+    "family_key": "sardina-paco-fish-aceite",
+    "family_name": "Sardina Paco Fish en aceite",
+    "variant_label": "Lata 106 g",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1176",
+    "sku": "COL-1176",
+    "name": "Sardina Paco Fish en aceite lata 215 g",
+    "category": "Enlatados y Conservas",
+    "description": "Presentación comercial documentada en catálogos de supermercados dominicanos o informes de Pro Consumidor. Precio y existencia se configuran desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Lata (215 g)",
+    "low_stock": 5,
+    "family_key": "sardina-paco-fish-aceite",
+    "family_name": "Sardina Paco Fish en aceite",
+    "variant_label": "Lata 215 g",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1177",
+    "sku": "COL-1177",
+    "name": "Sardina Paco Fish en salsa de tomate 215 g",
+    "category": "Enlatados y Conservas",
+    "description": "Presentación comercial documentada en catálogos de supermercados dominicanos o informes de Pro Consumidor. Precio y existencia se configuran desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Lata (215 g)",
+    "low_stock": 5,
+    "family_key": "sardina-paco-fish-tomate",
+    "family_name": "Sardina Paco Fish en salsa de tomate",
+    "variant_label": "Lata 215 g",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1178",
+    "sku": "COL-1178",
+    "name": "Sardina Paco Fish en salsa de tomate 425 g",
+    "category": "Enlatados y Conservas",
+    "description": "Presentación comercial documentada en catálogos de supermercados dominicanos o informes de Pro Consumidor. Precio y existencia se configuran desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Lata (425 g)",
+    "low_stock": 5,
+    "family_key": "sardina-paco-fish-tomate",
+    "family_name": "Sardina Paco Fish en salsa de tomate",
+    "variant_label": "Lata 425 g",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1179",
+    "sku": "COL-1179",
+    "name": "Sal molida Refrisal funda 454 g",
+    "category": "Abarrotes y Granos",
+    "description": "Presentación comercial documentada en catálogos de supermercados dominicanos o informes de Pro Consumidor. Precio y existencia se configuran desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Funda (454 g)",
+    "low_stock": 5,
+    "family_key": "sal-refrisal",
+    "family_name": "Sal molida Refrisal",
+    "variant_label": "Funda 454 g",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1180",
+    "sku": "COL-1180",
+    "name": "Sal molida Refrisal envase 500 g",
+    "category": "Abarrotes y Granos",
+    "description": "Presentación comercial documentada en catálogos de supermercados dominicanos o informes de Pro Consumidor. Precio y existencia se configuran desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Envase (500 g)",
+    "low_stock": 5,
+    "family_key": "sal-refrisal",
+    "family_name": "Sal molida Refrisal",
+    "variant_label": "Envase 500 g",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1181",
+    "sku": "COL-1181",
+    "name": "Avena Quaker funda 618 g",
+    "category": "Abarrotes y Granos",
+    "description": "Presentación comercial documentada en catálogos de supermercados dominicanos o informes de Pro Consumidor. Precio y existencia se configuran desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Funda (618 g)",
+    "low_stock": 5,
+    "family_key": "avena-quaker",
+    "family_name": "Avena Quaker",
+    "variant_label": "Funda 618 g",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1182",
+    "sku": "COL-1182",
+    "name": "Café Santo Domingo funda 1 lb",
+    "category": "Café, Cocoa e Infusiones",
+    "description": "Presentación comercial documentada en catálogos de supermercados dominicanos o informes de Pro Consumidor. Precio y existencia se configuran desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Funda (1 lb)",
+    "low_stock": 5,
+    "family_key": "cafe-santo-domingo",
+    "family_name": "Café Santo Domingo",
+    "variant_label": "Funda 1 lb",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1183",
+    "sku": "COL-1183",
+    "name": "Café Santo Domingo caja 12 sobres",
+    "category": "Café, Cocoa e Infusiones",
+    "description": "Presentación comercial documentada en catálogos de supermercados dominicanos o informes de Pro Consumidor. Precio y existencia se configuran desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Caja (12 sobres)",
+    "low_stock": 5,
+    "family_key": "cafe-santo-domingo-sobres",
+    "family_name": "Café Santo Domingo en sobres",
+    "variant_label": "Caja 12 sobres",
+    "migration_add_to_existing": true
   }
 ]
