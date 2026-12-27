@@ -53,7 +53,9 @@ function databaseFor(product) {
 
   // Alimentos para animales tienen una base propia dentro del ecosistema Open Facts.
   if (category === "Mascotas") {
-    const isPetFood = /alimento|comida|croquetas|perro|perros|gato|gatos|pet food|dog food|cat food|snack|premio|alimento humedo|comida humeda/i.test(name);
+    // Solo comida y premios comestibles se consultan en Open Pet Food Facts.
+    // Arena, higiene, collares, correas y accesorios van a Open Products Facts.
+    const isPetFood = /alimento|comida|croquetas|galletas|snack|premio|pet food|dog food|cat food/i.test(name);
     return isPetFood ? "openpetfoodfacts" : "openproductsfacts";
   }
 
@@ -319,7 +321,7 @@ async function main() {
   const report = {
     generatedAt: new Date().toISOString(),
     sourcePolicy: "Solo se asignan fotos frontales con coincidencia de nombre/marca, peso/volumen y envase cuando esos datos existen. Los no encontrados o ambiguos no se sustituyen.",
-    databases: ["Open Food Facts", "Open Beauty Facts", "Open Products Facts"],
+    databases: ["Open Food Facts", "Open Beauty Facts", "Open Products Facts", "Open Pet Food Facts"],
     summary: {catalogProducts:products.length, familiesToSearch:selectedGroups.length, matched:0, unmatched:0, apiErrors:0, unchangedExisting:0},
     matched: [],
     unmatched: [],
