@@ -347,7 +347,7 @@ function ensureDirectories() {
 function hasDownloadedLocalImage(p) {
   if (!p.image_url || !String(p.image_url).startsWith("/images/products/")) return false;
   if (p.image_status === "placeholder" || String(p.image_url).includes("/placeholders/")) return false;
-  return fs.existsSync(path.join(ROOT, String(p.image_url).replace(/^\\/+/, "")));
+  return fs.existsSync(path.join(ROOT, String(p.image_url).replace(/^\/+/, "")));
 }
 async function findRealImage(p) {
   const databases = databaseOrder(p);
