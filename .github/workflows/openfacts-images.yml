@@ -1,20 +1,20 @@
-name: Sincronizar fotos verificadas del catálogo
+name: Integrar fotografías reales del catálogo
 on:
   push:
     branches: [main]
     paths:
       - "catalog/colmado-products.json"
-      - "scripts/sync-openfacts-images.js"
+      - "scripts/integrate-product-images.js"
       - "package.json"
       - ".github/workflows/openfacts-images.yml"
   workflow_dispatch:
 permissions:
   contents: write
 concurrency:
-  group: openfacts-product-images-v2
+  group: colmado-product-image-integration-v3
   cancel-in-progress: false
 jobs:
-  sync-images:
+  integrate-images:
     runs-on: ubuntu-latest
     timeout-minutes: 240
     steps:
@@ -27,16 +27,30 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Buscar y aplicar fotos exactas de productos sin imagen
-        run: npm run sync:product-images -- --only-missing
-      - name: Guardar catálogo e informe
+      - name: Validar el script
+        run: node --check scripts/integrate-product-images.js
+      - name: Buscar, descargar e integrar fotos de Open Facts
+        env:
+          IMAGE_API_DELAY_MS: "500"
+          IMAGE_WORKERS: "6"
+        run: npm run integrate:product-images
+      - name: Guardar catálogo, imágenes y lista sin coincidencia
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add catalog/colmado-products.json reports/openfacts-image-audit.json
+          git add catalog/colmado-products.json public/images/products sin_imagen.json reports/product-images-summary.json
           if git diff --cached --quiet; then
-            echo "No hubo coincidencias nuevas que guardar."
+            echo "No hubo cambios nuevos que guardar."
             exit 0
           fi
-          git commit -m "chore: integrar fotos verificadas faltantes [skip ci]"
+          git commit -m "chore(images): integrar fotos reales y placeholders por categoría [skip ci]"
           git push origin HEAD:main
+      - name: Publicar resumen como artefacto
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: resumen-imagenes-colmado
+          path: |
+            sin_imagen.json
+            reports/product-images-summary.json
+          if-no-files-found: ignore
