@@ -242,6 +242,14 @@ function currentFamilyProduct(card) {
   const id=Number($(".family-variant",card)?.value||card.dataset.defaultProductId);
   return state.products.find(p=>Number(p.id)===id)||null;
 }
+function publicModeSummary(product) {
+  return '<div class="sale-mode-list" aria-label="Modalidades de venta">'+(product.modes||["unit"]).map(mode=>{
+    const label=mode==="amount"?"Por importe · base por libra":mode==="lb"?"Por libra":mode==="detail"?(product.detail_label||"Al detalle"):(product.unit_label||"Por unidad");
+    const price=productPrice(product,mode);
+    const shown=price>0?fmt(price)+(mode==="amount"||mode==="lb"?" / lb":""):"Precio por configurar";
+    return '<span class="sale-mode-chip">'+esc(label)+': <strong>'+esc(shown)+'</strong></span>';
+  }).join("")+'</div>';
+}
 function renderFamilyCard(family) {
   const first=family.items.find(item=>item.active===true&&num(item.stock)>0&&(item.modes||[]).some(mode=>["amount","lb","detail"].includes(mode)&&productPrice(item,mode)>0))||family.items.find(item=>(item.modes||[]).some(mode=>["amount","lb","detail"].includes(mode)))||family.items.find(item=>item.image_url)||family.items[0];
   const variantOptions=family.items.map(item=>'<option value="'+item.id+'" '+(Number(item.id)===Number(first.id)?"selected":"")+'>'+esc(item.variant_label||item.unit_label||item.name)+'</option>').join("");
@@ -260,7 +268,7 @@ function renderFamilyCard(family) {
     '<div class="variant-caption">'+esc(first.variant_label||first.unit_label||first.name)+'</div>'+
     '<label class="variant-picker-label">Marca / tamaño / presentación<select class="family-variant" aria-label="Elegir presentación">'+variantOptions+'</select></label>'+
     '<div class="product-description">'+esc(first.description||"Producto del catálogo del colmado.")+'</div>'+
-    '<div class="price-line"><strong class="price-current">'+fmt(price)+'</strong></div>'+
+    '<div class="price-line"><strong class="price-current">'+fmt(price)+'</strong></div>'+publicModeSummary(first)+
     '<div class="stock-line '+(available?"":"out")+'">'+stockText+'</div>'+
     '<div class="product-controls"><select class="catalog-mode" aria-label="Forma de venta">'+publicModes(first)+'</select>'+
     '<input class="catalog-qty" aria-label="Cantidad" type="number" min="'+quantityMin+'" max="'+Math.max(0,quantityMax)+'" step="'+quantityStep+'" value="'+quantityDefault+'">'+
@@ -278,6 +286,8 @@ function refreshFamilyCard(card) {
   modeSelect.innerHTML=publicModes(product);
   const price=productPrice(product,modeSelect.value||product.modes?.[0]||"unit");
   $(".price-current",card).textContent=fmt(price);
+  const modeSummary=card.querySelector(".sale-mode-list");
+  if(modeSummary)modeSummary.outerHTML=publicModeSummary(product);
   const available=product.active===true&&price>0&&num(product.stock)>0;
   const stock=$(".stock-line",card);
   stock.textContent=product.active!==true?"No disponible":num(product.stock)<=0?"Agotado":"Disponible · "+num(product.stock)+" "+stockUnitLabel(product);
