@@ -382,12 +382,70 @@ async function saveProduct(event) {
     const returnId=state.productReturnId;const returnTop=state.productReturnTop;state.productEditId=null;state.productFormOpen=false;await renderAdminView("productos");const returnRow=$("#admin-content [data-product-row=\""+returnId+"\"]");if(returnRow&&returnTop!==null){window.scrollBy({top:returnRow.getBoundingClientRect().top-returnTop,behavior:"instant"});}state.productReturnTop=null;state.productReturnId=null;toast("Producto guardado correctamente.");
   } catch(error) {toast(error.message,true);}
 }
+
+function printerConfigKey(){const shop=state.settings.businessSlug||state.settings.businessName||"colmado";return "colmado-printer:"+String(shop).toLowerCase().replace(/[^a-z0-9-]/g,"-");}
+function getPrinterConfig(){const defaults={bridgeUrl:"http://127.0.0.1:17890",token:"",host:"192.168.1.100",port:"9100",autoPrint:false,autoDrawer:false};try{return {...defaults,...JSON.parse(localStorage.getItem(printerConfigKey())||"{}")};}catch{return defaults;}}
+function printerPanelHtml(){
+ const c=getPrinterConfig();
+ return '<section class="panel-card printer-panel"><div class="panel-heading"><div><h3>Impresora y gaveta</h3><p>Configuración local por cada colmado y dispositivo.</p></div><span class="status-pill">Módulo de impresión</span></div>'+
+ '<div class="printer-grid"><label>Conector local (URL)<input id="printer-bridge-url" value="'+esc(c.bridgeUrl)+'" placeholder="http://127.0.0.1:17890"></label>'+
+ '<label>Clave del conector<input id="printer-bridge-token" type="password" value="'+esc(c.token)+'" autocomplete="off" placeholder="Clave mostrada al iniciar el conector"></label>'+
+ '<label>IP de impresora de red<input id="printer-host" value="'+esc(c.host)+'" inputmode="decimal" placeholder="192.168.1.100"></label>'+
+ '<label>Puerto TCP<input id="printer-port" type="number" min="1" max="65535" value="'+esc(c.port)+'"></label></div>'+
+ '<div class="printer-options"><label><input id="printer-auto-print" type="checkbox" '+(c.autoPrint?"checked":"")+'> Imprimir automáticamente después de guardar la venta</label>'+
+ '<label><input id="printer-auto-drawer" type="checkbox" '+(c.autoDrawer?"checked":"")+'> Abrir gaveta después de guardar la venta</label></div>'+
+ '<div class="printer-actions"><button class="button button-outline" id="printer-save" type="button">Guardar configuración</button>'+
+ '<button class="button button-outline" id="printer-test-connection" type="button">Probar conexión</button>'+
+ '<button class="button button-outline" id="printer-test-print" type="button">Imprimir prueba</button>'+
+ '<button class="button button-outline" id="printer-test-drawer" type="button">Probar gaveta</button></div>'+
+ '<p class="inline-note">Para USB o Bluetooth, instala la impresora con sus controladores en el equipo y usa «Imprimir ticket» para elegirla en el diálogo del navegador. La impresión automática y la apertura de gaveta por este conector requieren una impresora ESC/POS de red accesible por IP. La gaveta solo recibe la señal después de que el servidor confirma y guarda la venta.</p></section>';
+}
+function savePrinterConfig(){
+ const config={bridgeUrl:$("#printer-bridge-url")?.value.trim()||"http://127.0.0.1:17890",token:$("#printer-bridge-token")?.value.trim()||"",host:$("#printer-host")?.value.trim()||"",port:$("#printer-port")?.value.trim()||"9100",autoPrint:!!$("#printer-auto-print")?.checked,autoDrawer:!!$("#printer-auto-drawer")?.checked};
+ try{localStorage.setItem(printerConfigKey(),JSON.stringify(config));return config;}catch{throw new Error("El navegador no permitió guardar la configuración local.");}
+}
+async function printerRequest(path,body){
+ const c=getPrinterConfig();if(!c.token)throw new Error("Escribe la clave del conector local y guarda la configuración.");
+ const response=await fetch(c.bridgeUrl.replace(/\/+$/,"")+path,{method:body?"POST":"GET",headers:{"X-Bridge-Token":c.token,...(body?{"Content-Type":"application/json"}:{})},body:body?JSON.stringify(body):undefined});
+ let data={};try{data=await response.json();}catch{}if(!response.ok)throw new Error(data.error||"El conector local no respondió correctamente.");return data;
+}
+function bytesToBase64(bytes){let binary="";for(let i=0;i<bytes.length;i+=0x8000)binary+=String.fromCharCode(...bytes.subarray(i,Math.min(i+0x8000,bytes.length)));return btoa(binary);}
+function receiptPrinterText(invoice){
+ const lines=[state.settings.businessName||"Mi Colmado","FACTURA #"+invoice.id,dateTime(invoice.created_at),"--------------------------------"];
+ for(const item of invoice.items||[]){lines.push(String(item.name||"Producto").slice(0,32));lines.push(String(item.qty)+" "+String(item.label||"")+" x "+fmt(item.unitPrice));lines.push("  "+fmt(item.lineTotal));}
+ lines.push("--------------------------------","Subtotal: "+fmt(invoice.subtotal),"Descuento: "+fmt(invoice.discount),"ITBIS: "+fmt(invoice.itbis),"TOTAL: "+fmt(invoice.total),"Pago: "+String(invoice.payment_method||""));
+ if(invoice.payment_method==="Efectivo")lines.push("Recibido: "+fmt(invoice.cash_received),"Devuelta: "+fmt(invoice.change_due));
+ lines.push("","Gracias por su compra!","","");
+ return lines.join("\n").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^\x20-\x7E\n]/g,"");
+}
+function loadPrinterLogo(url){return new Promise(resolve=>{if(!url)return resolve(null);const img=new Image();img.onload=()=>resolve(img);img.onerror=()=>resolve(null);img.src=url;});}
+async function buildEscPosReceipt(invoice){
+ const parts=[Uint8Array.from([0x1b,0x40])],logo=await loadPrinterLogo(state.settings.logoUrl);
+ if(logo){try{
+  const width=384,height=Math.max(1,Math.min(160,Math.round(width*logo.height/logo.width))),canvas=document.createElement("canvas");canvas.width=width;canvas.height=height;
+  const ctx=canvas.getContext("2d",{willReadFrequently:true});ctx.fillStyle="#fff";ctx.fillRect(0,0,width,height);ctx.drawImage(logo,0,0,width,height);
+  const pixels=ctx.getImageData(0,0,width,height).data,bytesPerRow=width/8,raster=new Uint8Array(bytesPerRow*height);
+  for(let y=0;y<height;y++)for(let x=0;x<width;x++){const p=(y*width+x)*4,gray=(pixels[p]*299+pixels[p+1]*587+pixels[p+2]*114)/1000;if(gray<160)raster[y*bytesPerRow+(x>>3)]|=0x80>>(x&7);}
+  parts.push(Uint8Array.from([0x1b,0x61,0x01,0x1d,0x76,0x30,0x00,bytesPerRow&255,(bytesPerRow>>8)&255,height&255,(height>>8)&255]),raster,Uint8Array.from([0x0a,0x1b,0x61,0x00]));
+ }catch{}}
+ parts.push(new TextEncoder().encode(receiptPrinterText(invoice)+"\n\n"),Uint8Array.from([0x1d,0x56,0x00]));
+ const total=parts.reduce((sum,p)=>sum+p.length,0),out=new Uint8Array(total);let offset=0;for(const part of parts){out.set(part,offset);offset+=part.length;}return out;
+}
+async function sendPrinterJob(invoice){
+ const c=getPrinterConfig();if(!c.autoPrint&&!c.autoDrawer)return;
+ let printError=null;
+ if(c.autoPrint){try{const bytes=await buildEscPosReceipt(invoice);await printerRequest("/print",{host:c.host,port:Number(c.port)||9100,data:bytesToBase64(bytes)});}catch(error){printError=error;}}
+ if(c.autoDrawer){try{await printerRequest("/drawer",{host:c.host,port:Number(c.port)||9100});}catch(error){printError=printError||error;}}
+ if(printError)toast("Venta guardada. Impresora/gaveta: "+printError.message,true);
+ else toast("Venta guardada; "+(c.autoPrint?"ticket enviado ":"")+(c.autoDrawer?"y señal de gaveta enviada":""));
+}
+
 async function renderPOS(target) {
   const historyDate=new Date().toLocaleDateString("en-CA",{timeZone:"America/Santo_Domingo"});
   const [products,history]=await Promise.all([api("/api/admin/products"),api("/api/admin/invoices?date="+encodeURIComponent(historyDate))]);
   state.adminProducts=products.products.filter(p=>p.active&&num(p.stock)>0);state.invoices=history.invoices;
   target.innerHTML=pageIntro("Caja y facturación interna","Registra ventas presenciales o por teléfono. Cada venta descuenta inventario.")+
-    `<div class="pos-layout"><div class="panel-card"><div class="panel-heading"><h3>Agregar productos a la venta</h3></div>
+    printerPanelHtml()+`<div class="pos-layout"><div class="panel-card"><div class="panel-heading"><h3>Agregar productos a la venta</h3></div>
       <div class="form-stack"><label>Buscar producto por nombre<input id="pos-product-search" type="search" autocomplete="off" placeholder="Escribe el nombre del producto..."></label><label>Producto<select id="pos-product" size="5"><option value="">Los productos aparecerán al buscar</option></select></label>
       <div class="form-two"><label>Modalidad<select id="pos-mode"><option value="unit">Unidad</option><option value="lb">Libra</option><option value="detail">Detalle</option><option value="amount">Al detalle por importe</option></select></label><label>Cantidad<input id="pos-qty" type="number" min="1" step="1" value="1"></label></div>
       <button class="button button-primary" type="button" id="pos-add">Agregar a la factura +</button></div>
@@ -460,7 +518,7 @@ async function saveInvoice() {
     });
     state.lastInvoice=result.invoice;state.posItems=[];
     $("#receipt-body").innerHTML=receiptHtml(result.invoice);openModal("receipt-modal");
-    await renderAdminView("caja");toast("Factura #"+result.invoice.id+" guardada.");
+    await renderAdminView("caja");toast("Factura #"+result.invoice.id+" guardada.");await sendPrinterJob(result.invoice);
   }catch(error){toast(error.message,true);}
 }
 function receiptHtml(invoice) {
@@ -647,6 +705,10 @@ document.addEventListener("click",async event=>{
   }
   if(target.dataset.removeCart!==undefined){state.cart.splice(Number(target.dataset.removeCart),1);renderCartCount();renderCart();return;}
   if(target.dataset.closeModal){closeModal(target.dataset.closeModal);return;}
+  if(target.id==="printer-save"){try{savePrinterConfig();toast("Configuración de impresión guardada en este dispositivo.");}catch(error){toast(error.message,true);}return;}
+  if(target.id==="printer-test-connection"){try{const result=await printerRequest("/health");toast("Conector local conectado: "+(result.name||"listo")+".");}catch(error){toast(error.message,true);}return;}
+  if(target.id==="printer-test-print"){try{const c=getPrinterConfig(),bytes=Uint8Array.from([0x1b,0x40,0x1b,0x61,0x01,...new TextEncoder().encode("PRUEBA DE IMPRESION\n"+(state.settings.businessName||"Mi Colmado")+"\n\n"),0x1d,0x56,0x00]);await printerRequest("/print",{host:c.host,port:Number(c.port)||9100,data:bytesToBase64(bytes)});toast("Prueba enviada a la impresora.");}catch(error){toast(error.message,true);}return;}
+  if(target.id==="printer-test-drawer"){try{const c=getPrinterConfig();await printerRequest("/drawer",{host:c.host,port:Number(c.port)||9100});toast("Señal de prueba enviada a la gaveta.");}catch(error){toast(error.message,true);}return;}
   if(target.id==="receipt-print"){const previousTitle=document.title;document.title="Factura - "+(state.settings.businessName||"Colmado");window.addEventListener("afterprint",()=>{document.title=previousTitle;},{once:true});window.print();return;}
   if(target.id==="export-closings")return exportClosings();
   if(target.id==="copy-catalog-link"){const link=window.location.origin+"/catalogo/"+(state.settings.businessSlug||"mi-colmado");try{await navigator.clipboard.writeText(link);toast("URL pública copiada: "+link);}catch{toast(link);}return;}
