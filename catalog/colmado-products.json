@@ -23237,5 +23237,1325 @@
     "family_name": "Linaza molida Oriente",
     "variant_label": "Sobre 100 g",
     "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1074",
+    "sku": "COL-1074",
+    "name": "Salsa China Oriental sobre 5 g",
+    "category": "Salsas y Condimentos",
+    "description": "Producto y presentación identificados en catálogos de fabricantes o supermercados de República Dominicana. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Sobre (5 g)",
+    "low_stock": 5,
+    "family_key": "salsa-china-oriental",
+    "family_name": "Salsa China Oriental",
+    "variant_label": "Sobre 5 g",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1075",
+    "sku": "COL-1075",
+    "name": "Salsa China Oriental botella 100 ml",
+    "category": "Salsas y Condimentos",
+    "description": "Producto y presentación identificados en catálogos de fabricantes o supermercados de República Dominicana. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella (100 ml)",
+    "low_stock": 5,
+    "family_key": "salsa-china-oriental",
+    "family_name": "Salsa China Oriental",
+    "variant_label": "Botella 100 ml",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1076",
+    "sku": "COL-1076",
+    "name": "Salsa China Oriental botella 200 ml",
+    "category": "Salsas y Condimentos",
+    "description": "Producto y presentación identificados en catálogos de fabricantes o supermercados de República Dominicana. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella (200 ml)",
+    "low_stock": 5,
+    "family_key": "salsa-china-oriental",
+    "family_name": "Salsa China Oriental",
+    "variant_label": "Botella 200 ml",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1077",
+    "sku": "COL-1077",
+    "name": "Salsa China Oriental botella 400 ml",
+    "category": "Salsas y Condimentos",
+    "description": "Producto y presentación identificados en catálogos de fabricantes o supermercados de República Dominicana. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella (400 ml)",
+    "low_stock": 5,
+    "family_key": "salsa-china-oriental",
+    "family_name": "Salsa China Oriental",
+    "variant_label": "Botella 400 ml",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1078",
+    "sku": "COL-1078",
+    "name": "Salsa China Oriental negra galón",
+    "category": "Salsas y Condimentos",
+    "description": "Producto y presentación identificados en catálogos de fabricantes o supermercados de República Dominicana. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Galón (3.785 L)",
+    "low_stock": 5,
+    "family_key": "salsa-china-oriental-negra",
+    "family_name": "Salsa China Oriental negra",
+    "variant_label": "Galón",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1079",
+    "sku": "COL-1079",
+    "name": "Salsa China Oriental blanca galón",
+    "category": "Salsas y Condimentos",
+    "description": "Producto y presentación identificados en catálogos de fabricantes o supermercados de República Dominicana. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Galón (3.785 L)",
+    "low_stock": 5,
+    "family_key": "salsa-china-oriental-blanca",
+    "family_name": "Salsa China Oriental blanca",
+    "variant_label": "Galón",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1080",
+    "sku": "COL-1080",
+    "name": "Salsa China Baldom Ranchero 10 oz",
+    "category": "Salsas y Condimentos",
+    "description": "Producto y presentación identificados en catálogos de fabricantes o supermercados de República Dominicana. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella (10 oz)",
+    "low_stock": 5,
+    "family_key": "salsa-china-baldom-ranchero",
+    "family_name": "Salsa China Baldom Ranchero",
+    "variant_label": "Botella 10 oz",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1081",
+    "sku": "COL-1081",
+    "name": "Salsa China Baldom Ranchero 23 oz",
+    "category": "Salsas y Condimentos",
+    "description": "Producto y presentación identificados en catálogos de fabricantes o supermercados de República Dominicana. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella (23 oz)",
+    "low_stock": 5,
+    "family_key": "salsa-china-baldom-ranchero",
+    "family_name": "Salsa China Baldom Ranchero",
+    "variant_label": "Botella 23 oz",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1082",
+    "sku": "COL-1082",
+    "name": "Salsa China Baldom 1 galón",
+    "category": "Salsas y Condimentos",
+    "description": "Producto y presentación identificados en catálogos de fabricantes o supermercados de República Dominicana. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Galón",
+    "low_stock": 5,
+    "family_key": "salsa-china-baldom",
+    "family_name": "Salsa China Baldom",
+    "variant_label": "Galón",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1083",
+    "sku": "COL-1083",
+    "name": "Salsa China Baldom D’casa 1 galón",
+    "category": "Salsas y Condimentos",
+    "description": "Producto y presentación identificados en catálogos de fabricantes o supermercados de República Dominicana. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Galón",
+    "low_stock": 5,
+    "family_key": "salsa-china-baldom-dcasa",
+    "family_name": "Salsa China Baldom D’casa",
+    "variant_label": "Galón",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1084",
+    "sku": "COL-1084",
+    "name": "Salsa China Constanza 10 oz",
+    "category": "Salsas y Condimentos",
+    "description": "Producto y presentación identificados en catálogos de fabricantes o supermercados de República Dominicana. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella (10 oz)",
+    "low_stock": 5,
+    "family_key": "salsa-china-constanza",
+    "family_name": "Salsa China Constanza",
+    "variant_label": "Botella 10 oz",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1085",
+    "sku": "COL-1085",
+    "name": "Salsa China Líder 5 oz",
+    "category": "Salsas y Condimentos",
+    "description": "Producto y presentación identificados en catálogos de fabricantes o supermercados de República Dominicana. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella (5 oz)",
+    "low_stock": 5,
+    "family_key": "salsa-china-lider",
+    "family_name": "Salsa China Líder",
+    "variant_label": "Botella 5 oz",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1086",
+    "sku": "COL-1086",
+    "name": "Salsa China Líder 10 oz",
+    "category": "Salsas y Condimentos",
+    "description": "Producto y presentación identificados en catálogos de fabricantes o supermercados de República Dominicana. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella (10 oz)",
+    "low_stock": 5,
+    "family_key": "salsa-china-lider",
+    "family_name": "Salsa China Líder",
+    "variant_label": "Botella 10 oz",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1087",
+    "sku": "COL-1087",
+    "name": "Salsa de soya Kikkoman 5 oz",
+    "category": "Salsas y Condimentos",
+    "description": "Producto y presentación identificados en catálogos de fabricantes o supermercados de República Dominicana. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella (5 oz)",
+    "low_stock": 5,
+    "family_key": "salsa-soya-kikkoman",
+    "family_name": "Salsa de soya Kikkoman",
+    "variant_label": "Botella 5 oz",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1088",
+    "sku": "COL-1088",
+    "name": "Salsa de soya Kikkoman 10 oz",
+    "category": "Salsas y Condimentos",
+    "description": "Producto y presentación identificados en catálogos de fabricantes o supermercados de República Dominicana. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella (10 oz)",
+    "low_stock": 5,
+    "family_key": "salsa-soya-kikkoman",
+    "family_name": "Salsa de soya Kikkoman",
+    "variant_label": "Botella 10 oz",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1089",
+    "sku": "COL-1089",
+    "name": "Salsa de soya Kikkoman 15 oz",
+    "category": "Salsas y Condimentos",
+    "description": "Producto y presentación identificados en catálogos de fabricantes o supermercados de República Dominicana. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella (15 oz)",
+    "low_stock": 5,
+    "family_key": "salsa-soya-kikkoman",
+    "family_name": "Salsa de soya Kikkoman",
+    "variant_label": "Botella 15 oz",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1090",
+    "sku": "COL-1090",
+    "name": "Salsa de soya La Choy 10 oz",
+    "category": "Salsas y Condimentos",
+    "description": "Producto y presentación identificados en catálogos de fabricantes o supermercados de República Dominicana. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella (10 oz)",
+    "low_stock": 5,
+    "family_key": "salsa-soya-la-choy",
+    "family_name": "Salsa de soya La Choy",
+    "variant_label": "Botella 10 oz",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1091",
+    "sku": "COL-1091",
+    "name": "Salsa de soya La Choy 15 oz",
+    "category": "Salsas y Condimentos",
+    "description": "Producto y presentación identificados en catálogos de fabricantes o supermercados de República Dominicana. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella (15 oz)",
+    "low_stock": 5,
+    "family_key": "salsa-soya-la-choy",
+    "family_name": "Salsa de soya La Choy",
+    "variant_label": "Botella 15 oz",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1092",
+    "sku": "COL-1092",
+    "name": "Salsa de soya Kikkoman baja en sodio 5 oz",
+    "category": "Salsas y Condimentos",
+    "description": "Producto y presentación identificados en catálogos de fabricantes o supermercados de República Dominicana. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella (5 oz)",
+    "low_stock": 5,
+    "family_key": "salsa-soya-kikkoman-light",
+    "family_name": "Salsa de soya Kikkoman baja en sodio",
+    "variant_label": "Botella 5 oz",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1093",
+    "sku": "COL-1093",
+    "name": "Salsa de soya Kikkoman baja en sodio 10 oz",
+    "category": "Salsas y Condimentos",
+    "description": "Producto y presentación identificados en catálogos de fabricantes o supermercados de República Dominicana. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella (10 oz)",
+    "low_stock": 5,
+    "family_key": "salsa-soya-kikkoman-light",
+    "family_name": "Salsa de soya Kikkoman baja en sodio",
+    "variant_label": "Botella 10 oz",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1094",
+    "sku": "COL-1094",
+    "name": "Salsa Inglesa Baldom Ranchero 10 oz",
+    "category": "Salsas y Condimentos",
+    "description": "Producto y presentación identificados en catálogos de fabricantes o supermercados de República Dominicana. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella (10 oz)",
+    "low_stock": 5,
+    "family_key": "salsa-inglesa-baldom-ranchero",
+    "family_name": "Salsa Inglesa Baldom Ranchero",
+    "variant_label": "Botella 10 oz",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1095",
+    "sku": "COL-1095",
+    "name": "Salsa Inglesa Baldom Ranchero 23 oz",
+    "category": "Salsas y Condimentos",
+    "description": "Producto y presentación identificados en catálogos de fabricantes o supermercados de República Dominicana. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella (23 oz)",
+    "low_stock": 5,
+    "family_key": "salsa-inglesa-baldom-ranchero",
+    "family_name": "Salsa Inglesa Baldom Ranchero",
+    "variant_label": "Botella 23 oz",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1096",
+    "sku": "COL-1096",
+    "name": "Salsa Inglesa Baldom 1 galón",
+    "category": "Salsas y Condimentos",
+    "description": "Producto y presentación identificados en catálogos de fabricantes o supermercados de República Dominicana. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Galón",
+    "low_stock": 5,
+    "family_key": "salsa-inglesa-baldom",
+    "family_name": "Salsa Inglesa Baldom",
+    "variant_label": "Galón",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1097",
+    "sku": "COL-1097",
+    "name": "Salsa Inglesa Constanza 10 oz",
+    "category": "Salsas y Condimentos",
+    "description": "Producto y presentación identificados en catálogos de fabricantes o supermercados de República Dominicana. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella (10 oz)",
+    "low_stock": 5,
+    "family_key": "salsa-inglesa-constanza",
+    "family_name": "Salsa Inglesa Constanza",
+    "variant_label": "Botella 10 oz",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1098",
+    "sku": "COL-1098",
+    "name": "Salsa Inglesa Líder 147.9 ml",
+    "category": "Salsas y Condimentos",
+    "description": "Producto y presentación identificados en catálogos de fabricantes o supermercados de República Dominicana. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella (147.9 ml)",
+    "low_stock": 5,
+    "family_key": "salsa-inglesa-lider",
+    "family_name": "Salsa Inglesa Líder",
+    "variant_label": "Botella 147.9 ml",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1099",
+    "sku": "COL-1099",
+    "name": "Salsa Inglesa Ranchero 5 oz",
+    "category": "Salsas y Condimentos",
+    "description": "Producto y presentación identificados en catálogos de fabricantes o supermercados de República Dominicana. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella (5 oz)",
+    "low_stock": 5,
+    "family_key": "salsa-inglesa-ranchero",
+    "family_name": "Salsa Inglesa Ranchero",
+    "variant_label": "Botella 5 oz",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1100",
+    "sku": "COL-1100",
+    "name": "Salsa Inglesa Ranchero 680 ml",
+    "category": "Salsas y Condimentos",
+    "description": "Producto y presentación identificados en catálogos de fabricantes o supermercados de República Dominicana. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella (680 ml)",
+    "low_stock": 5,
+    "family_key": "salsa-inglesa-ranchero",
+    "family_name": "Salsa Inglesa Ranchero",
+    "variant_label": "Botella 680 ml",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1101",
+    "sku": "COL-1101",
+    "name": "Salsa Picante Baldom botella 1 galón",
+    "category": "Salsas y Condimentos",
+    "description": "Producto y presentación identificados en catálogos de fabricantes o supermercados de República Dominicana. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Galón",
+    "low_stock": 5,
+    "family_key": "salsa-picante-baldom",
+    "family_name": "Salsa Picante Baldom",
+    "variant_label": "Galón",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1102",
+    "sku": "COL-1102",
+    "name": "Salsa Picante Ranchero botella 5 oz",
+    "category": "Salsas y Condimentos",
+    "description": "Producto y presentación identificados en catálogos de fabricantes o supermercados de República Dominicana. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella (5 oz)",
+    "low_stock": 5,
+    "family_key": "salsa-picante-ranchero",
+    "family_name": "Salsa Picante Ranchero",
+    "variant_label": "Botella 5 oz",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1103",
+    "sku": "COL-1103",
+    "name": "Salsa Tabasco habanero 2 oz",
+    "category": "Salsas y Condimentos",
+    "description": "Producto y presentación identificados en catálogos de fabricantes o supermercados de República Dominicana. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella (2 oz)",
+    "low_stock": 5,
+    "family_key": "salsa-tabasco-habanero",
+    "family_name": "Salsa Tabasco habanero",
+    "variant_label": "Botella 2 oz",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1104",
+    "sku": "COL-1104",
+    "name": "Salsa BBQ Baldom original 16 oz",
+    "category": "Salsas y Condimentos",
+    "description": "Producto y presentación identificados en catálogos de fabricantes o supermercados de República Dominicana. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella (16 oz)",
+    "low_stock": 5,
+    "family_key": "salsa-bbq-baldom",
+    "family_name": "Salsa BBQ Baldom original",
+    "variant_label": "Botella 16 oz",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1105",
+    "sku": "COL-1105",
+    "name": "Salsa BBQ Baldom original 1 galón",
+    "category": "Salsas y Condimentos",
+    "description": "Producto y presentación identificados en catálogos de fabricantes o supermercados de República Dominicana. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Galón",
+    "low_stock": 5,
+    "family_key": "salsa-bbq-baldom",
+    "family_name": "Salsa BBQ Baldom original",
+    "variant_label": "Galón",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1106",
+    "sku": "COL-1106",
+    "name": "Salsa BBQ Baldom honey",
+    "category": "Salsas y Condimentos",
+    "description": "Producto y presentación identificados en catálogos de fabricantes o supermercados de República Dominicana. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella",
+    "low_stock": 5,
+    "family_key": "salsa-bbq-baldom-honey",
+    "family_name": "Salsa BBQ Baldom Honey",
+    "variant_label": "Botella",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1107",
+    "sku": "COL-1107",
+    "name": "Salsa BBQ Líder 450 g",
+    "category": "Salsas y Condimentos",
+    "description": "Producto y presentación identificados en catálogos de fabricantes o supermercados de República Dominicana. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella (450 g)",
+    "low_stock": 5,
+    "family_key": "salsa-bbq-lider",
+    "family_name": "Salsa BBQ Líder",
+    "variant_label": "Botella 450 g",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1108",
+    "sku": "COL-1108",
+    "name": "Salsa BBQ Hunt’s original 305 g",
+    "category": "Salsas y Condimentos",
+    "description": "Producto y presentación identificados en catálogos de fabricantes o supermercados de República Dominicana. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella (305 g)",
+    "low_stock": 5,
+    "family_key": "salsa-bbq-hunts",
+    "family_name": "Salsa BBQ Hunt’s",
+    "variant_label": "Botella 305 g",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1109",
+    "sku": "COL-1109",
+    "name": "Salsa BBQ Hunt’s habanero 305 g",
+    "category": "Salsas y Condimentos",
+    "description": "Producto y presentación identificados en catálogos de fabricantes o supermercados de República Dominicana. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella (305 g)",
+    "low_stock": 5,
+    "family_key": "salsa-bbq-hunts-habanero",
+    "family_name": "Salsa BBQ Hunt’s habanero",
+    "variant_label": "Botella 305 g",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1110",
+    "sku": "COL-1110",
+    "name": "Salsa BBQ Hunt’s chipotle 305 g",
+    "category": "Salsas y Condimentos",
+    "description": "Producto y presentación identificados en catálogos de fabricantes o supermercados de República Dominicana. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella (305 g)",
+    "low_stock": 5,
+    "family_key": "salsa-bbq-hunts-chipotle",
+    "family_name": "Salsa BBQ Hunt’s chipotle",
+    "variant_label": "Botella 305 g",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1111",
+    "sku": "COL-1111",
+    "name": "Salsa BBQ Kraft original 18 oz",
+    "category": "Salsas y Condimentos",
+    "description": "Producto y presentación identificados en catálogos de fabricantes o supermercados de República Dominicana. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella (18 oz)",
+    "low_stock": 5,
+    "family_key": "salsa-bbq-kraft",
+    "family_name": "Salsa BBQ Kraft",
+    "variant_label": "Botella 18 oz",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1112",
+    "sku": "COL-1112",
+    "name": "Salsa BBQ Kraft miel picante 18 oz",
+    "category": "Salsas y Condimentos",
+    "description": "Producto y presentación identificados en catálogos de fabricantes o supermercados de República Dominicana. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella (18 oz)",
+    "low_stock": 5,
+    "family_key": "salsa-bbq-kraft-miel-picante",
+    "family_name": "Salsa BBQ Kraft miel picante",
+    "variant_label": "Botella 18 oz",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1113",
+    "sku": "COL-1113",
+    "name": "Salsa BBQ Kraft Hickory Smoke 17.5 oz",
+    "category": "Salsas y Condimentos",
+    "description": "Producto y presentación identificados en catálogos de fabricantes o supermercados de República Dominicana. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella (17.5 oz)",
+    "low_stock": 5,
+    "family_key": "salsa-bbq-kraft-hickory",
+    "family_name": "Salsa BBQ Kraft Hickory Smoke",
+    "variant_label": "Botella 17.5 oz",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1114",
+    "sku": "COL-1114",
+    "name": "Salsa BBQ Food Club dulce y picante 18 oz",
+    "category": "Salsas y Condimentos",
+    "description": "Producto y presentación identificados en catálogos de fabricantes o supermercados de República Dominicana. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella (18 oz)",
+    "low_stock": 5,
+    "family_key": "salsa-bbq-foodclub-dulce-picante",
+    "family_name": "Salsa BBQ Food Club dulce y picante",
+    "variant_label": "Botella 18 oz",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1115",
+    "sku": "COL-1115",
+    "name": "Salsa Teriyaki Líder 5 oz",
+    "category": "Salsas y Condimentos",
+    "description": "Producto y presentación identificados en catálogos de fabricantes o supermercados de República Dominicana. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella (5 oz)",
+    "low_stock": 5,
+    "family_key": "salsa-teriyaki-lider",
+    "family_name": "Salsa Teriyaki Líder",
+    "variant_label": "Botella 5 oz",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1116",
+    "sku": "COL-1116",
+    "name": "Salsa Teriyaki Líder 10 oz",
+    "category": "Salsas y Condimentos",
+    "description": "Producto y presentación identificados en catálogos de fabricantes o supermercados de República Dominicana. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella (10 oz)",
+    "low_stock": 5,
+    "family_key": "salsa-teriyaki-lider",
+    "family_name": "Salsa Teriyaki Líder",
+    "variant_label": "Botella 10 oz",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1117",
+    "sku": "COL-1117",
+    "name": "Salsa Teriyaki Kikkoman 12 oz",
+    "category": "Salsas y Condimentos",
+    "description": "Producto y presentación identificados en catálogos de fabricantes o supermercados de República Dominicana. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella (12 oz)",
+    "low_stock": 5,
+    "family_key": "salsa-teriyaki-kikkoman",
+    "family_name": "Salsa Teriyaki Kikkoman",
+    "variant_label": "Botella 12 oz",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1118",
+    "sku": "COL-1118",
+    "name": "Salsa Teriyaki Kikkoman miel y piña 12.8 oz",
+    "category": "Salsas y Condimentos",
+    "description": "Producto y presentación identificados en catálogos de fabricantes o supermercados de República Dominicana. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella (12.8 oz)",
+    "low_stock": 5,
+    "family_key": "salsa-teriyaki-kikkoman-miel-pina",
+    "family_name": "Salsa Teriyaki Kikkoman miel y piña",
+    "variant_label": "Botella 12.8 oz",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1119",
+    "sku": "COL-1119",
+    "name": "Salsa Sweet Chili Aroy-D 275 ml",
+    "category": "Salsas y Condimentos",
+    "description": "Producto y presentación identificados en catálogos de fabricantes o supermercados de República Dominicana. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella (275 ml)",
+    "low_stock": 5,
+    "family_key": "salsa-sweet-chili-aroyd",
+    "family_name": "Salsa Sweet Chili Aroy-D",
+    "variant_label": "Botella 275 ml",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1120",
+    "sku": "COL-1120",
+    "name": "Salsa Sriracha Roland 17 oz",
+    "category": "Salsas y Condimentos",
+    "description": "Producto y presentación identificados en catálogos de fabricantes o supermercados de República Dominicana. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella (17 oz)",
+    "low_stock": 5,
+    "family_key": "salsa-sriracha-roland",
+    "family_name": "Salsa Sriracha Roland",
+    "variant_label": "Botella 17 oz",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1121",
+    "sku": "COL-1121",
+    "name": "Salsa agridulce Kraft 12 oz",
+    "category": "Salsas y Condimentos",
+    "description": "Producto y presentación identificados en catálogos de fabricantes o supermercados de República Dominicana. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella (12 oz)",
+    "low_stock": 5,
+    "family_key": "salsa-agridulce-kraft",
+    "family_name": "Salsa agridulce Kraft",
+    "variant_label": "Botella 12 oz",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1122",
+    "sku": "COL-1122",
+    "name": "Salsa Sweet Chili Frank’s RedHot 12 oz",
+    "category": "Salsas y Condimentos",
+    "description": "Producto y presentación identificados en catálogos de fabricantes o supermercados de República Dominicana. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella (12 oz)",
+    "low_stock": 5,
+    "family_key": "salsa-sweet-chili-franks",
+    "family_name": "Salsa Sweet Chili Frank’s RedHot",
+    "variant_label": "Botella 12 oz",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1123",
+    "sku": "COL-1123",
+    "name": "Salsa de ajo De Boca en Boca 12 oz",
+    "category": "Salsas y Condimentos",
+    "description": "Producto y presentación identificados en catálogos de fabricantes o supermercados de República Dominicana. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella (12 oz)",
+    "low_stock": 5,
+    "family_key": "salsa-ajo-deboca",
+    "family_name": "Salsa de ajo De Boca en Boca",
+    "variant_label": "Botella 12 oz",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1124",
+    "sku": "COL-1124",
+    "name": "Salsa de puerro De Boca en Boca 12 oz",
+    "category": "Salsas y Condimentos",
+    "description": "Producto y presentación identificados en catálogos de fabricantes o supermercados de República Dominicana. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella (12 oz)",
+    "low_stock": 5,
+    "family_key": "salsa-puerro-deboca",
+    "family_name": "Salsa de puerro De Boca en Boca",
+    "variant_label": "Botella 12 oz",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1125",
+    "sku": "COL-1125",
+    "name": "Mayonesa Líder 14 oz",
+    "category": "Salsas y Condimentos",
+    "description": "Producto y presentación identificados en catálogos de fabricantes o supermercados de República Dominicana. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Pote (14 oz)",
+    "low_stock": 5,
+    "family_key": "mayonesa-lider",
+    "family_name": "Mayonesa Líder",
+    "variant_label": "Pote 14 oz",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1126",
+    "sku": "COL-1126",
+    "name": "Ketchup Líder 450 g",
+    "category": "Salsas y Condimentos",
+    "description": "Producto y presentación identificados en catálogos de fabricantes o supermercados de República Dominicana. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella (450 g)",
+    "low_stock": 5,
+    "family_key": "ketchup-lider",
+    "family_name": "Ketchup Líder",
+    "variant_label": "Botella 450 g",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1127",
+    "sku": "COL-1127",
+    "name": "Ketchup Victorina Doypack 397 g",
+    "category": "Salsas y Condimentos",
+    "description": "Producto y presentación identificados en catálogos de fabricantes o supermercados de República Dominicana. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Doypack (397 g)",
+    "low_stock": 5,
+    "family_key": "ketchup-victorina",
+    "family_name": "Ketchup Victorina",
+    "variant_label": "Doypack 397 g",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1128",
+    "sku": "COL-1128",
+    "name": "Ketchup Heinz 14 oz",
+    "category": "Salsas y Condimentos",
+    "description": "Producto y presentación identificados en catálogos de fabricantes o supermercados de República Dominicana. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella (14 oz)",
+    "low_stock": 5,
+    "family_key": "ketchup-heinz",
+    "family_name": "Ketchup Heinz",
+    "variant_label": "Botella 14 oz",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1129",
+    "sku": "COL-1129",
+    "name": "Mayonesa Kraft Original Squeeze 12 oz",
+    "category": "Salsas y Condimentos",
+    "description": "Producto y presentación identificados en catálogos de fabricantes o supermercados de República Dominicana. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella squeeze (12 oz)",
+    "low_stock": 5,
+    "family_key": "mayonesa-kraft-squeeze",
+    "family_name": "Mayonesa Kraft Original Squeeze",
+    "variant_label": "Squeeze 12 oz",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1130",
+    "sku": "COL-1130",
+    "name": "Mayochup Heinz 19.25 oz",
+    "category": "Salsas y Condimentos",
+    "description": "Producto y presentación identificados en catálogos de fabricantes o supermercados de República Dominicana. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella dosificadora (19.25 oz)",
+    "low_stock": 5,
+    "family_key": "mayochup-heinz",
+    "family_name": "Mayochup Heinz",
+    "variant_label": "Envase dosificador 19.25 oz",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1131",
+    "sku": "COL-1131",
+    "name": "Mostaza Dijon Grey Poupon squeeze 10 oz",
+    "category": "Salsas y Condimentos",
+    "description": "Producto y presentación identificados en catálogos de fabricantes o supermercados de República Dominicana. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella squeeze (10 oz)",
+    "low_stock": 5,
+    "family_key": "mostaza-dijon-greypoupon",
+    "family_name": "Mostaza Dijon Grey Poupon",
+    "variant_label": "Squeeze 10 oz",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1132",
+    "sku": "COL-1132",
+    "name": "Salsa tártara El Manglar 8 oz",
+    "category": "Salsas y Condimentos",
+    "description": "Producto y presentación identificados en catálogos de fabricantes o supermercados de República Dominicana. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella (8 oz)",
+    "low_stock": 5,
+    "family_key": "salsa-tartara-elmanglar",
+    "family_name": "Salsa tártara El Manglar",
+    "variant_label": "Botella 8 oz",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1133",
+    "sku": "COL-1133",
+    "name": "Salsa tártara picante El Manglar 8 oz",
+    "category": "Salsas y Condimentos",
+    "description": "Producto y presentación identificados en catálogos de fabricantes o supermercados de República Dominicana. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella (8 oz)",
+    "low_stock": 5,
+    "family_key": "salsa-tartara-picante-elmanglar",
+    "family_name": "Salsa tártara picante El Manglar",
+    "variant_label": "Botella 8 oz",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1134",
+    "sku": "COL-1134",
+    "name": "Salsa guasacaca El Manglar 8 oz",
+    "category": "Salsas y Condimentos",
+    "description": "Producto y presentación identificados en catálogos de fabricantes o supermercados de República Dominicana. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella (8 oz)",
+    "low_stock": 5,
+    "family_key": "salsa-guasacaca-elmanglar",
+    "family_name": "Salsa guasacaca El Manglar",
+    "variant_label": "Botella 8 oz",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1135",
+    "sku": "COL-1135",
+    "name": "Salsa guasacaca picante El Manglar 8 oz",
+    "category": "Salsas y Condimentos",
+    "description": "Producto y presentación identificados en catálogos de fabricantes o supermercados de República Dominicana. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella (8 oz)",
+    "low_stock": 5,
+    "family_key": "salsa-guasacaca-picante-elmanglar",
+    "family_name": "Salsa guasacaca picante El Manglar",
+    "variant_label": "Botella 8 oz",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1136",
+    "sku": "COL-1136",
+    "name": "Salsa para pizza Linda 8 oz",
+    "category": "Salsas y Condimentos",
+    "description": "Producto y presentación identificados en catálogos de fabricantes o supermercados de República Dominicana. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Frasco (8 oz)",
+    "low_stock": 5,
+    "family_key": "salsa-pizza-linda",
+    "family_name": "Salsa para pizza Linda",
+    "variant_label": "Frasco 8 oz",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1137",
+    "sku": "COL-1137",
+    "name": "Salsa para pizza Linda 15 oz",
+    "category": "Salsas y Condimentos",
+    "description": "Producto y presentación identificados en catálogos de fabricantes o supermercados de República Dominicana. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Frasco (15 oz)",
+    "low_stock": 5,
+    "family_key": "salsa-pizza-linda",
+    "family_name": "Salsa para pizza Linda",
+    "variant_label": "Frasco 15 oz",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1138",
+    "sku": "COL-1138",
+    "name": "Salsa para pasta Linda 8 oz",
+    "category": "Salsas y Condimentos",
+    "description": "Producto y presentación identificados en catálogos de fabricantes o supermercados de República Dominicana. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Frasco (8 oz)",
+    "low_stock": 5,
+    "family_key": "salsa-pasta-linda",
+    "family_name": "Salsa para pasta Linda",
+    "variant_label": "Frasco 8 oz",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1139",
+    "sku": "COL-1139",
+    "name": "Salsa pesto Gallo albahaca 190 g",
+    "category": "Salsas y Condimentos",
+    "description": "Producto y presentación identificados en catálogos de fabricantes o supermercados de República Dominicana. Configurar precio y existencia reales desde el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Frasco (190 g)",
+    "low_stock": 5,
+    "family_key": "salsa-pesto-gallo",
+    "family_name": "Salsa pesto Gallo albahaca",
+    "variant_label": "Frasco 190 g",
+    "migration_add_to_existing": true
   }
 ]
