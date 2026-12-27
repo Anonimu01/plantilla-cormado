@@ -31,9 +31,9 @@ jobs:
         run: node --check scripts/integrate-product-images.js
       - name: Buscar, descargar e integrar fotos de Open Facts
         env:
-          IMAGE_API_DELAY_MS: "2500"
+          IMAGE_API_DELAY_MS: "6100"
           IMAGE_WORKERS: "2"
-          IMAGE_CATEGORY: "Salsas y Condimentos"
+          IMAGE_CATEGORY: "todas"
         run: npm run integrate:product-images
       - name: Guardar catálogo, imágenes y lista sin coincidencia
         run: |

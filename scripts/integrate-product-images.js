@@ -13,7 +13,7 @@ const NO_IMAGE_FILE = path.join(ROOT, "sin_imagen.json");
 const SUMMARY_FILE = path.join(ROOT, "reports", "product-images-summary.json");
 const USER_AGENT = "MiColmadoApp/1.0";
 const S3_BUCKET = "https://openfoodfacts-images.s3.eu-west-3.amazonaws.com/data/";
-const DELAY_MS = Math.max(500, Number(process.env.IMAGE_API_DELAY_MS || 500));
+const DELAY_MS = Math.max(6100, Number(process.env.IMAGE_API_DELAY_MS || 6100));
 const WORKERS = Math.max(1, Math.min(8, Number(process.env.IMAGE_WORKERS || 6)));
 const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
 const FIELDS = [
@@ -37,7 +37,7 @@ const STOP = new Set([
 ]);
 
 const hostCooldown = new Map();
-const hostLastRequest = new Map();
+const hostNextRequestAt = new Map();
 const searchCache = new Map();
 const stats = {
   total: 0, realImages: 0, placeholders: 0, skippedExisting: 0,
@@ -194,16 +194,22 @@ function chooseCandidate(p, candidates) {
       String(found[0].candidate.code) !== String(found[1].candidate.code)) return null;
   return found[0];
 }
+async function waitForHostSlot(host) {
+  const now = Date.now();
+  const scheduledAt = Math.max(
+    now,
+    hostCooldown.get(host) || 0,
+    hostNextRequestAt.get(host) || 0
+  );
+  hostNextRequestAt.set(host, scheduledAt + DELAY_MS);
+  if (scheduledAt > now) await sleep(scheduledAt - now);
+}
+
 async function requestJson(url, database) {
   const host = "world." + database + ".org";
   let lastError;
   for (let attempt = 0; attempt < 5; attempt++) {
-    const waitFor = (hostCooldown.get(host) || 0) - Date.now();
-    if (waitFor > 0) await sleep(waitFor);
-    const previous = hostLastRequest.get(host) || 0;
-    const gap = DELAY_MS - (Date.now() - previous);
-    if (gap > 0) await sleep(gap);
-    hostLastRequest.set(host, Date.now());
+    await waitForHostSlot(host);
     try {
       const res = await fetch(url, {
         headers: {"User-Agent":USER_AGENT,"Accept":"application/json"},
@@ -242,7 +248,7 @@ async function byName(database, p) {
   stats.nameSearches++;
   const pending = (async () => {
     const params = new URLSearchParams({
-      search_terms:terms, search_simple:"1", action:"process", json:"1", page_size:"12", fields:FIELDS
+      search_terms:terms, search_simple:"1", action:"process", json:"1", page_size:"24", fields:FIELDS
     });
     const data = await requestJson("https://world." + database + ".org/cgi/search.pl?" + params.toString(), database);
     return Array.isArray(data.products) ? data.products : [];
