@@ -7,7 +7,8 @@
   "scripts": {
     "start": "node server.js",
     "dev": "node --watch server.js",
-    "sync:product-images": "node scripts/sync-openfacts-images.js"
+    "sync:product-images": "node scripts/sync-openfacts-images.js",
+    "integrate:product-images": "node scripts/integrate-product-images.js"
   },
   "engines": {
     "node": ">=20"
