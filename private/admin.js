@@ -383,9 +383,9 @@ async function saveProduct(event) {
   } catch(error) {toast(error.message,true);}
 }
 async function renderPOS(target) {
-  const [products,history]=await Promise.all([api("/api/admin/products"),api("/api/admin/invoices")]);
-  state.adminProducts=products.products.filter(p=>p.active&&num(p.stock)>0);state.invoices=history.invoices;
   const historyDate=new Date().toLocaleDateString("en-CA",{timeZone:"America/Santo_Domingo"});
+  const [products,history]=await Promise.all([api("/api/admin/products"),api("/api/admin/invoices?date="+encodeURIComponent(historyDate))]);
+  state.adminProducts=products.products.filter(p=>p.active&&num(p.stock)>0);state.invoices=history.invoices;
   target.innerHTML=pageIntro("Caja y facturación interna","Registra ventas presenciales o por teléfono. Cada venta descuenta inventario.")+
     `<div class="pos-layout"><div class="panel-card"><div class="panel-heading"><h3>Agregar productos a la venta</h3></div>
       <div class="form-stack"><label>Producto<select id="pos-product"><option value="">Selecciona un producto</option>${state.adminProducts.map(p=>`<option value="${p.id}">${esc(p.name)} · Stock ${num(p.stock)} ${esc(stockUnitLabel(p))}</option>`).join("")}</select></label>
