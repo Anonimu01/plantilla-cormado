@@ -579,16 +579,17 @@ app.post("/api/logout",(req,res)=>{res.clearCookie("colmado_session",{httpOnly:t
 app.get("/api/admin/me",authenticate,(req,res)=>res.json({user:req.user,areas:AREAS}));
 
 app.get("/api/admin/dashboard",authenticate,requireArea("dashboard"),asyncRoute(async(req,res)=>{
-  const [sales,pending,low,recent,profit,costs,lowStockProducts]=await Promise.all([
-    pool.query("SELECT COALESCE((SELECT SUM(total) FROM invoices WHERE created_at::date=CURRENT_DATE),0)+COALESCE((SELECT SUM(total) FROM orders WHERE status='Entregado' AND created_at::date=CURRENT_DATE),0) AS sales_today,(SELECT COUNT(*) FROM invoices WHERE created_at::date=CURRENT_DATE)::int AS invoices_today,(SELECT COUNT(*) FROM orders WHERE status NOT IN ('Entregado','Cancelado'))::int AS open_orders"),
+  const [sales,pending,low,recent,profit,costs,lowStockProducts,recentSales]=await Promise.all([
+    pool.query("SELECT COALESCE((SELECT SUM(total) FROM invoices WHERE (created_at AT TIME ZONE 'America/Santo_Domingo')::date=(NOW() AT TIME ZONE 'America/Santo_Domingo')::date),0)+COALESCE((SELECT SUM(total) FROM orders WHERE status='Entregado' AND (created_at AT TIME ZONE 'America/Santo_Domingo')::date=(NOW() AT TIME ZONE 'America/Santo_Domingo')::date),0) AS sales_today,COALESCE((SELECT SUM(total) FROM invoices WHERE (created_at AT TIME ZONE 'America/Santo_Domingo')::date=(NOW() AT TIME ZONE 'America/Santo_Domingo')::date-1),0)+COALESCE((SELECT SUM(total) FROM orders WHERE status='Entregado' AND (created_at AT TIME ZONE 'America/Santo_Domingo')::date=(NOW() AT TIME ZONE 'America/Santo_Domingo')::date-1),0) AS sales_yesterday,(SELECT COUNT(*) FROM invoices WHERE (created_at AT TIME ZONE 'America/Santo_Domingo')::date=(NOW() AT TIME ZONE 'America/Santo_Domingo')::date)::int AS invoices_today,(SELECT COUNT(*) FROM invoices WHERE (created_at AT TIME ZONE 'America/Santo_Domingo')::date=(NOW() AT TIME ZONE 'America/Santo_Domingo')::date-1)::int AS invoices_yesterday,(SELECT COUNT(*) FROM orders WHERE status NOT IN ('Entregado','Cancelado'))::int AS open_orders"),
     pool.query("SELECT COUNT(*)::int AS count FROM orders WHERE status='Pendiente'"),
     pool.query("SELECT COUNT(*)::int AS count FROM products WHERE active=TRUE AND stock<=low_stock"),
     pool.query("SELECT id,customer_name,total,status,created_at FROM orders ORDER BY created_at DESC LIMIT 6"),
-    pool.query("SELECT COALESCE((SELECT SUM(COALESCE((item->>'lineTotal')::numeric,0)-COALESCE((item->>'unitCost')::numeric,0)*COALESCE((item->>'qty')::numeric,0)) FROM invoices i CROSS JOIN LATERAL jsonb_array_elements(i.items) item WHERE i.created_at::date=CURRENT_DATE),0)+COALESCE((SELECT SUM(COALESCE((item->>'lineTotal')::numeric,0)-COALESCE((item->>'unitCost')::numeric,0)*COALESCE((item->>'qty')::numeric,0)) FROM orders o CROSS JOIN LATERAL jsonb_array_elements(o.items) item WHERE o.status='Entregado' AND o.created_at::date=CURRENT_DATE),0) AS estimated_profit_today"),
+    pool.query("SELECT COALESCE((SELECT SUM(COALESCE((item->>'lineTotal')::numeric,0)-COALESCE((item->>'unitCost')::numeric,0)*COALESCE((item->>'qty')::numeric,0)) FROM invoices i CROSS JOIN LATERAL jsonb_array_elements(i.items) item WHERE (i.created_at AT TIME ZONE 'America/Santo_Domingo')::date=(NOW() AT TIME ZONE 'America/Santo_Domingo')::date),0)+COALESCE((SELECT SUM(COALESCE((item->>'lineTotal')::numeric,0)-COALESCE((item->>'unitCost')::numeric,0)*COALESCE((item->>'qty')::numeric,0)) FROM orders o CROSS JOIN LATERAL jsonb_array_elements(o.items) item WHERE o.status='Entregado' AND (o.created_at AT TIME ZONE 'America/Santo_Domingo')::date=(NOW() AT TIME ZONE 'America/Santo_Domingo')::date),0) AS estimated_profit_today"),
     pool.query("SELECT COUNT(*)::int AS total,COUNT(*) FILTER(WHERE (modes ? 'lb' AND COALESCE(cost_lb,0)<=0) OR (modes ? 'detail' AND COALESCE(cost_detail,0)<=0) OR (modes ? 'unit' AND COALESCE(cost_unit,0)<=0))::int AS missing FROM products WHERE active=TRUE"),
-    pool.query("SELECT id,name,category,stock,low_stock,unit_label,modes FROM products WHERE active=TRUE AND stock<=low_stock ORDER BY stock ASC, name")
+    pool.query("SELECT id,name,category,stock,low_stock,unit_label,modes FROM products WHERE active=TRUE AND stock<=low_stock ORDER BY stock ASC, name"),
+    pool.query("SELECT id,'Factura' AS source,customer_name,total,payment_method,created_at FROM invoices WHERE (created_at AT TIME ZONE 'America/Santo_Domingo')::date >= (NOW() AT TIME ZONE 'America/Santo_Domingo')::date-1 UNION ALL SELECT id,'Pedido entregado' AS source,customer_name,total,payment_method,created_at FROM orders WHERE status='Entregado' AND (created_at AT TIME ZONE 'America/Santo_Domingo')::date >= (NOW() AT TIME ZONE 'America/Santo_Domingo')::date-1 ORDER BY created_at DESC LIMIT 100")
   ]);
-  res.json({salesToday:n(sales.rows[0].sales_today),invoicesToday:sales.rows[0].invoices_today,openOrders:sales.rows[0].open_orders,pendingOrders:pending.rows[0].count,lowStock:low.rows[0].count,lowStockProducts:lowStockProducts.rows,estimatedProfitToday:n(profit.rows[0].estimated_profit_today),costsConfigured:costs.rows[0].total>0&&costs.rows[0].missing===0,recentOrders:recent.rows});
+  res.json({salesToday:n(sales.rows[0].sales_today),salesYesterday:n(sales.rows[0].sales_yesterday),invoicesToday:sales.rows[0].invoices_today,invoicesYesterday:sales.rows[0].invoices_yesterday,openOrders:sales.rows[0].open_orders,pendingOrders:pending.rows[0].count,lowStock:low.rows[0].count,lowStockProducts:lowStockProducts.rows,estimatedProfitToday:n(profit.rows[0].estimated_profit_today),costsConfigured:costs.rows[0].total>0&&costs.rows[0].missing===0,recentOrders:recent.rows,recentSales:recentSales.rows});
 }));
 
 app.get("/api/admin/products",authenticate,requireArea("productos"),asyncRoute(async(req,res)=>{const {rows}=await pool.query("SELECT * FROM products ORDER BY category,name");res.json({products:rows});}));
@@ -865,21 +866,21 @@ app.put("/api/admin/settings",authenticate,requireArea("configuracion"),asyncRou
   res.json({settings:merged,catalogUrl:"/catalogo/"+merged.businessSlug});
 }));
 
-app.get("/api/admin/closings",authenticate,requireArea("cuadre"),asyncRoute(async(req,res)=>{const {rows}=await pool.query("SELECT * FROM cash_closings ORDER BY created_at DESC LIMIT 100");res.json({closings:rows});}));
+app.get("/api/admin/closings",authenticate,requireArea("cuadre"),asyncRoute(async(req,res)=>{const {rows}=await pool.query("SELECT * FROM cash_closings ORDER BY closing_date DESC,created_at DESC LIMIT 100");res.json({closings:rows});}));
 app.post("/api/admin/closings",authenticate,requireArea("cuadre"),asyncRoute(async(req,res)=>{
-  const date=/^\d{4}-\d{2}-\d{2}$/.test(req.body.date||"")?req.body.date:new Date().toISOString().slice(0,10);
+  const date=/^\d{4}-\d{2}-\d{2}$/.test(req.body.date||"")?req.body.date:new Date().toLocaleDateString("en-CA",{timeZone:"America/Santo_Domingo"});
   const declared=Math.max(0,money(req.body.cashDeclared));
   const [invoices,orders,deliveryCosts]=await Promise.all([
-    pool.query("SELECT payment_method,COALESCE(SUM(total),0) AS amount,COUNT(*)::int AS count FROM invoices WHERE created_at::date=$1 GROUP BY payment_method",[date]),
-    pool.query("SELECT payment_method,COALESCE(SUM(total),0) AS amount,COUNT(*)::int AS count FROM orders WHERE status='Entregado' AND created_at::date=$1 GROUP BY payment_method",[date]),
-    pool.query("SELECT COALESCE(SUM(delivery_cost),0) AS amount FROM orders WHERE status='Entregado' AND created_at::date=$1",[date])
+    pool.query("SELECT payment_method,COALESCE(SUM(total),0) AS amount,COUNT(*)::int AS count FROM invoices WHERE (created_at AT TIME ZONE 'America/Santo_Domingo')::date=$1::date GROUP BY payment_method",[date]),
+    pool.query("SELECT payment_method,COALESCE(SUM(total),0) AS amount,COUNT(*)::int AS count FROM orders WHERE status='Entregado' AND (created_at AT TIME ZONE 'America/Santo_Domingo')::date=$1::date GROUP BY payment_method",[date]),
+    pool.query("SELECT COALESCE(SUM(delivery_cost),0) AS amount FROM orders WHERE status='Entregado' AND (created_at AT TIME ZONE 'America/Santo_Domingo')::date=$1::date",[date])
   ]);
   const payments={};for(const row of [...invoices.rows,...orders.rows]) payments[row.payment_method]=money((payments[row.payment_method]||0)+n(row.amount));
   const expected=money(payments.Efectivo||0),grand=money(Object.values(payments).reduce((sum,v)=>sum+v,0));
   const totalDeliveryCost=money(deliveryCosts.rows[0].amount);
-  const totals={date,payments,grandTotal:grand,deliveryCosts:totalDeliveryCost,netAfterDeliveryCosts:money(grand-totalDeliveryCost),invoiceCount:invoices.rows.reduce((s,r)=>s+r.count,0),deliveredOrders:orders.rows.reduce((s,r)=>s+r.count,0)};
-  const {rows}=await pool.query("INSERT INTO cash_closings(closing_date,totals,cash_declared,cash_expected,difference,employee_id) VALUES($1,$2::jsonb,$3,$4,$5,$6) RETURNING *",[date,JSON.stringify(totals),declared,expected,money(declared-expected),req.user.id]);
-  res.status(201).json({closing:rows[0]});
+  const totals={date,payments,grandTotal:grand,deliveryCosts:totalDeliveryCost,netAfterDeliveryCosts:money(grand-totalDeliveryCost),invoiceCount:invoices.rows.reduce((sum,row)=>sum+row.count,0),deliveredOrders:orders.rows.reduce((sum,row)=>sum+row.count,0)};
+  const {rows}=await pool.query("INSERT INTO cash_closings(closing_date,totals,cash_declared,cash_expected,difference,employee_id) VALUES($1::date,$2::jsonb,$3,$4,$5,$6) RETURNING *",[date,JSON.stringify(totals),declared,expected,money(declared-expected),req.user.id]);
+  res.status(201).json({closing:rows[0],message:"Cuadre calculado y guardado correctamente."});
 }));
 
 app.get("*",(req,res)=>res.sendFile(path.join(process.cwd(),"public","index.html")));
