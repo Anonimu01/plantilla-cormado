@@ -470,7 +470,7 @@ async function sendPrinterJob(invoice){
  const c=getPrinterConfig();if(!c.autoPrint&&!c.autoDrawer)return;
  let printError=null;
  if(c.autoPrint){try{const bytes=await buildEscPosReceipt(invoice);await printerRequest("/print",{host:c.host,port:Number(c.port)||9100,data:bytesToBase64(bytes)});}catch(error){printError=error;}}
- if(c.autoDrawer){try{await printerRequest("/drawer",{host:c.host,port:Number(c.port)||9100});}catch(error){printError=printError||error;}}
+ if(c.autoDrawer){try{await printerRequest("/drawer",{host:c.host,port:Number(c.port)||9100});await post("/api/admin/cash-drawer/open",{source:"printer_auto",invoiceId:invoice.id,cashReceived:invoice.payment_method==="Efectivo"?invoice.cash_received:0,changeDue:invoice.payment_method==="Efectivo"?invoice.change_due:0});}catch(error){printError=printError||error;}}
  if(printError)toast("Venta guardada. Impresora/gaveta: "+printError.message,true);
  else toast("Venta guardada; "+(c.autoPrint?"ticket enviado ":"")+(c.autoDrawer?"y señal de gaveta enviada":""));
 }
@@ -480,7 +480,7 @@ async function renderPOS(target) {
   const [products,history]=await Promise.all([api("/api/admin/products"),api("/api/admin/invoices?date="+encodeURIComponent(historyDate))]);
   state.adminProducts=products.products.filter(p=>p.active&&num(p.stock)>0);state.invoices=history.invoices;
   target.innerHTML=pageIntro("Caja y facturación interna","Registra ventas presenciales o por teléfono. Cada venta descuenta inventario.")+
-    printerPanelHtml()+`<div class="pos-layout"><div class="panel-card"><div class="panel-heading"><h3>Agregar productos a la venta</h3></div>
+    printerPanelHtml()+`<div class="panel-card" style="margin-bottom:16px"><div class="panel-heading"><h3>Movimiento manual de caja</h3><p>Registra dinero que entra o sale después de una apertura de gaveta.</p></div><form id="cash-movement-form" class="form-grid"><div class="field"><label>Movimiento</label><select name="type"><option value="cash_in">Entrada de dinero</option><option value="cash_out">Salida de dinero</option></select></div><div class="field"><label>Importe (RD$)</label><input name="amount" type="number" min=".01" step=".01" required></div><div class="field"><label>Motivo</label><input name="reason" maxlength="180" required placeholder="Ej. retiro para pagar proveedor"></div><div class="form-actions"><button class="button button-outline" type="submit">Registrar movimiento</button></div></form></div><div class="pos-layout"><div class="panel-card"><div class="panel-heading"><h3>Agregar productos a la venta</h3></div>
       <div class="form-stack"><label>Buscar producto por nombre<input id="pos-product-search" type="search" autocomplete="off" placeholder="Escribe el nombre del producto..."></label><label>Producto<select id="pos-product" size="5"><option value="">Los productos aparecerán al buscar</option></select></label>
       <div class="form-two"><label>Modalidad<select id="pos-mode"><option value="unit">Unidad</option><option value="lb">Libra</option><option value="detail">Detalle</option><option value="amount">Al detalle por importe</option></select></label><label>Cantidad<input id="pos-qty" type="number" min="1" step="1" value="1"></label></div>
       <button class="button button-primary" type="button" id="pos-add">Agregar a la factura +</button></div>
@@ -624,11 +624,23 @@ async function exportClosings() {
     toast('Historial de cuadres exportado.');
   } catch(error){toast(error.message,true);}
 }
+function cashDrawerReportHtml(closing){
+  const t=closing?.totals||{},sales=t.salesByChannel||{},sessions=t.drawerSessions||[],alerts=t.drawerAlerts||[];
+  if(!closing)return '';
+  const rows=sessions.map(s=>{const ins=(s.movements||[]).filter(m=>m.type==='cash_in'),outs=(s.movements||[]).filter(m=>m.type==='cash_out');
+    const totalIn=ins.reduce((v,m)=>v+num(m.amount),0),totalOut=outs.reduce((v,m)=>v+num(m.amount),0);
+    const detail=(s.movements||[]).map(m=>(m.type==='cash_in'?'Entrada: ':'Salida/devuelta: ')+fmt(m.amount)+' · '+esc(m.reason)).join('<br>')||'Sin movimientos';
+    return '<tr><td>'+dateTime(s.opened_at)+'</td><td>'+esc(s.source)+'</td><td>'+fmt(totalIn)+'</td><td>'+fmt(totalOut)+'</td><td>'+detail+'</td></tr>';}).join('');
+  return '<div class="panel-card"><div class="panel-heading"><h3>Detalle del último cuadre · '+esc(closing.closing_date).slice(0,10)+'</h3></div>'+
+    '<div class="form-grid"><div><strong>Ventas en efectivo</strong><p>'+fmt(t.payments?.Efectivo||0)+'</p></div><div><strong>Ventas con tarjeta</strong><p>'+fmt(t.payments?.Tarjeta||0)+'</p></div><div><strong>Ventas por pedidos</strong><p>'+fmt(sales.pedidos?.amount||0)+' · '+(sales.pedidos?.count||0)+' pedidos</p></div><div><strong>Ventas de mostrador</strong><p>'+fmt(sales.mostrador?.amount||0)+' · '+(sales.mostrador?.count||0)+' facturas</p></div></div>'+
+    '<h4>Registro de aperturas de caja</h4>'+(rows?'<div class="data-table-wrap"><table><thead><tr><th>Hora de apertura</th><th>Origen</th><th>Entrada</th><th>Salida / devuelta</th><th>Detalle</th></tr></thead><tbody>'+rows+'</tbody></table></div>':'<div class="empty-state">No hay aperturas registradas para este día.</div>')+
+    (alerts.length?'<div class="panel-card"><h4>Alertas de caja</h4>'+alerts.map(a=>'<p class="status-pill danger">Caja abierta sin movimiento · '+dateTime(a.openedAt)+'</p>').join('')+'</div>':'')+'</div>';
+}
 async function renderClosing(target) {
   const data=await api("/api/admin/closings");
   const date=new Date().toLocaleDateString("en-CA",{timeZone:"America/Santo_Domingo"});
   target.innerHTML=pageIntro("Cuadre general de caja","Consolida facturas presenciales y pedidos marcados como entregados.",'<button class="button button-outline" type="button" id="export-closings">Exportar CSV</button>')+
-    `<div class="panel-card"><div class="panel-heading"><div><h3>Tirar cuadre</h3><p>Compara el efectivo declarado con los cobros en efectivo del día.</p></div></div>
+    cashDrawerReportHtml(state.showClosingReport?data.closings[0]:null)+`<div class="panel-card"><div class="panel-heading"><div><h3>Tirar cuadre</h3><p>Compara el efectivo declarado con los cobros en efectivo del día.</p></div></div>
     <form id="closing-form"><div class="form-grid"><div class="field"><label>Fecha del cierre</label><input name="date" type="date" value="${date}" required></div><div class="field"><label>Efectivo contado en caja (RD$)</label><input name="cashDeclared" type="number" min="0" step=".01" value="0" required></div></div>
     <div class="form-actions"><button class="button button-primary" type="submit">Tirar cuadre y guardar cierre</button></div></form></div>
     <div class="panel-card"><div class="panel-heading"><h3>Historial de cierres</h3></div>${data.closings.length?`<div class="data-table-wrap"><table><thead><tr><th>Fecha</th><th>Ventas totales</th><th>Costo delivery</th><th>Neto menos delivery</th><th>Efectivo esperado</th><th>Efectivo declarado</th><th>Sobrante / faltante</th><th>Detalle</th></tr></thead><tbody>${data.closings.map(c=>`<tr><td>${esc(c.closing_date).slice(0,10)}</td><td><strong>${fmt(c.totals?.grandTotal)}</strong></td><td>${fmt(c.totals?.deliveryCosts||0)}</td><td><strong>${fmt(c.totals?.netAfterDeliveryCosts??c.totals?.grandTotal)}</strong></td><td>${fmt(c.cash_expected)}</td><td>${fmt(c.cash_declared)}</td><td>${num(c.difference)>=0?'<span class="status-pill">Sobrante</span>':'<span class="status-pill danger">Faltante</span>'} ${fmt(Math.abs(num(c.difference)))}</td><td>${Object.entries(c.totals?.payments||{}).map(([k,v])=>`${esc(k)} ${fmt(v)}`).join("<br>")}</td></tr>`).join("")}</tbody></table></div>`:'<div class="empty-state">No hay cierres guardados.</div>'}</div>`;
@@ -715,11 +727,16 @@ async function submitEmployee(event) {
     state.employeeEditId=null;await renderAdminView('empleados');toast('Datos del empleado guardados.');
   }catch(error){toast(error.message,true);}
 }
+async function submitCashMovement(event){
+  event.preventDefault();const form=event.currentTarget,fd=new FormData(form);
+  try{await post('/api/admin/cash-drawer/movements',{type:fd.get('type'),amount:fd.get('amount'),reason:fd.get('reason')});form.reset();toast('Movimiento registrado; el detalle aparecerá en Cuadre.');}
+  catch(error){toast(error.message||'No se pudo registrar el movimiento.',true);}
+}
 async function submitClosing(event) {
   event.preventDefault();const form=event.currentTarget,button=form.querySelector('button[type="submit"]'),original=button?.textContent,fd=new FormData(form);
   if(button){button.disabled=true;button.textContent="Calculando y guardando cuadre…";}
   try {
-    const result=await post("/api/admin/closings",{date:fd.get("date"),cashDeclared:fd.get("cashDeclared")});
+    const result=await post("/api/admin/closings",{date:fd.get("date"),cashDeclared:fd.get("cashDeclared")});state.showClosingReport=true;
     const c=result.closing,totals=c.totals||{};
     toast("Cuadre guardado. Ventas: "+fmt(totals.grandTotal)+" · Efectivo esperado: "+fmt(c.cash_expected)+" · Diferencia: "+fmt(c.difference));
     await renderAdminView("cuadre");
@@ -768,7 +785,7 @@ document.addEventListener("click",async event=>{
   if(target.id==="printer-save"){try{savePrinterConfig();toast("Configuración de impresión guardada en este dispositivo.");}catch(error){toast(error.message,true);}return;}
   if(target.id==="printer-test-connection"){try{const result=await printerRequest("/health");toast("Conector local conectado: "+(result.name||"listo")+".");}catch(error){toast(error.message,true);}return;}
   if(target.id==="printer-test-print"){try{const c=getPrinterConfig(),bytes=Uint8Array.from([0x1b,0x40,0x1b,0x61,0x01,...new TextEncoder().encode("PRUEBA DE IMPRESION\n"+(state.settings.businessName||"Mi Colmado")+"\n\n"),0x1d,0x56,0x00]);await printerRequest("/print",{host:c.host,port:Number(c.port)||9100,data:bytesToBase64(bytes)});toast("Prueba enviada a la impresora.");}catch(error){toast(error.message,true);}return;}
-  if(target.id==="printer-test-drawer"){try{const c=getPrinterConfig();await printerRequest("/drawer",{host:c.host,port:Number(c.port)||9100});toast("Señal de prueba enviada a la gaveta.");}catch(error){toast(error.message,true);}return;}
+  if(target.id==="printer-test-drawer"){try{const c=getPrinterConfig();await printerRequest("/drawer",{host:c.host,port:Number(c.port)||9100});await post("/api/admin/cash-drawer/open",{source:"printer_test",note:"Apertura de prueba"});toast("Señal enviada y apertura registrada para el cuadre.");}catch(error){toast(error.message,true);}return;}
   if(target.id==="receipt-print"){
     const receipt=$("#receipt-body");
     if(!receipt)return toast("No se encontró el contenido de la factura.",true);
@@ -931,6 +948,7 @@ document.addEventListener("submit",event=>{
   if(event.target.id==="product-form")return saveProduct(event);
   if(event.target.id==="inventory-form")return submitInventory(event);
   if(event.target.id==="employee-form")return submitEmployee(event);
+  if(event.target.id==="cash-movement-form")return submitCashMovement(event);
   if(event.target.id==="settings-form")return submitSettings(event);
 },true);
 document.addEventListener("click",event=>{
