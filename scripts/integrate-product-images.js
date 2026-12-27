@@ -43,6 +43,7 @@ const stats = {
   barcodeLookups: 0, nameSearches: 0, cachedNameSearchHits: 0, apiErrors: 0, downloadErrors: 0
 };
 const noImage = [];
+const CATEGORY = String(process.env.IMAGE_CATEGORY || "").trim();
 
 function sleep(ms) { return new Promise(resolve => setTimeout(resolve, ms)); }
 function normalize(v) {
@@ -404,7 +405,7 @@ async function main() {
   });
   stats.total=targets.length;
   stats.skippedExisting=products.length-targets.length;
-  console.log("Catálogo: "+products.length+" productos; por procesar: "+targets.length);
+  console.log("Categoría: "+(CATEGORY || "todas")+" | catálogo: "+products.length+" productos; por procesar: "+targets.length);
   console.log("User-Agent: "+USER_AGENT+"; pausa mínima por petición/worker: "+DELAY_MS+" ms; trabajadores: "+WORKERS);
 
   await runPool(targets,WORKERS,processOne);
@@ -415,6 +416,7 @@ async function main() {
     generatedAt:new Date().toISOString(),
     userAgent:USER_AGENT,
     sourceDatabases:["Open Food Facts","Open Beauty Facts","Open Products Facts"],
+    category:CATEGORY || "todas",
     catalogProducts:products.length,
     productsProcessed:stats.total,
     realImagesIntegrated:stats.realImages,
