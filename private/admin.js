@@ -719,6 +719,11 @@ async function init() {
 
 document.addEventListener("click",async event=>{
   const target=event.target.closest("button");if(!target)return;
+  if(target.type==="submit"&&target.closest("#product-form")){
+    event.preventDefault();
+    const productForm=target.closest("#product-form");
+    return saveProduct({preventDefault(){},currentTarget:productForm});
+  }
   if(target.matches(".brand-color-swatch")){
     const form=$("#settings-form"),input=form?.elements[target.dataset.colorTarget];
     if(input){input.value=target.dataset.color;input.dispatchEvent(new Event("change",{bubbles:true}));form.querySelectorAll(".brand-color-swatch").forEach(button=>button.classList.toggle("selected",button===target));}
