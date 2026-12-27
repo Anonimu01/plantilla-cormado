@@ -36,7 +36,7 @@ const STOP = new Set([
 ]);
 
 const hostCooldown = new Map();
-const hostLastRequest = new Map();
+const hostLastRequest = new Map();\nconst searchCache = new Map();
 const stats = {
   total: 0, realImages: 0, placeholders: 0, skippedExisting: 0,
   barcodeLookups: 0, nameSearches: 0, apiErrors: 0, downloadErrors: 0
@@ -58,6 +58,12 @@ function safeId(p) {
 }
 function getBrand(p) {
   return p.brand || p.brands || p.marca || p.manufacturer || p.fabricante || "";
+}
+function searchTerms(p) {
+  const raw = [p.name, getBrand(p)].filter(Boolean).join(" ")
+    .replace(/\\b\\d+(?:[.,]\\d+)?\\s*(?:fl\\s*oz|fluid\\s*ounces?|oz|lbs?|lb|kg|mg|g|ml|cl|litros?|liters?|l)\\b/gi, " ")
+    .replace(/\\b\\d+(?:[.,]\\d+)?\\b/g, " ");
+  return tokens(raw).join(" ").trim() || String(p.name || "").trim();
 }
 function getBarcode(p) {
   for (const key of ["barcode","ean","ean13","ean_13","upc","gtin","codigo_barras","codigoBarras","bar_code","code"]) {
@@ -223,13 +229,27 @@ async function byBarcode(database, barcode) {
   return data && data.status === 1 && data.product ? [data.product] : [];
 }
 async function byName(database, p) {
+  const terms = searchTerms(p);
+  const cacheKey = database + "|" + normalize(terms);
+  if (searchCache.has(cacheKey)) {
+    stats.cachedNameSearchHits++;
+    return searchCache.get(cacheKey);
+  }
   stats.nameSearches++;
-  const terms = [p.name, getBrand(p)].filter(Boolean).join(" ").trim();
-  const params = new URLSearchParams({
-    search_terms:terms, search_simple:"1", action:"process", json:"1", page_size:"3", fields:FIELDS
-  });
-  const data = await requestJson("https://world." + database + ".org/cgi/search.pl?" + params.toString(), database);
-  return Array.isArray(data.products) ? data.products : [];
+  const pending = (async () => {
+    const params = new URLSearchParams({
+      search_terms:terms, search_simple:"1", action:"process", json:"1", page_size:"12", fields:FIELDS
+    });
+    const data = await requestJson("https://world." + database + ".org/cgi/search.pl?" + params.toString(), database);
+    return Array.isArray(data.products) ? data.products : [];
+  })();
+  searchCache.set(cacheKey, pending);
+  try {
+    return await pending;
+  } catch (error) {
+    searchCache.delete(cacheKey);
+    throw error;
+  }
 }
 function sourcePage(database, code) {
   return "https://world." + database + ".org/product/" + encodeURIComponent(String(code || ""));
@@ -357,7 +377,7 @@ async function processOne(p,index) {
   }
   if ((index+1)%25===0 || index+1===stats.total) {
     console.log("Procesados "+(index+1)+"/"+stats.total+" | fotos reales "+stats.realImages+
-      " | placeholder "+stats.placeholders+" | preexistentes conservadas "+stats.skippedExisting);
+      " | placeholder "+stats.placeholders+" | consultas reutilizadas "+stats.cachedNameSearchHits+" | preexistentes conservadas "+stats.skippedExisting);
   }
 }
 async function runPool(items,count,fn) {
