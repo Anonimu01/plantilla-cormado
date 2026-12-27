@@ -913,6 +913,23 @@ async function startServer() {
   const migrationPath=path.join(__dirname,"migrations","001-multi-business-foundation.sql");
   if(!fs.existsSync(migrationPath))throw new Error("Falta la migración multi-colmado 001.");
   await pool.query(fs.readFileSync(migrationPath,"utf8"));
+  // Categorías detalladas para alimentos y presentaciones habituales del colmado.
+  await pool.query("UPDATE products SET category='Aceites y Grasas',updated_at=NOW() WHERE LOWER(name) LIKE '%aceite%' AND category<>'Cuidado Personal y Bebé'");
+  await pool.query("UPDATE products SET category='Leches',updated_at=NOW() WHERE LOWER(name) LIKE '%leche%' AND category IN ('Lácteos y Huevos','Bebidas y Refrescos','Abarrotes y Granos') AND LOWER(name) NOT LIKE '%galleta%'");
+  await pool.query("UPDATE products SET category='Salsas y Condimentos',updated_at=NOW() WHERE category IN ('Enlatados y Conservas','Abarrotes y Granos') AND (LOWER(name) LIKE '%mayonesa%' OR LOWER(name) LIKE '%ketchup%' OR LOWER(name) LIKE '%catchup%' OR LOWER(name) LIKE '%mostaza%' OR LOWER(name) LIKE '%salsa%' OR LOWER(name) LIKE '%vinagre%' OR LOWER(name) LIKE '%ajo en polvo%' OR LOWER(name) LIKE '%cebolla en polvo%')");
+  await pool.query("UPDATE products SET category='Sopas, Caldos y Sazones',updated_at=NOW() WHERE category IN ('Enlatados y Conservas','Abarrotes y Granos') AND (LOWER(name) LIKE '%sopa%' OR LOWER(name) LIKE '%sopita%' OR LOWER(name) LIKE '%caldo%' OR LOWER(name) LIKE '%sazón%' OR LOWER(name) LIKE '%sazon%' OR LOWER(name) LIKE '%gallinita%')");
+  await pool.query("UPDATE products SET category='Café, Cocoa e Infusiones',updated_at=NOW() WHERE category='Abarrotes y Granos' AND (LOWER(name) LIKE '%café%' OR LOWER(name) LIKE '%cafe%' OR LOWER(name) LIKE '%cocoa%')");
+  // Agrega las presentaciones nuevas a los colmados existentes sin activar productos ni inventar precios o existencias.
+  const catalogTemplates=JSON.parse(fs.readFileSync(path.join(__dirname,"catalog","colmado-products.json"),"utf8"));
+  const newTemplates=catalogTemplates.filter(item=>["colmado-0955","colmado-0956","colmado-0957","colmado-0958"].includes(item.catalog_key));
+  const businesses=(await pool.query("SELECT id FROM businesses WHERE active=TRUE")).rows;
+  for(const business of businesses) for(const item of newTemplates) {
+    await pool.query(
+      "INSERT INTO products(business_id,catalog_key,catalog_unit_config_version,family_key,family_name,image_source,image_license,name,category,sku,description,image_url,modes,detail_label,unit_label,stock,low_stock,active,availability_managed,amount_min,amount_increment,amount_base_unit,variant_label) "+
+      "SELECT $1,$2,4,$3,$4,'','',$5,$6,$7,$8,'',$9::jsonb,$10,$11,0,$12,FALSE,FALSE,10,5,'lb',$13 WHERE NOT EXISTS(SELECT 1 FROM products WHERE business_id=$1 AND catalog_key=$2) ON CONFLICT DO NOTHING",
+      [business.id,item.catalog_key,item.family_key,item.family_name,item.name,item.category,item.sku,item.description,JSON.stringify(item.modes),item.detail_label,item.unit_label,item.low_stock,item.variant_label]
+    );
+  }
   await pool.query(`
     CREATE TABLE IF NOT EXISTS customers (
       id BIGSERIAL PRIMARY KEY,
