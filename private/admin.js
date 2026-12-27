@@ -465,7 +465,7 @@ async function saveInvoice() {
 }
 function receiptHtml(invoice) {
   const items=invoice.items||[];
-  return `<div class="receipt-head"><h3>${esc(state.settings.businessName||"Mi Colmado")}</h3><div>República Dominicana</div><small>Factura #${invoice.id} · ${dateTime(invoice.created_at)}</small></div>
+  return `<div class="receipt-head">${state.settings.logoUrl?`<img class="receipt-logo" src="${esc(state.settings.logoUrl)}" alt="Logo de ${esc(state.settings.businessName||"colmado")}">`:""}<h3>${esc(state.settings.businessName||"Mi Colmado")}</h3><div>República Dominicana</div><small>Factura #${invoice.id} · ${dateTime(invoice.created_at)}</small></div>
     ${items.map(i=>`<div class="receipt-row"><span>${esc(i.name)}<br><small>${i.qty} ${esc(i.label)} × ${fmt(i.unitPrice)}</small></span><strong>${fmt(i.lineTotal)}</strong></div>`).join("")}
     <div class="receipt-row"><span>Subtotal</span><strong>${fmt(invoice.subtotal)}</strong></div><div class="receipt-row"><span>Descuento</span><strong>− ${fmt(invoice.discount)}</strong></div><div class="receipt-row"><span>ITBIS</span><strong>${fmt(invoice.itbis)}</strong></div>
     <div class="receipt-row receipt-total"><span>TOTAL</span><strong>${fmt(invoice.total)}</strong></div>
@@ -647,7 +647,7 @@ document.addEventListener("click",async event=>{
   }
   if(target.dataset.removeCart!==undefined){state.cart.splice(Number(target.dataset.removeCart),1);renderCartCount();renderCart();return;}
   if(target.dataset.closeModal){closeModal(target.dataset.closeModal);return;}
-  if(target.id==="receipt-print"){window.print();return;}
+  if(target.id==="receipt-print"){const previousTitle=document.title;document.title="Factura - "+(state.settings.businessName||"Colmado");window.addEventListener("afterprint",()=>{document.title=previousTitle;},{once:true});window.print();return;}
   if(target.id==="export-closings")return exportClosings();
   if(target.id==="copy-catalog-link"){const link=window.location.origin+"/catalogo/"+(state.settings.businessSlug||"mi-colmado");try{await navigator.clipboard.writeText(link);toast("URL pública copiada: "+link);}catch{toast(link);}return;}
   if(target.dataset.adminView){return renderAdminView(target.dataset.adminView);}
