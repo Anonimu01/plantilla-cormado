@@ -279,3 +279,28 @@ button:disabled, button[aria-disabled="true"] {
 @media (prefers-reduced-motion: reduce) {
   button { transition: none; }
 }
+
+
+/* Impresión de factura: únicamente el comprobante ocupa la hoja. */
+.receipt-logo{display:block;max-width:150px;max-height:90px;object-fit:contain;margin:0 auto 9px}
+@media print{
+  @page{size:auto;margin:8mm}
+  html,body{width:100%!important;margin:0!important;padding:0!important;background:#fff!important}
+  body *{visibility:hidden!important}
+  #receipt-modal,#receipt-modal *{visibility:visible!important}
+  #receipt-modal{display:block!important;position:static!important;inset:auto!important;padding:0!important;margin:0!important;background:#fff!important;overflow:visible!important}
+  #receipt-modal .receipt-modal{display:block!important;position:static!important;width:100%!important;max-width:100%!important;max-height:none!important;overflow:visible!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:#fff!important}
+  #receipt-modal .modal-heading,#receipt-modal .modal-actions{display:none!important}
+  #receipt-body{display:block!important;width:100%!important;color:#000!important}
+  .receipt-head h3{color:#000!important}
+}
+.printer-panel{margin-bottom:16px}
+.printer-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.printer-grid label{display:grid;gap:6px;font-size:11px;font-weight:700;color:var(--muted)}
+.printer-grid input{width:100%;min-width:0;border:1px solid var(--line);border-radius:9px;padding:10px;background:var(--white);color:var(--ink);font:inherit}
+.printer-options{display:flex;flex-wrap:wrap;gap:14px;margin:14px 0}
+.printer-options label{display:flex;align-items:center;gap:7px;font-size:11px;color:var(--ink)}
+.printer-options input{accent-color:var(--green)}
+.printer-actions{display:flex;flex-wrap:wrap;gap:8px}
+.printer-panel .inline-note{margin:12px 0 0}
+@media(max-width:560px){.printer-grid{grid-template-columns:1fr}.printer-actions .button{flex:1 1 145px}}
