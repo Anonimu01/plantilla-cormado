@@ -682,10 +682,29 @@ async function submitSettings(event) {
   }catch(error){toast(error.message,true);}
 }
 async function submitInventory(event) {
-  event.preventDefault();const form=event.currentTarget,fd=new FormData(form);
-  const items=state.adminProducts.map(p=>({productId:p.id,countedStock:fd.get("count_"+p.id),reason:fd.get("reason_"+p.id)}));
-  try {await post("/api/admin/inventory/counts",{notes:fd.get("notes"),items});await renderAdminView("inventario");toast("Toma de inventario guardada.");}
-  catch(error){toast(error.message,true);}
+  event.preventDefault();
+  const form=event.currentTarget;
+  if(!form || form.dataset.saving==="true") return;
+  const button=form.querySelector('button[type="submit"]');
+  const originalLabel=button?.textContent||"Guardar toma de inventario";
+  const fd=new FormData(form);
+  const items=state.adminProducts.map(p=>({
+    productId:p.id,
+    countedStock:fd.get("count_"+p.id),
+    reason:fd.get("reason_"+p.id)
+  }));
+  form.dataset.saving="true";
+  if(button){button.disabled=true;button.textContent="Guardando inventario…";}
+  try {
+    await post("/api/admin/inventory/counts",{notes:fd.get("notes"),items});
+    await renderAdminView("inventario");
+    toast("Toma de inventario guardada correctamente.");
+  } catch(error) {
+    toast(error.message||"No se pudo guardar la toma de inventario.",true);
+    if(button){button.disabled=false;button.textContent=originalLabel;}
+  } finally {
+    form.dataset.saving="false";
+  }
 }
 async function submitEmployee(event) {
   event.preventDefault();const form=event.currentTarget,fd=new FormData(form);
@@ -719,10 +738,11 @@ async function init() {
 
 document.addEventListener("click",async event=>{
   const target=event.target.closest("button");if(!target)return;
-  if(target.type==="submit"&&target.closest("#product-form")){
+  if(target.type==="submit"&&(target.closest("#product-form")||target.closest("#inventory-form"))){
     event.preventDefault();
-    const productForm=target.closest("#product-form");
-    return saveProduct({preventDefault(){},currentTarget:productForm});
+    const form=target.closest("#product-form, #inventory-form");
+    if(form.id==="product-form") return saveProduct({preventDefault(){},currentTarget:form});
+    return submitInventory({preventDefault(){},currentTarget:form});
   }
   if(target.matches(".brand-color-swatch")){
     const form=$("#settings-form"),input=form?.elements[target.dataset.colorTarget];
@@ -913,7 +933,7 @@ document.addEventListener("submit",event=>{
   if(event.target.id==="inventory-form")return submitInventory(event);
   if(event.target.id==="employee-form")return submitEmployee(event);
   if(event.target.id==="settings-form")return submitSettings(event);
-});
+},true);
 document.addEventListener("click",event=>{
   if(event.target.classList.contains("modal-backdrop"))closeModal(event.target.id);
 });
