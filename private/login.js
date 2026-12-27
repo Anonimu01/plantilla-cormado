@@ -6,6 +6,8 @@ async function api(url,options={}) {
   return data;
 }
 const post=(url,body)=>api(url,{method:"POST",body:JSON.stringify(body)});
+const accessMatch=window.location.pathname.match(/^\/acceso\/([^/]+)/);
+const businessSlug=accessMatch?decodeURIComponent(accessMatch[1]):"";
 function toast(message,error=false){
   const el=$("#toast");el.textContent=message;el.classList.toggle("error",error);el.classList.add("show");
   clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove("show"),3200);
@@ -19,7 +21,7 @@ $("#auth-form").addEventListener("submit",async event=>{
   const form=new FormData(event.currentTarget);
   try{
     await post("/api/login",{
-      username:form.get("username"),email:form.get("username"),
+      username:form.get("username"),email:form.get("username"),businessSlug,
       password:form.get("password"),pin:form.get("pin")
     });
     window.location.replace("/admin/panel");
