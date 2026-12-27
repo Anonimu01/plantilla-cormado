@@ -1,0 +1,21 @@
+{
+  "generatedAt": "2026-12-27T20:31:17.461Z",
+  "userAgent": "MiColmadoApp/1.0",
+  "sourceDatabases": [
+    "Open Food Facts",
+    "Open Beauty Facts",
+    "Open Products Facts"
+  ],
+  "catalogProducts": 2537,
+  "productsProcessed": 2399,
+  "realImagesIntegrated": 95,
+  "placeholdersAssigned": 2304,
+  "existingImagesPreserved": 138,
+  "barcodeLookups": 0,
+  "nameSearches": 1378,
+  "cachedNameSearchHits": 1255,
+  "apiErrors": 254,
+  "imageDownloadErrors": 0,
+  "productsNeedingRealImageReview": 2304,
+  "noImageFile": "sin_imagen.json"
+}
