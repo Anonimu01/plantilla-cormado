@@ -793,7 +793,7 @@ app.post("/api/admin/invoices",authenticate,requireArea("caja"),asyncRoute(async
     await client.query("COMMIT");res.status(201).json({invoice:rows[0]});
   } catch(error) {await client.query("ROLLBACK");throw error;} finally {client.release();}
 }));
-app.get("/api/admin/invoices",authenticate,requireArea("caja"),asyncRoute(async(req,res)=>{const {rows}=await pool.query("SELECT * FROM invoices ORDER BY created_at DESC LIMIT 500");res.json({invoices:rows});}));
+app.get("/api/admin/invoices",authenticate,requireArea("caja"),asyncRoute(async(req,res)=>{const date=/^\d{4}-\d{2}-\d{2}$/.test(req.query.date||"")?req.query.date:"";const {rows}=date?await pool.query("SELECT * FROM invoices WHERE (created_at AT TIME ZONE 'America/Santo_Domingo')::date=$1::date ORDER BY created_at DESC",[date]):await pool.query("SELECT * FROM invoices ORDER BY created_at DESC LIMIT 500");res.json({invoices:rows,date:date||null});}));
 
 app.post("/api/admin/inventory/counts",authenticate,requireArea("inventario"),asyncRoute(async(req,res)=>{
   if(!Array.isArray(req.body.items)||!req.body.items.length) throw fail(400,"No hay conteos para guardar.");
