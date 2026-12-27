@@ -529,6 +529,8 @@ async function renderClosing(target) {
     <form id="closing-form"><div class="form-grid"><div class="field"><label>Fecha del cierre</label><input name="date" type="date" value="${date}" required></div><div class="field"><label>Efectivo contado en caja (RD$)</label><input name="cashDeclared" type="number" min="0" step=".01" value="0" required></div></div>
     <div class="form-actions"><button class="button button-primary" type="submit">Tirar cuadre y guardar cierre</button></div></form></div>
     <div class="panel-card"><div class="panel-heading"><h3>Historial de cierres</h3></div>${data.closings.length?`<div class="data-table-wrap"><table><thead><tr><th>Fecha</th><th>Ventas totales</th><th>Costo delivery</th><th>Neto menos delivery</th><th>Efectivo esperado</th><th>Efectivo declarado</th><th>Sobrante / faltante</th><th>Detalle</th></tr></thead><tbody>${data.closings.map(c=>`<tr><td>${esc(c.closing_date).slice(0,10)}</td><td><strong>${fmt(c.totals?.grandTotal)}</strong></td><td>${fmt(c.totals?.deliveryCosts||0)}</td><td><strong>${fmt(c.totals?.netAfterDeliveryCosts??c.totals?.grandTotal)}</strong></td><td>${fmt(c.cash_expected)}</td><td>${fmt(c.cash_declared)}</td><td>${num(c.difference)>=0?'<span class="status-pill">Sobrante</span>':'<span class="status-pill danger">Faltante</span>'} ${fmt(Math.abs(num(c.difference)))}</td><td>${Object.entries(c.totals?.payments||{}).map(([k,v])=>`${esc(k)} ${fmt(v)}`).join("<br>")}</td></tr>`).join("")}</tbody></table></div>`:'<div class="empty-state">No hay cierres guardados.</div>'}</div>`;
+  const closingForm=target.querySelector("#closing-form");
+  if(closingForm) closingForm.addEventListener("submit",submitClosing);
 }
 async function renderSettings(target) {
   const data=await api("/api/admin/settings");state.settings={...state.settings,...data.settings};const s=state.settings;
@@ -780,7 +782,6 @@ document.addEventListener("submit",event=>{
   if(event.target.id==="product-form")return saveProduct(event);
   if(event.target.id==="inventory-form")return submitInventory(event);
   if(event.target.id==="employee-form")return submitEmployee(event);
-  if(event.target.id==="closing-form")return submitClosing(event);
   if(event.target.id==="settings-form")return submitSettings(event);
 });
 document.addEventListener("click",event=>{
