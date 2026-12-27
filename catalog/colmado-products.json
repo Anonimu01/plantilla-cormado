@@ -1413,7 +1413,7 @@
     "catalog_key": "colmado-0052",
     "sku": "COL-0052",
     "name": "Sardinas Líder en salsa de tomate 15 oz",
-    "category": "Salsas y Condimentos",
+    "category": "Enlatados y Conservas",
     "description": "Conserva, salsa o aderezo empacado.",
     "modes": [
       "unit"
@@ -1437,7 +1437,7 @@
     "catalog_key": "colmado-0053",
     "sku": "COL-0053",
     "name": "Sardinas en aceite 15 oz",
-    "category": "Aceites y Grasas",
+    "category": "Enlatados y Conservas",
     "description": "Conserva, salsa o aderezo empacado.",
     "modes": [
       "unit"
@@ -1479,7 +1479,7 @@
     "catalog_key": "colmado-0055",
     "sku": "COL-0055",
     "name": "Atún en aceite lata",
-    "category": "Aceites y Grasas",
+    "category": "Enlatados y Conservas",
     "description": "Conserva, salsa o aderezo empacado.",
     "modes": [
       "unit"
@@ -12518,7 +12518,7 @@
     "catalog_key": "colmado-0524",
     "sku": "COL-0524",
     "name": "Atún Calvo en aceite paquete 3 latas",
-    "category": "Aceites y Grasas",
+    "category": "Enlatados y Conservas",
     "description": "Enlatados y conservas en diferentes presentaciones.",
     "modes": [
       "unit"
@@ -12560,7 +12560,7 @@
     "catalog_key": "colmado-0526",
     "sku": "COL-0526",
     "name": "Atún Paco Fish en aceite lata",
-    "category": "Aceites y Grasas",
+    "category": "Enlatados y Conservas",
     "description": "Enlatados y conservas en diferentes presentaciones.",
     "modes": [
       "unit"
@@ -15570,7 +15570,7 @@
     "catalog_key": "colmado-0663",
     "sku": "COL-0663",
     "name": "Sardinas Líder en salsa de tomate 215 g",
-    "category": "Salsas y Condimentos",
+    "category": "Enlatados y Conservas",
     "description": "Lata de sardinas Líder en salsa de tomate, presentación 215 g.",
     "modes": [
       "unit"
@@ -16236,7 +16236,7 @@
     "catalog_key": "colmado-0691",
     "sku": "COL-0691",
     "name": "Sardinas Paco Fish en salsa de tomate 425 g",
-    "category": "Salsas y Condimentos",
+    "category": "Enlatados y Conservas",
     "description": "Sardinas Paco Fish en salsa de tomate, lata de 425 gramos.",
     "modes": [
       "unit"
@@ -16260,7 +16260,7 @@
     "catalog_key": "colmado-0692",
     "sku": "COL-0692",
     "name": "Sardinas Paco Fish en salsa picante 425 g",
-    "category": "Salsas y Condimentos",
+    "category": "Enlatados y Conservas",
     "description": "Sardinas Paco Fish en salsa de tomate picante, lata de 425 gramos.",
     "modes": [
       "unit"
@@ -20563,7 +20563,7 @@
     "catalog_key": "colmado-0937",
     "sku": "COL-0937",
     "name": "Atún desmenuzado en aceite lata",
-    "category": "Aceites y Grasas",
+    "category": "Enlatados y Conservas",
     "description": "Producto de venta habitual en colmados y comercios dominicanos. Configura precio y existencia reales en administración.",
     "image_url": "",
     "family_key": "colmado-0937",
@@ -20852,7 +20852,7 @@
     "catalog_key": "colmado-0954",
     "sku": "COL-0954",
     "name": "Sardinas en salsa de tomate lata",
-    "category": "Salsas y Condimentos",
+    "category": "Enlatados y Conservas",
     "description": "Producto de venta habitual en colmados y comercios dominicanos. Configura precio y existencia reales en administración.",
     "image_url": "",
     "family_key": "colmado-0954",
@@ -20889,7 +20889,8 @@
     ],
     "amount_min": 10,
     "amount_increment": 5,
-    "amount_base_unit": "lb"
+    "amount_base_unit": "lb",
+    "migration_add_to_existing": true
   },
   {
     "catalog_key": "colmado-0956",
@@ -20915,7 +20916,8 @@
     ],
     "amount_min": 10,
     "amount_increment": 5,
-    "amount_base_unit": "lb"
+    "amount_base_unit": "lb",
+    "migration_add_to_existing": true
   },
   {
     "catalog_key": "colmado-0957",
@@ -20931,7 +20933,8 @@
     "low_stock": 5,
     "family_key": "sazon-ranchero-liquido",
     "family_name": "Sazón Ranchero Completo",
-    "variant_label": "Presentación individual"
+    "variant_label": "Presentación individual",
+    "migration_add_to_existing": true
   },
   {
     "catalog_key": "colmado-0958",
@@ -20947,7 +20950,8 @@
     "low_stock": 5,
     "family_key": "sopita-gustosita",
     "family_name": "Sopita Gustosita",
-    "variant_label": "Unidad individual"
+    "variant_label": "Unidad individual",
+    "migration_add_to_existing": true
   },
   {
     "catalog_key": "colmado-0959",
@@ -20963,7 +20967,8 @@
     "low_stock": 5,
     "family_key": "aceite-crisol-sobre",
     "family_name": "Aceite Crisol",
-    "variant_label": "Sobre individual"
+    "variant_label": "Sobre individual",
+    "migration_add_to_existing": true
   },
   {
     "catalog_key": "colmado-0960",
@@ -20979,7 +20984,8 @@
     "low_stock": 5,
     "family_key": "maggi-gallinita",
     "family_name": "MAGGI Gallinita",
-    "variant_label": "Sobre 10 g"
+    "variant_label": "Sobre 10 g",
+    "migration_add_to_existing": true
   },
   {
     "catalog_key": "colmado-0961",
@@ -20995,7 +21001,8 @@
     "low_stock": 5,
     "family_key": "aceite-linda-sobre",
     "family_name": "Aceite Linda",
-    "variant_label": "Sobre 4 oz"
+    "variant_label": "Sobre 4 oz",
+    "migration_add_to_existing": true
   },
   {
     "catalog_key": "colmado-0962",
@@ -21011,7 +21018,8 @@
     "low_stock": 5,
     "family_key": "ketchup-la-famosa-sobre",
     "family_name": "Ketchup La Famosa",
-    "variant_label": "Sobre 57 g"
+    "variant_label": "Sobre 57 g",
+    "migration_add_to_existing": true
   },
   {
     "catalog_key": "colmado-0963",
@@ -21027,6 +21035,867 @@
     "low_stock": 5,
     "family_key": "mayonesa-baldom-sobre",
     "family_name": "Mayonesa Baldom",
-    "variant_label": "Sobre individual"
+    "variant_label": "Sobre individual",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-0964",
+    "sku": "COL-0964",
+    "name": "Sazón Criollo El Cocinero sachet 40 g",
+    "category": "Sopas, Caldos y Sazones",
+    "description": "Presentación comercial identificada en catálogos de supermercados o suplidores dominicanos. Configurar precio y existencia reales en el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Sobre (40 g)",
+    "low_stock": 5,
+    "family_key": "sazon-el-cocinero",
+    "family_name": "Sazón Criollo El Cocinero",
+    "variant_label": "Sachet 40 g",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-0965",
+    "sku": "COL-0965",
+    "name": "Sazón Criollo El Cocinero 265 g",
+    "category": "Sopas, Caldos y Sazones",
+    "description": "Presentación comercial identificada en catálogos de supermercados o suplidores dominicanos. Configurar precio y existencia reales en el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Envase (265 g)",
+    "low_stock": 5,
+    "family_key": "sazon-el-cocinero",
+    "family_name": "Sazón Criollo El Cocinero",
+    "variant_label": "Envase 265 g",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-0966",
+    "sku": "COL-0966",
+    "name": "Sazón Criollo El Cocinero 395 g",
+    "category": "Sopas, Caldos y Sazones",
+    "description": "Presentación comercial identificada en catálogos de supermercados o suplidores dominicanos. Configurar precio y existencia reales en el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Envase (395 g)",
+    "low_stock": 5,
+    "family_key": "sazon-el-cocinero",
+    "family_name": "Sazón Criollo El Cocinero",
+    "variant_label": "Envase 395 g",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-0967",
+    "sku": "COL-0967",
+    "name": "Sazón Criollo El Cocinero 795 g",
+    "category": "Sopas, Caldos y Sazones",
+    "description": "Presentación comercial identificada en catálogos de supermercados o suplidores dominicanos. Configurar precio y existencia reales en el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Envase (795 g)",
+    "low_stock": 5,
+    "family_key": "sazon-el-cocinero",
+    "family_name": "Sazón Criollo El Cocinero",
+    "variant_label": "Envase 795 g",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-0968",
+    "sku": "COL-0968",
+    "name": "Sazón Criollo El Cocinero 3,260 g",
+    "category": "Sopas, Caldos y Sazones",
+    "description": "Presentación comercial identificada en catálogos de supermercados o suplidores dominicanos. Configurar precio y existencia reales en el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Envase (3,260 g)",
+    "low_stock": 5,
+    "family_key": "sazon-el-cocinero",
+    "family_name": "Sazón Criollo El Cocinero",
+    "variant_label": "Envase 3,260 g",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-0969",
+    "sku": "COL-0969",
+    "name": "Sazón Verduras El Cocinero 380 g",
+    "category": "Sopas, Caldos y Sazones",
+    "description": "Presentación comercial identificada en catálogos de supermercados o suplidores dominicanos. Configurar precio y existencia reales en el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Envase (380 g)",
+    "low_stock": 5,
+    "family_key": "sazon-verduras-el-cocinero",
+    "family_name": "Sazón Verduras El Cocinero",
+    "variant_label": "Envase 380 g",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-0970",
+    "sku": "COL-0970",
+    "name": "Sazón Verduras El Cocinero 780 g",
+    "category": "Sopas, Caldos y Sazones",
+    "description": "Presentación comercial identificada en catálogos de supermercados o suplidores dominicanos. Configurar precio y existencia reales en el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Envase (780 g)",
+    "low_stock": 5,
+    "family_key": "sazon-verduras-el-cocinero",
+    "family_name": "Sazón Verduras El Cocinero",
+    "variant_label": "Envase 780 g",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-0971",
+    "sku": "COL-0971",
+    "name": "Mayonesa El Cocinero sachet 30 g",
+    "category": "Salsas y Condimentos",
+    "description": "Presentación comercial identificada en catálogos de supermercados o suplidores dominicanos. Configurar precio y existencia reales en el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Sobre (30 g)",
+    "low_stock": 5,
+    "family_key": "mayonesa-el-cocinero",
+    "family_name": "Mayonesa El Cocinero",
+    "variant_label": "Sachet 30 g",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-0972",
+    "sku": "COL-0972",
+    "name": "Mayonesa El Cocinero PET 10 oz",
+    "category": "Salsas y Condimentos",
+    "description": "Presentación comercial identificada en catálogos de supermercados o suplidores dominicanos. Configurar precio y existencia reales en el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Pote (10 oz)",
+    "low_stock": 5,
+    "family_key": "mayonesa-el-cocinero",
+    "family_name": "Mayonesa El Cocinero",
+    "variant_label": "Pote PET 10 oz",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-0973",
+    "sku": "COL-0973",
+    "name": "Aceite Crisol de soya 16 oz",
+    "category": "Aceites y Grasas",
+    "description": "Presentación comercial identificada en catálogos de supermercados o suplidores dominicanos. Configurar precio y existencia reales en el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella (16 oz)",
+    "low_stock": 5,
+    "family_key": "aceite-crisol-soya",
+    "family_name": "Aceite Crisol de soya",
+    "variant_label": "Botella 16 oz",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-0974",
+    "sku": "COL-0974",
+    "name": "Aceite Canola Más Crisol 64 oz",
+    "category": "Aceites y Grasas",
+    "description": "Presentación comercial identificada en catálogos de supermercados o suplidores dominicanos. Configurar precio y existencia reales en el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella (64 oz)",
+    "low_stock": 5,
+    "family_key": "aceite-crisol-canola",
+    "family_name": "Aceite Canola Más Crisol",
+    "variant_label": "Botella 64 oz",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-0975",
+    "sku": "COL-0975",
+    "name": "Aceite de oliva Wala virgen extra 250 ml",
+    "category": "Aceites y Grasas",
+    "description": "Presentación comercial identificada en catálogos de supermercados o suplidores dominicanos. Configurar precio y existencia reales en el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella (250 ml)",
+    "low_stock": 5,
+    "family_key": "aceite-oliva-wala",
+    "family_name": "Aceite de oliva Wala virgen extra",
+    "variant_label": "Botella 250 ml",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-0976",
+    "sku": "COL-0976",
+    "name": "Aceite de oliva Wala virgen extra 500 ml",
+    "category": "Aceites y Grasas",
+    "description": "Presentación comercial identificada en catálogos de supermercados o suplidores dominicanos. Configurar precio y existencia reales en el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella (500 ml)",
+    "low_stock": 5,
+    "family_key": "aceite-oliva-wala",
+    "family_name": "Aceite de oliva Wala virgen extra",
+    "variant_label": "Botella 500 ml",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-0977",
+    "sku": "COL-0977",
+    "name": "Aceite de oliva Wala virgen extra 750 ml",
+    "category": "Aceites y Grasas",
+    "description": "Presentación comercial identificada en catálogos de supermercados o suplidores dominicanos. Configurar precio y existencia reales en el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella (750 ml)",
+    "low_stock": 5,
+    "family_key": "aceite-oliva-wala",
+    "family_name": "Aceite de oliva Wala virgen extra",
+    "variant_label": "Botella 750 ml",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-0978",
+    "sku": "COL-0978",
+    "name": "Aceite de soya Wala 1.5 litros",
+    "category": "Aceites y Grasas",
+    "description": "Presentación comercial identificada en catálogos de supermercados o suplidores dominicanos. Configurar precio y existencia reales en el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella (1.5 litros)",
+    "low_stock": 5,
+    "family_key": "aceite-soya-wala",
+    "family_name": "Aceite de soya Wala",
+    "variant_label": "Botella 1.5 litros",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-0979",
+    "sku": "COL-0979",
+    "name": "Aceite de soya El Gallo 1.5 litros",
+    "category": "Aceites y Grasas",
+    "description": "Presentación comercial identificada en catálogos de supermercados o suplidores dominicanos. Configurar precio y existencia reales en el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella (1.5 litros)",
+    "low_stock": 5,
+    "family_key": "aceite-soya-el-gallo",
+    "family_name": "Aceite de soya El Gallo",
+    "variant_label": "Botella 1.5 litros",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-0980",
+    "sku": "COL-0980",
+    "name": "Leche entera Listamilk 1 litro",
+    "category": "Leches",
+    "description": "Presentación comercial identificada en catálogos de supermercados o suplidores dominicanos. Configurar precio y existencia reales en el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Cartón (1 litro)",
+    "low_stock": 5,
+    "family_key": "leche-listamilk",
+    "family_name": "Leche Listamilk",
+    "variant_label": "Cartón 1 litro",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-0981",
+    "sku": "COL-0981",
+    "name": "Leche Listamilk 200 ml",
+    "category": "Leches",
+    "description": "Presentación comercial identificada en catálogos de supermercados o suplidores dominicanos. Configurar precio y existencia reales en el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Envase (200 ml)",
+    "low_stock": 5,
+    "family_key": "leche-listamilk",
+    "family_name": "Leche Listamilk",
+    "variant_label": "Envase 200 ml",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-0982",
+    "sku": "COL-0982",
+    "name": "Leche Listamilk 500 ml",
+    "category": "Leches",
+    "description": "Presentación comercial identificada en catálogos de supermercados o suplidores dominicanos. Configurar precio y existencia reales en el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Envase (500 ml)",
+    "low_stock": 5,
+    "family_key": "leche-listamilk",
+    "family_name": "Leche Listamilk",
+    "variant_label": "Envase 500 ml",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-0983",
+    "sku": "COL-0983",
+    "name": "Choco Leche Nuva 200 ml",
+    "category": "Leches",
+    "description": "Presentación comercial identificada en catálogos de supermercados o suplidores dominicanos. Configurar precio y existencia reales en el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Envase (200 ml)",
+    "low_stock": 5,
+    "family_key": "choco-leche-nuva",
+    "family_name": "Choco Leche Nuva",
+    "variant_label": "Envase 200 ml",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-0984",
+    "sku": "COL-0984",
+    "name": "Leche semidescremada Líder 1 litro",
+    "category": "Leches",
+    "description": "Presentación comercial identificada en catálogos de supermercados o suplidores dominicanos. Configurar precio y existencia reales en el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Cartón (1 litro)",
+    "low_stock": 5,
+    "family_key": "leche-lider-uht",
+    "family_name": "Leche Líder UHT",
+    "variant_label": "Cartón 1 litro semidescremada",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-0985",
+    "sku": "COL-0985",
+    "name": "Leche evaporada Líder 1 litro",
+    "category": "Leches",
+    "description": "Presentación comercial identificada en catálogos de supermercados o suplidores dominicanos. Configurar precio y existencia reales en el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Envase (1 litro)",
+    "low_stock": 5,
+    "family_key": "leche-evaporada-lider",
+    "family_name": "Leche evaporada Líder",
+    "variant_label": "Envase 1 litro",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-0986",
+    "sku": "COL-0986",
+    "name": "Leche evaporada Líder 340 g",
+    "category": "Leches",
+    "description": "Presentación comercial identificada en catálogos de supermercados o suplidores dominicanos. Configurar precio y existencia reales en el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Lata (340 g)",
+    "low_stock": 5,
+    "family_key": "leche-evaporada-lider",
+    "family_name": "Leche evaporada Líder",
+    "variant_label": "Lata 340 g",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-0987",
+    "sku": "COL-0987",
+    "name": "Leche evaporada Rica 170 g",
+    "category": "Leches",
+    "description": "Presentación comercial identificada en catálogos de supermercados o suplidores dominicanos. Configurar precio y existencia reales en el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Lata (170 g)",
+    "low_stock": 5,
+    "family_key": "leche-evaporada-rica",
+    "family_name": "Leche evaporada Rica",
+    "variant_label": "Lata 170 g",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-0988",
+    "sku": "COL-0988",
+    "name": "Leche evaporada Rica 265 g",
+    "category": "Leches",
+    "description": "Presentación comercial identificada en catálogos de supermercados o suplidores dominicanos. Configurar precio y existencia reales en el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Lata (265 g)",
+    "low_stock": 5,
+    "family_key": "leche-evaporada-rica",
+    "family_name": "Leche evaporada Rica",
+    "variant_label": "Lata 265 g",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-0989",
+    "sku": "COL-0989",
+    "name": "Leche evaporada Rica 350 g",
+    "category": "Leches",
+    "description": "Presentación comercial identificada en catálogos de supermercados o suplidores dominicanos. Configurar precio y existencia reales en el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Lata (350 g)",
+    "low_stock": 5,
+    "family_key": "leche-evaporada-rica",
+    "family_name": "Leche evaporada Rica",
+    "variant_label": "Lata 350 g",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-0990",
+    "sku": "COL-0990",
+    "name": "Leche condensada La Lechera 403 g",
+    "category": "Leches",
+    "description": "Presentación comercial identificada en catálogos de supermercados o suplidores dominicanos. Configurar precio y existencia reales en el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Lata (403 g)",
+    "low_stock": 5,
+    "family_key": "leche-condensada-la-lechera",
+    "family_name": "Leche condensada La Lechera",
+    "variant_label": "Lata 403 g",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-0991",
+    "sku": "COL-0991",
+    "name": "Leche condensada Nestlé 395 g",
+    "category": "Leches",
+    "description": "Presentación comercial identificada en catálogos de supermercados o suplidores dominicanos. Configurar precio y existencia reales en el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Lata (395 g)",
+    "low_stock": 5,
+    "family_key": "leche-condensada-nestle",
+    "family_name": "Leche condensada Nestlé",
+    "variant_label": "Lata 395 g",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-0992",
+    "sku": "COL-0992",
+    "name": "Yogur bebible Yopsi natural 64 oz",
+    "category": "Lácteos y Huevos",
+    "description": "Presentación comercial identificada en catálogos de supermercados o suplidores dominicanos. Configurar precio y existencia reales en el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella (64 oz)",
+    "low_stock": 5,
+    "family_key": "yogur-yopsi",
+    "family_name": "Yogur Yopsi",
+    "variant_label": "Botella 64 oz",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-0993",
+    "sku": "COL-0993",
+    "name": "Yogur bebible Yopsi natural sin azúcar 64 oz",
+    "category": "Lácteos y Huevos",
+    "description": "Presentación comercial identificada en catálogos de supermercados o suplidores dominicanos. Configurar precio y existencia reales en el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Botella (64 oz)",
+    "low_stock": 5,
+    "family_key": "yogur-yopsi",
+    "family_name": "Yogur Yopsi",
+    "variant_label": "Botella 64 oz sin azúcar",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-0994",
+    "sku": "COL-0994",
+    "name": "Habichuelas negras Wala 800 g",
+    "category": "Abarrotes y Granos",
+    "description": "Presentación comercial identificada en catálogos de supermercados o suplidores dominicanos. Configurar precio y existencia reales en el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Bolsa (800 g)",
+    "low_stock": 5,
+    "family_key": "habichuelas-wala",
+    "family_name": "Habichuelas Wala",
+    "variant_label": "Bolsa negra 800 g",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-0995",
+    "sku": "COL-0995",
+    "name": "Habichuelas pintas Wala 800 g",
+    "category": "Abarrotes y Granos",
+    "description": "Presentación comercial identificada en catálogos de supermercados o suplidores dominicanos. Configurar precio y existencia reales en el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Bolsa (800 g)",
+    "low_stock": 5,
+    "family_key": "habichuelas-wala",
+    "family_name": "Habichuelas Wala",
+    "variant_label": "Bolsa pinta 800 g",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-0996",
+    "sku": "COL-0996",
+    "name": "Habichuelas rojas Wala 800 g",
+    "category": "Abarrotes y Granos",
+    "description": "Presentación comercial identificada en catálogos de supermercados o suplidores dominicanos. Configurar precio y existencia reales en el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Bolsa (800 g)",
+    "low_stock": 5,
+    "family_key": "habichuelas-wala",
+    "family_name": "Habichuelas Wala",
+    "variant_label": "Bolsa roja 800 g",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-0997",
+    "sku": "COL-0997",
+    "name": "Habichuelas rojas Wala enlatadas 15 oz",
+    "category": "Enlatados y Conservas",
+    "description": "Presentación comercial identificada en catálogos de supermercados o suplidores dominicanos. Configurar precio y existencia reales en el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Lata (15 oz)",
+    "low_stock": 5,
+    "family_key": "habichuelas-wala-enlatadas",
+    "family_name": "Habichuelas Wala enlatadas",
+    "variant_label": "Lata roja 15 oz",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-0998",
+    "sku": "COL-0998",
+    "name": "Espaguetis Milano paquete 10 lb",
+    "category": "Abarrotes y Granos",
+    "description": "Presentación comercial identificada en catálogos de supermercados o suplidores dominicanos. Configurar precio y existencia reales en el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Paquete (10 lb)",
+    "low_stock": 5,
+    "family_key": "pasta-milano",
+    "family_name": "Pastas Milano",
+    "variant_label": "Espaguetis 10 lb",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-0999",
+    "sku": "COL-0999",
+    "name": "Coditos Milano paquete 10 lb",
+    "category": "Abarrotes y Granos",
+    "description": "Presentación comercial identificada en catálogos de supermercados o suplidores dominicanos. Configurar precio y existencia reales en el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Paquete (10 lb)",
+    "low_stock": 5,
+    "family_key": "pasta-milano",
+    "family_name": "Pastas Milano",
+    "variant_label": "Coditos 10 lb",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1000",
+    "sku": "COL-1000",
+    "name": "Fideos finos Milano paquete 10 lb",
+    "category": "Abarrotes y Granos",
+    "description": "Presentación comercial identificada en catálogos de supermercados o suplidores dominicanos. Configurar precio y existencia reales en el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Paquete (10 lb)",
+    "low_stock": 5,
+    "family_key": "pasta-milano",
+    "family_name": "Pastas Milano",
+    "variant_label": "Fideos finos 10 lb",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1001",
+    "sku": "COL-1001",
+    "name": "Cloro Macier galón 1 galón",
+    "category": "Limpieza y Hogar",
+    "description": "Presentación comercial identificada en catálogos de supermercados o suplidores dominicanos. Configurar precio y existencia reales en el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Galón (1 galón)",
+    "low_stock": 5,
+    "family_key": "cloro-macier",
+    "family_name": "Cloro Macier",
+    "variant_label": "Galón 1 galón",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1002",
+    "sku": "COL-1002",
+    "name": "Detergente en polvo Zerca 5 lb",
+    "category": "Limpieza y Hogar",
+    "description": "Presentación comercial identificada en catálogos de supermercados o suplidores dominicanos. Configurar precio y existencia reales en el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Bolsa (5 lb)",
+    "low_stock": 5,
+    "family_key": "detergente-zerca",
+    "family_name": "Detergente Zerca",
+    "variant_label": "Bolsa 5 lb",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1003",
+    "sku": "COL-1003",
+    "name": "Lavaplatos Zerca limón 1 galón",
+    "category": "Limpieza y Hogar",
+    "description": "Presentación comercial identificada en catálogos de supermercados o suplidores dominicanos. Configurar precio y existencia reales en el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Galón (1 galón)",
+    "low_stock": 5,
+    "family_key": "lavaplatos-zerca",
+    "family_name": "Lavaplatos Zerca",
+    "variant_label": "Galón 1 galón",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1004",
+    "sku": "COL-1004",
+    "name": "Papel toalla Zerca 136 hojas",
+    "category": "Desechables y Accesorios",
+    "description": "Presentación comercial identificada en catálogos de supermercados o suplidores dominicanos. Configurar precio y existencia reales en el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Paquete (136 hojas)",
+    "low_stock": 5,
+    "family_key": "papel-toalla-zerca",
+    "family_name": "Papel toalla Zerca",
+    "variant_label": "Paquete 136 hojas",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1005",
+    "sku": "COL-1005",
+    "name": "Papel higiénico Wala 12 rollos",
+    "category": "Desechables y Accesorios",
+    "description": "Presentación comercial identificada en catálogos de supermercados o suplidores dominicanos. Configurar precio y existencia reales en el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Paquete (12 rollos)",
+    "low_stock": 5,
+    "family_key": "papel-higienico-wala",
+    "family_name": "Papel higiénico Wala",
+    "variant_label": "Paquete 12 rollos",
+    "migration_add_to_existing": true
+  },
+  {
+    "catalog_key": "colmado-1006",
+    "sku": "COL-1006",
+    "name": "Papel higiénico Wala 24 rollos",
+    "category": "Desechables y Accesorios",
+    "description": "Presentación comercial identificada en catálogos de supermercados o suplidores dominicanos. Configurar precio y existencia reales en el panel.",
+    "image_url": "",
+    "image_source": "",
+    "image_license": "",
+    "modes": [
+      "unit"
+    ],
+    "detail_label": "Porción",
+    "unit_label": "Paquete (24 rollos)",
+    "low_stock": 5,
+    "family_key": "papel-higienico-wala",
+    "family_name": "Papel higiénico Wala",
+    "variant_label": "Paquete 24 rollos",
+    "migration_add_to_existing": true
   }
 ]
