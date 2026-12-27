@@ -36,7 +36,8 @@ const STOP = new Set([
 ]);
 
 const hostCooldown = new Map();
-const hostLastRequest = new Map();\nconst searchCache = new Map();
+const hostLastRequest = new Map();
+const searchCache = new Map();
 const stats = {
   total: 0, realImages: 0, placeholders: 0, skippedExisting: 0,
   barcodeLookups: 0, nameSearches: 0, apiErrors: 0, downloadErrors: 0
