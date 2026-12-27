@@ -22,7 +22,7 @@ const AREA_INFO = {
 const state = {
   products:[], settings:{businessName:"Mi Colmado",deliveryFee:0,itbisEnabled:false,itbisRate:18},
   category:"Todos", search:"", cart:[], user:null, areas:[], view:"dashboard",
-  adminProducts:[], invoices:[], employees:[], orders:[], inventory:[], productEditId:null, employeeEditId:null, posItems:[],
+  adminProducts:[], invoices:[], employees:[], orders:[], inventory:[], productEditId:null, productFormOpen:false, employeeEditId:null, posItems:[],
   lastInvoice:null
 };
 const fmt = (value) => new Intl.NumberFormat("es-DO",{style:"currency",currency:"DOP",minimumFractionDigits:2}).format(Number(value)||0);
@@ -321,7 +321,7 @@ async function renderProducts(target) {
   }).join("");
   target.innerHTML=pageIntro("Productos e inventario","Catálogo preparado para colmados dominicanos: configura precios y cantidades reales.")+
     setupPanel+
-    `<div class="panel-card"><div class="panel-heading"><div><h3>${p?"Editar producto":"Agregar producto"}</h3><p>Los cambios se reflejan en el catálogo público.</p></div>${p?'<button type="button" class="mini-button" data-cancel-edit>Cancelar edición</button>':""}</div>
+    (state.productFormOpen||p?`<div class="panel-card" id="product-editor"><div class="panel-heading"><div><h3>${p?"Editar producto":"Agregar producto"}</h3><p>Los cambios se reflejan en el catálogo público.</p></div>${p?'<button type="button" class="mini-button" data-cancel-edit>Cancelar edición</button>':""}</div>
     <form id="product-form"><div class="form-grid">
       <div class="field"><label>Nombre del producto *</label><input name="name" required value="${esc(p?.name||"")}" placeholder="Ej. Arroz selecto"></div>
       <div class="field"><label>Categoría *</label><select name="category" required>${CATEGORIES.map(c=>`<option ${p?.category===c?"selected":""}>${esc(c)}</option>`).join("")}</select></div>
@@ -352,8 +352,8 @@ async function renderProducts(target) {
       <div class="field"><label>Inicio de oferta</label><input name="offer_start" type="datetime-local" value="${p?.offer_start?new Date(p.offer_start).toISOString().slice(0,16):""}"></div>
       <div class="field"><label>Fin de oferta</label><input name="offer_end" type="datetime-local" value="${p?.offer_end?new Date(p.offer_end).toISOString().slice(0,16):""}"></div>
       <div class="field"><label>Estado</label><select name="active"><option value="true" ${p?.active!==false?"selected":""}>Activo</option><option value="false" ${p?.active===false?"selected":""}>Inactivo</option></select></div>
-    </div><div class="form-actions"><button class="button button-primary" type="submit">${p?"Guardar cambios":"Crear producto"}</button></div></form></div>
-    <div class="panel-card"><div class="panel-heading"><h3>Inventario de productos</h3><span class="muted">${listedProducts.length} productos publicados / activos</span></div>
+    </div><div class="form-actions"><button class="button button-primary" type="submit">${p?"Guardar cambios":"Crear producto"}</button></div></form></div>`:`<div class="panel-card"><div class="panel-heading"><div><h3>Productos e inventario</h3><p>Selecciona un producto para editarlo o crea uno nuevo.</p></div><button type="button" class="button button-primary" data-new-product>Agregar producto</button></div></div>`)+
+    `<div class="panel-card"><div class="panel-heading"><h3>Inventario de productos</h3><span class="muted">${listedProducts.length} productos publicados / activos</span></div>
     <div class="data-table-wrap"><table><thead><tr><th>Producto</th><th>Categoría</th><th>Precios</th><th>Stock</th><th>Estado</th><th>Acciones</th></tr></thead><tbody>
     ${productTableRows||'<tr><td colspan="6"><div class="empty-state">No hay productos. Agrega el primero con el formulario.</div></td></tr>'}</tbody></table></div></div>`;
 }
@@ -379,7 +379,7 @@ async function saveProduct(event) {
     };
     if(!body.modes.length) throw new Error("Selecciona al menos una modalidad.");
     if(state.productEditId) await put("/api/admin/products/"+state.productEditId,body);else await post("/api/admin/products",body);
-    state.productEditId=null;await renderAdminView("productos");toast("Producto guardado correctamente.");
+    state.productEditId=null;state.productFormOpen=false;await renderAdminView("productos");$("#admin-content .panel-card")?.scrollIntoView({behavior:"smooth",block:"start"});toast("Producto guardado correctamente.");
   } catch(error) {toast(error.message,true);}
 }
 async function renderPOS(target) {
@@ -653,8 +653,9 @@ document.addEventListener("click",async event=>{
     }catch(error){target.disabled=false;toast(error.message,true);}
     return;
   }
-  if(target.dataset.editProduct){state.productEditId=Number(target.dataset.editProduct);return renderAdminView("productos");}
-  if(target.dataset.cancelEdit!==undefined){state.productEditId=null;return renderAdminView("productos");}
+  if(target.dataset.newProduct){state.productEditId=null;state.productFormOpen=true;await renderAdminView("productos");$("#product-editor")?.scrollIntoView({behavior:"smooth",block:"start"});$("#product-form [name=name]")?.focus({preventScroll:true});return;}
+  if(target.dataset.editProduct){state.productEditId=Number(target.dataset.editProduct);state.productFormOpen=true;await renderAdminView("productos");$("#product-editor")?.scrollIntoView({behavior:"smooth",block:"start"});$("#product-form [name=name]")?.focus({preventScroll:true});return;}
+  if(target.dataset.cancelEdit!==undefined){state.productEditId=null;state.productFormOpen=false;return renderAdminView("productos");}
   if(target.dataset.toggleProduct){
     const nextActive=target.dataset.active!=="true";
     try{
