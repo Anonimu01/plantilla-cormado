@@ -1,4 +1,5 @@
 name: Integrar fotografías reales del catálogo
+# Respeta el límite oficial de Open Food Facts: máximo 10 búsquedas por minuto y por host.
 on:
   push:
     branches: [main]
