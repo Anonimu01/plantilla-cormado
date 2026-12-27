@@ -418,7 +418,7 @@ function renderPOSLines() {
   $("#pos-save").disabled=!state.posItems.length;
 }
 function invoiceTable(invoices) {
-  return invoices.length?`<div class="data-table-wrap"><table><thead><tr><th>Factura</th><th>Cliente</th><th>Total</th><th>Pago</th><th>Fecha</th></tr></thead><tbody>${invoices.map(i=>`<tr><td class="table-title">#${i.id}</td><td>${esc(i.customer_name)}</td><td>${fmt(i.total)}</td><td>${esc(i.payment_method)}</td><td>${dateTime(i.created_at)}</td></tr>`).join("")}</tbody></table></div>`:'<div class="empty-state">No hay facturas registradas.</div>';
+  return invoices.length?`<div class="data-table-wrap"><table><thead><tr><th>Tipo</th><th>Número</th><th>Cliente</th><th>Total</th><th>Pago</th><th>Fecha</th></tr></thead><tbody>${invoices.map(i=>`<tr><td>${esc(i.source||"Factura")}</td><td class="table-title">#${i.id}</td><td>${esc(i.customer_name)}</td><td><strong>${fmt(i.total)}</strong></td><td>${esc(i.payment_method)}</td><td>${dateTime(i.created_at)}</td></tr>`).join("")}</tbody></table></div>`:'<div class="empty-state">No hay ventas registradas para esa fecha.</div>';
 }
 function addPOSProduct() {
   const id=Number($("#pos-product").value),product=state.adminProducts.find(p=>Number(p.id)===id);
@@ -523,7 +523,7 @@ async function exportClosings() {
 }
 async function renderClosing(target) {
   const data=await api("/api/admin/closings");
-  const today=new Date(),date=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
+  const date=new Date().toLocaleDateString("en-CA",{timeZone:"America/Santo_Domingo"});
   target.innerHTML=pageIntro("Cuadre general de caja","Consolida facturas presenciales y pedidos marcados como entregados.",'<button class="button button-outline" type="button" id="export-closings">Exportar CSV</button>')+
     `<div class="panel-card"><div class="panel-heading"><div><h3>Tirar cuadre</h3><p>Compara el efectivo declarado con los cobros en efectivo del día.</p></div></div>
     <form id="closing-form"><div class="form-grid"><div class="field"><label>Fecha del cierre</label><input name="date" type="date" value="${date}" required></div><div class="field"><label>Efectivo contado en caja (RD$)</label><input name="cashDeclared" type="number" min="0" step=".01" value="0" required></div></div>
