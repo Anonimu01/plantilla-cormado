@@ -255,3 +255,27 @@ html[data-theme="dark"] .product-description{color:var(--muted)}
 html[data-theme="dark"] input,
 html[data-theme="dark"] select,
 html[data-theme="dark"] textarea{background:var(--white);color:var(--ink);border-color:var(--line)}
+
+
+/* Respuesta visual uniforme para todos los botones del catálogo y del panel. */
+button {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: transform .12s ease, filter .12s ease, box-shadow .12s ease, opacity .12s ease;
+}
+button:not(:disabled):not([aria-disabled="true"]) { cursor: pointer; }
+button:not(:disabled):not([aria-disabled="true"]):active {
+  transform: translateY(1px) scale(.975);
+  filter: brightness(.92);
+}
+button:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--gold, #d5a83d) 75%, white);
+  outline-offset: 3px;
+}
+button:disabled, button[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: .58;
+}
+@media (prefers-reduced-motion: reduce) {
+  button { transition: none; }
+}
