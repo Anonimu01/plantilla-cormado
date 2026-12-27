@@ -545,16 +545,33 @@ app.post("/api/register",asyncRoute(async(req,res)=>{
 app.post("/api/login",asyncRoute(async(req,res)=>{
   const login=clean(req.body.email||req.body.username,254).toLowerCase().normalize("NFC"),password=String(req.body.password||""),pin=String(req.body.pin||"");
   const slug=clean(req.body.businessSlug,60);
-  const business=slug?await findBusinessBySlug(slug):(await pool.query("SELECT id,slug,active FROM businesses WHERE is_default=TRUE ORDER BY id LIMIT 1")).rows[0];
-  if(!business||!business.active)throw fail(404,"El enlace de acceso no corresponde a un colmado activo.");
-  const user=await tenantContext.run({businessId:Number(business.id)},async()=>{
-    const {rows}=await pool.query("SELECT * FROM users WHERE (LOWER(username)=$1 OR LOWER(COALESCE(email,''))=$1) AND active=TRUE LIMIT 1",[login]);
-    const candidate=rows[0];
-    const validPassword=!!(candidate&&password&&await bcrypt.compare(password,candidate.password_hash));
-    const validPin=!!(candidate&&pin&&candidate.pin_hash&&await bcrypt.compare(pin,candidate.pin_hash));
-    if(!candidate||(!validPassword&&!validPin))throw fail(401,"Usuario o contraseña incorrectos.");
-    return candidate;
-  });
+  let business,user;
+  if(slug){
+    business=await findBusinessBySlug(slug);
+    if(!business||!business.active)throw fail(404,"El enlace de acceso no corresponde a un colmado activo.");
+    user=await tenantContext.run({businessId:Number(business.id)},async()=>{
+      const {rows}=await pool.query("SELECT * FROM users WHERE (LOWER(username)=$1 OR LOWER(COALESCE(email,''))=$1) AND active=TRUE LIMIT 1",[login]);
+      const candidate=rows[0];
+      const validPassword=!!(candidate&&password&&await bcrypt.compare(password,candidate.password_hash));
+      const validPin=!!(candidate&&pin&&candidate.pin_hash&&await bcrypt.compare(pin,candidate.pin_hash));
+      if(!candidate||(!validPassword&&!validPin))throw fail(401,"Usuario o contraseña incorrectos.");
+      return candidate;
+    });
+  }else{
+    const {rows}=await pool.query(
+      "SELECT u.*,b.id AS matched_business_id,b.slug AS business_slug FROM users u JOIN businesses b ON b.id=u.business_id WHERE (LOWER(u.username)=$1 OR LOWER(COALESCE(u.email,''))=$1) AND u.active=TRUE AND b.active=TRUE",
+      [login]
+    );
+    const matches=[];
+    for(const candidate of rows){
+      const validPassword=!!(password&&await bcrypt.compare(password,candidate.password_hash));
+      const validPin=!!(pin&&candidate.pin_hash&&await bcrypt.compare(pin,candidate.pin_hash));
+      if(validPassword||validPin)matches.push(candidate);
+    }
+    if(matches.length!==1)throw fail(401,matches.length>1?"Hay varias cuentas con esos datos. Entra usando el enlace de acceso de tu colmado.":"Usuario o contraseña incorrectos.");
+    user=matches[0];
+    business={id:Number(user.matched_business_id)};
+  }
   res.cookie("colmado_session",signSession(business.id,user.id,Date.now()+cookieOptions.maxAge),cookieOptions);
   res.json({ok:true});
 }));
