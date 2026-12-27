@@ -709,7 +709,22 @@ document.addEventListener("click",async event=>{
   if(target.id==="printer-test-connection"){try{const result=await printerRequest("/health");toast("Conector local conectado: "+(result.name||"listo")+".");}catch(error){toast(error.message,true);}return;}
   if(target.id==="printer-test-print"){try{const c=getPrinterConfig(),bytes=Uint8Array.from([0x1b,0x40,0x1b,0x61,0x01,...new TextEncoder().encode("PRUEBA DE IMPRESION\n"+(state.settings.businessName||"Mi Colmado")+"\n\n"),0x1d,0x56,0x00]);await printerRequest("/print",{host:c.host,port:Number(c.port)||9100,data:bytesToBase64(bytes)});toast("Prueba enviada a la impresora.");}catch(error){toast(error.message,true);}return;}
   if(target.id==="printer-test-drawer"){try{const c=getPrinterConfig();await printerRequest("/drawer",{host:c.host,port:Number(c.port)||9100});toast("Señal de prueba enviada a la gaveta.");}catch(error){toast(error.message,true);}return;}
-  if(target.id==="receipt-print"){const previousTitle=document.title;document.title="Factura - "+(state.settings.businessName||"Colmado");window.addEventListener("afterprint",()=>{document.title=previousTitle;},{once:true});window.print();return;}
+  if(target.id==="receipt-print"){
+    const receipt=$("#receipt-body");
+    if(!receipt)return toast("No se encontró el contenido de la factura.",true);
+    const frame=document.createElement("iframe");
+    frame.setAttribute("aria-hidden","true");
+    frame.style.cssText="position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden";
+    const business=state.settings.businessName||"Colmado";
+    const printDocument='<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Factura - '+esc(business)+'</title><style>'+
+      '@page{size:auto;margin:8mm}*{box-sizing:border-box}html,body{margin:0;padding:0;width:100%;background:#fff;color:#000;font-family:Arial,sans-serif;font-size:12px}body{padding:0}.receipt-head{text-align:center;margin:0 0 12px}.receipt-head h3{font-size:18px;margin:5px 0;color:#000}.receipt-head small{display:block;margin-top:5px}.receipt-logo{display:block;max-width:150px;max-height:90px;object-fit:contain;margin:0 auto 9px}.receipt-row{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px dashed #bbb;break-inside:avoid;page-break-inside:avoid}.receipt-row>span{min-width:0;overflow-wrap:anywhere}.receipt-row strong{text-align:right;white-space:nowrap}.receipt-total{font-size:16px;font-weight:bold;border-top:1px solid #000;border-bottom:2px solid #000;margin-top:5px;padding:9px 0}.receipt-body{display:block;width:100%;margin:0;padding:0}img{break-inside:avoid;page-break-inside:avoid}'+
+      '</style></head><body><main class="receipt-body">'+receipt.innerHTML+'</main></body></html>';
+    document.body.appendChild(frame);
+    const cleanup=()=>{setTimeout(()=>frame.remove(),500);};
+    frame.onload=()=>{try{frame.contentWindow.focus();frame.contentWindow.print();frame.contentWindow.addEventListener("afterprint",cleanup,{once:true});setTimeout(cleanup,60000);}catch(error){cleanup();toast("No se pudo abrir la impresión: "+error.message,true);}};
+    frame.srcdoc=printDocument;
+    return;
+  }
   if(target.id==="export-closings")return exportClosings();
   if(target.id==="copy-catalog-link"){const link=window.location.origin+"/catalogo/"+(state.settings.businessSlug||"mi-colmado");try{await navigator.clipboard.writeText(link);toast("URL pública copiada: "+link);}catch{toast(link);}return;}
   if(target.dataset.adminView){return renderAdminView(target.dataset.adminView);}
