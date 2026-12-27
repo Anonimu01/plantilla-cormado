@@ -388,7 +388,7 @@ async function renderPOS(target) {
   state.adminProducts=products.products.filter(p=>p.active&&num(p.stock)>0);state.invoices=history.invoices;
   target.innerHTML=pageIntro("Caja y facturación interna","Registra ventas presenciales o por teléfono. Cada venta descuenta inventario.")+
     `<div class="pos-layout"><div class="panel-card"><div class="panel-heading"><h3>Agregar productos a la venta</h3></div>
-      <div class="form-stack"><label>Producto<select id="pos-product"><option value="">Selecciona un producto</option>${state.adminProducts.map(p=>`<option value="${p.id}">${esc(p.name)} · Stock ${num(p.stock)} ${esc(stockUnitLabel(p))}</option>`).join("")}</select></label>
+      <div class="form-stack"><label>Buscar producto por nombre<input id="pos-product-search" type="search" autocomplete="off" placeholder="Escribe el nombre del producto..."></label><label>Producto<select id="pos-product" size="5"><option value="">Los productos aparecerán al buscar</option></select></label>
       <div class="form-two"><label>Modalidad<select id="pos-mode"><option value="unit">Unidad</option><option value="lb">Libra</option><option value="detail">Detalle</option><option value="amount">Al detalle por importe</option></select></label><label>Cantidad<input id="pos-qty" type="number" min="1" step="1" value="1"></label></div>
       <button class="button button-primary" type="button" id="pos-add">Agregar a la factura +</button></div>
       <div class="panel-heading" style="margin-top:25px"><h3>Productos de la factura</h3></div><div id="pos-lines" class="pos-list"></div>
@@ -402,7 +402,17 @@ async function renderPOS(target) {
       <small class="form-hint">El total se recalcula en el servidor usando los precios guardados. El descuento se aplica como monto en RD$.</small></div>
     </div></div>
     <div class="panel-card" style="margin-top:16px"><div class="panel-heading"><div><h3>Historial de ventas</h3><p>Consulta las facturas guardadas de cualquier fecha.</p></div><label>Buscar por fecha<input id="invoice-history-date" type="date" value="${historyDate}"></label></div><div id="invoice-history-results">${invoiceTable(state.invoices)}</div></div>`;
+  const productSelect=$("#pos-product");
+  productSelect.innerHTML='<option value="">Escribe para buscar un producto</option>';
   state.posItems=[];renderPOSLines();
+}
+function filterPOSProducts(query="") {
+  const select=$("#pos-product");if(!select)return;
+  const term=String(query).trim().toLocaleLowerCase("es");
+  const matches=state.adminProducts.filter(product=>!term||String(product.name||"").toLocaleLowerCase("es").includes(term));
+  select.innerHTML=matches.length
+    ?'<option value="">Selecciona un producto ('+matches.length+')</option>'+matches.map(product=>'<option value="'+product.id+'">'+esc(product.name)+' · Stock '+num(product.stock)+' '+esc(stockUnitLabel(product))+'</option>').join("")
+    :'<option value="">No se encontraron productos</option>';
 }
 function currentPosTotals() {
   const subtotal=state.posItems.reduce((s,item)=>s+(item.enteredAmount??item.qty*item.unitPrice),0);
@@ -719,6 +729,7 @@ document.addEventListener("change",async event=>{
   }
 });
 document.addEventListener("input",event=>{
+  if(event.target.id==="pos-product-search"){filterPOSProducts(event.target.value);return;}
   if(event.target.matches('#settings-form input[name="businessName"]')){
     const slugInput=$('#settings-form input[name="businessSlug"]');
     if(slugInput&&!slugInput.dataset.manual)slugInput.value=String(event.target.value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,60);
