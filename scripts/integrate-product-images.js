@@ -12,6 +12,7 @@ const PLACEHOLDER_DIR = path.join(IMAGE_DIR, "placeholders");
 const NO_IMAGE_FILE = path.join(ROOT, "sin_imagen.json");
 const SUMMARY_FILE = path.join(ROOT, "reports", "product-images-summary.json");
 const USER_AGENT = "MiColmadoApp/1.0";
+const S3_BUCKET = "https://openfoodfacts-images.s3.eu-west-3.amazonaws.com/data/";
 const DELAY_MS = Math.max(500, Number(process.env.IMAGE_API_DELAY_MS || 500));
 const WORKERS = Math.max(1, Math.min(8, Number(process.env.IMAGE_WORKERS || 6)));
 const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
@@ -253,6 +254,30 @@ async function byName(database, p) {
     throw error;
   }
 }
+function s3ImageUrl(candidate) {
+  const code = String(candidate.code || "").replace(/\\D/g, "");
+  if (code.length < 8 || code.length > 14) return "";
+  const normalized = code.padStart(13, "0");
+  const folder = normalized.slice(0,3) + "/" + normalized.slice(3,6) + "/" +
+    normalized.slice(6,9) + "/" + normalized.slice(9);
+  const selected = candidate.selected_images && candidate.selected_images.front;
+  let imageId = "";
+  if (selected && typeof selected === "object") {
+    for (const lang of ["es","en", ...Object.keys(selected)]) {
+      const entry = selected[lang];
+      if (entry && typeof entry === "object" && (entry.imgid || entry.id)) {
+        imageId = String(entry.imgid || entry.id); break;
+      }
+    }
+  }
+  const images = candidate.images && typeof candidate.images === "object" ? candidate.images : {};
+  if (!imageId) {
+    const ids = Object.keys(images).filter(k => /^\\d+$/.test(k) &&
+      images[k] && images[k].sizes && images[k].sizes["400"]).sort((a,b)=>Number(a)-Number(b));
+    if (ids.length) imageId = ids[0];
+  }
+  return imageId ? S3_BUCKET + folder + "/" + encodeURIComponent(imageId) + ".400.jpg" : "";
+}
 function sourcePage(database, code) {
   return "https://world." + database + ".org/product/" + encodeURIComponent(String(code || ""));
 }
@@ -339,7 +364,14 @@ async function findRealImage(p) {
     const chosen = chooseCandidate(p,candidates);
     if (!chosen) continue;
     try {
-      const local = await downloadImage(chosen.result.image,path.join(IMAGE_DIR,safeId(p)));
+      const s3Image = s3ImageUrl(chosen.candidate);
+      let local;
+      if (s3Image) {
+        try { local = await downloadImage(s3Image,path.join(IMAGE_DIR,safeId(p))); }
+        catch (_) { local = await downloadImage(chosen.result.image,path.join(IMAGE_DIR,safeId(p))); }
+      } else {
+        local = await downloadImage(chosen.result.image,path.join(IMAGE_DIR,safeId(p)));
+      }
       return {
         url:"/images/products/" + path.basename(local),
         source:sourcePage(database,chosen.candidate.code),
@@ -406,7 +438,7 @@ async function main() {
   stats.total=targets.length;
   stats.skippedExisting=products.length-targets.length;
   console.log("Categoría: "+(CATEGORY || "todas")+" | catálogo: "+products.length+" productos; por procesar: "+targets.length);
-  console.log("User-Agent: "+USER_AGENT+"; pausa mínima por petición/worker: "+DELAY_MS+" ms; trabajadores: "+WORKERS);
+  console.log("Fuente prioritaria de fotografías: Open Food Facts AWS S3 (400px); respaldo: imágenes directas de Open Facts.");\n  console.log("User-Agent: "+USER_AGENT+"; pausa mínima por petición/worker: "+DELAY_MS+" ms; trabajadores: "+WORKERS);
 
   await runPool(targets,WORKERS,processOne);
 
@@ -415,7 +447,7 @@ async function main() {
   const summary={
     generatedAt:new Date().toISOString(),
     userAgent:USER_AGENT,
-    sourceDatabases:["Open Food Facts","Open Beauty Facts","Open Products Facts"],
+    sourceDatabases:["Open Food Facts AWS S3 images dataset (prioridad)","Open Food Facts","Open Beauty Facts","Open Products Facts"],
     category:CATEGORY || "todas",
     catalogProducts:products.length,
     productsProcessed:stats.total,
