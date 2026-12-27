@@ -46,12 +46,36 @@ function tokens(value) {
   return [...new Set(normalize(value).split(/[^a-z0-9]+/).filter(word => word.length > 1 && !STOP.has(word)))];
 }
 function databaseFor(product) {
-  if (product.category === "Limpieza y Hogar") return "openproductsfacts";
-  if (product.category === "Cuidado Personal y Bebé") {
-    return /champu|desodorante|jabon|locion|crema|perfume|pasta dental|cosmet|maquillaje|protector solar|repelente/i.test(product.name)
+  const category = String(product.category || "");
+  const name = normalize(product.name || "");
+
+  if (category === "Ofertas y Combos") return null;
+
+  // Alimentos para animales tienen una base propia dentro del ecosistema Open Facts.
+  if (category === "Mascotas") {
+    const isPetFood = /alimento|comida|croquetas|perro|perros|gato|gatos|pet food|dog food|cat food|snack|premio|alimento humedo|comida humeda/i.test(name);
+    return isPetFood ? "openpetfoodfacts" : "openproductsfacts";
+  }
+
+  // Cosmética y cuidado personal; artículos infantiles no cosméticos van a productos.
+  if (category === "Cuidado Personal y Bebé") {
+    if (/formula infantil|leche de formula|compota|papilla|cereal infantil|potito/i.test(name)) {
+      return "openfoodfacts";
+    }
+    return /champu|shampoo|acondicionador|desodorante|jabon|locion|crema|perfume|pasta dental|cosmet|maquillaje|protector solar|repelente|enjuague bucal|gel de baño|gel de bano/i.test(name)
       ? "openbeautyfacts" : "openproductsfacts";
   }
-  if (product.category === "Ofertas y Combos") return null;
+
+  // Productos no alimentarios: no deben buscarse en el catálogo de alimentos.
+  const nonFoodCategories = new Set([
+    "Limpieza y Hogar",
+    "Desechables y Accesorios",
+    "Papelería y Útiles",
+    "Ferretería y Misceláneos"
+  ]);
+  if (nonFoodCategories.has(category)) return "openproductsfacts";
+
+  // El resto del catálogo son productos comestibles o bebidas.
   return "openfoodfacts";
 }
 function makeGroups(products) {
@@ -271,8 +295,13 @@ function productPage(database, code) {
 }
 function licenseText(database, candidate) {
   const uploader = imageUploader(candidate);
-  const label = database === "openbeautyfacts" ? "Open Beauty Facts" :
-    database === "openproductsfacts" ? "Open Products Facts" : "Open Food Facts";
+  const labels = {
+    openfoodfacts: "Open Food Facts",
+    openbeautyfacts: "Open Beauty Facts",
+    openproductsfacts: "Open Products Facts",
+    openpetfoodfacts: "Open Pet Food Facts"
+  };
+  const label = labels[database] || "Open Facts";
   return "CC BY-SA 4.0 · " + label + " · contribuidor de imagen: " +
     (uploader || "no indicado en el registro") + " · código: " + String(candidate.code);
 }
