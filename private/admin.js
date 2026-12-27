@@ -1,14 +1,14 @@
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 const CATEGORIES = [
-  "Abarrotes y Granos","Enlatados y Conservas","Carnes y Embutidos",
+  "Abarrotes y Granos","Aceites y Grasas","Salsas y Condimentos","Sopas, Caldos y Sazones","Café, Cocoa e Infusiones","Leches","Enlatados y Conservas","Carnes y Embutidos",
   "Frutas, Víveres y Vegetales","Lácteos y Huevos","Panadería y Desayuno",
   "Bebidas y Refrescos","Cervezas","Snacks y Dulces","Congelados y Helados",
   "Limpieza y Hogar","Cuidado Personal y Bebé","Papelería y Útiles",
   "Desechables y Accesorios","Mascotas","Ferretería y Misceláneos","Ofertas y Combos"
 ];
 const CATEGORY_ICONS = {
-  "Abarrotes y Granos":"🌾","Enlatados y Conservas":"🥫","Carnes y Embutidos":"🥩",
+  "Abarrotes y Granos":"🌾","Aceites y Grasas":"🫒","Salsas y Condimentos":"🥫","Sopas, Caldos y Sazones":"🍲","Café, Cocoa e Infusiones":"☕","Leches":"🥛","Enlatados y Conservas":"🥫","Carnes y Embutidos":"🥩",
   "Frutas, Víveres y Vegetales":"🥑","Lácteos y Huevos":"🥛","Panadería y Desayuno":"🥖",
   "Bebidas y Refrescos":"🥤","Cervezas":"🍺","Snacks y Dulces":"🍪",
   "Congelados y Helados":"🧊","Limpieza y Hogar":"🧼","Cuidado Personal y Bebé":"🧴",
@@ -328,11 +328,11 @@ async function renderProducts(target) {
       <div class="field"><label>Código / SKU</label><input name="sku" value="${esc(p?.sku||"")}"></div>
       <div class="field full"><label>Descripción</label><input name="description" value="${esc(p?.description||"")}" placeholder="Información breve para el cliente"></div>
       <div class="field full"><label>Imagen del producto (archivo o URL)</label><input name="image_file" type="file" accept="image/*"><input name="image_url" value="${esc(p?.image_url?.startsWith("data:")?"":p?.image_url||"")}" placeholder="https://... (opcional)"><small class="inline-note">Para guardar la foto exacta, selecciona un archivo JPG, PNG o WebP de hasta 700 KB o pega una URL. Los productos sin foto propia muestran un marcador neutro; no se reutiliza la foto de otro producto. Las fotos de Open Facts incluyen su fuente y licencia CC BY-SA 4.0.</small></div>
-      <div class="field full"><label>Modalidades de venta</label><div class="check-row">
+      <div class="field full"><label>Modalidades de venta</label><small class="inline-note">La modalidad por unidad permite vender 1, 2, 5 o las piezas que el cliente quiera. Registra la existencia en la misma unidad: huevos individuales, sobres, potes, botellas, etc. La venta por importe calcula el peso usando el precio por libra.</small><div class="check-row">
         <label><input type="checkbox" name="mode" value="lb" ${selectedModes.includes("lb")?"checked":""}> Por libra</label>
-        <label><input type="checkbox" name="mode" value="detail" ${selectedModes.includes("detail")?"checked":""}> Porción / fracción</label>
-        <label><input type="checkbox" name="mode" value="amount" ${selectedModes.includes("amount")?"checked":""}> Venta al detalle: Sí / No</label>
-        <label><input type="checkbox" name="mode" value="unit" ${selectedModes.includes("unit")?"checked":""}> Unidad / paquete / caja</label>
+        <label><input type="checkbox" name="mode" value="detail" ${selectedModes.includes("detail")?"checked":""}> Porción / fracción de peso</label>
+        <label><input type="checkbox" name="mode" value="amount" ${selectedModes.includes("amount")?"checked":""}> Por importe RD$ (calcula el peso)</label>
+        <label><input type="checkbox" name="mode" value="unit" ${selectedModes.includes("unit")?"checked":""}> Por unidad al detalle (pieza, sobre, pote, botella, paquete o caja)</label>
       </div></div>
       ${priceInput("price_lb","Precio por libra (RD$)",p?.price_lb||0)}
       ${priceInput("price_detail","Precio al detalle (RD$)",p?.price_detail||0)}
