@@ -12,7 +12,7 @@ permissions:
   contents: write
 concurrency:
   group: colmado-product-image-integration-v3
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   integrate-images:
     runs-on: ubuntu-latest
