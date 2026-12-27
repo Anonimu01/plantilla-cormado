@@ -105,6 +105,28 @@ DROP INDEX IF EXISTS products_catalog_key_idx;
 CREATE UNIQUE INDEX IF NOT EXISTS products_business_catalog_key_idx
   ON products(business_id, catalog_key) WHERE catalog_key IS NOT NULL;
 
+CREATE TABLE IF NOT EXISTS cash_drawer_sessions (
+  id BIGSERIAL PRIMARY KEY, business_id BIGINT, opened_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  opened_by BIGINT REFERENCES users(id), source TEXT NOT NULL DEFAULT 'printer',
+  invoice_id BIGINT REFERENCES invoices(id), note TEXT NOT NULL DEFAULT ''
+);
+CREATE TABLE IF NOT EXISTS cash_drawer_movements (
+  id BIGSERIAL PRIMARY KEY, business_id BIGINT, session_id BIGINT NOT NULL REFERENCES cash_drawer_sessions(id) ON DELETE CASCADE,
+  movement_type TEXT NOT NULL CHECK (movement_type IN ('cash_in','cash_out')),
+  amount NUMERIC(12,2) NOT NULL CHECK (amount > 0), reason TEXT NOT NULL DEFAULT '',
+  employee_id BIGINT REFERENCES users(id), created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+ALTER TABLE cash_drawer_sessions ADD COLUMN IF NOT EXISTS business_id BIGINT;
+ALTER TABLE cash_drawer_movements ADD COLUMN IF NOT EXISTS business_id BIGINT;
+UPDATE cash_drawer_sessions SET business_id=(SELECT id FROM migration_legacy_business) WHERE business_id IS NULL;
+UPDATE cash_drawer_movements SET business_id=(SELECT id FROM migration_legacy_business) WHERE business_id IS NULL;
+ALTER TABLE cash_drawer_sessions ALTER COLUMN business_id SET NOT NULL;
+ALTER TABLE cash_drawer_movements ALTER COLUMN business_id SET NOT NULL;
+ALTER TABLE cash_drawer_sessions ALTER COLUMN business_id SET DEFAULT NULLIF(current_setting('app.business_id',true),'')::bigint;
+ALTER TABLE cash_drawer_movements ALTER COLUMN business_id SET DEFAULT NULLIF(current_setting('app.business_id',true),'')::bigint;
+CREATE INDEX IF NOT EXISTS cash_drawer_sessions_business_opened_idx ON cash_drawer_sessions(business_id,opened_at DESC);
+CREATE INDEX IF NOT EXISTS cash_drawer_movements_session_created_idx ON cash_drawer_movements(session_id,created_at);
+
 CREATE TABLE IF NOT EXISTS business_settings (
   business_id BIGINT NOT NULL REFERENCES businesses(id) ON DELETE CASCADE,
   key TEXT NOT NULL,
@@ -170,6 +192,20 @@ ALTER TABLE cash_closings ENABLE ROW LEVEL SECURITY;
 ALTER TABLE cash_closings FORCE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS tenant_isolation ON cash_closings;
 CREATE POLICY tenant_isolation ON cash_closings
+USING (COALESCE(current_setting('app.is_platform_admin',true),'false')='true' OR business_id=NULLIF(current_setting('app.business_id',true),'')::bigint)
+WITH CHECK (COALESCE(current_setting('app.is_platform_admin',true),'false')='true' OR business_id=NULLIF(current_setting('app.business_id',true),'')::bigint);
+
+ALTER TABLE cash_drawer_sessions ENABLE ROW LEVEL SECURITY;
+ALTER TABLE cash_drawer_sessions FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS tenant_isolation ON cash_drawer_sessions;
+CREATE POLICY tenant_isolation ON cash_drawer_sessions
+USING (COALESCE(current_setting('app.is_platform_admin',true),'false')='true' OR business_id=NULLIF(current_setting('app.business_id',true),'')::bigint)
+WITH CHECK (COALESCE(current_setting('app.is_platform_admin',true),'false')='true' OR business_id=NULLIF(current_setting('app.business_id',true),'')::bigint);
+
+ALTER TABLE cash_drawer_movements ENABLE ROW LEVEL SECURITY;
+ALTER TABLE cash_drawer_movements FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS tenant_isolation ON cash_drawer_movements;
+CREATE POLICY tenant_isolation ON cash_drawer_movements
 USING (COALESCE(current_setting('app.is_platform_admin',true),'false')='true' OR business_id=NULLIF(current_setting('app.business_id',true),'')::bigint)
 WITH CHECK (COALESCE(current_setting('app.is_platform_admin',true),'false')='true' OR business_id=NULLIF(current_setting('app.business_id',true),'')::bigint);
 
