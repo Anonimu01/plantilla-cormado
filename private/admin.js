@@ -366,21 +366,55 @@ async function readProductImage(file) {
   });
 }
 async function saveProduct(event) {
-  event.preventDefault();const form=event.currentTarget,fd=new FormData(form);
+  event.preventDefault();
+  const form=event.currentTarget;
+  if(form.dataset.saving==="true") return;
+  const submitButton=form.querySelector('button[type="submit"]');
+  const originalLabel=submitButton?.textContent||"Guardar cambios";
+  const fd=new FormData(form);
+  form.dataset.saving="true";
+  if(submitButton){submitButton.disabled=true;submitButton.textContent="Guardando cambios…";}
   try {
     let imageUrl=fd.get("image_url")||"";
-    const file=form.elements.image_file.files[0];if(file) imageUrl=await readProductImage(file);else if(!imageUrl&&state.productEditId){const previous=state.adminProducts.find(p=>Number(p.id)===Number(state.productEditId));imageUrl=previous?.image_url||"";}
+    const file=form.elements.image_file.files[0];
+    if(file) imageUrl=await readProductImage(file);
+    else if(!imageUrl&&state.productEditId){
+      const previous=state.adminProducts.find(p=>Number(p.id)===Number(state.productEditId));
+      imageUrl=previous?.image_url||"";
+    }
+    const modes=$$('input[name="mode"]:checked',form).map(el=>el.value);
+    if(!modes.length) throw new Error("Selecciona al menos una modalidad de venta.");
+    if(modes.includes("lb")&&num(fd.get("price_lb"))<=0) throw new Error("Indica un precio mayor que cero por libra.");
+    if(modes.includes("detail")&&num(fd.get("price_detail"))<=0) throw new Error("Indica un precio mayor que cero para la venta al detalle.");
+    if(modes.includes("unit")&&num(fd.get("price_unit"))<=0) throw new Error("Indica un precio mayor que cero por unidad.");
+    if(modes.includes("amount")&&(num(fd.get("price_lb"))<=0||num(fd.get("amount_min"))<=0)) throw new Error("Para vender por importe, indica el precio por libra y el importe mínimo.");
     const body={
       name:fd.get("name"),category:fd.get("category"),sku:fd.get("sku"),description:fd.get("description"),image_url:imageUrl,
-      modes:$$('input[name="mode"]:checked',form).map(el=>el.value),
-      price_lb:fd.get("price_lb"),price_detail:fd.get("price_detail"),price_unit:fd.get("price_unit"),cost_price:0,cost_lb:fd.get("cost_lb"),cost_detail:fd.get("cost_detail"),cost_unit:fd.get("cost_unit"),
-      detail_label:fd.get("detail_label"),unit_label:fd.get("unit_label"),amount_min:fd.get("amount_min"),amount_increment:fd.get("amount_increment"),amount_base_unit:fd.get("amount_base_unit"),stock:fd.get("stock"),low_stock:fd.get("low_stock"),
-      offer_price:fd.get("offer_price"),offer_start:fd.get("offer_start")||null,offer_end:fd.get("offer_end")||null,active:fd.get("active")==="true"
+      modes,price_lb:fd.get("price_lb"),price_detail:fd.get("price_detail"),price_unit:fd.get("price_unit"),
+      cost_price:0,cost_lb:fd.get("cost_lb"),cost_detail:fd.get("cost_detail"),cost_unit:fd.get("cost_unit"),
+      detail_label:fd.get("detail_label"),unit_label:fd.get("unit_label"),amount_min:fd.get("amount_min"),
+      amount_increment:fd.get("amount_increment"),amount_base_unit:fd.get("amount_base_unit"),
+      stock:fd.get("stock"),low_stock:fd.get("low_stock"),offer_price:fd.get("offer_price"),
+      offer_start:fd.get("offer_start")||null,offer_end:fd.get("offer_end")||null,active:fd.get("active")==="true"
     };
-    if(!body.modes.length) throw new Error("Selecciona al menos una modalidad.");
-    if(state.productEditId) await put("/api/admin/products/"+state.productEditId,body);else await post("/api/admin/products",body);
-    const returnId=state.productReturnId;const returnTop=state.productReturnTop;state.productEditId=null;state.productFormOpen=false;await renderAdminView("productos");const returnRow=$("#admin-content [data-product-row=\""+returnId+"\"]");if(returnRow&&returnTop!==null){window.scrollBy({top:returnRow.getBoundingClientRect().top-returnTop,behavior:"instant"});}state.productReturnTop=null;state.productReturnId=null;toast("Producto guardado correctamente.");
-  } catch(error) {toast(error.message,true);}
+    if(state.productEditId) await put("/api/admin/products/"+state.productEditId,body);
+    else await post("/api/admin/products",body);
+    const returnId=state.productReturnId;
+    const returnTop=state.productReturnTop;
+    state.productEditId=null;
+    state.productFormOpen=false;
+    await renderAdminView("productos");
+    const returnRow=returnId?$("#admin-content [data-product-row=\""+returnId+"\"]"):null;
+    if(returnRow&&returnTop!==null) window.scrollBy({top:returnRow.getBoundingClientRect().top-returnTop,behavior:"instant"});
+    state.productReturnTop=null;
+    state.productReturnId=null;
+    toast("Cambios guardados correctamente. El producto está actualizado.");
+  } catch(error) {
+    toast(error.message||"No se pudieron guardar los cambios. Inténtalo de nuevo.",true);
+    if(submitButton){submitButton.disabled=false;submitButton.textContent=originalLabel;}
+  } finally {
+    form.dataset.saving="false";
+  }
 }
 
 function printerConfigKey(){const shop=state.settings.businessSlug||state.settings.businessName||"colmado";return "colmado-printer:"+String(shop).toLowerCase().replace(/[^a-z0-9-]/g,"-");}
