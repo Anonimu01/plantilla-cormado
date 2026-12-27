@@ -140,7 +140,7 @@ function productPrice(product,mode) {
   return activeOffer(product)?num(product.offer_price):num(product[field]);
 }
 function modeLabel(product,mode) {
-  return mode==="amount"?"Venta al detalle por importe (RD$)":mode==="lb"?"Por libra":mode==="detail"?(product.detail_label||"Porción"):(product.unit_label||"Unidad");
+  return mode==="amount"?"Al detalle · elige cuánto gastar":mode==="lb"?"Por libra":mode==="detail"?(product.detail_label||"Porción"):(product.unit_label||"Unidad");
 }
 function stockUnitLabel(product) {
   return (product.modes||[]).includes("lb")?"lb":(product.unit_label||"unidades");
@@ -149,10 +149,10 @@ function applyQuantityInput(input,product,mode) {
   if(!input)return;
   const whole=mode==="unit";
   const minimum=mode==="amount"?(num(product?.amount_min)||10):whole?1:0.01;
-  const step=mode==="amount"?(num(product?.amount_increment)||5):whole?1:0.01;
+  const step=mode==="amount"?0.01:whole?1:0.01;
   const maximum=mode==="amount"?num(product?.stock)*num(product?.price_lb):num(product?.stock);
   input.min=String(minimum);input.step=String(step);input.max=String(Math.max(0,maximum));
-  input.placeholder=mode==="amount"?"Importe en RD$":mode==="lb"?"Cantidad en libras":mode==="detail"?(product?.detail_label||"Cantidad"):"Cantidad";
+  input.placeholder=mode==="amount"?"¿Cuánto quieres gastar? (RD$)":mode==="lb"?"Cantidad en libras":mode==="detail"?(product?.detail_label||"Cantidad"):"Cantidad";
   if(whole&&(!Number.isInteger(Number(input.value))||Number(input.value)<1))input.value="1";
   if(mode==="amount"&&num(input.value)<minimum)input.value=String(minimum);
 }
@@ -244,7 +244,7 @@ function currentFamilyProduct(card) {
 }
 function publicModeSummary(product) {
   return '<div class="sale-mode-list" aria-label="Modalidades de venta">'+(product.modes||["unit"]).map(mode=>{
-    const label=mode==="amount"?"Por importe · base por libra":mode==="lb"?"Por libra":mode==="detail"?(product.detail_label||"Al detalle"):(product.unit_label||"Por unidad");
+    const label=mode==="amount"?"Al detalle · elige importe (precio por libra)":mode==="lb"?"Por libra":mode==="detail"?(product.detail_label||"Al detalle"):(product.unit_label||"Por unidad");
     const price=productPrice(product,mode);
     const shown=price>0?fmt(price)+(mode==="amount"||mode==="lb"?" / lb":""):"Precio por configurar";
     return '<span class="sale-mode-chip">'+esc(label)+': <strong>'+esc(shown)+'</strong></span>';
@@ -393,8 +393,8 @@ function addToCart(productId,mode,qty) {
   const amount=num(qty);
   if(amount<=0) return toast("Revisa la cantidad disponible.",true);
   if(mode==="amount"){
-    const minimum=num(product.amount_min)||10,increment=num(product.amount_increment)||5,steps=(amount-minimum)/increment;
-    if(amount<minimum||Math.abs(steps-Math.round(steps))>0.000001)return toast("El mínimo es RD$"+minimum.toFixed(2)+" y los incrementos son de RD$"+increment.toFixed(2)+".",true);
+    const minimum=num(product.amount_min)||10;
+    if(amount<minimum)return toast("Este producto está disponible desde RD$"+minimum.toFixed(2)+" en adelante.",true);
   }
   const stockQty=mode==="amount"?amount/num(product.price_lb):amount;
   if(stockQty>num(product.stock)) return toast("No hay suficiente existencia para ese importe.",true);
