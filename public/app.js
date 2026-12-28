@@ -558,80 +558,170 @@ document.addEventListener("click",event=>{
   if(event.target.classList.contains("modal-backdrop"))closeModal(event.target.id);
 });
 
-/* Mapa de entrega del carrito: misma experiencia GPS + marcador que la plantilla Restaurante. */
+/* Mapa de entrega del carrito: OpenFreeMap + MapLibre, sin API key. */
 (function initColmadoDeliveryMap(){
   const $=selector=>document.querySelector(selector);
   const form=$("#checkout-form"),mapElement=$("#colmado-delivery-map");
   if(!form||!mapElement)return;
-  let map=null,marker=null,selectedPoint=null;
-  const status=message=>{const el=$("#colmado-map-status");if(el)el.textContent=message;};
-  const setPoint=(lat,lon,zoom=17,label="Punto seleccionado en el mapa.")=>{
+
+  const MAPLIBRE_URL="https://unpkg.com/maplibre-gl@6.23.1/dist/maplibre-gl.mjs";
+  const OPENFREEMAP_STYLE="https://tiles.openfreemap.org/styles/bright";
+  let maplibregl=null,map=null,marker=null,mapPromise=null,selectedPoint=null;
+
+  const status=message=>{
+    const element=$("#colmado-map-status");
+    if(element)element.textContent=message;
+  };
+
+  async function ensureMap(){
+    if(map){
+      if(map.resize)map.resize();
+      return map;
+    }
+    if(!mapPromise){
+      mapPromise=(async()=>{
+        status("Cargando mapa de calles…");
+        const library=await import(MAPLIBRE_URL);
+        maplibregl=library;
+        map=new maplibregl.Map({
+          container:mapElement,
+          style:OPENFREEMAP_STYLE,
+          center:[-69.98,18.5],
+          zoom:11,
+          attributionControl:true,
+          renderWorldCopies:false
+        });
+        map.addControl(new maplibregl.NavigationControl({showCompass:false}),"top-left");
+        map.on("load",()=>{
+          status("Mapa listo. Puedes marcar el punto exacto o usar tu GPS.");
+          map.resize();
+          if(selectedPoint)placeMarker(selectedPoint.lat,selectedPoint.lon,17);
+        });
+        map.on("error",event=>{
+          const message=event&&event.error&&event.error.message;
+          if(message)console.warn("Error de mapa OpenFreeMap:",message);
+        });
+        map.on("click",event=>{
+          const lat=event.lngLat.lat,lon=event.lngLat.lng;
+          setPoint(lat,lon,17,"Punto seleccionado. Buscando la dirección…");
+          reverseGeocode(lat,lon);
+        });
+        return map;
+      })().catch(error=>{
+        mapPromise=null;
+        map=null;
+        console.error("No se pudo iniciar OpenFreeMap:",error);
+        status("No se pudo cargar el mapa. Puedes escribir la dirección manualmente e intentarlo de nuevo.");
+        throw error;
+      });
+    }
+    await mapPromise;
+    setTimeout(()=>{if(map)map.resize();},180);
+    return map;
+  }
+
+  function placeMarker(lat,lon,zoom=17){
+    if(!map||!maplibregl)return;
+    map.easeTo({center:[Number(lon),Number(lat)],zoom,duration:450});
+    if(!marker){
+      marker=new maplibregl.Marker({draggable:true,color:"#d94841"})
+        .setLngLat([Number(lon),Number(lat)])
+        .addTo(map);
+      marker.on("dragend",()=>{
+        const point=marker.getLngLat();
+        selectedPoint={lat:point.lat,lon:point.lng};
+        form.elements.deliveryLatitude.value=point.lat.toFixed(7);
+        form.elements.deliveryLongitude.value=point.lng.toFixed(7);
+        status("Marcador ajustado. Actualizando la dirección aproximada…");
+        reverseGeocode(point.lat,point.lng);
+      });
+    }else{
+      marker.setLngLat([Number(lon),Number(lat)]);
+    }
+  }
+
+  async function setPoint(lat,lon,zoom=17,label="Punto seleccionado en el mapa."){
     selectedPoint={lat:Number(lat),lon:Number(lon)};
     form.elements.deliveryLatitude.value=selectedPoint.lat.toFixed(7);
     form.elements.deliveryLongitude.value=selectedPoint.lon.toFixed(7);
-    if(!map)return;
-    map.setView([selectedPoint.lat,selectedPoint.lon],zoom);
-    if(marker)marker.setLatLng([selectedPoint.lat,selectedPoint.lon]);
-    else marker=L.marker([selectedPoint.lat,selectedPoint.lon],{draggable:true}).addTo(map);
-    marker.off("dragend").on("dragend",event=>{
-      const point=event.target.getLatLng();
-      setPoint(point.lat,point.lng,map.getZoom(),"Marcador ajustado. Actualizando la dirección aproximada…");
-      reverseGeocode(point.lat,point.lng);
-    });
     status(label);
-  };
-  const init=()=>{
-    if(map||!window.L)return;
-    map=L.map("colmado-delivery-map",{zoomControl:true}).setView([18.5,-69.98],11);
-    const streets=L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap contributors"});
-    streets.addTo(map);
-    status("Mapa de calles de OpenStreetMap activo. No requiere API key.");
-    map.on("click",event=>{
-      setPoint(event.latlng.lat,event.latlng.lng,17,"Punto seleccionado manualmente. Buscando la dirección…");
-      reverseGeocode(event.latlng.lat,event.latlng.lng);
-    });
-    setTimeout(()=>map.invalidateSize(),150);
-  };
+    try{
+      await ensureMap();
+      placeMarker(selectedPoint.lat,selectedPoint.lon,zoom);
+    }catch(_){}
+  }
+
   async function reverseGeocode(lat,lon){
     try{
-      const response=await fetch("https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat="+encodeURIComponent(lat)+"&lon="+encodeURIComponent(lon)+"&zoom=18");
+      const url="https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat="+
+        encodeURIComponent(lat)+"&lon="+encodeURIComponent(lon)+"&zoom=18";
+      const response=await fetch(url,{headers:{Accept:"application/json"}});
       if(!response.ok)throw new Error("No se pudo convertir el punto en dirección.");
-      const data=await response.json(),a=data.address||{};
-      const street=[a.road,a.house_number].filter(Boolean).join(" ");
-      const sector=a.suburb||a.neighbourhood||a.city_district||a.quarter||"";
-      if(street)form.elements.address.value=street+(a.house_number?"":"");
+      const data=await response.json(),address=data.address||{};
+      const street=[address.road,address.house_number].filter(Boolean).join(" ");
+      const sector=address.suburb||address.neighbourhood||address.city_district||address.quarter||"";
+      if(street)form.elements.address.value=street;
       if(sector)form.elements.sector.value=sector;
-      status("Dirección aproximada completada desde el mapa. Comprueba calle, número y sector; puedes corregirlos manualmente.");
-    }catch(_){status("Ubicación marcada. Completa o corrige la dirección manualmente.");}
+      status("Dirección aproximada completada desde el GPS. Comprueba calle y sector; puedes corregirlos manualmente.");
+    }catch(_){
+      status("Ubicación marcada. Completa o corrige la dirección manualmente; las coordenadas GPS se conservaron.");
+    }
   }
+
   async function searchAddress(){
     const query=[form.elements.address.value,form.elements.sector.value,"República Dominicana"].filter(Boolean).join(", ");
-    if(query.length<8){status("Escribe la calle y el sector antes de buscar.");return;}
+    if(query.length<8){
+      status("Escribe la calle y el sector antes de buscar.");
+      return;
+    }
     try{
       status("Buscando la dirección…");
-      const response=await fetch("https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=do&q="+encodeURIComponent(query),{headers:{Accept:"application/json"}});
+      const url="https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=do&q="+encodeURIComponent(query);
+      const response=await fetch(url,{headers:{Accept:"application/json"}});
       if(!response.ok)throw new Error("No se pudo buscar la dirección.");
       const results=await response.json();
       if(!results.length)throw new Error("No encontramos esa dirección. Ajusta el marcador manualmente.");
-      const hit=results[0];setPoint(hit.lat,hit.lon,17,"Dirección encontrada. Verifica que el marcador esté en el lugar correcto.");
+      const hit=results[0];
+      await setPoint(hit.lat,hit.lon,17,"Dirección encontrada. Verifica que el marcador esté en el lugar correcto.");
       if(!form.elements.address.value)form.elements.address.value=hit.display_name;
-    }catch(error){status(error.message||"No se pudo buscar la dirección.");}
+    }catch(error){
+      status(error.message||"No se pudo buscar la dirección.");
+    }
   }
+
   $("#colmado-detect-location")?.addEventListener("click",()=>{
-    if(!navigator.geolocation){status("Este navegador no permite detectar la ubicación.");return;}
+    if(!navigator.geolocation){
+      status("Este navegador no permite detectar la ubicación.");
+      return;
+    }
     status("Solicitando permiso de ubicación al dispositivo…");
     navigator.geolocation.getCurrentPosition(position=>{
       const {latitude,longitude,accuracy}=position.coords;
       setPoint(latitude,longitude,18,"GPS detectado con precisión estimada de ±"+Math.round(accuracy)+" metros. Actualizando dirección…");
       reverseGeocode(latitude,longitude);
-    },error=>status(error.code===1?"No diste permiso. Puedes escribir la dirección y buscarla manualmente.":"No se pudo obtener el GPS. Escribe la dirección o selecciona el punto en el mapa."),{enableHighAccuracy:true,timeout:15000,maximumAge:0});
+    },error=>{
+      status(error.code===1
+        ?"No diste permiso. Puedes escribir la dirección y buscarla manualmente."
+        :"No se pudo obtener el GPS. Escribe la dirección o selecciona el punto en el mapa.");
+    },{enableHighAccuracy:true,timeout:15000,maximumAge:0});
   });
-  $("#colmado-search-address")?.addEventListener("click",searchAddress);
-  window.ColmadoDeliveryMap={refresh(){init();if(map)setTimeout(()=>map.invalidateSize(),180);}};
-  const observer=new MutationObserver(()=>{if(!$("#cart-modal")?.hidden)window.ColmadoDeliveryMap.refresh();});
-  const modal=$("#cart-modal");if(modal)observer.observe(modal,{attributes:true,attributeFilter:["hidden"]});
-})();
 
+  $("#colmado-search-address")?.addEventListener("click",searchAddress);
+  window.ColmadoDeliveryMap={
+    async refresh(){
+      try{
+        await ensureMap();
+        setTimeout(()=>{if(map)map.resize();},180);
+      }catch(_){}
+    }
+  };
+
+  const observer=new MutationObserver(()=>{
+    if(!$("#cart-modal")?.hidden)window.ColmadoDeliveryMap.refresh();
+  });
+  const modal=$("#cart-modal");
+  if(modal)observer.observe(modal,{attributes:true,attributeFilter:["hidden"]});
+})();
 loadCatalog().catch(error=>{
   const status=$("#catalog-status");
   if(status)status.textContent="No se pudo cargar el catálogo: "+(error?.message||"error desconocido")+". Revisa que el servidor esté iniciado y vuelve a cargar la página.";
