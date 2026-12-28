@@ -435,6 +435,7 @@ function renderCart() {
 }
 function startCheckout() {
   renderCart();openModal("cart-modal");
+  setTimeout(()=>window.ColmadoDeliveryMap?.refresh(),120);
 }
 
 function showCustomerAuthMode(mode){
@@ -480,7 +481,8 @@ async function sendOrder(event) {
     const form=new FormData(event.currentTarget);
     const body={
       customerName:customerProfile.name,customerPhone:customerProfile.phone,
-      address:form.get("address"),sector:form.get("sector"),note:form.get("note"),
+      address:form.get("address"),sector:form.get("sector"),note:[form.get("note"),(form.get("deliveryLatitude")&&form.get("deliveryLongitude"))?"Ubicación GPS: https://www.google.com/maps?q="+encodeURIComponent(form.get("deliveryLatitude")+","+form.get("deliveryLongitude")):""].filter(Boolean).join("\n"),
+      deliveryLatitude:form.get("deliveryLatitude")||null,deliveryLongitude:form.get("deliveryLongitude")||null,
       paymentMethod:form.get("paymentMethod"),
       ageConfirmed:$("#age-confirmed").checked,
       items:state.cart.map(item=>({productId:item.productId,mode:item.mode,qty:item.qty}))
@@ -555,6 +557,82 @@ document.addEventListener("submit",event=>{
 document.addEventListener("click",event=>{
   if(event.target.classList.contains("modal-backdrop"))closeModal(event.target.id);
 });
+
+/* Mapa de entrega del carrito: misma experiencia GPS + marcador que la plantilla Restaurante. */
+(function initColmadoDeliveryMap(){
+  const $=selector=>document.querySelector(selector);
+  const form=$("#checkout-form"),mapElement=$("#colmado-delivery-map");
+  if(!form||!mapElement)return;
+  let map=null,marker=null,selectedPoint=null;
+  const status=message=>{const el=$("#colmado-map-status");if(el)el.textContent=message;};
+  const setPoint=(lat,lon,zoom=17,label="Punto seleccionado en el mapa.")=>{
+    selectedPoint={lat:Number(lat),lon:Number(lon)};
+    form.elements.deliveryLatitude.value=selectedPoint.lat.toFixed(7);
+    form.elements.deliveryLongitude.value=selectedPoint.lon.toFixed(7);
+    if(!map)return;
+    map.setView([selectedPoint.lat,selectedPoint.lon],zoom);
+    if(marker)marker.setLatLng([selectedPoint.lat,selectedPoint.lon]);
+    else marker=L.marker([selectedPoint.lat,selectedPoint.lon],{draggable:true}).addTo(map);
+    marker.off("dragend").on("dragend",event=>{
+      const point=event.target.getLatLng();
+      setPoint(point.lat,point.lng,map.getZoom(),"Marcador ajustado. Actualizando la dirección aproximada…");
+      reverseGeocode(point.lat,point.lng);
+    });
+    status(label);
+  };
+  const init=()=>{
+    if(map||!window.L)return;
+    map=L.map("colmado-delivery-map",{zoomControl:true}).setView([18.5,-69.98],11);
+    const streets=L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",{maxZoom:20,attribution:"© OpenStreetMap contributors © CARTO"});
+    const satellite=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,attribution:"Tiles © Esri"});
+    streets.addTo(map);
+    L.control.layers({"Mapa":streets,"Satélite":satellite},null,{collapsed:false,position:"topright"}).addTo(map);
+    map.on("click",event=>{
+      setPoint(event.latlng.lat,event.latlng.lng,17,"Punto seleccionado manualmente. Buscando la dirección…");
+      reverseGeocode(event.latlng.lat,event.latlng.lng);
+    });
+    setTimeout(()=>map.invalidateSize(),150);
+  };
+  async function reverseGeocode(lat,lon){
+    try{
+      const response=await fetch("https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat="+encodeURIComponent(lat)+"&lon="+encodeURIComponent(lon)+"&zoom=18");
+      if(!response.ok)throw new Error("No se pudo convertir el punto en dirección.");
+      const data=await response.json(),a=data.address||{};
+      const street=[a.road,a.house_number].filter(Boolean).join(" ");
+      const sector=a.suburb||a.neighbourhood||a.city_district||a.quarter||"";
+      if(street)form.elements.address.value=street+(a.house_number?"":"");
+      if(sector)form.elements.sector.value=sector;
+      status("Dirección aproximada completada desde el mapa. Comprueba calle, número y sector; puedes corregirlos manualmente.");
+    }catch(_){status("Ubicación marcada. Completa o corrige la dirección manualmente.");}
+  }
+  async function searchAddress(){
+    const query=[form.elements.address.value,form.elements.sector.value,"República Dominicana"].filter(Boolean).join(", ");
+    if(query.length<8){status("Escribe la calle y el sector antes de buscar.");return;}
+    try{
+      status("Buscando la dirección…");
+      const response=await fetch("https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=do&q="+encodeURIComponent(query),{headers:{Accept:"application/json"}});
+      if(!response.ok)throw new Error("No se pudo buscar la dirección.");
+      const results=await response.json();
+      if(!results.length)throw new Error("No encontramos esa dirección. Ajusta el marcador manualmente.");
+      const hit=results[0];setPoint(hit.lat,hit.lon,17,"Dirección encontrada. Verifica que el marcador esté en el lugar correcto.");
+      if(!form.elements.address.value)form.elements.address.value=hit.display_name;
+    }catch(error){status(error.message||"No se pudo buscar la dirección.");}
+  }
+  $("#colmado-detect-location")?.addEventListener("click",()=>{
+    if(!navigator.geolocation){status("Este navegador no permite detectar la ubicación.");return;}
+    status("Solicitando permiso de ubicación al dispositivo…");
+    navigator.geolocation.getCurrentPosition(position=>{
+      const {latitude,longitude,accuracy}=position.coords;
+      setPoint(latitude,longitude,18,"GPS detectado con precisión estimada de ±"+Math.round(accuracy)+" metros. Actualizando dirección…");
+      reverseGeocode(latitude,longitude);
+    },error=>status(error.code===1?"No diste permiso. Puedes escribir la dirección y buscarla manualmente.":"No se pudo obtener el GPS. Escribe la dirección o selecciona el punto en el mapa."),{enableHighAccuracy:true,timeout:15000,maximumAge:0});
+  });
+  $("#colmado-search-address")?.addEventListener("click",searchAddress);
+  window.ColmadoDeliveryMap={refresh(){init();if(map)setTimeout(()=>map.invalidateSize(),180);}};
+  const observer=new MutationObserver(()=>{if(!$("#cart-modal")?.hidden)window.ColmadoDeliveryMap.refresh();});
+  const modal=$("#cart-modal");if(modal)observer.observe(modal,{attributes:true,attributeFilter:["hidden"]});
+})();
+
 loadCatalog().catch(error=>{
   const status=$("#catalog-status");
   if(status)status.textContent="No se pudo cargar el catálogo: "+(error?.message||"error desconocido")+". Revisa que el servidor esté iniciado y vuelve a cargar la página.";
