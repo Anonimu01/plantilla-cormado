@@ -565,7 +565,7 @@ document.addEventListener("click",event=>{
   if(!form||!mapElement)return;
 
   const MAPLIBRE_URL="https://unpkg.com/maplibre-gl@6.23.1/dist/maplibre-gl.mjs";
-  const OPENFREEMAP_STYLE="https://tiles.openfreemap.org/styles/bright";
+  const OPENFREEMAP_STYLE="https://tiles.openfreemap.org/styles/liberty";
   let maplibregl=null,map=null,marker=null,mapPromise=null,selectedPoint=null;
 
   const status=message=>{
