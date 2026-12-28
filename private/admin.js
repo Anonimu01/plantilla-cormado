@@ -496,13 +496,13 @@ async function renderPOS(target) {
     </div></div>
     <div class="panel-card" style="margin-top:16px"><div class="panel-heading"><div><h3>Historial de ventas</h3><p>Consulta las facturas guardadas de cualquier fecha.</p></div><label>Buscar por fecha<input id="invoice-history-date" type="date" value="${historyDate}"></label></div><div id="invoice-history-results">${invoiceTable(state.invoices)}</div></div>`;
   const productSelect=$("#pos-product");
-  productSelect.innerHTML='<option value="">Escribe para buscar un producto</option>';
-  state.posItems=[];renderPOSLines();
+  state.posItems=[];filterPOSProducts();renderPOSLines();
 }
 function filterPOSProducts(query="") {
   const select=$("#pos-product");if(!select)return;
-  const term=String(query).trim().toLocaleLowerCase("es");
-  const matches=state.adminProducts.filter(product=>!term||String(product.name||"").toLocaleLowerCase("es").includes(term));
+  const normalize=value=>String(value||"").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLocaleLowerCase("es").trim();
+  const term=normalize(query);
+  const matches=state.adminProducts.filter(product=>!term||[product.name,product.category,product.family_name,product.variant_label,product.sku,product.description].some(value=>normalize(value).includes(term)));
   select.innerHTML=matches.length
     ?'<option value="">Selecciona un producto ('+matches.length+')</option>'+matches.map(product=>'<option value="'+product.id+'">'+esc(product.name)+' · Stock '+num(product.stock)+' '+esc(stockUnitLabel(product))+'</option>').join("")
     :'<option value="">No se encontraron productos</option>';
