@@ -500,7 +500,7 @@ async function renderPOS(target) {
 }
 function filterPOSProducts(query="") {
   const select=$("#pos-product");if(!select)return;
-  const normalize=value=>String(value||"").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLocaleLowerCase("es").trim();
+  const normalize=value=>String(value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase("es").trim();
   const term=normalize(query);
   const matches=state.adminProducts.filter(product=>!term||[product.name,product.category,product.family_name,product.variant_label,product.sku,product.description].some(value=>normalize(value).includes(term)));
   select.innerHTML=matches.length
