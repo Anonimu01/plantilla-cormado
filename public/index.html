@@ -84,6 +84,10 @@
       <form id="checkout-form" class="form-stack checkout-form">
         <div class="form-two"><label>Nombre<input name="customerName" required minlength="2" placeholder="Tu nombre"></label><label>Teléfono<input name="customerPhone" required minlength="7" placeholder="809 000 0000"></label></div>
         <label>Dirección<input name="address" required minlength="5" placeholder="Calle y número de casa"></label>
+        <div class="location-tools"><button class="button button-outline" id="colmado-detect-location" type="button">◎ Usar mi ubicación GPS</button><button class="button button-outline" id="colmado-search-address" type="button">⌕ Buscar dirección escrita</button></div>
+        <div id="colmado-delivery-map" role="application" aria-label="Mapa para seleccionar el punto exacto de entrega"></div>
+        <small id="colmado-map-status" class="form-hint" aria-live="polite">Puedes detectar tu ubicación con GPS o escribir la dirección y buscarla en el mapa. También puedes mover el marcador.</small>
+        <input type="hidden" name="deliveryLatitude"><input type="hidden" name="deliveryLongitude">
         <div class="form-two"><label>Sector<input name="sector" placeholder="Sector / barrio"></label><label>Forma de pago<select name="paymentMethod"><option>Efectivo</option><option>Transferencia</option><option>Tarjeta</option><option>Fiado</option></select></label></div>
         <label>Nota para el colmado<textarea name="note" rows="2" placeholder="Referencia de la casa, indicaciones…"></textarea></label>
         <div id="age-verification-wrap" class="age-verification" hidden>
@@ -97,6 +101,8 @@
   </div>
 
   
-  <script src="/app.js?v=20261227-progressive-catalog" defer></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="" defer></script>
+  <script src="/app.js?v=20261228-gps-cart" defer></script>
 </body>
 </html>
