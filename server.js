@@ -387,7 +387,7 @@ const bindSetupBusiness=asyncRoute(async(req,res,next)=>{
   if(!business||!business.active)throw fail(404,"No se encontró el colmado para este acceso.");
   req.business=business;tenantContext.run({businessId:Number(business.id)},()=>next());
 });
-app.get("/",(req,res)=>res.redirect("/admin"));
+app.get("/",(req,res)=>res.sendFile(path.join(__dirname,"private","login.html")));
 app.get("/catalogo",asyncRoute(async(req,res)=>{
   const {rows}=await pool.query("SELECT slug FROM businesses WHERE is_default=TRUE ORDER BY id LIMIT 1");
   if(!rows[0])throw fail(404,"No hay un catálogo registrado.");
