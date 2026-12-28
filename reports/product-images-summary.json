@@ -1,22 +1,23 @@
 {
-  "generatedAt": "2026-12-27T22:56:21.453Z",
+  "generatedAt": "2026-12-28T03:28:02.845Z",
   "userAgent": "MiColmadoApp/1.0",
   "sourceDatabases": [
+    "Open Food Facts AWS S3 images dataset (prioridad)",
     "Open Food Facts",
     "Open Beauty Facts",
     "Open Products Facts"
   ],
-  "category": "Salsas y Condimentos",
+  "category": "todas",
   "catalogProducts": 2537,
   "productsProcessed": 2399,
-  "realImagesIntegrated": 106,
-  "placeholdersAssigned": 2293,
+  "realImagesIntegrated": 99,
+  "placeholdersAssigned": 2300,
   "existingImagesPreserved": 138,
   "barcodeLookups": 0,
-  "nameSearches": 1284,
-  "cachedNameSearchHits": 1349,
-  "apiErrors": 38,
+  "nameSearches": 1291,
+  "cachedNameSearchHits": 1340,
+  "apiErrors": 55,
   "imageDownloadErrors": 0,
-  "productsNeedingRealImageReview": 2293,
+  "productsNeedingRealImageReview": 2300,
   "noImageFile": "sin_imagen.json"
 }

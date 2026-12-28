@@ -150,10 +150,10 @@
     "amount_min": 10,
     "amount_increment": 5,
     "amount_base_unit": "lb",
-    "image_url": "/images/products/COL-0004.jpg",
-    "image_source": "https://world.openfoodfacts.org/product/8480000051844",
-    "image_license": "CC BY-SA 4.0 · Open Food Facts · contribuidor: no indicado · código: 8480000051844",
-    "image_status": "real"
+    "image_url": "/images/products/placeholders/abarrotes-y-granos.svg",
+    "image_source": "placeholder interno por categoría; pendiente de fotografía real",
+    "image_license": "Placeholder SVG original del proyecto; no es fotografía de producto",
+    "image_status": "placeholder"
   },
   {
     "catalog_key": "colmado-0005",
@@ -1143,10 +1143,10 @@
     ],
     "migration_v1_previous_unit_label": "Paquete / unidad",
     "migration_v1_previous_detail_label": "Porción",
-    "image_url": "/images/products/placeholders/abarrotes-y-granos.svg",
-    "image_source": "placeholder interno por categoría; pendiente de fotografía real",
-    "image_license": "Placeholder SVG original del proyecto; no es fotografía de producto",
-    "image_status": "placeholder"
+    "image_url": "/images/products/COL-0037.jpg",
+    "image_source": "https://world.openfoodfacts.org/product/8480000340467",
+    "image_license": "CC BY-SA 4.0 · Open Food Facts · contribuidor: no indicado · código: 8480000340467",
+    "image_status": "real"
   },
   {
     "catalog_key": "colmado-0038",
@@ -2078,10 +2078,10 @@
     ],
     "migration_v1_previous_unit_label": "Lata / frasco / botella",
     "migration_v1_previous_detail_label": "Porción",
-    "image_url": "/images/products/COL-0070.jpg",
-    "image_source": "https://world.openfoodfacts.org/product/8480000152039",
-    "image_license": "CC BY-SA 4.0 · Open Food Facts · contribuidor: no indicado · código: 8480000152039",
-    "image_status": "real"
+    "image_url": "/images/products/placeholders/enlatados-y-conservas.svg",
+    "image_source": "placeholder interno por categoría; pendiente de fotografía real",
+    "image_license": "Placeholder SVG original del proyecto; no es fotografía de producto",
+    "image_status": "placeholder"
   },
   {
     "catalog_key": "colmado-0071",
@@ -2178,10 +2178,10 @@
     ],
     "migration_v1_previous_unit_label": "Lata / frasco / botella",
     "migration_v1_previous_detail_label": "Porción",
-    "image_url": "/images/products/placeholders/sopas-caldos-y-sazones.svg",
-    "image_source": "placeholder interno por categoría; pendiente de fotografía real",
-    "image_license": "Placeholder SVG original del proyecto; no es fotografía de producto",
-    "image_status": "placeholder"
+    "image_url": "/images/products/COL-0074.jpg",
+    "image_source": "https://world.openfoodfacts.org/product/7501011315921",
+    "image_license": "CC BY-SA 4.0 · Open Food Facts · contribuidor: no indicado · código: 7501011315921",
+    "image_status": "real"
   },
   {
     "catalog_key": "colmado-0075",
@@ -2692,10 +2692,10 @@
     "amount_min": 10,
     "amount_increment": 5,
     "amount_base_unit": "lb",
-    "image_url": "/images/products/COL-0093.jpg",
-    "image_source": "https://world.openfoodfacts.org/product/2402612010848",
-    "image_license": "CC BY-SA 4.0 · Open Food Facts · contribuidor: no indicado · código: 2402612010848",
-    "image_status": "real"
+    "image_url": "/images/products/placeholders/carnes-y-embutidos.svg",
+    "image_source": "placeholder interno por categoría; pendiente de fotografía real",
+    "image_license": "Placeholder SVG original del proyecto; no es fotografía de producto",
+    "image_status": "placeholder"
   },
   {
     "catalog_key": "colmado-0094",
@@ -3043,10 +3043,10 @@
     "amount_min": 10,
     "amount_increment": 5,
     "amount_base_unit": "lb",
-    "image_url": "/images/products/COL-0102.jpg",
-    "image_source": "https://world.openfoodfacts.org/product/2500246002540",
-    "image_license": "CC BY-SA 4.0 · Open Food Facts · contribuidor: no indicado · código: 2500246002540",
-    "image_status": "real"
+    "image_url": "/images/products/placeholders/carnes-y-embutidos.svg",
+    "image_source": "placeholder interno por categoría; pendiente de fotografía real",
+    "image_license": "Placeholder SVG original del proyecto; no es fotografía de producto",
+    "image_status": "placeholder"
   },
   {
     "catalog_key": "colmado-0103",
@@ -5619,10 +5619,10 @@
     ],
     "migration_v1_previous_unit_label": "Envase / paquete / litro",
     "migration_v1_previous_detail_label": "Porción",
-    "image_url": "/images/products/COL-0177.jpg",
-    "image_source": "https://world.openfoodfacts.org/product/7501058611062",
-    "image_license": "CC BY-SA 4.0 · Open Food Facts · contribuidor: no indicado · código: 7501058611062",
-    "image_status": "real"
+    "image_url": "/images/products/placeholders/leches.svg",
+    "image_source": "placeholder interno por categoría; pendiente de fotografía real",
+    "image_license": "Placeholder SVG original del proyecto; no es fotografía de producto",
+    "image_status": "placeholder"
   },
   {
     "catalog_key": "colmado-0178",
@@ -5644,10 +5644,10 @@
     ],
     "migration_v1_previous_unit_label": "Envase / paquete / litro",
     "migration_v1_previous_detail_label": "Porción",
-    "image_url": "/images/products/COL-0178.jpg",
-    "image_source": "https://world.openfoodfacts.org/product/7501058611062",
-    "image_license": "CC BY-SA 4.0 · Open Food Facts · contribuidor: no indicado · código: 7501058611062",
-    "image_status": "real"
+    "image_url": "/images/products/placeholders/leches.svg",
+    "image_source": "placeholder interno por categoría; pendiente de fotografía real",
+    "image_license": "Placeholder SVG original del proyecto; no es fotografía de producto",
+    "image_status": "placeholder"
   },
   {
     "catalog_key": "colmado-0179",
@@ -5742,10 +5742,10 @@
     ],
     "migration_v1_previous_unit_label": "Envase / paquete / litro",
     "migration_v1_previous_detail_label": "Porción",
-    "image_url": "/images/products/placeholders/leches.svg",
-    "image_source": "placeholder interno por categoría; pendiente de fotografía real",
-    "image_license": "Placeholder SVG original del proyecto; no es fotografía de producto",
-    "image_status": "placeholder"
+    "image_url": "/images/products/COL-0182.jpg",
+    "image_source": "https://world.openfoodfacts.org/product/8445290906281",
+    "image_license": "CC BY-SA 4.0 · Open Food Facts · contribuidor: no indicado · código: 8445290906281",
+    "image_status": "real"
   },
   {
     "catalog_key": "colmado-0183",
@@ -6117,10 +6117,10 @@
     ],
     "migration_v1_previous_unit_label": "Envase / paquete / litro",
     "migration_v1_previous_detail_label": "Porción",
-    "image_url": "/images/products/COL-0197.jpg",
-    "image_source": "https://world.openfoodfacts.org/product/7613030049883",
-    "image_license": "CC BY-SA 4.0 · Open Food Facts · contribuidor: no indicado · código: 7613030049883",
-    "image_status": "real"
+    "image_url": "/images/products/placeholders/leches.svg",
+    "image_source": "placeholder interno por categoría; pendiente de fotografía real",
+    "image_license": "Placeholder SVG original del proyecto; no es fotografía de producto",
+    "image_status": "placeholder"
   },
   {
     "catalog_key": "colmado-0198",
@@ -6142,10 +6142,10 @@
     ],
     "migration_v1_previous_unit_label": "Unidad / cartón",
     "migration_v1_previous_detail_label": "Porción",
-    "image_url": "/images/products/COL-0198.jpg",
-    "image_source": "https://world.openfoodfacts.org/product/8411384100941",
-    "image_license": "CC BY-SA 4.0 · Open Food Facts · contribuidor: no indicado · código: 8411384100941",
-    "image_status": "real"
+    "image_url": "/images/products/placeholders/lacteos-y-huevos.svg",
+    "image_source": "placeholder interno por categoría; pendiente de fotografía real",
+    "image_license": "Placeholder SVG original del proyecto; no es fotografía de producto",
+    "image_status": "placeholder"
   },
   {
     "catalog_key": "colmado-0199",
@@ -6409,10 +6409,10 @@
     ],
     "migration_v1_previous_unit_label": "Unidad / paquete",
     "migration_v1_previous_detail_label": "Porción",
-    "image_url": "/images/products/placeholders/panaderia-y-desayuno.svg",
-    "image_source": "placeholder interno por categoría; pendiente de fotografía real",
-    "image_license": "Placeholder SVG original del proyecto; no es fotografía de producto",
-    "image_status": "placeholder"
+    "image_url": "/images/products/COL-0207.jpg",
+    "image_source": "https://world.openfoodfacts.org/product/0607551010504",
+    "image_license": "CC BY-SA 4.0 · Open Food Facts · contribuidor: no indicado · código: 0607551010504",
+    "image_status": "real"
   },
   {
     "catalog_key": "colmado-0208",
@@ -6434,10 +6434,10 @@
     ],
     "migration_v1_previous_unit_label": "Unidad / paquete",
     "migration_v1_previous_detail_label": "Porción",
-    "image_url": "/images/products/COL-0208.jpg",
-    "image_source": "https://world.openfoodfacts.org/product/8480000823281",
-    "image_license": "CC BY-SA 4.0 · Open Food Facts · contribuidor: no indicado · código: 8480000823281",
-    "image_status": "real"
+    "image_url": "/images/products/placeholders/panaderia-y-desayuno.svg",
+    "image_source": "placeholder interno por categoría; pendiente de fotografía real",
+    "image_license": "Placeholder SVG original del proyecto; no es fotografía de producto",
+    "image_status": "placeholder"
   },
   {
     "catalog_key": "colmado-0209",
@@ -6534,10 +6534,10 @@
     ],
     "migration_v1_previous_unit_label": "Unidad / paquete",
     "migration_v1_previous_detail_label": "Porción",
-    "image_url": "/images/products/placeholders/panaderia-y-desayuno.svg",
-    "image_source": "placeholder interno por categoría; pendiente de fotografía real",
-    "image_license": "Placeholder SVG original del proyecto; no es fotografía de producto",
-    "image_status": "placeholder"
+    "image_url": "/images/products/COL-0212.jpg",
+    "image_source": "https://world.openfoodfacts.org/product/7501000111503",
+    "image_license": "CC BY-SA 4.0 · Open Food Facts · contribuidor: no indicado · código: 7501000111503",
+    "image_status": "real"
   },
   {
     "catalog_key": "colmado-0213",
@@ -6559,10 +6559,10 @@
     ],
     "migration_v1_previous_unit_label": "Unidad / paquete",
     "migration_v1_previous_detail_label": "Porción",
-    "image_url": "/images/products/COL-0213.jpg",
-    "image_source": "https://world.openfoodfacts.org/product/8480000821997",
-    "image_license": "CC BY-SA 4.0 · Open Food Facts · contribuidor: no indicado · código: 8480000821997",
-    "image_status": "real"
+    "image_url": "/images/products/placeholders/panaderia-y-desayuno.svg",
+    "image_source": "placeholder interno por categoría; pendiente de fotografía real",
+    "image_license": "Placeholder SVG original del proyecto; no es fotografía de producto",
+    "image_status": "placeholder"
   },
   {
     "catalog_key": "colmado-0214",
@@ -6584,10 +6584,10 @@
     ],
     "migration_v1_previous_unit_label": "Unidad / paquete",
     "migration_v1_previous_detail_label": "Porción",
-    "image_url": "/images/products/COL-0214.jpg",
-    "image_source": "https://world.openfoodfacts.org/product/7802230086648",
-    "image_license": "CC BY-SA 4.0 · Open Food Facts · contribuidor: no indicado · código: 7802230086648",
-    "image_status": "real"
+    "image_url": "/images/products/placeholders/panaderia-y-desayuno.svg",
+    "image_source": "placeholder interno por categoría; pendiente de fotografía real",
+    "image_license": "Placeholder SVG original del proyecto; no es fotografía de producto",
+    "image_status": "placeholder"
   },
   {
     "catalog_key": "colmado-0215",
@@ -6684,10 +6684,10 @@
     ],
     "migration_v1_previous_unit_label": "Unidad / paquete",
     "migration_v1_previous_detail_label": "Porción",
-    "image_url": "/images/products/COL-0218.jpg",
-    "image_source": "https://world.openfoodfacts.org/product/7501030424536",
-    "image_license": "CC BY-SA 4.0 · Open Food Facts · contribuidor: no indicado · código: 7501030424536",
-    "image_status": "real"
+    "image_url": "/images/products/placeholders/panaderia-y-desayuno.svg",
+    "image_source": "placeholder interno por categoría; pendiente de fotografía real",
+    "image_license": "Placeholder SVG original del proyecto; no es fotografía de producto",
+    "image_status": "placeholder"
   },
   {
     "catalog_key": "colmado-0219",
@@ -6859,10 +6859,10 @@
     ],
     "migration_v1_previous_unit_label": "Unidad / paquete",
     "migration_v1_previous_detail_label": "Porción",
-    "image_url": "/images/products/COL-0225.jpg",
-    "image_source": "https://world.openfoodfacts.org/product/5010477356277",
-    "image_license": "CC BY-SA 4.0 · Open Food Facts · contribuidor: no indicado · código: 5010477356277",
-    "image_status": "real"
+    "image_url": "/images/products/placeholders/panaderia-y-desayuno.svg",
+    "image_source": "placeholder interno por categoría; pendiente de fotografía real",
+    "image_license": "Placeholder SVG original del proyecto; no es fotografía de producto",
+    "image_status": "placeholder"
   },
   {
     "catalog_key": "colmado-0226",
@@ -7926,10 +7926,10 @@
     ],
     "migration_v1_previous_unit_label": "Botella / lata / paquete",
     "migration_v1_previous_detail_label": "Porción",
-    "image_url": "/images/products/placeholders/bebidas-y-refrescos.svg",
-    "image_source": "placeholder interno por categoría; pendiente de fotografía real",
-    "image_license": "Placeholder SVG original del proyecto; no es fotografía de producto",
-    "image_status": "placeholder"
+    "image_url": "/images/products/COL-0268.jpg",
+    "image_source": "https://world.openfoodfacts.org/product/7501055351237",
+    "image_license": "CC BY-SA 4.0 · Open Food Facts · contribuidor: no indicado · código: 7501055351237",
+    "image_status": "real"
   },
   {
     "catalog_key": "colmado-0269",
@@ -8176,10 +8176,10 @@
     ],
     "migration_v1_previous_unit_label": "Botella / lata / paquete",
     "migration_v1_previous_detail_label": "Porción",
-    "image_url": "/images/products/COL-0278.jpg",
-    "image_source": "https://world.openfoodfacts.org/product/0049000079357",
-    "image_license": "CC BY-SA 4.0 · Open Food Facts · contribuidor: no indicado · código: 0049000079357",
-    "image_status": "real"
+    "image_url": "/images/products/placeholders/bebidas-y-refrescos.svg",
+    "image_source": "placeholder interno por categoría; pendiente de fotografía real",
+    "image_license": "Placeholder SVG original del proyecto; no es fotografía de producto",
+    "image_status": "placeholder"
   },
   {
     "catalog_key": "colmado-0279",
@@ -9071,10 +9071,10 @@
     ],
     "migration_v1_previous_unit_label": "Botella / lata / paquete",
     "migration_v1_previous_detail_label": "Porción",
-    "image_url": "/images/products/placeholders/cervezas.svg",
-    "image_source": "placeholder interno por categoría; pendiente de fotografía real",
-    "image_license": "Placeholder SVG original del proyecto; no es fotografía de producto",
-    "image_status": "placeholder"
+    "image_url": "/images/products/COL-0314.jpg",
+    "image_source": "https://world.openfoodfacts.org/product/1243550050000",
+    "image_license": "CC BY-SA 4.0 · Open Food Facts · contribuidor: no indicado · código: 1243550050000",
+    "image_status": "real"
   },
   {
     "catalog_key": "colmado-0315",
@@ -9396,10 +9396,10 @@
     ],
     "migration_v1_previous_unit_label": "Funda / paquete / unidad",
     "migration_v1_previous_detail_label": "Porción",
-    "image_url": "/images/products/placeholders/snacks-y-dulces.svg",
-    "image_source": "placeholder interno por categoría; pendiente de fotografía real",
-    "image_license": "Placeholder SVG original del proyecto; no es fotografía de producto",
-    "image_status": "placeholder"
+    "image_url": "/images/products/COL-0327.jpg",
+    "image_source": "https://world.openfoodfacts.org/product/7702409000331",
+    "image_license": "CC BY-SA 4.0 · Open Food Facts · contribuidor: no indicado · código: 7702409000331",
+    "image_status": "real"
   },
   {
     "catalog_key": "colmado-0328",
@@ -9471,10 +9471,10 @@
     ],
     "migration_v1_previous_unit_label": "Funda / paquete / unidad",
     "migration_v1_previous_detail_label": "Porción",
-    "image_url": "/images/products/COL-0330.jpg",
-    "image_source": "https://world.openfoodfacts.org/product/3560071012700",
-    "image_license": "CC BY-SA 4.0 · Open Food Facts · contribuidor: no indicado · código: 3560071012700",
-    "image_status": "real"
+    "image_url": "/images/products/placeholders/snacks-y-dulces.svg",
+    "image_source": "placeholder interno por categoría; pendiente de fotografía real",
+    "image_license": "Placeholder SVG original del proyecto; no es fotografía de producto",
+    "image_status": "placeholder"
   },
   {
     "catalog_key": "colmado-0331",
@@ -9496,10 +9496,10 @@
     ],
     "migration_v1_previous_unit_label": "Funda / paquete / unidad",
     "migration_v1_previous_detail_label": "Porción",
-    "image_url": "/images/products/placeholders/snacks-y-dulces.svg",
-    "image_source": "placeholder interno por categoría; pendiente de fotografía real",
-    "image_license": "Placeholder SVG original del proyecto; no es fotografía de producto",
-    "image_status": "placeholder"
+    "image_url": "/images/products/COL-0331.jpg",
+    "image_source": "https://world.openfoodfacts.org/product/8412170011434",
+    "image_license": "CC BY-SA 4.0 · Open Food Facts · contribuidor: no indicado · código: 8412170011434",
+    "image_status": "real"
   },
   {
     "catalog_key": "colmado-0332",
@@ -9521,10 +9521,10 @@
     ],
     "migration_v1_previous_unit_label": "Funda / paquete / unidad",
     "migration_v1_previous_detail_label": "Porción",
-    "image_url": "/images/products/COL-0332.jpg",
-    "image_source": "https://world.openfoodfacts.org/product/7590011205158",
-    "image_license": "CC BY-SA 4.0 · Open Food Facts · contribuidor: no indicado · código: 7590011205158",
-    "image_status": "real"
+    "image_url": "/images/products/placeholders/snacks-y-dulces.svg",
+    "image_source": "placeholder interno por categoría; pendiente de fotografía real",
+    "image_license": "Placeholder SVG original del proyecto; no es fotografía de producto",
+    "image_status": "placeholder"
   },
   {
     "catalog_key": "colmado-0333",
@@ -9621,10 +9621,10 @@
     ],
     "migration_v1_previous_unit_label": "Funda / paquete / unidad",
     "migration_v1_previous_detail_label": "Porción",
-    "image_url": "/images/products/placeholders/snacks-y-dulces.svg",
-    "image_source": "placeholder interno por categoría; pendiente de fotografía real",
-    "image_license": "Placeholder SVG original del proyecto; no es fotografía de producto",
-    "image_status": "placeholder"
+    "image_url": "/images/products/COL-0336.jpg",
+    "image_source": "https://world.openfoodfacts.org/product/7802215505294",
+    "image_license": "CC BY-SA 4.0 · Open Food Facts · contribuidor: no indicado · código: 7802215505294",
+    "image_status": "real"
   },
   {
     "catalog_key": "colmado-0337",
@@ -9721,10 +9721,10 @@
     ],
     "migration_v1_previous_unit_label": "Funda / paquete / unidad",
     "migration_v1_previous_detail_label": "Porción",
-    "image_url": "/images/products/COL-0340.jpg",
-    "image_source": "https://world.openfoodfacts.org/product/8402001007972",
-    "image_license": "CC BY-SA 4.0 · Open Food Facts · contribuidor: no indicado · código: 8402001007972",
-    "image_status": "real"
+    "image_url": "/images/products/placeholders/snacks-y-dulces.svg",
+    "image_source": "placeholder interno por categoría; pendiente de fotografía real",
+    "image_license": "Placeholder SVG original del proyecto; no es fotografía de producto",
+    "image_status": "placeholder"
   },
   {
     "catalog_key": "colmado-0341",
@@ -9846,10 +9846,10 @@
     ],
     "migration_v1_previous_unit_label": "Funda / paquete / unidad",
     "migration_v1_previous_detail_label": "Porción",
-    "image_url": "/images/products/placeholders/snacks-y-dulces.svg",
-    "image_source": "placeholder interno por categoría; pendiente de fotografía real",
-    "image_license": "Placeholder SVG original del proyecto; no es fotografía de producto",
-    "image_status": "placeholder"
+    "image_url": "/images/products/COL-0345.jpg",
+    "image_source": "https://world.openfoodfacts.org/product/0757528017972",
+    "image_license": "CC BY-SA 4.0 · Open Food Facts · contribuidor: no indicado · código: 0757528017972",
+    "image_status": "real"
   },
   {
     "catalog_key": "colmado-0346",
@@ -9896,10 +9896,10 @@
     ],
     "migration_v1_previous_unit_label": "Funda / paquete / unidad",
     "migration_v1_previous_detail_label": "Porción",
-    "image_url": "/images/products/placeholders/snacks-y-dulces.svg",
-    "image_source": "placeholder interno por categoría; pendiente de fotografía real",
-    "image_license": "Placeholder SVG original del proyecto; no es fotografía de producto",
-    "image_status": "placeholder"
+    "image_url": "/images/products/COL-0347.jpg",
+    "image_source": "https://world.openfoodfacts.org/product/7798128000165",
+    "image_license": "CC BY-SA 4.0 · Open Food Facts · contribuidor: no indicado · código: 7798128000165",
+    "image_status": "real"
   },
   {
     "catalog_key": "colmado-0348",
@@ -10121,10 +10121,10 @@
     ],
     "migration_v1_previous_unit_label": "Funda / paquete / unidad",
     "migration_v1_previous_detail_label": "Porción",
-    "image_url": "/images/products/COL-0356.jpg",
-    "image_source": "https://world.openfoodfacts.org/product/7506306413375",
-    "image_license": "CC BY-SA 4.0 · Open Food Facts · contribuidor: no indicado · código: 7506306413375",
-    "image_status": "real"
+    "image_url": "/images/products/placeholders/snacks-y-dulces.svg",
+    "image_source": "placeholder interno por categoría; pendiente de fotografía real",
+    "image_license": "Placeholder SVG original del proyecto; no es fotografía de producto",
+    "image_status": "placeholder"
   },
   {
     "catalog_key": "colmado-0357",
@@ -10288,10 +10288,10 @@
     "amount_min": 10,
     "amount_increment": 5,
     "amount_base_unit": "lb",
-    "image_url": "/images/products/COL-0361.jpg",
-    "image_source": "https://world.openfoodfacts.org/product/8435361219099",
-    "image_license": "CC BY-SA 4.0 · Open Food Facts · contribuidor: no indicado · código: 8435361219099",
-    "image_status": "real"
+    "image_url": "/images/products/placeholders/congelados-y-helados.svg",
+    "image_source": "placeholder interno por categoría; pendiente de fotografía real",
+    "image_license": "Placeholder SVG original del proyecto; no es fotografía de producto",
+    "image_status": "placeholder"
   },
   {
     "catalog_key": "colmado-0362",
@@ -10402,10 +10402,10 @@
     ],
     "migration_v1_previous_unit_label": "Paquete / pote / funda",
     "migration_v1_previous_detail_label": "Porción",
-    "image_url": "/images/products/placeholders/congelados-y-helados.svg",
-    "image_source": "placeholder interno por categoría; pendiente de fotografía real",
-    "image_license": "Placeholder SVG original del proyecto; no es fotografía de producto",
-    "image_status": "placeholder"
+    "image_url": "/images/products/COL-0365.jpg",
+    "image_source": "https://world.openfoodfacts.org/product/5413081990033",
+    "image_license": "CC BY-SA 4.0 · Open Food Facts · contribuidor: no indicado · código: 5413081990033",
+    "image_status": "real"
   },
   {
     "catalog_key": "colmado-0366",
@@ -11826,10 +11826,10 @@
     ],
     "migration_v1_previous_unit_label": "Unidad / paquete / envase",
     "migration_v1_previous_detail_label": "Porción",
-    "image_url": "/images/products/placeholders/cuidado-personal-y-bebe.svg",
-    "image_source": "placeholder interno por categoría; pendiente de fotografía real",
-    "image_license": "Placeholder SVG original del proyecto; no es fotografía de producto",
-    "image_status": "placeholder"
+    "image_url": "/images/products/COL-0422.jpg",
+    "image_source": "https://world.openbeautyfacts.org/product/8720182608925",
+    "image_license": "CC BY-SA 4.0 · Open Beauty Facts · contribuidor: no indicado · código: 8720182608925",
+    "image_status": "real"
   },
   {
     "catalog_key": "colmado-0423",
@@ -11851,10 +11851,10 @@
     ],
     "migration_v1_previous_unit_label": "Unidad / paquete / envase",
     "migration_v1_previous_detail_label": "Porción",
-    "image_url": "/images/products/placeholders/cuidado-personal-y-bebe.svg",
-    "image_source": "placeholder interno por categoría; pendiente de fotografía real",
-    "image_license": "Placeholder SVG original del proyecto; no es fotografía de producto",
-    "image_status": "placeholder"
+    "image_url": "/images/products/COL-0423.jpg",
+    "image_source": "https://world.openbeautyfacts.org/product/8720182608925",
+    "image_license": "CC BY-SA 4.0 · Open Beauty Facts · contribuidor: no indicado · código: 8720182608925",
+    "image_status": "real"
   },
   {
     "catalog_key": "colmado-0424",
@@ -13069,10 +13069,10 @@
     ],
     "migration_v1_previous_unit_label": "Paquete / frasco / botella",
     "migration_v1_previous_detail_label": "Porción",
-    "image_url": "/images/products/placeholders/cafe-cocoa-e-infusiones.svg",
-    "image_source": "placeholder interno por categoría; pendiente de fotografía real",
-    "image_license": "Placeholder SVG original del proyecto; no es fotografía de producto",
-    "image_status": "placeholder"
+    "image_url": "/images/products/COL-0472.jpg",
+    "image_source": "https://world.openfoodfacts.org/product/7896019208468",
+    "image_license": "CC BY-SA 4.0 · Open Food Facts · contribuidor: no indicado · código: 7896019208468",
+    "image_status": "real"
   },
   {
     "catalog_key": "colmado-0473",
@@ -13917,10 +13917,10 @@
     ],
     "migration_v1_previous_unit_label": "Paquete / frasco / botella",
     "migration_v1_previous_detail_label": "Porción",
-    "image_url": "/images/products/placeholders/sopas-caldos-y-sazones.svg",
-    "image_source": "placeholder interno por categoría; pendiente de fotografía real",
-    "image_license": "Placeholder SVG original del proyecto; no es fotografía de producto",
-    "image_status": "placeholder"
+    "image_url": "/images/products/COL-0506.jpg",
+    "image_source": "https://world.openfoodfacts.org/product/8413800085313",
+    "image_license": "CC BY-SA 4.0 · Open Food Facts · contribuidor: no indicado · código: 8413800085313",
+    "image_status": "real"
   },
   {
     "catalog_key": "colmado-0507",
@@ -14067,10 +14067,10 @@
     ],
     "migration_v1_previous_unit_label": "Paquete / frasco / botella",
     "migration_v1_previous_detail_label": "Porción",
-    "image_url": "/images/products/placeholders/abarrotes-y-granos.svg",
-    "image_source": "placeholder interno por categoría; pendiente de fotografía real",
-    "image_license": "Placeholder SVG original del proyecto; no es fotografía de producto",
-    "image_status": "placeholder"
+    "image_url": "/images/products/COL-0512.jpg",
+    "image_source": "https://world.openfoodfacts.org/product/05611012",
+    "image_license": "CC BY-SA 4.0 · Open Food Facts · contribuidor: no indicado · código: 05611012",
+    "image_status": "real"
   },
   {
     "catalog_key": "colmado-0513",
@@ -14142,10 +14142,10 @@
     ],
     "migration_v1_previous_unit_label": "Paquete / frasco / botella",
     "migration_v1_previous_detail_label": "Porción",
-    "image_url": "/images/products/COL-0515.jpg",
-    "image_source": "https://world.openfoodfacts.org/product/8480000340351",
-    "image_license": "CC BY-SA 4.0 · Open Food Facts · contribuidor: no indicado · código: 8480000340351",
-    "image_status": "real"
+    "image_url": "/images/products/placeholders/abarrotes-y-granos.svg",
+    "image_source": "placeholder interno por categoría; pendiente de fotografía real",
+    "image_license": "Placeholder SVG original del proyecto; no es fotografía de producto",
+    "image_status": "placeholder"
   },
   {
     "catalog_key": "colmado-0516",
@@ -14719,10 +14719,10 @@
     ],
     "migration_v1_previous_unit_label": "Lata / frasco / paquete",
     "migration_v1_previous_detail_label": "Porción",
-    "image_url": "/images/products/COL-0537.jpg",
-    "image_source": "https://world.openfoodfacts.org/product/20047252",
-    "image_license": "CC BY-SA 4.0 · Open Food Facts · contribuidor: no indicado · código: 20047252",
-    "image_status": "real"
+    "image_url": "/images/products/placeholders/enlatados-y-conservas.svg",
+    "image_source": "placeholder interno por categoría; pendiente de fotografía real",
+    "image_license": "Placeholder SVG original del proyecto; no es fotografía de producto",
+    "image_status": "placeholder"
   },
   {
     "catalog_key": "colmado-0538",
@@ -14744,10 +14744,10 @@
     ],
     "migration_v1_previous_unit_label": "Lata / frasco / paquete",
     "migration_v1_previous_detail_label": "Porción",
-    "image_url": "/images/products/placeholders/enlatados-y-conservas.svg",
-    "image_source": "placeholder interno por categoría; pendiente de fotografía real",
-    "image_license": "Placeholder SVG original del proyecto; no es fotografía de producto",
-    "image_status": "placeholder"
+    "image_url": "/images/products/COL-0538.jpg",
+    "image_source": "https://world.openfoodfacts.org/product/8410134603800",
+    "image_license": "CC BY-SA 4.0 · Open Food Facts · contribuidor: no indicado · código: 8410134603800",
+    "image_status": "real"
   },
   {
     "catalog_key": "colmado-0539",
@@ -14769,10 +14769,10 @@
     ],
     "migration_v1_previous_unit_label": "Lata / frasco / paquete",
     "migration_v1_previous_detail_label": "Porción",
-    "image_url": "/images/products/COL-0539.jpg",
-    "image_source": "https://world.openfoodfacts.org/product/8412464011157",
-    "image_license": "CC BY-SA 4.0 · Open Food Facts · contribuidor: no indicado · código: 8412464011157",
-    "image_status": "real"
+    "image_url": "/images/products/placeholders/enlatados-y-conservas.svg",
+    "image_source": "placeholder interno por categoría; pendiente de fotografía real",
+    "image_license": "Placeholder SVG original del proyecto; no es fotografía de producto",
+    "image_status": "placeholder"
   },
   {
     "catalog_key": "colmado-0542",
@@ -14819,10 +14819,10 @@
     ],
     "migration_v1_previous_unit_label": "Lata / frasco / paquete",
     "migration_v1_previous_detail_label": "Porción",
-    "image_url": "/images/products/placeholders/enlatados-y-conservas.svg",
-    "image_source": "placeholder interno por categoría; pendiente de fotografía real",
-    "image_license": "Placeholder SVG original del proyecto; no es fotografía de producto",
-    "image_status": "placeholder"
+    "image_url": "/images/products/COL-0543.jpg",
+    "image_source": "https://world.openfoodfacts.org/product/7501017003488",
+    "image_license": "CC BY-SA 4.0 · Open Food Facts · contribuidor: no indicado · código: 7501017003488",
+    "image_status": "real"
   },
   {
     "catalog_key": "colmado-0544",
@@ -14869,10 +14869,10 @@
     ],
     "migration_v1_previous_unit_label": "Lata / frasco / paquete",
     "migration_v1_previous_detail_label": "Porción",
-    "image_url": "/images/products/COL-0545.jpg",
-    "image_source": "https://world.openfoodfacts.org/product/3337730903729",
-    "image_license": "CC BY-SA 4.0 · Open Food Facts · contribuidor: no indicado · código: 3337730903729",
-    "image_status": "real"
+    "image_url": "/images/products/placeholders/salsas-y-condimentos.svg",
+    "image_source": "placeholder interno por categoría; pendiente de fotografía real",
+    "image_license": "Placeholder SVG original del proyecto; no es fotografía de producto",
+    "image_status": "placeholder"
   },
   {
     "catalog_key": "colmado-0546",
@@ -14993,10 +14993,10 @@
     ],
     "migration_v1_previous_unit_label": "Paquete / funda / unidad",
     "migration_v1_previous_detail_label": "Porción",
-    "image_url": "/images/products/placeholders/panaderia-y-desayuno.svg",
-    "image_source": "placeholder interno por categoría; pendiente de fotografía real",
-    "image_license": "Placeholder SVG original del proyecto; no es fotografía de producto",
-    "image_status": "placeholder"
+    "image_url": "/images/products/COL-0550.jpg",
+    "image_source": "https://world.openfoodfacts.org/product/7501000111503",
+    "image_license": "CC BY-SA 4.0 · Open Food Facts · contribuidor: no indicado · código: 7501000111503",
+    "image_status": "real"
   },
   {
     "catalog_key": "colmado-0551",
@@ -15043,10 +15043,10 @@
     ],
     "migration_v1_previous_unit_label": "Paquete / funda / unidad",
     "migration_v1_previous_detail_label": "Porción",
-    "image_url": "/images/products/placeholders/panaderia-y-desayuno.svg",
-    "image_source": "placeholder interno por categoría; pendiente de fotografía real",
-    "image_license": "Placeholder SVG original del proyecto; no es fotografía de producto",
-    "image_status": "placeholder"
+    "image_url": "/images/products/COL-0552.jpg",
+    "image_source": "https://world.openfoodfacts.org/product/8412600024324",
+    "image_license": "CC BY-SA 4.0 · Open Food Facts · contribuidor: no indicado · código: 8412600024324",
+    "image_status": "real"
   },
   {
     "catalog_key": "colmado-0553",
@@ -23791,7 +23791,7 @@
     "name": "Leche condensada lata pequeña",
     "category": "Leches",
     "description": "Producto de venta habitual en colmados y comercios dominicanos. Configura precio y existencia reales en administración.",
-    "image_url": "/images/products/COL-0949.jpg",
+    "image_url": "/images/products/placeholders/leches.svg",
     "family_key": "colmado-0949",
     "family_name": "Leche condensada lata pequeña",
     "variant_label": "Lata",
@@ -23801,9 +23801,9 @@
     "detail_label": "Al detalle / fracción",
     "unit_label": "Lata",
     "low_stock": 5,
-    "image_source": "https://world.openfoodfacts.org/product/7613030049883",
-    "image_license": "CC BY-SA 4.0 · Open Food Facts · contribuidor: no indicado · código: 7613030049883",
-    "image_status": "real"
+    "image_source": "placeholder interno por categoría; pendiente de fotografía real",
+    "image_license": "Placeholder SVG original del proyecto; no es fotografía de producto",
+    "image_status": "placeholder"
   },
   {
     "catalog_key": "colmado-0950",
@@ -23891,7 +23891,7 @@
     "name": "Sardinas en salsa de tomate lata",
     "category": "Enlatados y Conservas",
     "description": "Producto de venta habitual en colmados y comercios dominicanos. Configura precio y existencia reales en administración.",
-    "image_url": "/images/products/placeholders/enlatados-y-conservas.svg",
+    "image_url": "/images/products/COL-0954.jpg",
     "family_key": "colmado-0954",
     "family_name": "Sardinas en salsa de tomate lata",
     "variant_label": "Lata",
@@ -23901,9 +23901,9 @@
     "detail_label": "Al detalle / fracción",
     "unit_label": "Lata",
     "low_stock": 5,
-    "image_source": "placeholder interno por categoría; pendiente de fotografía real",
-    "image_license": "Placeholder SVG original del proyecto; no es fotografía de producto",
-    "image_status": "placeholder"
+    "image_source": "https://world.openfoodfacts.org/product/0731082007105",
+    "image_license": "CC BY-SA 4.0 · Open Food Facts · contribuidor: no indicado · código: 0731082007105",
+    "image_status": "real"
   },
   {
     "catalog_key": "colmado-0955",
@@ -24664,9 +24664,9 @@
     "name": "Leche condensada La Lechera 403 g",
     "category": "Leches",
     "description": "Presentación comercial identificada en catálogos de supermercados o suplidores dominicanos. Configurar precio y existencia reales en el panel.",
-    "image_url": "/images/products/COL-0990.jpg",
-    "image_source": "https://world.openfoodfacts.org/product/7501058619976",
-    "image_license": "CC BY-SA 4.0 · Open Food Facts · contribuidor: no indicado · código: 7501058619976",
+    "image_url": "/images/products/placeholders/leches.svg",
+    "image_source": "placeholder interno por categoría; pendiente de fotografía real",
+    "image_license": "Placeholder SVG original del proyecto; no es fotografía de producto",
     "modes": [
       "unit"
     ],
@@ -24677,7 +24677,7 @@
     "family_name": "Leche condensada La Lechera",
     "variant_label": "Lata 403 g",
     "migration_add_to_existing": true,
-    "image_status": "real"
+    "image_status": "placeholder"
   },
   {
     "catalog_key": "colmado-0991",
@@ -24685,9 +24685,9 @@
     "name": "Leche condensada Nestlé 395 g",
     "category": "Leches",
     "description": "Presentación comercial identificada en catálogos de supermercados o suplidores dominicanos. Configurar precio y existencia reales en el panel.",
-    "image_url": "/images/products/COL-0991.jpg",
-    "image_source": "https://world.openfoodfacts.org/product/7613030049883",
-    "image_license": "CC BY-SA 4.0 · Open Food Facts · contribuidor: no indicado · código: 7613030049883",
+    "image_url": "/images/products/placeholders/leches.svg",
+    "image_source": "placeholder interno por categoría; pendiente de fotografía real",
+    "image_license": "Placeholder SVG original del proyecto; no es fotografía de producto",
     "modes": [
       "unit"
     ],
@@ -24698,7 +24698,7 @@
     "family_name": "Leche condensada Nestlé",
     "variant_label": "Lata 395 g",
     "migration_add_to_existing": true,
-    "image_status": "real"
+    "image_status": "placeholder"
   },
   {
     "catalog_key": "colmado-0992",
@@ -30332,9 +30332,9 @@
     "name": "Piña en rodajas lata — Lata pequeña 8 oz (presentación genérica)",
     "category": "Enlatados y Conservas",
     "description": "Presentación adicional genérica para configurar precio y existencia desde el panel. Confirmar tamaño y marca disponibles con el proveedor antes de publicar.",
-    "image_url": "/images/products/COL-1260.jpg",
-    "image_source": "https://world.openfoodfacts.org/product/8480000152039",
-    "image_license": "CC BY-SA 4.0 · Open Food Facts · contribuidor: no indicado · código: 8480000152039",
+    "image_url": "/images/products/placeholders/enlatados-y-conservas.svg",
+    "image_source": "placeholder interno por categoría; pendiente de fotografía real",
+    "image_license": "Placeholder SVG original del proyecto; no es fotografía de producto",
     "modes": [
       "unit"
     ],
@@ -30345,7 +30345,7 @@
     "family_name": "Piña en rodajas lata",
     "variant_label": "Lata pequeña 8 oz genérica",
     "migration_add_to_existing": true,
-    "image_status": "real"
+    "image_status": "placeholder"
   },
   {
     "catalog_key": "colmado-1261",
@@ -31634,9 +31634,9 @@
     "name": "Pan integral paquete — Paquete 6 unidades (presentación genérica)",
     "category": "Panadería y Desayuno",
     "description": "Presentación adicional genérica para configurar precio y existencia desde el panel. Confirmar tamaño y marca disponibles con el proveedor antes de publicar.",
-    "image_url": "/images/products/COL-1322.jpg",
-    "image_source": "https://world.openfoodfacts.org/product/8480000823281",
-    "image_license": "CC BY-SA 4.0 · Open Food Facts · contribuidor: no indicado · código: 8480000823281",
+    "image_url": "/images/products/placeholders/panaderia-y-desayuno.svg",
+    "image_source": "placeholder interno por categoría; pendiente de fotografía real",
+    "image_license": "Placeholder SVG original del proyecto; no es fotografía de producto",
     "modes": [
       "unit"
     ],
@@ -31647,7 +31647,7 @@
     "family_name": "Pan integral",
     "variant_label": "Paquete 6 unidades genérica",
     "migration_add_to_existing": true,
-    "image_status": "real"
+    "image_status": "placeholder"
   },
   {
     "catalog_key": "colmado-1323",
@@ -31676,9 +31676,9 @@
     "name": "Pan tostado paquete — Paquete 6 unidades (presentación genérica)",
     "category": "Panadería y Desayuno",
     "description": "Presentación adicional genérica para configurar precio y existencia desde el panel. Confirmar tamaño y marca disponibles con el proveedor antes de publicar.",
-    "image_url": "/images/products/COL-1324.jpg",
-    "image_source": "https://world.openfoodfacts.org/product/8480000821997",
-    "image_license": "CC BY-SA 4.0 · Open Food Facts · contribuidor: no indicado · código: 8480000821997",
+    "image_url": "/images/products/placeholders/panaderia-y-desayuno.svg",
+    "image_source": "placeholder interno por categoría; pendiente de fotografía real",
+    "image_license": "Placeholder SVG original del proyecto; no es fotografía de producto",
     "modes": [
       "unit"
     ],
@@ -31689,7 +31689,7 @@
     "family_name": "Pan tostado paquete",
     "variant_label": "Paquete 6 unidades genérica",
     "migration_add_to_existing": true,
-    "image_status": "real"
+    "image_status": "placeholder"
   },
   {
     "catalog_key": "colmado-1325",
@@ -31718,9 +31718,9 @@
     "name": "Galletas de soda paquete — Paquete 6 unidades (presentación genérica)",
     "category": "Panadería y Desayuno",
     "description": "Presentación adicional genérica para configurar precio y existencia desde el panel. Confirmar tamaño y marca disponibles con el proveedor antes de publicar.",
-    "image_url": "/images/products/COL-1326.jpg",
-    "image_source": "https://world.openfoodfacts.org/product/7802230086648",
-    "image_license": "CC BY-SA 4.0 · Open Food Facts · contribuidor: no indicado · código: 7802230086648",
+    "image_url": "/images/products/placeholders/panaderia-y-desayuno.svg",
+    "image_source": "placeholder interno por categoría; pendiente de fotografía real",
+    "image_license": "Placeholder SVG original del proyecto; no es fotografía de producto",
     "modes": [
       "unit"
     ],
@@ -31731,7 +31731,7 @@
     "family_name": "Galletas de soda",
     "variant_label": "Paquete 6 unidades genérica",
     "migration_add_to_existing": true,
-    "image_status": "real"
+    "image_status": "placeholder"
   },
   {
     "catalog_key": "colmado-1327",
@@ -31886,9 +31886,9 @@
     "name": "Tortillas de maíz paquete — Paquete 6 unidades (presentación genérica)",
     "category": "Panadería y Desayuno",
     "description": "Presentación adicional genérica para configurar precio y existencia desde el panel. Confirmar tamaño y marca disponibles con el proveedor antes de publicar.",
-    "image_url": "/images/products/COL-1334.jpg",
-    "image_source": "https://world.openfoodfacts.org/product/7501030424536",
-    "image_license": "CC BY-SA 4.0 · Open Food Facts · contribuidor: no indicado · código: 7501030424536",
+    "image_url": "/images/products/placeholders/panaderia-y-desayuno.svg",
+    "image_source": "placeholder interno por categoría; pendiente de fotografía real",
+    "image_license": "Placeholder SVG original del proyecto; no es fotografía de producto",
     "modes": [
       "unit"
     ],
@@ -31899,7 +31899,7 @@
     "family_name": "Tortillas de maíz paquete",
     "variant_label": "Paquete 6 unidades genérica",
     "migration_add_to_existing": true,
-    "image_status": "real"
+    "image_status": "placeholder"
   },
   {
     "catalog_key": "colmado-1335",
@@ -31970,9 +31970,9 @@
     "name": "Croissant unidad — Paquete 6 unidades (presentación genérica)",
     "category": "Panadería y Desayuno",
     "description": "Presentación adicional genérica para configurar precio y existencia desde el panel. Confirmar tamaño y marca disponibles con el proveedor antes de publicar.",
-    "image_url": "/images/products/placeholders/panaderia-y-desayuno.svg",
-    "image_source": "placeholder interno por categoría; pendiente de fotografía real",
-    "image_license": "Placeholder SVG original del proyecto; no es fotografía de producto",
+    "image_url": "/images/products/COL-1338.jpg",
+    "image_source": "https://world.openfoodfacts.org/product/4088600163703",
+    "image_license": "CC BY-SA 4.0 · Open Food Facts · contribuidor: no indicado · código: 4088600163703",
     "modes": [
       "unit"
     ],
@@ -31983,7 +31983,7 @@
     "family_name": "Croissant unidad",
     "variant_label": "Paquete 6 unidades genérica",
     "migration_add_to_existing": true,
-    "image_status": "placeholder"
+    "image_status": "real"
   },
   {
     "catalog_key": "colmado-1339",
@@ -32180,9 +32180,9 @@
     "name": "Granola bolsa — Paquete 6 unidades (presentación genérica)",
     "category": "Panadería y Desayuno",
     "description": "Presentación adicional genérica para configurar precio y existencia desde el panel. Confirmar tamaño y marca disponibles con el proveedor antes de publicar.",
-    "image_url": "/images/products/COL-1348.jpg",
-    "image_source": "https://world.openfoodfacts.org/product/5010477356277",
-    "image_license": "CC BY-SA 4.0 · Open Food Facts · contribuidor: no indicado · código: 5010477356277",
+    "image_url": "/images/products/placeholders/panaderia-y-desayuno.svg",
+    "image_source": "placeholder interno por categoría; pendiente de fotografía real",
+    "image_license": "Placeholder SVG original del proyecto; no es fotografía de producto",
     "modes": [
       "unit"
     ],
@@ -32193,7 +32193,7 @@
     "family_name": "Granola bolsa",
     "variant_label": "Paquete 6 unidades genérica",
     "migration_add_to_existing": true,
-    "image_status": "real"
+    "image_status": "placeholder"
   },
   {
     "catalog_key": "colmado-1349",
@@ -40139,9 +40139,9 @@
     "name": "Caldo de verduras cubitos caja — Caja 12 sobres (presentación genérica)",
     "category": "Sopas, Caldos y Sazones",
     "description": "Presentación adicional genérica para configurar precio y existencia desde el panel. Confirmar tamaño y marca disponibles con el proveedor antes de publicar.",
-    "image_url": "/images/products/placeholders/sopas-caldos-y-sazones.svg",
-    "image_source": "placeholder interno por categoría; pendiente de fotografía real",
-    "image_license": "Placeholder SVG original del proyecto; no es fotografía de producto",
+    "image_url": "/images/products/COL-1727.jpg",
+    "image_source": "https://world.openfoodfacts.org/product/8413800085313",
+    "image_license": "CC BY-SA 4.0 · Open Food Facts · contribuidor: no indicado · código: 8413800085313",
     "modes": [
       "unit"
     ],
@@ -40152,7 +40152,7 @@
     "family_name": "Caldo de verduras cubitos caja",
     "variant_label": "Caja 12 sobres genérica",
     "migration_add_to_existing": true,
-    "image_status": "placeholder"
+    "image_status": "real"
   },
   {
     "catalog_key": "colmado-1728",
