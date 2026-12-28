@@ -584,9 +584,8 @@ document.addEventListener("click",event=>{
     if(map||!window.L)return;
     map=L.map("colmado-delivery-map",{zoomControl:true}).setView([18.5,-69.98],11);
     const streets=L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",{maxZoom:20,attribution:"© OpenStreetMap contributors © CARTO"});
-    const satellite=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,attribution:"Tiles © Esri"});
     streets.addTo(map);
-    L.control.layers({"Mapa":streets,"Satélite":satellite},null,{collapsed:false,position:"topright"}).addTo(map);
+    status("Mapa de calles activo. No requiere Google Maps ni API key.");
     map.on("click",event=>{
       setPoint(event.latlng.lat,event.latlng.lng,17,"Punto seleccionado manualmente. Buscando la dirección…");
       reverseGeocode(event.latlng.lat,event.latlng.lng);
