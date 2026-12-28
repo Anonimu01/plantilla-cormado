@@ -478,7 +478,7 @@ async function sendPrinterJob(invoice){
 async function renderPOS(target) {
   const historyDate=new Date().toLocaleDateString("en-CA",{timeZone:"America/Santo_Domingo"});
   const [products,history]=await Promise.all([api("/api/admin/products"),api("/api/admin/invoices?date="+encodeURIComponent(historyDate))]);
-  state.adminProducts=products.products.filter(p=>p.active&&num(p.stock)>0);state.invoices=history.invoices;
+  // La caja debe permitir localizar todo el catálogo; los artículos sin activar o sin stock se muestran, pero no se pueden facturar.\n  state.adminProducts=products.products;state.invoices=history.invoices;
   target.innerHTML=pageIntro("Caja y facturación interna","Registra ventas presenciales o por teléfono. Cada venta descuenta inventario.")+
     printerPanelHtml()+`<div class="panel-card" style="margin-bottom:16px"><div class="panel-heading"><h3>Movimiento manual de caja</h3><p>Registra dinero que entra o sale después de una apertura de gaveta.</p></div><form id="cash-movement-form" class="form-grid"><div class="field"><label>Movimiento</label><select name="type"><option value="cash_in">Entrada de dinero</option><option value="cash_out">Salida de dinero</option></select></div><div class="field"><label>Importe (RD$)</label><input name="amount" type="number" min=".01" step=".01" required></div><div class="field"><label>Motivo</label><input name="reason" maxlength="180" required placeholder="Ej. retiro para pagar proveedor"></div><div class="form-actions"><button class="button button-outline" type="submit">Registrar movimiento</button></div></form></div><div class="pos-layout"><div class="panel-card"><div class="panel-heading"><h3>Agregar productos a la venta</h3></div>
       <div class="form-stack"><label>Buscar producto por nombre<input id="pos-product-search" type="search" autocomplete="off" placeholder="Escribe el nombre del producto..."></label><label>Producto<select id="pos-product" size="5"><option value="">Los productos aparecerán al buscar</option></select></label>
@@ -504,7 +504,11 @@ function filterPOSProducts(query="") {
   const term=normalize(query);
   const matches=state.adminProducts.filter(product=>!term||[product.name,product.category,product.family_name,product.variant_label,product.sku,product.description].some(value=>normalize(value).includes(term)));
   select.innerHTML=matches.length
-    ?'<option value="">Selecciona un producto ('+matches.length+')</option>'+matches.map(product=>'<option value="'+product.id+'">'+esc(product.name)+' · Stock '+num(product.stock)+' '+esc(stockUnitLabel(product))+'</option>').join("")
+    ?'<option value="">Selecciona un producto ('+matches.length+' del catálogo)</option>'+matches.map(product=>{
+      const available=product.active&&num(product.stock)>0;
+      const status=!product.active?" · No activado":num(product.stock)<=0?" · Agotado":" · Disponible";
+      return '<option value="'+product.id+'" '+(available?"":"disabled")+'>'+esc(product.name)+' · Stock '+num(product.stock)+' '+esc(stockUnitLabel(product))+status+'</option>';
+    }).join("")
     :'<option value="">No se encontraron productos</option>';
 }
 function currentPosTotals() {
@@ -526,6 +530,7 @@ function invoiceTable(invoices) {
 function addPOSProduct() {
   const id=Number($("#pos-product").value),product=state.adminProducts.find(p=>Number(p.id)===id);
   if(!product) return toast("Selecciona un producto.",true);
+  if(!product.active||num(product.stock)<=0) return toast("Este producto no está activado o no tiene existencia. Actívalo y registra su stock antes de facturarlo.",true);
   const mode=$("#pos-mode").value;if(!(product.modes||[]).includes(mode)) return toast("Ese producto no tiene esa modalidad de venta.",true);
   const entered=num($("#pos-qty").value),price=productPrice(product,mode);
   if(entered<=0) return toast("Cantidad o importe inválido.",true);
